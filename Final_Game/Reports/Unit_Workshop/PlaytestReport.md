@@ -1,0 +1,21 @@
+- PASS: A station cannot be operated from the entrance.
+- PASS: Walk to (-0.7, -0.98) via the playable route.
+- PASS: The key is too short at 12 mm.
+- PASS: Switching to cm changes the key model.
+- PASS: Reset returns the current selection to mm.
+- PASS: The oversized 12 m key does not fit.
+- PASS: 12 cm fits the 120 mm gauge and opens the first gate.
+- PASS: Walk to (0, 4.55) via the playable route.
+- PASS: Walk to (0, 6.3) via the playable route.
+- PASS: 6 cm cannot span the gap.
+- PASS: 6 km shows the overlong bridge and does not deploy.
+- PASS: 6 m matches the 600 cm gap and enables the bridge.
+- PASS: Walk to (0, 14.7) via the playable route.
+- PASS: Walk to (1.48, 16.82) via the playable route.
+- PASS: The mass station rejects 2 g.
+- PASS: 2 t shows a heavier model and is rejected.
+- PASS: 2 kg matches 2,000 g and opens the terrace.
+- PASS: Walk to (2.1, 18.62) via the playable route.
+- PASS: Walk to (4.6, 18.62) via the playable route.
+- PASS: Walk up the terrace and complete all three stations.
+- PASS: Restart restores all stations.

@@ -1,0 +1,27 @@
+- PASS: Spawn activates the checkpoint with the final crossing locked.
+- PASS: Walk to (5.1, -5.5) via the playable route.
+- PASS: Pick up 1 kg in the copper arcade.
+- PASS: Walk to (-0.8, -1) via the playable route.
+- PASS: Walk to (-0.8, 0.3) via the playable route.
+- PASS: Place 1 kg in socket A.
+- PASS: Insufficient weight leaves the crossing closed.
+- PASS: Walk to (-3, -5.03) via the playable route.
+- PASS: The class switch raises the west lift.
+- PASS: Walk to (6.9, -3.6) via the playable route.
+- PASS: Walk to (6.9, 5) via the playable route.
+- PASS: Reach the upper gallery via the east ramp.
+- PASS: Walk to (-6, 5.7) via the playable route.
+- PASS: Pick up 4 kg in the foundry.
+- PASS: Walk to (-7.55, 5.1) via the playable route.
+- PASS: Walk to (-7.55, -5.3) via the playable route.
+- PASS: Bring the heavy weight down the west ramp.
+- PASS: Walk to (-3, -5.25) via the playable route.
+- PASS: Carry the weight across the lifted west deck.
+- PASS: Walk to (0.2, 0.3) via the playable route.
+- PASS: Place 4 kg in socket B.
+- PASS: A balanced 5 kg load restores the north crossing.
+- PASS: Walk to (6.9, -4.3) via the playable route.
+- PASS: Walk to (6.9, 5.25) via the playable route.
+- PASS: Walk to (0, 6.9) via the playable route.
+- PASS: Walk across the restored bridge and finish the preview.
+- PASS: Restart reloads the unlisted preview with a fresh puzzle.

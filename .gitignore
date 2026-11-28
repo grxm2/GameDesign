@@ -1,0 +1,14 @@
+/.unity-check/
+/Course_Reference/
+/Final_Game/[Ll]ibrary/
+/Final_Game/[Tt]emp/
+/Final_Game/[Oo]bj/
+/Final_Game/[Ll]ogs/
+/Final_Game/[Uu]ser[Ss]ettings/
+/Final_Game/[Bb]uild/
+/Final_Game/[Bb]uilds/
+/Final_Game/CarryBuild/
+/Final_Game/*.csproj
+/Final_Game/*.sln
+/Final_Game/*.slnx
+/Final_Game/.vs/

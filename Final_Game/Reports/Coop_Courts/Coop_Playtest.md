@@ -1,0 +1,116 @@
+# Co-op court playtest
+
+- PASS [Stage 1] team arch stays closed before calibration
+- PASS [Stage 1] matching unit activates the team arch
+- PASS [Stage 1] co-op gate blocks the stage exit
+- PASS [Stage 1] one guardian cannot launch the court
+- PASS [Stage 1] both guardians enter the court with both bridges unpowered
+- PASS [Stage 1] walkable with real physics · hold near plate
+- PASS [Stage 1] near plate powers only the partner's bridge
+- PASS [Stage 1] walkable with real physics · release plate briefly
+- PASS [Stage 1] bridge retracts when its holder steps off
+- PASS [Stage 1] walkable with real physics · restore near plate
+- PASS [Stage 1] a fall respawns the runner at the court checkpoint
+- PASS [Stage 1] the holder stays on the plate when the runner falls
+- PASS [Stage 1] walkable with real physics · first bridge approach
+- PASS [Stage 1] walkable with real physics · first bridge landing
+- PASS [Stage 1] the wrong guardian cannot operate the first latch
+- PASS [Stage 1] walkable with real physics · test unsupported latch
+- PASS [Stage 1] the runner cannot latch while the holder is away
+- PASS [Stage 1] walkable with real physics · power the latch again
+- PASS [Stage 1] runner locks first bridge while partner holds
+- PASS [Stage 1] the first latch cannot clear the court on its own
+- PASS [Stage 1] Tide's latch opens Ember's bridge
+- PASS [Stage 1] walkable with real physics · second bridge approach
+- PASS [Stage 1] walkable with real physics · second bridge landing
+- PASS [Stage 1] crossing both lanes is insufficient to clear the court
+- PASS [Stage 1] walkable with real physics · join the final seal
+- PASS [Stage 1] the two correct guardians hold the far seals together
+- PASS [Stage 1] team returns to the campaign crossing after solving the court
+- PASS [Stage 1] both guardians return beside the team arch
+- PASS [Stage 1] one player at the final portal cannot clear the stage
+- PASS [Stage 1] both players at the final portal clear the stage
+- PASS [Stage 2] team arch stays closed before calibration
+- PASS [Stage 2] matching unit activates the team arch
+- PASS [Stage 2] co-op gate blocks the stage exit
+- PASS [Stage 2] one guardian cannot launch the court
+- PASS [Stage 2] both guardians enter the court with both bridges unpowered
+- PASS [Stage 2] walkable with real physics · hold near plate
+- PASS [Stage 2] near plate powers only the partner's bridge
+- PASS [Stage 2] walkable with real physics · release plate briefly
+- PASS [Stage 2] bridge retracts when its holder steps off
+- PASS [Stage 2] walkable with real physics · restore near plate
+- PASS [Stage 2] a fall respawns the runner at the court checkpoint
+- PASS [Stage 2] the holder stays on the plate when the runner falls
+- PASS [Stage 2] walkable with real physics · first bridge approach
+- PASS [Stage 2] walkable with real physics · first bridge landing
+- PASS [Stage 2] the wrong guardian cannot operate the first latch
+- PASS [Stage 2] walkable with real physics · test unsupported latch
+- PASS [Stage 2] the runner cannot latch while the holder is away
+- PASS [Stage 2] walkable with real physics · power the latch again
+- PASS [Stage 2] runner locks first bridge while partner holds
+- PASS [Stage 2] the first latch cannot clear the court on its own
+- PASS [Stage 2] return bridge needs the far plate
+- PASS [Stage 2] walkable with real physics · hold far plate
+- PASS [Stage 2] the far plate powers the second bridge
+- PASS [Stage 2] walkable with real physics · second bridge approach
+- PASS [Stage 2] walkable with real physics · second bridge landing
+- PASS [Stage 2] crossing both lanes is insufficient to clear the court
+- PASS [Stage 2] the holder cannot release their own lock
+- PASS [Stage 2] walkable with real physics · release far plate
+- PASS [Stage 2] the release fails unless the partner keeps holding
+- PASS [Stage 2] walkable with real physics · hold the counterweight
+- PASS [Stage 2] Tide releases the lock while Ember holds the counterweight
+- PASS [Stage 2] team returns to the campaign crossing after solving the court
+- PASS [Stage 2] both guardians return beside the team arch
+- PASS [Stage 2] one player at the final portal cannot clear the stage
+- PASS [Stage 2] both players at the final portal clear the stage
+- PASS [Stage 3] team arch stays closed before calibration
+- PASS [Stage 3] matching unit activates the team arch
+- PASS [Stage 3] co-op gate blocks the stage exit
+- PASS [Stage 3] one guardian cannot launch the court
+- PASS [Stage 3] both guardians enter the court with both bridges unpowered
+- PASS [Stage 3] walkable with real physics · hold near plate
+- PASS [Stage 3] near plate powers only the partner's bridge
+- PASS [Stage 3] walkable with real physics · release plate briefly
+- PASS [Stage 3] bridge retracts when its holder steps off
+- PASS [Stage 3] walkable with real physics · restore near plate
+- PASS [Stage 3] a fall respawns the runner at the court checkpoint
+- PASS [Stage 3] the holder stays on the plate when the runner falls
+- PASS [Stage 3] walkable with real physics · first bridge approach
+- PASS [Stage 3] walkable with real physics · first bridge landing
+- PASS [Stage 3] the wrong guardian cannot operate the first latch
+- PASS [Stage 3] walkable with real physics · test unsupported latch
+- PASS [Stage 3] the runner cannot latch while the holder is away
+- PASS [Stage 3] walkable with real physics · power the latch again
+- PASS [Stage 3] runner locks first bridge while partner holds
+- PASS [Stage 3] the first latch cannot clear the court on its own
+- PASS [Stage 3] return bridge needs the far plate
+- PASS [Stage 3] walkable with real physics · hold far plate
+- PASS [Stage 3] the far plate powers the second bridge
+- PASS [Stage 3] walkable with real physics · second bridge approach
+- PASS [Stage 3] walkable with real physics · second bridge landing
+- PASS [Stage 3] crossing both lanes is insufficient to clear the court
+- PASS [Stage 3] Tide's held plate reveals the signal
+- PASS [Stage 3] Tide cannot confirm at Ember's dial
+- PASS [Stage 3] the wrong opening glyph is rejected
+- PASS [Stage 3] first glyph STAR accepted
+- PASS [Stage 3] walkable with real physics · let the signal go dark
+- PASS [Stage 3] dial is disabled without Tide's signal
+- PASS [Stage 3] walkable with real physics · restore the signal
+- PASS [Stage 3] second glyph MOON accepted
+- PASS [Stage 3] third glyph SUN clears the sequence
+- PASS [Stage 3] team returns to the campaign crossing after solving the court
+- PASS [Stage 3] both guardians return beside the team arch
+- PASS [Stage 3] one player at the final portal cannot clear the stage
+- PASS [Stage 3] both players at the final portal clear the stage
+
+## Solo compatibility
+
+- PASS [Stage 1] the selected solo mode loads one traveler
+- PASS [Stage 1] solo calibration opens the original crossing directly
+- PASS [Stage 2] the selected solo mode loads one traveler
+- PASS [Stage 2] solo calibration opens the original crossing directly
+- PASS [Stage 3] the selected solo mode loads one traveler
+- PASS [Stage 3] solo calibration opens the original crossing directly
+**Result: ALL CHECKS PASSED**

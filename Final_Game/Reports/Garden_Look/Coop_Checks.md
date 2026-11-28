@@ -1,0 +1,40 @@
+# Shared-screen spawn and menu checks
+
+- PASS [1] Stage1_FloatingForest · Stage1_FloatingForest starts in co-op mode
+- PASS [2] Stage1_FloatingForest · two active travelers
+- PASS [3] Stage1_FloatingForest · Ember has his own mesh
+- PASS [4] Stage1_FloatingForest · Tide has her own mesh
+- PASS [5] Stage1_FloatingForest · both spawns settle on walkable terrain
+- PASS [6] Stage1_FloatingForest · separate keyboard controls
+- PASS [7] Stage1_FloatingForest · traveler starts within the shared camera
+- PASS [8] Stage1_FloatingForest · scenery does not obscure the traveler's torso at spawn
+- PASS [9] Stage1_FloatingForest · traveler starts within the shared camera
+- PASS [10] Stage1_FloatingForest · scenery does not obscure the traveler's torso at spawn
+- PASS [11] Stage1_FloatingForest · sky shader contains no architecture layer
+- PASS [12] Stage2_AncientRuins · Stage2_AncientRuins starts in co-op mode
+- PASS [13] Stage2_AncientRuins · two active travelers
+- PASS [14] Stage2_AncientRuins · Ember has his own mesh
+- PASS [15] Stage2_AncientRuins · Tide has her own mesh
+- PASS [16] Stage2_AncientRuins · both spawns settle on walkable terrain
+- PASS [17] Stage2_AncientRuins · separate keyboard controls
+- PASS [18] Stage2_AncientRuins · traveler starts within the shared camera
+- PASS [19] Stage2_AncientRuins · scenery does not obscure the traveler's torso at spawn
+- PASS [20] Stage2_AncientRuins · traveler starts within the shared camera
+- PASS [21] Stage2_AncientRuins · scenery does not obscure the traveler's torso at spawn
+- PASS [22] Stage2_AncientRuins · sky shader contains no architecture layer
+- PASS [23] Stage3_CrystalSanctuary · Stage3_CrystalSanctuary starts in co-op mode
+- PASS [24] Stage3_CrystalSanctuary · two active travelers
+- PASS [25] Stage3_CrystalSanctuary · Ember has his own mesh
+- PASS [26] Stage3_CrystalSanctuary · Tide has her own mesh
+- PASS [27] Stage3_CrystalSanctuary · both spawns settle on walkable terrain
+- PASS [28] Stage3_CrystalSanctuary · separate keyboard controls
+- PASS [29] Stage3_CrystalSanctuary · traveler starts within the shared camera
+- PASS [30] Stage3_CrystalSanctuary · scenery does not obscure the traveler's torso at spawn
+- PASS [31] Stage3_CrystalSanctuary · traveler starts within the shared camera
+- PASS [32] Stage3_CrystalSanctuary · scenery does not obscure the traveler's torso at spawn
+- PASS [33] Stage3_CrystalSanctuary · sky shader contains no architecture layer
+- PASS [34] MainMenu · menu shows the enabled co-op mode
+- PASS [35] MainMenu · switch button updates menu for solo
+- PASS [36] Stage1_FloatingForest · Play Solo has no second player
+- PASS [37] Stage1_FloatingForest · solo starts with one traveler
+- PASS [38] Stage1_FloatingForest · Play Co-op restores both guardians

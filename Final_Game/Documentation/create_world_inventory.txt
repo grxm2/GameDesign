@@ -1,0 +1,246 @@
+Assets/Session2
+Assets/Session2/Laterns and candles
+Assets/Session2/Laterns and candles/Laterns demo.unity
+Assets/Session2/Laterns and candles/Materials
+Assets/Session2/Laterns and candles/Materials/Candle1.mat
+Assets/Session2/Laterns and candles/Materials/Candle1blue.mat
+Assets/Session2/Laterns and candles/Materials/Candle1green_emission.mat
+Assets/Session2/Laterns and candles/Materials/Candle2_blueEmission.mat
+Assets/Session2/Laterns and candles/Materials/Candle2_colormap.mat
+Assets/Session2/Laterns and candles/Materials/Candle2_greenEmission.mat
+Assets/Session2/Laterns and candles/Materials/Candle3_BlueEmission.mat
+Assets/Session2/Laterns and candles/Materials/Candle3_colormap.mat
+Assets/Session2/Laterns and candles/Materials/Candle3_greenEmission.mat
+Assets/Session2/Laterns and candles/Materials/CarvedLampPost.mat
+Assets/Session2/Laterns and candles/Materials/CarvedLampPost2.mat
+Assets/Session2/Laterns and candles/Materials/Flame.mat
+Assets/Session2/Laterns and candles/Materials/Glass2.mat
+Assets/Session2/Laterns and candles/Materials/Glass3.mat
+Assets/Session2/Laterns and candles/Materials/Glass5.mat
+Assets/Session2/Laterns and candles/Materials/Lamp2colormap.mat
+Assets/Session2/Laterns and candles/Materials/Lamp3_colormap.mat
+Assets/Session2/Laterns and candles/Materials/LampPost_wall.mat
+Assets/Session2/Laterns and candles/Materials/Latern1.mat
+Assets/Session2/Laterns and candles/Materials/Latern4_colormap.mat
+Assets/Session2/Laterns and candles/Materials/Latern5.mat
+Assets/Session2/Laterns and candles/Materials/Latern_glass1.mat
+Assets/Session2/Laterns and candles/Materials/LittleLamp.mat
+Assets/Session2/Laterns and candles/Materials/Wall Lamp.mat
+Assets/Session2/Laterns and candles/Materials/chandelier.mat
+Assets/Session2/Laterns and candles/Materials/green_flame.mat
+Assets/Session2/Laterns and candles/Materials/lamp post.mat
+Assets/Session2/Laterns and candles/Materials/lattice.mat
+Assets/Session2/Laterns and candles/Materials/lustre.mat
+Assets/Session2/Laterns and candles/Materials/red_flame.mat
+Assets/Session2/Laterns and candles/Meshes
+Assets/Session2/Laterns and candles/Meshes/Candle1.fbx
+Assets/Session2/Laterns and candles/Meshes/Candle2.fbx
+Assets/Session2/Laterns and candles/Meshes/Candle3.fbx
+Assets/Session2/Laterns and candles/Meshes/CarvedPost.fbx
+Assets/Session2/Laterns and candles/Meshes/CarvedPost2.fbx
+Assets/Session2/Laterns and candles/Meshes/CarvedPost2_double.fbx
+Assets/Session2/Laterns and candles/Meshes/LampPost.fbx
+Assets/Session2/Laterns and candles/Meshes/LampPost_double.fbx
+Assets/Session2/Laterns and candles/Meshes/LampPost_wall.fbx
+Assets/Session2/Laterns and candles/Meshes/Latern1.fbx
+Assets/Session2/Laterns and candles/Meshes/Latern2.fbx
+Assets/Session2/Laterns and candles/Meshes/Latern3.fbx
+Assets/Session2/Laterns and candles/Meshes/Latern4.fbx
+Assets/Session2/Laterns and candles/Meshes/Latern5.fbx
+Assets/Session2/Laterns and candles/Meshes/Lustre.fbx
+Assets/Session2/Laterns and candles/Meshes/Materials
+Assets/Session2/Laterns and candles/Meshes/Materials/Candle1.001.mat
+Assets/Session2/Laterns and candles/Meshes/Materials/Latern_glass1.001.mat
+Assets/Session2/Laterns and candles/Meshes/Materials/No Name.mat
+Assets/Session2/Laterns and candles/Meshes/candlestick.fbx
+Assets/Session2/Laterns and candles/Meshes/candlestick_wall.fbx
+Assets/Session2/Laterns and candles/Meshes/ceiling chain.fbx
+Assets/Session2/Laterns and candles/Meshes/chandelier.fbx
+Assets/Session2/Laterns and candles/Prefabs
+Assets/Session2/Laterns and candles/Prefabs/Candle1.prefab
+Assets/Session2/Laterns and candles/Prefabs/Candle2.prefab
+Assets/Session2/Laterns and candles/Prefabs/Candle3 1.prefab
+Assets/Session2/Laterns and candles/Prefabs/CarvedPost2.prefab
+Assets/Session2/Laterns and candles/Prefabs/CarvedPost2_double.prefab
+Assets/Session2/Laterns and candles/Prefabs/LampPost_double.prefab
+Assets/Session2/Laterns and candles/Prefabs/Latern1.prefab
+Assets/Session2/Laterns and candles/Prefabs/Latern2.prefab
+Assets/Session2/Laterns and candles/Prefabs/Latern3.prefab
+Assets/Session2/Laterns and candles/Prefabs/Latern4.prefab
+Assets/Session2/Laterns and candles/Prefabs/Latern5.prefab
+Assets/Session2/Laterns and candles/Prefabs/candlestick.prefab
+Assets/Session2/Laterns and candles/Prefabs/ceiling chain.prefab
+Assets/Session2/Laterns and candles/Shaders
+Assets/Session2/Laterns and candles/Shaders/GlassStainedBumpDistort.shader
+Assets/Session2/Laterns and candles/Sprites
+Assets/Session2/Laterns and candles/Sprites/New Animation.anim
+Assets/Session2/Laterns and candles/Sprites/blue_flame.anim
+Assets/Session2/Laterns and candles/Sprites/blue_flame.tif
+Assets/Session2/Laterns and candles/Sprites/blue_flame_0.controller
+Assets/Session2/Laterns and candles/Sprites/green_flame.anim
+Assets/Session2/Laterns and candles/Sprites/green_flame.tif
+Assets/Session2/Laterns and candles/Sprites/green_flame_0.controller
+Assets/Session2/Laterns and candles/Sprites/red_flame.anim
+Assets/Session2/Laterns and candles/Sprites/red_flame.tif
+Assets/Session2/Laterns and candles/Sprites/red_flame_0.controller
+Assets/Session2/Laterns and candles/scripts
+Assets/Session2/Laterns and candles/scripts/CameraFacing.cs
+Assets/Session2/Laterns and candles/scripts/ExtendedFlycam.cs
+Assets/Session2/Laterns and candles/textures
+Assets/Session2/Laterns and candles/textures/Candle [Albedo].png
+Assets/Session2/Laterns and candles/textures/Candle [Normal].png
+Assets/Session2/Laterns and candles/textures/Candle [Specular].tif
+Assets/Session2/Laterns and candles/textures/Candle emission.png
+Assets/Session2/Laterns and candles/textures/Candle emission_blue 1.png
+Assets/Session2/Laterns and candles/textures/Candle emission_blue.png
+Assets/Session2/Laterns and candles/textures/Candle emission_green 1.png
+Assets/Session2/Laterns and candles/textures/Candle emission_green.png
+Assets/Session2/Laterns and candles/textures/Candle2 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Candle2 [Normal].png
+Assets/Session2/Laterns and candles/textures/Candle2 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Candle2 blueemission.png
+Assets/Session2/Laterns and candles/textures/Candle2 emission.png
+Assets/Session2/Laterns and candles/textures/Candle2 greenemission.png
+Assets/Session2/Laterns and candles/textures/Candle3 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Candle3 [Normal].png
+Assets/Session2/Laterns and candles/textures/Candle3 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Candle3_Emission.png
+Assets/Session2/Laterns and candles/textures/Candle3_blueEmission.png
+Assets/Session2/Laterns and candles/textures/Candle3_greenEmission.png
+Assets/Session2/Laterns and candles/textures/CarvedLampPost [Albedo].png
+Assets/Session2/Laterns and candles/textures/CarvedLampPost [Normal].png
+Assets/Session2/Laterns and candles/textures/CarvedLampPost [Specular].tif
+Assets/Session2/Laterns and candles/textures/CarvedLampPost2 [Albedo].png
+Assets/Session2/Laterns and candles/textures/CarvedLampPost2 [Normal].png
+Assets/Session2/Laterns and candles/textures/CarvedLampPost2 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Glass2 [Albedo].psd
+Assets/Session2/Laterns and candles/textures/Glass2 [Normal].png
+Assets/Session2/Laterns and candles/textures/Glass3 [Albedo].psd
+Assets/Session2/Laterns and candles/textures/Glass3 [Normal].png
+Assets/Session2/Laterns and candles/textures/Glass5 [Albedo].psd
+Assets/Session2/Laterns and candles/textures/Glass5 [Normal].png
+Assets/Session2/Laterns and candles/textures/LampPost [Albedo].png
+Assets/Session2/Laterns and candles/textures/LampPost [Normal].png
+Assets/Session2/Laterns and candles/textures/LampPost [Specular].tif
+Assets/Session2/Laterns and candles/textures/LampPostWaLL [Albedo].png
+Assets/Session2/Laterns and candles/textures/LampPostWaLL [Normal].png
+Assets/Session2/Laterns and candles/textures/LampPostWaLL [Specular].tif
+Assets/Session2/Laterns and candles/textures/Latern [Albedo].png
+Assets/Session2/Laterns and candles/textures/Latern [Normal].png
+Assets/Session2/Laterns and candles/textures/Latern [Specular].tif
+Assets/Session2/Laterns and candles/textures/Latern2 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Latern2 [Normal].png
+Assets/Session2/Laterns and candles/textures/Latern2 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Latern3 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Latern3 [Normal].png
+Assets/Session2/Laterns and candles/textures/Latern3 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Latern4 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Latern4 [Normal].png
+Assets/Session2/Laterns and candles/textures/Latern4 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Latern5 [Albedo].png
+Assets/Session2/Laterns and candles/textures/Latern5 [Normal].png
+Assets/Session2/Laterns and candles/textures/Latern5 [Specular].tif
+Assets/Session2/Laterns and candles/textures/Lattice [Albedo].png
+Assets/Session2/Laterns and candles/textures/Lattice [Normal].png
+Assets/Session2/Laterns and candles/textures/Lattice [Specular].tif
+Assets/Session2/Laterns and candles/textures/Lustre [Albedo].png
+Assets/Session2/Laterns and candles/textures/Lustre [Normal].png
+Assets/Session2/Laterns and candles/textures/Lustre [Specular].tif
+Assets/Session2/Laterns and candles/textures/albedo_transparent.psd
+Assets/Session2/Laterns and candles/textures/candlestick [Albedo].png
+Assets/Session2/Laterns and candles/textures/candlestick [Normal].png
+Assets/Session2/Laterns and candles/textures/candlestick [Specular].tif
+Assets/Session2/Laterns and candles/textures/candlestick_wall [Albedo].png
+Assets/Session2/Laterns and candles/textures/candlestick_wall [Normal].png
+Assets/Session2/Laterns and candles/textures/candlestick_wall [Specular].tif
+Assets/Session2/Laterns and candles/textures/chandelier [Albedo].png
+Assets/Session2/Laterns and candles/textures/chandelier [Normal].png
+Assets/Session2/Laterns and candles/textures/chandelier [specular].tif
+Assets/Session2/Laterns and candles/textures/glass [Normal].png
+Assets/Session2/Resources
+Assets/Session2/Resources/Standard Assets
+Assets/Session2/Resources/Standard Assets/Character Controllers
+Assets/Session2/Resources/Standard Assets/Character Controllers/First Person Controller.prefab
+Assets/Session2/Resources/Standard Assets/Character Controllers/Sources
+Assets/Session2/Resources/Standard Assets/Character Controllers/Sources/Scripts
+Assets/Session2/Resources/Standard Assets/Character Controllers/Sources/Scripts/CharacterMotor.js
+Assets/Session2/Resources/Standard Assets/Character Controllers/Sources/Scripts/FPSInputController.js
+Assets/Session2/Resources/Standard Assets/Character Controllers/Sources/Scripts/MouseLook.cs
+Assets/Session2/Scenes
+Assets/Session2/Scenes/FullRoom.unity
+Assets/Session2/Scenes/Materials
+Assets/Session2/Scenes/Materials/FloorMat.mat
+Assets/Session2/Scenes/Materials/WallMat.mat
+Assets/Session2/Textures
+Assets/Session2/Textures/CaveRockWall.png
+Assets/Session2/Textures/CaveRockWallDP.png
+Assets/Session2/Textures/CaveRockWallNM.png
+Assets/Session2/Textures/CaveRockWallSP.png
+Assets/Session2/Textures/DungeonBrickWall.png
+Assets/Session2/Textures/DungeonBrickWallNM2.png
+Assets/Session2/Textures/DungeonBrickWallSP.png
+Assets/Session2/Textures/DungeonFlatWall2.png
+Assets/Session2/Textures/DungeonFlatWall2NM.png
+Assets/Session2/Textures/DungeonFlatWall2SP.png
+Assets/Session2/Textures/DungeonWall1.png
+Assets/Session2/Textures/DungeonWall1NM.png
+Assets/Session2/Textures/DungeonWall1SP.png
+Assets/Session2/Textures/DungeonWall2.png
+Assets/Session2/Textures/DungeonWall2NM.png
+Assets/Session2/Textures/DungeonWall2SP.png
+Assets/Session2/Textures/FloorDiffuse.png
+Assets/Session2/Textures/FloorDiffuseSP.png
+Assets/Session2/Textures/FloorNM.png
+Assets/Session2/Textures/LimeStoneWall.png
+Assets/Session2/Textures/LimeStoneWallNM.png
+Assets/Session2/Textures/LimeStoneWallSP.png
+Assets/Session2/Textures/OldStucco.png
+Assets/Session2/Textures/OldStucco2.png
+Assets/Session2/Textures/OldStucco2NM.png
+Assets/Session2/Textures/OldStucco2SP.png
+Assets/Session2/Textures/OldStuccoNM.png
+Assets/Session2/Textures/OldStuccoSP.png
+Assets/Session2/Textures/Rock1Texture.png
+Assets/Session2/Textures/Rock1Texture2.png
+Assets/Session2/Textures/Rock1Texture2NM.png
+Assets/Session2/Textures/Rock1Texture2SP.png
+Assets/Session2/Textures/Rock1TextureDP.png
+Assets/Session2/Textures/Rock1TextureNM.png
+Assets/Session2/Textures/Rock1TextureSP.png
+Assets/Session2/Textures/RockOldWall.png
+Assets/Session2/Textures/RockOldWallNM.png
+Assets/Session2/Textures/RockOldWallSP.png
+Assets/Session2/Textures/RockSurface.png
+Assets/Session2/Textures/RockSurfaceDS.png
+Assets/Session2/Textures/RockSurfaceNM.png
+Assets/Session2/Textures/RockSurfaceSP.png
+Assets/Session2/Textures/RockWall_3x.png
+Assets/Session2/Textures/RockWall_3xNM.png
+Assets/Session2/Textures/RockWall_3xSP.png
+Assets/Session2/Textures/RoofTexture1x.png
+Assets/Session2/Textures/RoofTexture1xNM.png
+Assets/Session2/Textures/RoofTexture1xSP.png
+Assets/Session2/Textures/StoneBrickFloor.png
+Assets/Session2/Textures/StoneBrickFloorNM.png
+Assets/Session2/Textures/StoneBrickFloorSP.png
+Assets/Session2/Textures/StoneBrickWall1.png
+Assets/Session2/Textures/StoneBrickWall1NM.png
+Assets/Session2/Textures/StoneBrickWall1SP.png
+Assets/Session2/Textures/StoneBrickWall2.png
+Assets/Session2/Textures/StoneBrickWall2NM.png
+Assets/Session2/Textures/StoneBrickWall2SP.png
+Assets/Session2/Textures/StoneBrickWall4.png
+Assets/Session2/Textures/StoneBrickWall4NM.png
+Assets/Session2/Textures/StoneBrickWall4SP.png
+Assets/Session2/Textures/StoneWall_2xNM.png
+Assets/Session2/Textures/StoneWall_3x.png
+Assets/Session2/Textures/StoneWall_3xSP.png
+Assets/Session2/Textures/StuccoTexture1.png
+Assets/Session2/Textures/StuccoTexture1NM.png
+Assets/Session2/Wooden_table_and_chair
+Assets/Session2/Wooden_table_and_chair/FBX
+Assets/Session2/Wooden_table_and_chair/FBX/Materials
+Assets/Session2/Wooden_table_and_chair/FBX/Materials/table_chair_01.mat
+Assets/Session2/Wooden_table_and_chair/FBX/Materials/table_chair_01.tga
+Assets/Session2/Wooden_table_and_chair/FBX/Materials/table_chair_01_norms.tga
+Assets/Session2/Wooden_table_and_chair/FBX/table_and_chair.FBX
