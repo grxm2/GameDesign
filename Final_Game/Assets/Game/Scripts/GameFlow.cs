@@ -67,6 +67,7 @@ namespace SkyIsle
 #endif
             stageNumber = Mathf.Clamp(stageNumber, 1, StageScenes.Length);
             Time.timeScale = 1f;
+            if (LoadingScreen.Load(StageScenes[stageNumber - 1], $"Stage {stageNumber}", StageTitles[stageNumber - 1])) return;
             SceneManager.LoadScene(StageScenes[stageNumber - 1]);
         }
 
@@ -76,6 +77,7 @@ namespace SkyIsle
             IsCoopCourtPreview = false;
 #endif
             Time.timeScale = 1f;
+            if (LoadingScreen.Load(MainMenuScene, "Back to", "Waygate Isles", 1.1f)) return;
             SceneManager.LoadScene(MainMenuScene);
         }
 
@@ -92,6 +94,8 @@ namespace SkyIsle
                 return;
             }
 #endif
+            int stage = CurrentStage;
+            if (LoadingScreen.Load(scene.name, "Restarting", stage > 0 ? StageTitles[stage - 1] : "Waygate Isles", 0.8f)) return;
             SceneManager.LoadScene(scene.name);
         }
 

@@ -170,6 +170,7 @@ namespace SkyIsle.EditorTools
             sun.intensity = 1.02f;
             sun.shadowStrength = 0.59f;
             sun.transform.rotation = Quaternion.Euler(54f, sun.transform.eulerAngles.y, 0f);
+            CozyLook.Apply(camera, style);
         }
 
         static Material SkyMaterial(int style)

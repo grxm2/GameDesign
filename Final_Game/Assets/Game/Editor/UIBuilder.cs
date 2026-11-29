@@ -192,6 +192,7 @@ namespace SkyIsle.EditorTools
             scp.isFinal = isFinal;
             if (isFinal) hud.finalCompletePanel = comp.gameObject; else hud.stageCompletePanel = comp.gameObject;
             comp.gameObject.SetActive(false);
+            UISkin.SkinHud(root);
 
             return new HudResult { hud = hud, completePanel = comp.gameObject };
         }
@@ -229,6 +230,7 @@ namespace SkyIsle.EditorTools
             Label(help, "Text", "",
                 lib.font, 19, Cream, TextAnchor.MiddleLeft, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 130));
             AddCoopMode(menu, col, help);
+            UISkin.SkinMainMenu(root);
         }
 
         public static void ApplyLocalCoopMenu()
@@ -237,6 +239,7 @@ namespace SkyIsle.EditorTools
             var menu = Object.FindAnyObjectByType<MainMenuController>();
             var ui = GameObject.Find("UI").transform;
             AddCoopMode(menu, ui.Find("MenuColumn"), ui.Find("HowToPlay"));
+            UISkin.SkinMainMenu(ui);
             if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save the co-op menu.");
         }
 

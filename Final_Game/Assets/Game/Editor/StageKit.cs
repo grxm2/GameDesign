@@ -466,13 +466,8 @@ namespace SkyIsle.EditorTools
         // ================================================================== finish
         public static void Finish(StageContext ctx)
         {
-            if (ctx.stage > 0)
-            {
-                var pathToChapter = $"{AssetIO.Root}/Prefabs/Waygates/Chapter{ctx.stage}.prefab";
-                var chapter = AssetDatabase.LoadAssetAtPath<GameObject>(pathToChapter);
-                var instance = (GameObject)PrefabUtility.InstantiatePrefab(chapter, ctx.level);
-                instance.transform.localPosition = new Vector3(0, 0, 65);
-            }
+            // (The old Waygate chapters are no longer appended: stages are built around the
+            // height + weight co-op puzzles in CoopStages.)
             StageArt.Decorate(ctx.scene, ctx.stage);
             if (ctx.waypoints != null) ctx.waypoints.SetAsLastSibling();
             string path = $"{ScenesDir}/{ctx.theme.sceneName}.unity";

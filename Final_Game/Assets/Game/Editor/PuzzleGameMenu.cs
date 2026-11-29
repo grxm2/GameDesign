@@ -18,9 +18,9 @@ namespace SkyIsle.EditorTools
             ConfigureProject();
             var lib = LibraryBuilder.Build();
             StageBuilders.BuildMainMenu(lib);
-            StageBuilders.BuildStage1(lib);
-            StageBuilders.BuildStage2(lib);
-            StageBuilders.BuildStage3(lib);
+            CoopStages.BuildStage1(lib);
+            CoopStages.BuildStage2(lib);
+            CoopStages.BuildStage3(lib);
             ConfigureBuildSettings();
             AssetDatabase.SaveAssets();
             if (!Application.isBatchMode) EditorSceneManager.OpenScene(ScenePath(GameFlow.StageScenes[0]));
@@ -38,13 +38,13 @@ namespace SkyIsle.EditorTools
         public static void GenerateMenu() => One(StageBuilders.BuildMainMenu, GameFlow.MainMenuScene);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 1 - Floating Forest", priority = 41)]
-        public static void GenerateStage1() => One(StageBuilders.BuildStage1, GameFlow.StageScenes[0]);
+        public static void GenerateStage1() => One(CoopStages.BuildStage1, GameFlow.StageScenes[0]);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 2 - Ancient Ruins", priority = 42)]
-        public static void GenerateStage2() => One(StageBuilders.BuildStage2, GameFlow.StageScenes[1]);
+        public static void GenerateStage2() => One(CoopStages.BuildStage2, GameFlow.StageScenes[1]);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 3 - Crystal Sanctuary", priority = 43)]
-        public static void GenerateStage3() => One(StageBuilders.BuildStage3, GameFlow.StageScenes[2]);
+        public static void GenerateStage3() => One(CoopStages.BuildStage3, GameFlow.StageScenes[2]);
 
         static void One(System.Action<Lib> build, string scene)
         {

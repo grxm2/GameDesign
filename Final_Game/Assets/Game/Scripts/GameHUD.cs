@@ -56,12 +56,15 @@ namespace SkyIsle
             if (stageCompletePanel) stageCompletePanel.SetActive(false);
             if (finalCompletePanel) finalCompletePanel.SetActive(false);
             if (hintGroup) hintGroup.alpha = 0f;
-            if (GameFlow.LocalCoop && System.Array.IndexOf(GameFlow.StageScenes, gameObject.scene.name) >= 0)
+            if (System.Array.IndexOf(GameFlow.StageScenes, gameObject.scene.name) >= 0)
             {
+                // Both characters are always in a stage: co-op splits the keyboard, solo swaps with Tab.
                 Coop = gameObject.AddComponent<LocalCoopSession>();
-                Coop.StartSession();
+                Coop.StartSession(!GameFlow.LocalCoop);
                 var controls = transform.Find("ControlsHint").GetComponent<Text>();
-                controls.text = "EMBER  WASD · Space · E · F     TIDE  Arrows · Right Ctrl · Right Shift · /     Q reset · Esc pause";
+                controls.text = GameFlow.LocalCoop
+                    ? "<color=#D9663A>Ember</color>  WASD · Space jump · Q/E height      <color=#2F8C9C>Tide</color>  Arrows · Right Ctrl/Option jump · , / . weight      R restart · Esc pause"
+                    : "WASD move · Space jump · Q/E use power · <color=#D9663A>Tab</color> swap Ember / Tide      R restart · Esc pause";
             }
         }
 

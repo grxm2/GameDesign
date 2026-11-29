@@ -146,6 +146,15 @@ MonoBehaviour:
   rightLeg: {fileID: 1829701553664545573}
   strideLength: 2.65
   stepCameraDip: 0.012
+  legSwing: 34
+  armSwing: 46
+  snappiness: 0.45
+  bobHeight: 0.075
+  stepSquash: 0.06
+  swayDegrees: 4.5
+  twistDegrees: 6
+  leanDegrees: 7
+  landSquash: 0.16
 --- !u!114 &7814411892577032512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,6 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.GrassStepTrail
   cubeMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   atlas: {fileID: 2100000, guid: ef9ef7fa4fca0514c864f097e42c1301, type: 2}
+  bladesPerStep: 6
 --- !u!1 &4741648793900986801
 GameObject:
   m_ObjectHideFlags: 0
@@ -533,11 +543,11 @@ GameObject:
   - component: {fileID: 562810381629572303}
   - component: {fileID: 5559176626924237603}
   - component: {fileID: 4631119589534820033}
-  - component: {fileID: 2451294150358102082}
   - component: {fileID: 4102392371978595474}
-  - component: {fileID: 8860111906766228394}
+  - component: {fileID: 2451294150358102082}
   - component: {fileID: 8804223278430364203}
   - component: {fileID: 5701938075644825650}
+  - component: {fileID: 8860111906766228394}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -668,19 +678,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 2
---- !u!114 &2451294150358102082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8166742321209253978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e943f6fb34b74c348586b98ba5cdac97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.TravelerMovement
-  walkSpeed: 5
 --- !u!114 &4102392371978595474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -694,7 +691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanJump
   jumpPower: 400
---- !u!114 &8860111906766228394
+--- !u!114 &2451294150358102082
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -703,10 +700,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8166742321209253978}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5969b86c8c3f6c64bae2d7c60056a6a8, type: 3}
+  m_Script: {fileID: 11500000, guid: e943f6fb34b74c348586b98ba5cdac97, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.TeleportGuard
-  teleportDistance: 3
+  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.TravelerMovement
+  walkSpeed: 5
 --- !u!114 &8804223278430364203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,3 +736,16 @@ MonoBehaviour:
     body: {fileID: 4300000, guid: 500e608a6bff4994eb63f4b877c17f0e, type: 2}
     sleeve: {fileID: 4300000, guid: f2510c3bb24ce014ea22f7174e4d8e05, type: 2}
     boot: {fileID: 4300000, guid: 49fc25a579dd61348b3e4e185a7fc517, type: 2}
+--- !u!114 &8860111906766228394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8166742321209253978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5969b86c8c3f6c64bae2d7c60056a6a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.TeleportGuard
+  teleportDistance: 3

@@ -3,27 +3,34 @@ using UnityEngine.Rendering;
 
 namespace SkyIsle
 {
+    /// <summary>
+    /// Little bursts of grass blades kicked up at each footstep on turf (and a bigger burst on
+    /// landing). Blades sample the terrain's own palette colour so they always match the island.
+    /// </summary>
     public sealed class GrassStepTrail : MonoBehaviour
     {
         public Mesh cubeMesh;
         public Material atlas;
-        const float Lifetime = 0.50f;
-        const float Size = 0.15f;
-        const int Capacity = 6;
+        [Tooltip("Blades per footstep at full walking speed.")]
+        [Range(1, 12)] public int bladesPerStep = 6;
+        const int Capacity = 48;
+        const float Gravity = 7.5f;
         static readonly int AtlasTransform = Shader.PropertyToID("_MainTex_ST");
         readonly RaycastHit[] hits = new RaycastHit[16];
-        readonly Chip[] chips = new Chip[Capacity];
+        readonly Blade[] blades = new Blade[Capacity];
         MaterialPropertyBlock tint;
         Rigidbody player;
         GameObject pool;
         int next;
 
-        struct Chip
+        struct Blade
         {
             public Transform transform;
             public MeshRenderer renderer;
-            public Vector3 origin, velocity;
-            public float age;
+            public Vector3 position, velocity, spin, size;
+            public Quaternion rotation;
+            public float age, life, floor;
+            public bool resting;
         }
 
         void Start()
@@ -31,37 +38,82 @@ namespace SkyIsle
             tint = new MaterialPropertyBlock();
             player = GetComponentInParent<Rigidbody>();
             pool = new GameObject("Grass footsteps");
-            pool.transform.SetParent(player.transform, false);
+            // Not parented to the player: blades stay where they were kicked up.
+            pool.transform.SetParent(null, false);
+            pool.hideFlags = HideFlags.DontSave;
             for (int i = 0; i < Capacity; i++)
             {
-                var go = new GameObject("Grass chip");
+                var go = new GameObject("Grass blade");
                 go.transform.SetParent(pool.transform, false);
                 go.AddComponent<MeshFilter>().sharedMesh = cubeMesh;
                 var renderer = go.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = atlas;
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
                 go.SetActive(false);
-                chips[i] = new Chip { transform = go.transform, renderer = renderer, age = Lifetime };
+                blades[i] = new Blade { transform = go.transform, renderer = renderer, age = 1f, life = 0f };
             }
         }
 
-        public void Plant(Transform leg)
+        void OnDestroy()
+        {
+            if (pool) Destroy(pool);
+        }
+
+        /// <summary>Kick up blades from under one foot.</summary>
+        public void Plant(Transform leg, float strength = 1f)
         {
             Vector3 sole = leg.TransformPoint(new Vector3(0f, -0.49f, 0.04f));
-            if (!TryFindTurf(sole, out RaycastHit turf) || PavedFootprint.Covers(turf.point)) return;
+            int count = Mathf.Max(2, Mathf.RoundToInt(bladesPerStep * Mathf.Clamp01(strength)));
+            Emit(sole, count, 1f, -transform.forward);
+        }
 
-            ref Chip chip = ref chips[next];
-            next = (next + 1) % Capacity;
-            chip.age = 0f;
-            chip.origin = turf.point + Vector3.up * 0.085f;
-            chip.velocity = -transform.forward * 0.44f + Vector3.up * 1.05f;
-            chip.transform.SetPositionAndRotation(chip.origin, transform.rotation * Quaternion.Euler(9f, 22f * next, 12f));
-            chip.transform.localScale = Vector3.one * Size;
+        /// <summary>Ring of blades around the feet, e.g. on landing.</summary>
+        public void Burst(Vector3 feet, int count)
+        {
+            Emit(feet, count, 1.35f, Vector3.zero);
+        }
+
+        void Emit(Vector3 point, int count, float power, Vector3 bias)
+        {
+            if (!pool) return;
+            if (!TryFindTurf(point, out RaycastHit turf) || PavedFootprint.Covers(turf.point)) return;
             Vector2 uv = turf.textureCoord;
-            // Use a darker shade from the same grass row in the game's palette atlas.
-            tint.SetVector(AtlasTransform, new Vector4(0f, 0f, Mathf.Max(0.0625f, uv.x - 0.25f), uv.y));
-            chip.renderer.SetPropertyBlock(tint);
-            chip.transform.gameObject.SetActive(true);
+
+            for (int n = 0; n < count; n++)
+            {
+                ref Blade b = ref blades[next];
+                next = (next + 1) % Capacity;
+
+                Vector2 ring = Random.insideUnitCircle;
+                Vector3 outward = new Vector3(ring.x, 0f, ring.y);
+                if (outward.sqrMagnitude < 0.01f) outward = Vector3.forward;
+                outward.Normalize();
+                Vector3 horizontal = (outward * Random.Range(0.6f, 1.3f) + bias * 0.7f) * power;
+
+                b.position = turf.point + Vector3.up * 0.03f + outward * Random.Range(0.02f, 0.12f);
+                b.velocity = horizontal + Vector3.up * Random.Range(1.6f, 2.6f) * power;
+                b.floor = turf.point.y + 0.02f;
+                b.rotation = Quaternion.Euler(Random.Range(-35f, 35f), Random.Range(0f, 360f), Random.Range(-35f, 35f));
+                b.spin = new Vector3(Random.Range(-540f, 540f), Random.Range(-180f, 180f), Random.Range(-540f, 540f));
+                float length = Random.Range(0.09f, 0.16f);
+                float width = Random.Range(0.028f, 0.04f);
+                b.size = new Vector3(width, length, width * 0.6f);
+                b.age = 0f;
+                b.life = Random.Range(0.5f, 0.85f);
+                b.resting = false;
+
+                // Pick a shade from the same grass row of the palette atlas: mostly darker or base,
+                // with the odd lighter blade, so the burst reads against the turf.
+                float shade = Random.value;
+                float dx = shade < 0.45f ? -0.25f : shade < 0.8f ? -0.125f : 0.0625f;
+                float x = Mathf.Clamp(uv.x + dx, 0.0625f, 0.97f);
+                tint.SetVector(AtlasTransform, new Vector4(0f, 0f, x, uv.y));
+                b.renderer.SetPropertyBlock(tint);
+                b.transform.SetPositionAndRotation(b.position, b.rotation);
+                b.transform.localScale = b.size;
+                b.transform.gameObject.SetActive(true);
+            }
         }
 
         bool TryFindTurf(Vector3 sole, out RaycastHit turf)
@@ -95,17 +147,45 @@ namespace SkyIsle
 
         void LateUpdate()
         {
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
             for (int i = 0; i < Capacity; i++)
             {
-                ref Chip chip = ref chips[i];
-                if (chip.age >= Lifetime) continue;
-                chip.age += Time.deltaTime;
-                if (chip.age >= Lifetime) { chip.transform.gameObject.SetActive(false); continue; }
-                float t = chip.age;
-                Vector3 p = chip.origin + chip.velocity * t;
-                p.y = Mathf.Max(chip.origin.y, p.y - 3f * t * t);
-                chip.transform.position = p;
-                chip.transform.localScale = Vector3.one * (Size * (1f - t / Lifetime));
+                ref Blade b = ref blades[i];
+                if (b.age >= b.life) continue;
+                b.age += dt;
+                if (b.age >= b.life) { b.transform.gameObject.SetActive(false); continue; }
+
+                if (!b.resting)
+                {
+                    b.velocity.y -= Gravity * dt;
+                    b.velocity.x *= Mathf.Exp(-2.5f * dt);
+                    b.velocity.z *= Mathf.Exp(-2.5f * dt);
+                    b.position += b.velocity * dt;
+                    b.rotation = Quaternion.Euler(b.spin * dt) * b.rotation;
+                    if (b.position.y <= b.floor && b.velocity.y < 0f)
+                    {
+                        // Small hop, then settle flat on the ground.
+                        b.position.y = b.floor;
+                        if (b.velocity.y < -1.2f)
+                        {
+                            b.velocity = new Vector3(b.velocity.x * 0.4f, -b.velocity.y * 0.25f, b.velocity.z * 0.4f);
+                            b.spin *= 0.4f;
+                        }
+                        else
+                        {
+                            b.resting = true;
+                            b.rotation = Quaternion.Euler(90f, b.rotation.eulerAngles.y, 0f);
+                        }
+                    }
+                }
+
+                float t = b.age / b.life;
+                // Pop in fast, shrink away at the end.
+                float grow = Mathf.Clamp01(b.age / 0.06f);
+                float fade = t > 0.65f ? 1f - (t - 0.65f) / 0.35f : 1f;
+                b.transform.SetPositionAndRotation(b.position, b.rotation);
+                b.transform.localScale = b.size * (grow * fade);
             }
         }
 
@@ -114,8 +194,8 @@ namespace SkyIsle
             if (!pool) return;
             for (int i = 0; i < Capacity; i++)
             {
-                chips[i].age = Lifetime;
-                chips[i].transform.gameObject.SetActive(false);
+                blades[i].age = blades[i].life;
+                if (blades[i].transform) blades[i].transform.gameObject.SetActive(false);
             }
         }
     }

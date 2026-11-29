@@ -1,0 +1,63 @@
+using UnityEngine;
+
+namespace SkyIsle
+{
+    /// <summary>
+    /// Two platforms on one rope. A platform rises only when the other side is heavier by at
+    /// least <see cref="requiredDifference"/> weight points, e.g. Heavy Tide (3) on one side sends a
+    /// Normal Ember (1) up to the terrace. Riders are carried smoothly.
+    /// </summary>
+    [DefaultExecutionOrder(-50)]
+    public class CounterweightLift : MonoBehaviour
+    {
+        public Rigidbody platformA, platformB;
+        public WeightZone zoneA, zoneB;
+        public float travel = 3.2f;
+        public float speed = 1.8f;
+        public float requiredDifference = 2f;
+        public Transform ropeA, ropeB;   // optional visuals stretched between beam and platform
+        public float beamHeight = 5f;
+
+        Vector3 baseA, baseB;
+        float liftA, liftB;
+
+        void Start()
+        {
+            baseA = platformA.position;
+            baseB = platformB.position;
+        }
+
+        void FixedUpdate()
+        {
+            float wa = zoneA.TotalWeight, wb = zoneB.TotalWeight;
+            float targetA = wb - wa >= requiredDifference - 0.01f ? travel : 0f;
+            float targetB = wa - wb >= requiredDifference - 0.01f ? travel : 0f;
+            Move(platformA, zoneA, baseA, ref liftA, targetA);
+            Move(platformB, zoneB, baseB, ref liftB, targetB);
+            Rope(ropeA, platformA.position);
+            Rope(ropeB, platformB.position);
+        }
+
+        void Move(Rigidbody platform, WeightZone zone, Vector3 basePos, ref float lift, float target)
+        {
+            float before = lift;
+            lift = Mathf.MoveTowards(lift, target, speed * Time.fixedDeltaTime);
+            float dy = lift - before;
+            platform.MovePosition(basePos + Vector3.up * lift);
+            if (Mathf.Abs(dy) < 1e-5f) return;
+            Vector3 v = Vector3.up * (dy / Time.fixedDeltaTime);
+            foreach (var rider in zone.Occupants)
+                if (rider.TryGetComponent<TravelerMovement>(out var m)) m.Carry(v);
+        }
+
+        void Rope(Transform rope, Vector3 platformPos)
+        {
+            if (!rope) return;
+            float top = transform.position.y + beamHeight;
+            float bottom = platformPos.y;
+            rope.position = new Vector3(rope.position.x, (top + bottom) * 0.5f, rope.position.z);
+            var s = rope.localScale;
+            rope.localScale = new Vector3(s.x, Mathf.Max(0.01f, top - bottom), s.z);
+        }
+    }
+}

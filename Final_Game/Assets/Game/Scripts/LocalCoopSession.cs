@@ -6,6 +6,13 @@ namespace SkyIsle
     {
         public PlayerCarry First { get; private set; }
         public PlayerCarry Second { get; private set; }
+        /// <summary>Solo: one keyboard, Tab swaps between Ember and Tide.</summary>
+        public bool Solo { get; private set; }
+        /// <summary>In solo, the character currently taking input.</summary>
+        public TravelerMovement Active { get; private set; }
+        public PlayerAbility Height { get; private set; }
+        public PlayerAbility Weight { get; private set; }
+        TextMesh firstLabel, secondLabel;
 
         Camera view;
         Quaternion viewRotation;
@@ -18,8 +25,9 @@ namespace SkyIsle
         GameObject completePanel;
         bool waitingAtExit;
 
-        internal void StartSession()
+        internal void StartSession(bool solo = false)
         {
+            Solo = solo;
             view = Camera.main;
             var follow = view.GetComponent<CameraFollow>();
             First = follow.target.GetComponent<PlayerCarry>();
@@ -50,11 +58,47 @@ namespace SkyIsle
 
             if (original.TryGetComponent<GuardianAppearance>(out var ember)) ember.Dress(false);
             if (clone.TryGetComponent<GuardianAppearance>(out var tide)) tide.Dress(true);
-            Mark(original, "EMBER", new Color(1f, 0.84f, 0.51f));
-            Mark(clone.transform, "TIDE", new Color(0.59f, 0.91f, 1f));
+            firstLabel = Mark(original, "EMBER", new Color(1f, 0.84f, 0.51f));
+            secondLabel = Mark(clone.transform, "TIDE", new Color(0.59f, 0.91f, 1f));
+
+            // The two co-op powers: Ember changes height (Q / E), Tide changes weight (, / .).
+            Height = Ability(original.gameObject);
+            Weight = Ability(clone);
+            Height.Configure(AbilityKind.Height, KeyCode.Q, KeyCode.E);
+            Weight.Configure(AbilityKind.Weight, KeyCode.Comma, KeyCode.Period);
+            if (!original.GetComponent<PlayerRespawn>()) original.gameObject.AddComponent<PlayerRespawn>();
+            if (!clone.GetComponent<PlayerRespawn>()) clone.AddComponent<PlayerRespawn>();
+            Active = First.Movement;
+            RefreshLabels();
         }
 
-        static void Mark(Transform traveler, string caption, Color color)
+        static PlayerAbility Ability(GameObject go)
+        {
+            var a = go.GetComponent<PlayerAbility>();
+            return a ? a : go.AddComponent<PlayerAbility>();
+        }
+
+        /// <summary>Solo only: hand the keyboard to the other character.</summary>
+        public void SwapActive()
+        {
+            if (!Solo) return;
+            Active = Active == First.Movement ? Second.Movement : First.Movement;
+            RefreshLabels();
+            if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+        }
+
+        void RefreshLabels()
+        {
+            if (!firstLabel || !secondLabel) return;
+            bool emberActive = !Solo || Active == First.Movement;
+            bool tideActive = !Solo || Active == Second.Movement;
+            firstLabel.text = Solo && emberActive ? "▼ EMBER" : "EMBER";
+            secondLabel.text = Solo && tideActive ? "▼ TIDE" : "TIDE";
+            firstLabel.color = new Color(1f, 0.84f, 0.51f, emberActive ? 1f : 0.45f);
+            secondLabel.color = new Color(0.59f, 0.91f, 1f, tideActive ? 1f : 0.45f);
+        }
+
+        static TextMesh Mark(Transform traveler, string caption, Color color)
         {
             var marker = new GameObject(caption);
             marker.transform.SetParent(traveler, false);
@@ -72,6 +116,7 @@ namespace SkyIsle
             text.alignment = TextAlignment.Center;
             text.color = color;
             text.text = caption;
+            return text;
         }
 
         internal void SetExit(Collider portalTrigger, GameObject panel)
@@ -101,6 +146,7 @@ namespace SkyIsle
 
         void Update()
         {
+            if (Solo && Time.timeScale > 0f && Input.GetKeyDown(KeyCode.Tab)) SwapActive();
             if (!exit || !exit.enabled || !exit.gameObject.activeInHierarchy || Time.timeScale == 0f) return;
             bool firstIn = AtExit(First.transform.position);
             bool secondIn = AtExit(Second.transform.position);
