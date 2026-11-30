@@ -18,11 +18,22 @@ namespace SkyIsle
         public string onClip, offClip;
         [TextArea] public string onHint;
         public string onObjective;
+        [Header("Optional sliding parts (doors, barrier fields)")]
+        public Transform[] movers;
+        public Vector3 moveOffset = new Vector3(0f, -3.3f, 0f);
+        public float moveSpeed = 2.4f;
+        Vector3[] moverBase;
+        public bool IsOn => on;
 
         bool on, latched, started;
 
         void Start()
         {
+            if (movers != null)
+            {
+                moverBase = new Vector3[movers.Length];
+                for (int i = 0; i < movers.Length; i++) if (movers[i]) moverBase[i] = movers[i].localPosition;
+            }
             Apply(false, true);
             started = true;
         }
@@ -42,10 +53,22 @@ namespace SkyIsle
 
         void Update()
         {
+            Slide();
             if (latched) return;
             bool now = Evaluate();
             if (now == on) return;
             Apply(now, false);
+        }
+
+        void Slide()
+        {
+            if (movers == null || moverBase == null) return;
+            for (int i = 0; i < movers.Length; i++)
+            {
+                if (!movers[i]) continue;
+                Vector3 target = moverBase[i] + (on ? moveOffset : Vector3.zero);
+                movers[i].localPosition = Vector3.MoveTowards(movers[i].localPosition, target, moveSpeed * Time.deltaTime);
+            }
         }
 
         void Apply(bool value, bool silent)

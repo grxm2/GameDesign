@@ -464,11 +464,12 @@ namespace SkyIsle.EditorTools
         }
 
         // ================================================================== finish
-        public static void Finish(StageContext ctx)
+        public static void Finish(StageContext ctx, bool proceduralDetails = true)
         {
             // (The old Waygate chapters are no longer appended: stages are built around the
             // height + weight co-op puzzles in CoopStages.)
-            StageArt.Decorate(ctx.scene, ctx.stage);
+            if (proceduralDetails) StageArt.Decorate(ctx.scene, ctx.stage);
+            else StageArt.LookOnly(ctx.scene, ctx.stage);
             if (ctx.waypoints != null) ctx.waypoints.SetAsLastSibling();
             string path = $"{ScenesDir}/{ctx.theme.sceneName}.unity";
             AssetIO.EnsureFolder(ScenesDir);

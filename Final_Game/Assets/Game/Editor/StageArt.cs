@@ -87,6 +87,13 @@ namespace SkyIsle.EditorTools
                 EditorSceneManager.OpenScene(initialPath, OpenSceneMode.Single);
         }
 
+        /// <summary>Lighting, sky, clouds and grade only (stages built from the modeler's FBX islands).</summary>
+        internal static void LookOnly(Scene scene, int stage)
+        {
+            var camera = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Camera>(true)).First(cam => cam.CompareTag("MainCamera"));
+            SetGardenLook(camera, Mathf.Max(0, stage - 1));
+        }
+
         internal static void Decorate(Scene scene, int stage)
         {
             int style = Mathf.Max(0, stage - 1);

@@ -17,6 +17,9 @@ namespace SkyIsle
         public float requiredDifference = 2f;
         public Transform ropeA, ropeB;   // optional visuals stretched between beam and platform
         public float beamHeight = 5f;
+        [Tooltip("Optional rope pivots at the beam (model ropes): stretched down to their platform.")]
+        public Transform hangA, hangB;
+        float restA, restB;
 
         Vector3 baseA, baseB;
         float liftA, liftB;
@@ -25,6 +28,8 @@ namespace SkyIsle
         {
             baseA = platformA.position;
             baseB = platformB.position;
+            if (hangA) restA = Mathf.Max(0.05f, hangA.position.y - platformA.position.y);
+            if (hangB) restB = Mathf.Max(0.05f, hangB.position.y - platformB.position.y);
         }
 
         void FixedUpdate()
@@ -36,6 +41,8 @@ namespace SkyIsle
             Move(platformB, zoneB, baseB, ref liftB, targetB);
             Rope(ropeA, platformA.position);
             Rope(ropeB, platformB.position);
+            Hang(hangA, platformA.position, restA);
+            Hang(hangB, platformB.position, restB);
         }
 
         void Move(Rigidbody platform, WeightZone zone, Vector3 basePos, ref float lift, float target)
@@ -48,6 +55,13 @@ namespace SkyIsle
             Vector3 v = Vector3.up * (dy / Time.fixedDeltaTime);
             foreach (var rider in zone.Occupants)
                 if (rider.TryGetComponent<TravelerMovement>(out var m)) m.Carry(v);
+        }
+
+        static void Hang(Transform hang, Vector3 platformPos, float rest)
+        {
+            if (!hang || rest <= 0f) return;
+            var s = hang.localScale;
+            hang.localScale = new Vector3(s.x, Mathf.Max(0.04f, (hang.position.y - platformPos.y) / rest), s.z);
         }
 
         void Rope(Transform rope, Vector3 platformPos)
