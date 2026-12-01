@@ -28,7 +28,6 @@ namespace SkyIsle.EditorTools
 
             Seal(false);
             Seal(true);
-            GuardianCourtBuilder.Apply();
         }
 
         internal static void InstallCostumes(GameObject player)

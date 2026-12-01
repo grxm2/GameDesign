@@ -230,7 +230,7 @@ namespace SkyIsle.EditorTools
             var vineGapMeadow = new BiomeKit.Opening(P(vineX, 0, rimM_vine), 1.6f, true);
             var vineGapGrove = new BiomeKit.Opening(P(vineX, 0, RimZ(grove, vineX, -1)), 1.6f, true);
 
-            StageKit.Hint(ctx, spawn, P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .). Playing solo? Tab swaps.", 7f);
+            StageKit.Hint(ctx, spawn, P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .).", 7f);
             StageKit.Hint(ctx, P(-4.6f, 0, 2.4f), P(3.6f, 2, 3.6f), "Tide, turn Heavy (.) and hold the blue plate. The garden gate only stays open while you stand there!", 6f);
             StageKit.Hint(ctx, P(ropeX, 0, gateZ - 2.2f), P(4, 2, 2.4f), "The garden gate guards the rope bridge. Someone heavy must hold the plate.", 5f);
 

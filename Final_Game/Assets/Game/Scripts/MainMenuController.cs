@@ -9,7 +9,6 @@ namespace SkyIsle
         public AudioSource sfx;
         public AudioClip clickClip;
         public Text progressLabel;
-        public Text modeLabel;
         public Text startLabel;
         public Text controlsLabel;
         public Transform orbitPivot;
@@ -69,13 +68,6 @@ namespace SkyIsle
             if (settingsPanel) settingsPanel.SetActive(false);
         }
 
-        public void ToggleLocalCoop()
-        {
-            Click();
-            GameFlow.LocalCoop = !GameFlow.LocalCoop;
-            RefreshLabels(Screen.fullScreen);
-        }
-
         public void ToggleFullscreen()
         {
             Click();
@@ -93,12 +85,9 @@ namespace SkyIsle
         void RefreshLabels(bool fullscreen)
         {
             if (startLabel) startLabel.text = "Start Game";
-            if (modeLabel) modeLabel.text = GameFlow.LocalCoop ? "Co-op  ·  2 players" : "Solo  ·  1 player";
             if (fullscreenLabel) fullscreenLabel.text = fullscreen ? "On" : "Off";
             if (controlsLabel)
-                controlsLabel.text = GameFlow.LocalCoop
-                    ? "<color=#B8743F>Shared keyboard</color>\n<color=#D9663A>Ember</color>   WASD · Space · E interact · F test\n<color=#2F8C9C>Tide</color>   Arrows · Right Ctrl · Right Shift · / test"
-                    : "<color=#B8743F>Solo controls</color>\nWalk with WASD or arrows · Jump with Space\nE interact · F test a unit · Q reset a puzzle";
+                controlsLabel.text = "<color=#B8743F>Two players · one keyboard</color>\n<color=#D9663A>Ember</color>   WASD · Space jump · Q / E height\n<color=#2F8C9C>Tide</color>   Arrows · Right Ctrl jump · , / . weight";
         }
 
         public void Quit()

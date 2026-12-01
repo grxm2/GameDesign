@@ -20,23 +20,16 @@ namespace SkyIsle
         {
             var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
             bool show = coop && coop.Height && coop.Weight;
-            if (emberCard) emberCard.alpha = show ? Alpha(coop, true) : 0f;
-            if (tideCard) tideCard.alpha = show ? Alpha(coop, false) : 0f;
+            if (emberCard) emberCard.alpha = show ? 1f : 0f;
+            if (tideCard) tideCard.alpha = show ? 1f : 0f;
             if (!show) return;
 
             Fill(coop.Height, emberState, emberPips, emberOn, ref lastEmber, ref emberBump);
             Fill(coop.Weight, tideState, tidePips, tideOn, ref lastTide, ref tideBump);
-            if (emberKeys) emberKeys.text = coop.Solo ? (coop.Active == coop.First.Movement ? "Q / E" : "Tab to use") : "Q / E";
-            if (tideKeys) tideKeys.text = coop.Solo ? (coop.Active == coop.Second.Movement ? "Q / E" : "Tab to use") : ", / .";
+            if (emberKeys) emberKeys.text = "Q / E";
+            if (tideKeys) tideKeys.text = ", / .";
             Bump(emberPop, ref emberBump);
             Bump(tidePop, ref tideBump);
-        }
-
-        static float Alpha(LocalCoopSession coop, bool ember)
-        {
-            if (!coop.Solo) return 1f;
-            bool active = ember ? coop.Active == coop.First.Movement : coop.Active == coop.Second.Movement;
-            return active ? 1f : 0.55f;
         }
 
         void Fill(PlayerAbility a, Text state, Image[] pips, Color on, ref int last, ref float bump)

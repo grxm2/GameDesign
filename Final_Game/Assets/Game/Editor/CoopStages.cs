@@ -55,7 +55,7 @@ namespace SkyIsle.EditorTools
             vineBridge.SetActive(false);
             StageKit.KeepClear(ctx, P(-5f, 0, 9.3f), 1.5f, 4.5f);
 
-            StageKit.Hint(ctx, P(-4.5f, 0, -2.5f), P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .). Solo? Press Tab to swap.", 7f);
+            StageKit.Hint(ctx, P(-4.5f, 0, -2.5f), P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .).", 7f);
             StageKit.Hint(ctx, P(-2.6f, 0, 2.6f), P(3.5f, 2, 3.5f), "Three iron weights' worth! Tide, turn Heavy (.) and stand on the plate.", 6f);
             StageKit.Hint(ctx, P(3.5f, 0, 0f), P(3, 2, 4), "Ember is through! Now find a way to bring Tide across.", 5f);
 
@@ -167,7 +167,7 @@ namespace SkyIsle.EditorTools
             CoopKit.Lift(ctx, "CounterweightLift", P(-2.5f, 0, 5.15f), P(2.5f, 0, 5.15f), 3.2f, new Vector3(2.2f, 0.4f, 2.8f));
             StageKit.Path(ctx, P(0, 0, -4f), P(0, 0, 2.6f));
             StageKit.Path(ctx, P(-2.5f, 0, 2.6f), P(2.5f, 0, 2.6f));
-            StageKit.Hint(ctx, P(0, 0, -3f), P(6, 2, 3), "Ember changes HEIGHT (Q / E), Tide changes WEIGHT (, / .). Solo? Tab swaps.", 6f);
+            StageKit.Hint(ctx, P(0, 0, -3f), P(6, 2, 3), "Ember changes HEIGHT (Q / E), Tide changes WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(0, 0, 2.6f), P(7, 2, 2), "A counterweight lift! One side rises when the other side is MUCH heavier. Tide, go Heavy on one platform; Ember, ride the other.", 8f);
 
             // ---- Terrace vault: Tiny crack, switch raises the ramp
@@ -314,7 +314,7 @@ namespace SkyIsle.EditorTools
             StageKit.KeepClear(ctx, P(2.8f, 0, 15.6f), 1.4f, 1.4f);
             StageKit.Path(ctx, P(0, 0, -3.5f), P(0, 0, 4.4f));
             CoopKit.Checkpoint(ctx, P(0, 0, 14.8f), P(6, 2, 1.6f));
-            StageKit.Hint(ctx, P(0, 0, -2.6f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .). Solo? Tab swaps.", 6f);
+            StageKit.Hint(ctx, P(0, 0, -2.6f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(0, 0, 3.6f), P(4, 2, 2), "A gale blows across the causeway. Only someone very Heavy can walk through it...", 6f);
             StageKit.Hint(ctx, P(2.8f, 0, 14.4f), P(3, 2, 2.4f), "Stand on the plate to calm the wind so Ember can cross.", 5f);
 

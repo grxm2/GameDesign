@@ -34,7 +34,6 @@ namespace SkyIsle.EditorTools
             EditorSettings.enterPlayModeOptionsEnabled = true;
             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
             EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
-            SessionState.EraseBool(GameFlow.SoloPlaytestSessionKey);   // co-op: two players
             EditorApplication.isPlaying = true;
         }
 

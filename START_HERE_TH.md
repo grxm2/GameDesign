@@ -1,50 +1,33 @@
 # Waygate Isles · ชุดเริ่มพัฒนาต่อ
 
-## ลองลานปริศนาใหม่ทันที
-
-เมื่อเปิด `Final_Game` ใน Unity ให้หยุด Play ก่อน แล้วเลือก **Tools → Puzzle Game → Preview Co-op Court** เลือก **1. Canopy Relay**, **2. Counterweight Court** หรือ **3. Signal Observatory** Unity จะเริ่ม Play และวาง Ember กับ Tide ที่ต้นลานนั้นทันที ใช้ **R** เริ่มลานที่กำลังลองใหม่
+เกมปริศนาสำหรับผู้เล่นสองคนบนคีย์บอร์ดเดียว (ไม่มีโหมดเล่นคนเดียว) ด่านแรกคือ **Floating Forest** ที่จัดผังใหม่บนเกาะ Forest V2
 
 ## เปิดเกมใน Unity
 
-1. ใน Unity Hub เลือก **Add → Add project from disk** แล้วเลือกโฟลเดอร์ [Final_Game](Final_Game/) โปรเจกต์ที่ได้รับบันทึกด้วย **Unity 6000.6.7f1** ใช้รุ่นนี้เมื่อต้องการเปิดด้วย Editor รุ่นเดียวกับต้นฉบับ
-2. เปิด [MainMenu.unity](Final_Game/Assets/Game/Scenes/MainMenu.unity) จากหน้าต่าง Project ใน Unity แล้วกด **Play** จากเมนูเกมเลือก **Play Co-op** หรือเลือกด่านเพื่อทดสอบ ถ้าเปิดฉากด่านไว้แล้ว กด **Play** ใน Unity เพื่อเล่นสองคนได้ทันที
-3. ฉากอยู่ใน [Assets/Game/Scenes](Final_Game/Assets/Game/Scenes/) สคริปต์เกมอยู่ใน [Assets/Game/Scripts](Final_Game/Assets/Game/Scripts/) และกลไกช่วงหลังจุดเซฟของแต่ละด่านอยู่ใน [Assets/Game/Prefabs/Waygates](Final_Game/Assets/Game/Prefabs/Waygates/) แก้ฉากและ Prefab ที่บันทึกไว้ได้โดยตรง เมนู Generate มีไว้สร้างและบันทึกฉากใหม่
+1. ใน Unity Hub เลือก **Add → Add project from disk** แล้วเลือกโฟลเดอร์ [Final_Game](Final_Game/) เปิดด้วย **Unity 6000.6.7f1**
+2. เปิด [MainMenu.unity](Final_Game/Assets/Game/Scenes/MainMenu.unity) แล้วกด **Play** และเลือก **Play Co-op** หรือเปิดฉากด่านใน [Assets/Game/Scenes](Final_Game/Assets/Game/Scenes/) แล้วกด **Play** เพื่อเริ่มด่านนั้นทันที
+3. ฉากด่านสร้างจากสคริปต์ใน [Assets/Game/Editor](Final_Game/Assets/Game/Editor/) เมนู **Tools → Puzzle Game → Generate ...** สร้างฉากใหม่และเขียนทับฉากเดิม
 
-ถ้าจะเล่นคนเดียว ให้เลือก **Switch to Solo** แล้วกด **Play Solo** ใช้ WASD หรือปุ่มลูกศรเดิน, Space กระโดด, E หยิบ วาง หรือหมุนกลไก, Q รีเซ็ตปริศนาช่วงหลังจุดเซฟ, R เริ่มด่านใหม่ และ Esc พักเกม ที่แท่นหน่วยใช้ E เปลี่ยนหน่วยและ F ทดสอบ
+## ปุ่มควบคุม
 
-## เล่นสองคนบนเครื่องเดียว
-
-Ember สีอำพันและ Tide สีฟ้าออกมาคู่กันตั้งแต่ต้นด่าน ทั้งสองคนใช้คีย์บอร์ดและจอเดียวกัน หลังแก้กลไกเดิมและตั้งหน่วยถูกต้อง ให้พาทั้งสองคนไปที่ **Team Arch** เพื่อเข้าลานปริศนาของด่าน เมื่อแก้สำเร็จ ทั้งคู่จะกลับมาที่ทางเดินเดิมและต้องเข้าประตูท้ายด่านพร้อมกัน
-
-| ลานปริศนา | วิธีเริ่ม |
-| --- | --- |
-| Canopy Relay | Ember ค้างตราด้านซ้ายให้ Tide ข้ามไปกดสลัก จากนั้น Ember ข้ามไปยืนตราปลายทางคู่กับ Tide |
-| Counterweight Court | Tide ค้างแผ่นต้นทางให้ Ember ข้าม พอ Ember กดสลักแล้วให้ไปค้างแผ่นถ่วงฝั่งไกล Tide จึงข้ามไปกดปลดล็อกได้ |
-| Signal Observatory | Ember ส่ง Tide ข้ามไปเปิดแผ่นส่งสัญญาณ ให้ Tide ค้างแผ่นและบอกลำดับสัญลักษณ์แก่ Ember ที่หน้าปัด Ember กด E เพื่อเลือกและ F เพื่อยืนยันทีละตัว |
-
-| ผู้เล่น | เดิน | กระโดด | ใช้กลไกหรือเปลี่ยนหน่วย | ทดสอบหน่วย |
+| ผู้เล่น | เดิน | กระโดด | ลดขนาด/น้ำหนัก | เพิ่มขนาด/น้ำหนัก |
 | --- | --- | --- | --- | --- |
-| P1 · Ember | WASD | Space | E | F |
-| P2 · Tide | ปุ่มลูกศร | Ctrl ขวา | Shift ขวา | / |
+| P1 · Ember (ขนาดตัว) | WASD | Space | Q → Tiny | E → Giant |
+| P2 · Tide (น้ำหนัก) | ปุ่มลูกศร | Ctrl ขวา | `,` → Feather | `.` → Heavy |
 
-ใช้ Q เพื่อรีเซ็ตปริศนาปัจจุบัน, R เริ่มด่านใหม่ และ Esc พักเกมร่วมกัน
+R เริ่มด่านใหม่ และ Esc พักเกม ทั้งสองคนต้องเข้าประตูมิติท้ายด่านพร้อมกัน
 
-## เส้นทางสามด่าน
+## สามด่าน
 
-| ด่าน | เส้นทางและกลไก |
+| ด่าน | ปริศนา |
 | --- | --- |
-| Floating Forest | ดันลูกบอลรูนลงเบ้าแล้วจับคู่ทิศกังหันกับลูกศรสลัก จากนั้นกลับไปสอบเทียบแกนรูนที่กังหันกลาง โดยเลือกจาก mm, cm และ m ให้พอดีช่อง 120 mm |
-| Ancient Ruins | ยกสะพานและวางกล่องบนแผ่นน้ำหนัก แล้ววางตุ้มให้ได้ 5 กก. พร้อมรักษาสมดุล จากนั้นไปที่ Copper Court เพื่อเลือกหน่วย g, kg หรือ t ให้ได้ 5,000 g |
-| Crystal Sanctuary | เก็บคริสตัล 3 อันแล้วส่งแสงสีทองผ่าน Crescent → Star → Sun → แท่นรับ จากนั้นเลือกหน่วย cm, m หรือ km ให้สะพานพอดีกับระยะ 600 cm ที่ Sun Garden |
+| Floating Forest | Tide (Heavy) ค้างแผ่นสีฟ้าให้ประตูหัวสะพานเปิด → Ember (Tiny) ลอดพุ่มไม้กดสวิตช์ สะพานเถาวัลย์งอกให้ Tide → Ember (Giant) ปีนขั้นหินกดสวิตช์ลม Tide (Feather) ลอยตามลมขึ้นไป → นั่งที่นั่งสีฟ้า (Tide Heavy) และสีอำพัน (Ember Giant) บน Team Arch พร้อมกัน |
+| Ancient Ruins | ลิฟต์ถ่วงน้ำหนักพาขึ้นระเบียง → Ember (Tiny) เข้าห้องลับเปิดสะพานกระจก → Tide (Feather) ข้ามกระจกแล้วเป็น Heavy ค้างแผ่นให้ม่านทองลงสำหรับ Ember |
+| Crystal Sanctuary | Tide (Heavy) เดินฝ่าลมไปค้างแผ่นให้ลมสงบ → เก็บคริสตัลสองอัน (Ember ใช้ Tiny และ Giant, Tide ใช้ Feather ขึ้นลม) → Tide (Heavy) บนแผ่นพร้อม Ember (Giant) ใต้ระฆัง |
 
-ดูเหตุผลที่ออกแบบแต่ละด่านและวิธีทำทรัพยากรในทีมได้จาก [บันทึกออกแบบปริศนา](Submission_Preparation/Sketch_Idea/PUZZLE_DESIGN_TH.md)
+ทดสอบด่าน Forest อัตโนมัติได้จาก **Tools → Puzzle Game → Forest V2 → Run co-op playtest** ผลอยู่ใน [Reports/Forest_V2](Final_Game/Reports/Forest_V2/PlaytestReport.md) โมเดลเกาะและทางเดินของ Forest อยู่ใน [Waygate_Isles_Forest_V2](Waygate_Isles_Forest_V2/README_TH.md)
 
-ฉากปัจจุบันใช้สกายโดมไล่สีและเมฆบาง พื้นและต้นไม้เป็นเขียวหม่น หินอมม่วง ทางเดินสีครีมอมชมพู และเงาวัตถุนุ่มลง ถ้า Unity เปิดฉากไว้ก่อนอัปเดต ให้หยุด Play แล้วเปิดฉากนั้นจาก **Assets/Game/Scenes** อีกครั้ง ดู [ภาพจาก Unity ทั้งสามด่าน](Final_Game/Reports/Garden_Look/) และ [ผลทดสอบการยืนตราของทั้งสามด่าน](Final_Game/Reports/Guardians/PlaytestReport.md)
-
-Build Settings ของต้นฉบับเปิดใช้สี่ฉากตามลำดับ MainMenu → Floating Forest → Ancient Ruins → Crystal Sanctuary ดูผลทดสอบจากทีมเดิมได้ใน [รายงานตรวจฉาก](Final_Game/Reports/ValidationReport.md) และ [รายงาน Playtest](Final_Game/Reports/PlaytestReport.md)
-
-ตรวจฉากรุ่นเพิ่มแท่นหน่วยบน Windows ด้วย Unity **6000.6.7f1** ผ่านทั้งเมนูหลักและสามด่านโดยพบ 0 ข้อผิดพลาดและ 0 คำเตือน ส่วน Playtest อัตโนมัติผ่านครบ 101 รายการ ดู [รายงานตรวจฉาก](Final_Game/Reports/Campaign_Units/ValidationReport.md) และ [รายงาน Playtest](Final_Game/Reports/Campaign_Units/PlaytestReport.md)
-
+Build Settings เปิดใช้สี่ฉากตามลำดับ MainMenu → Floating Forest → Ancient Ruins → Crystal Sanctuary ตรวจฉากด้วย [รายงานตรวจฉาก](Final_Game/Reports/ValidationReport.md)
 ## แพ็กเกจจากคลาส
 
 ไฟล์ต้นฉบับทั้งสามอยู่ใน [Course_Reference](Course_Reference/) ข้างโปรเจกต์ พร้อม [ภาพโจทย์อาจารย์](Course_Reference/CMM310_Assignment.png) เก็บโฟลเดอร์นี้ไว้ในเครื่องและตั้งให้ Git ข้ามเพราะมีแพ็กเกจขนาดใหญ่ หากต้องการ Import ทั้งแพ็กเกจเพื่อดูฉากสอน ให้เปิดในโปรเจกต์ทดลองแยก

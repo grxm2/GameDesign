@@ -139,7 +139,9 @@ namespace SkyIsle.EditorTools
                 var hud = Object.FindFirstObjectByType<GameHUD>();
                 var panel = hud != null ? (hud.finalCompletePanel != null ? hud.finalCompletePanel : hud.stageCompletePanel) : null;
                 bool portalWired = Object.FindObjectsByType<HitAndShowHide>(FindObjectsInactive.Include, FindObjectsSortMode.None)
-                    .Any(s => s.target == panel && s.action == HitAndShowHide.ShowHide.Show && s.objectName == "Player");
+                    .Any(s => s.target == panel && s.action == HitAndShowHide.ShowHide.Show && s.objectName == "Player")
+                    || Object.FindObjectsByType<ExitPortal>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Any(p => p.completePanel == panel);   // co-op waygate: both players must step in
                 if (hud != null && panel != null && portalWired) Ok("Exit portal shows the completion panel (" + panel.name + ")");
                 else Err("Completion flow not wired");
                 CheckButtons(all, Ok, Err);

@@ -84,12 +84,9 @@ namespace SkyIsle
         {
             if (Time.timeScale == 0f) return;
             blockedHintTimer -= Time.deltaTime;
-            if (!movement || !movement.IsControlled) return;
-            var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
-            KeyCode lower = lowerKey, raise = raiseKey;
-            if (coop != null && coop.Solo) { lower = KeyCode.Q; raise = KeyCode.E; }
-            if (Input.GetKeyDown(lower)) SetLevel(level - 1);
-            if (Input.GetKeyDown(raise)) SetLevel(level + 1);
+            if (!movement) return;
+            if (Input.GetKeyDown(lowerKey)) SetLevel(level - 1);
+            if (Input.GetKeyDown(raiseKey)) SetLevel(level + 1);
         }
 
         public bool SetLevel(int next)

@@ -18,15 +18,8 @@ namespace SkyIsle
         public KeyCode ConfirmKey => SecondPlayer ? KeyCode.Slash : KeyCode.F;
         public string InteractLabel => SecondPlayer ? "Right Shift" : "E";
 
-        /// <summary>True when this character currently takes keyboard input (always, except the idle one in solo).</summary>
-        public bool IsControlled
-        {
-            get
-            {
-                var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
-                return coop == null || !coop.Solo || coop.Active == this;
-            }
-        }
+        /// <summary>Both characters always take keyboard input (shared-keyboard co-op).</summary>
+        public bool IsControlled => true;
 
         public float SpeedMultiplier => ability ? ability.SpeedMultiplier : 1f;
 
@@ -41,18 +34,7 @@ namespace SkyIsle
         {
             if (Time.timeScale == 0f) { moveInput = Vector2.zero; return; }
             var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
-
-            if (coop != null && coop.Solo)
-            {
-                // Solo: one keyboard drives whichever character is active (Tab swaps).
-                bool active = coop.Active == this;
-                footing.ReadDefaultInput = false;
-                if (!active) { SetMoveInput(Vector2.zero); return; }
-                SetMoveInput(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
-                if (Input.GetButtonDown("Jump")) footing.RequestJump();
-                return;
-            }
-            if (!GameFlow.LocalCoop || GameFlow.CurrentStage == 0 || coop == null)
+            if (GameFlow.CurrentStage == 0 || coop == null)
             {
                 SetMoveInput(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
                 return;

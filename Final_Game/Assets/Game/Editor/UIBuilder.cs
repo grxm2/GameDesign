@@ -245,20 +245,12 @@ namespace SkyIsle.EditorTools
 
         static void AddCoopMode(MainMenuController menu, Transform column, Transform help)
         {
+            // the game is two-player only: no solo / player-count button
             var start = column.Find("StartButton").GetComponent<Button>();
-            var existing = column.Find("PlayerCountButton");
-            var mode = existing ? existing.GetComponent<Button>() : null;
-            if (!mode)
-            {
-                var lib = new Lib { font = start.GetComponentInChildren<Text>().font, uiButton = start.image.sprite };
-                mode = Button(column, "PlayerCountButton", "Switch to Solo", lib, new Vector2(0, 1), new Vector2(0, 1),
-                    new Vector2(438, -240), new Vector2(220, 84), 26);
-                OnClick(mode, menu.ToggleLocalCoop);
-            }
+            var oldMode = column.Find("PlayerCountButton");
+            if (oldMode) Object.DestroyImmediate(oldMode.gameObject);
             menu.startLabel = start.GetComponentInChildren<Text>();
             menu.startLabel.text = "Play Co-op";
-            menu.modeLabel = mode.GetComponentInChildren<Text>();
-            menu.modeLabel.text = "Switch to Solo";
             menu.controlsLabel = help.Find("Text").GetComponent<Text>();
         }
     }

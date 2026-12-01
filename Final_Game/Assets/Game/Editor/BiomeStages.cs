@@ -58,7 +58,7 @@ namespace SkyIsle.EditorTools
             archCols.transform.localPosition = P(4.5f, 0, 4.7f);
             foreach (var sx in new[] { -1.45f, 1.45f }) BiomeKit.Box(archCols, new Vector3(sx, 1.7f, 0), new Vector3(0.5f, 3.4f, 0.8f));
 
-            StageKit.Hint(ctx, P(-3.6f, 0, -2.6f), P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .). Playing solo? Tab swaps.", 7f);
+            StageKit.Hint(ctx, P(-3.6f, 0, -2.6f), P(6, 2, 4), "Ember changes HEIGHT (Q / E). Tide changes WEIGHT (, / .).", 7f);
             StageKit.Hint(ctx, P(-3.2f, 0, 2.6f), P(3.6f, 2, 3.6f), "Tide, turn Heavy (.) and hold the plate. The gate only stays open while you stand there!", 6f);
             StageKit.Hint(ctx, P(3.2f, 0, 0f), P(3, 2, 4), "Ember made it through. Cross to the grove and find a way to bring Tide over.", 5f);
 
@@ -202,7 +202,7 @@ namespace SkyIsle.EditorTools
             var rampGap = new BiomeKit.Opening(P(5.6f, 0, 5.6f), 2.4f, true);
             var rampSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", P(6.0f, Up, 8.6f), 0f, G(ramp), null, "Switch_Ramp");
 
-            StageKit.Hint(ctx, P(0, 0, -3f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .). Solo? Tab swaps.", 6f);
+            StageKit.Hint(ctx, P(0, 0, -3f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(-0.5f, 0, 2.6f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
             StageKit.Hint(ctx, P(5.6f, 0, 2.0f), P(3.2f, 2, 2f), "The cliff is too high for anyone... a ramp here would give a Giant the head start.", 6f);
             StageKit.Hint(ctx, P(6.0f, Up, 8.0f), P(3, 2, 2.4f), "This switch lowers the old ramp below the cliff.", 5f);
@@ -347,7 +347,7 @@ namespace SkyIsle.EditorTools
             BiomeKit.Link(windControl, new PuzzleSensor[] { windPlate }, false, G(wind.calm), G(wind.wind), null, Vector3.zero,
                 "The wind dies down while the plate is held. Ember, cross now!");
 
-            StageKit.Hint(ctx, P(0, 0, -2.4f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .). Solo? Tab swaps.", 6f);
+            StageKit.Hint(ctx, P(0, 0, -2.4f), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(0, 0, 3.6f), P(4, 2, 2), "A gale across the causeway! Only someone very Heavy can walk through it...", 6f);
             StageKit.Hint(ctx, P(3.4f, 0, 14.4f), P(3, 2, 2.4f), "Hold this plate Heavy (.) to calm the wind so Ember can cross.", 5f);
 

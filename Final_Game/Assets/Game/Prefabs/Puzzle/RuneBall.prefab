@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 1326377548412545928}
   - component: {fileID: 1567699902348584014}
   - component: {fileID: 159738995547396256}
-  - component: {fileID: 859922211120}
   m_Layer: 0
   m_Name: RuneBall
   m_TagString: Untagged
@@ -155,10 +154,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.TeleportGuard
   teleportDistance: 3
---- !u!114 &859922211120
-MonoBehaviour:
-  m_GameObject: {fileID: 6098092742746070000}
-  m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: 50606646018ad74d4cf642d712a10f6c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:

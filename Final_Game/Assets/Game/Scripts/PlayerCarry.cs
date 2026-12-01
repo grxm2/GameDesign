@@ -9,7 +9,6 @@ namespace SkyIsle
         public CarryWeight Held { get; private set; }
         public bool ConsumedThisFrame => consumedFrame == Time.frameCount;
         public TravelerMovement Movement { get; private set; }
-        WaygateChapter chapter;
         TrailKeeper pose;
         Rigidbody body;
         int consumedFrame = -1;
@@ -21,7 +20,6 @@ namespace SkyIsle
 
         void Start()
         {
-            chapter = FindAnyObjectByType<WaygateChapter>();
             pose = GetComponentInChildren<TrailKeeper>();
             body = GetComponent<Rigidbody>();
         }
@@ -32,7 +30,7 @@ namespace SkyIsle
             float distance = 2.2f;
             foreach (var item in FindObjectsByType<CarryWeight>(FindObjectsSortMode.None))
             {
-                if (item.IsCarried || item.kilograms > 0 && chapter && chapter.Solved) continue;
+                if (item.IsCarried) continue;
                 float d = Vector3.Distance(transform.position, item.transform.position);
                 if (d < distance) { distance = d; closest = item; }
             }
@@ -63,11 +61,6 @@ namespace SkyIsle
         {
             var shape = Held.GetComponent<BoxCollider>();
             Vector3 half = Vector3.Scale(shape.size, Held.transform.lossyScale) * 0.5f;
-            if (CanUseTray())
-            {
-                Vector3 point = chapter.TrayPlacement(transform.position, half.y);
-                return PlaceIfClear(point, half, "That socket is blocked. Move sideways to choose another socket.");
-            }
 
             // Existing course plates still listen for the crate's original GameObject name.
             foreach (var plate in FindObjectsByType<HitAndShowHide>(FindObjectsSortMode.None))
@@ -112,11 +105,6 @@ namespace SkyIsle
             return false;
         }
 
-        bool CanUseTray()
-            => Held && Held.kilograms > 0 && chapter && chapter.Entered && chapter.scaleTray
-                && Vector3.ProjectOnPlane(transform.position - chapter.scaleTray.position, Vector3.up).sqrMagnitude < 2.8f * 2.8f
-                && System.Array.IndexOf(chapter.weights, Held) >= 0;
-
         void Update()
         {
             if (Held && !Held.IsCarried) { Held = null; pose.IsCarrying = false; }
@@ -124,8 +112,7 @@ namespace SkyIsle
             if (Input.GetKeyDown(Movement.InteractKey)) TryInteract();
             var nearby = Held ? Held : Nearest();
             string key = Movement.InteractLabel;
-            string prompt = CanUseTray() ? $"{key} place {Held.name} in socket {chapter.TraySocketLabel(transform.position)}"
-                : Held ? $"{key} place {Held.name}" : nearby ? $"{key} lift {nearby.name}" : "";
+            string prompt = Held ? $"{key} place {Held.name}" : nearby ? $"{key} lift {nearby.name}" : "";
             if (prompt == lastPrompt) return;
             lastPrompt = prompt;
             if (prompt.Length > 0) GameHUD.Instance.ShowHint(prompt, 20f);

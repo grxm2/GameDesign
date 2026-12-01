@@ -108,11 +108,8 @@ namespace SkyIsle.EditorTools
             var foundations = StageKit.Group(details, "Landmark footings");
             var banks = StageKit.Group(details, "Bridge anchors");
             var cliffs = StageKit.Group(details, "Cliff strata");
-            var chapter = level.GetComponentInChildren<WaygateChapter>(true);
             var land = new List<MeshCollider>();
             foreach (Transform island in level.Find("Islands")) land.Add(island.GetComponent<MeshCollider>());
-            if (chapter)
-                land.AddRange(chapter.GetComponentsInChildren<MeshCollider>(true).Where(c => c.name == "Land and rock"));
             Physics.SyncTransforms();
 
             var atlas = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/M_LowPoly_Atlas.mat");
@@ -135,25 +132,10 @@ namespace SkyIsle.EditorTools
                     Seat(t, Vector3.zero, t.name == "Barrel" ? 0.96f : 0.55f, footing, atlas, foundations, land);
             }
 
-            if (chapter)
-            {
-                foreach (var rotor in chapter.rotors)
-                    Seat(rotor, Vector3.zero, stage == 1 ? 0.92f : 1.15f, collar, atlas, foundations, land);
-                if (chapter.scaleTray)
-                {
-                    Seat(chapter.scaleTray, new Vector3(-0.94f, 0, 0.48f), 0.48f, collar, atlas, foundations, land);
-                    Seat(chapter.scaleTray, new Vector3(0.94f, 0, 0.48f), 0.48f, collar, atlas, foundations, land);
-                    Seat(chapter.scaleTray, new Vector3(-0.94f, 0, -0.48f), 0.48f, collar, atlas, foundations, land);
-                    Seat(chapter.scaleTray, new Vector3(0.94f, 0, -0.48f), 0.48f, collar, atlas, foundations, land);
-                }
-            }
-
             var fixedBridges = level.Find("Bridges").GetComponentsInChildren<BoxCollider>(true);
             var puzzleBridges = level.Find("Puzzle").GetComponentsInChildren<BoxCollider>(true)
                 .Where(c => c.name == "Deck" && c.GetComponentInParent<Animation>());
-            var chapterBridges = chapter ? chapter.GetComponentsInChildren<BoxCollider>(true)
-                .Where(c => c.name.Contains(" crossing to ") || c.gameObject == chapter.crossing) : Enumerable.Empty<BoxCollider>();
-            foreach (var deck in fixedBridges.Concat(puzzleBridges).Concat(chapterBridges))
+            foreach (var deck in fixedBridges.Concat(puzzleBridges))
                 if (deck.size.x > 1.3f && deck.size.z > 2f && deck.center.y <= 0f)
                     AnchorDeck(deck, collar, atlas, banks, land);
 

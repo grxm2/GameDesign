@@ -4239,7 +4239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e524ff00f2280e84b86fe78fcd81de10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.HintZone
-  message: 'Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .). Solo? Tab swaps.'
+  message: 'Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).'
   duration: 6
   objectName: Player
   showOnce: 1

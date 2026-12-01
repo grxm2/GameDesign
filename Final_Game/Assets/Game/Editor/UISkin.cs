@@ -311,12 +311,6 @@ namespace SkyIsle.EditorTools
             Ribbon(box, title, "Settings", Teal, 330);
 
             float y = -112f;
-            RowLabel(box, "Players", y);
-            var mode = NewButton(box, "ModeButton", menu.ToggleLocalCoop);
-            SkinButton(mode, Style.Secondary, new Vector2(300, y + 4), new Vector2(340, 74), 24, "Co-op  ·  2 players");
-            menu.modeLabel = mode.GetComponentInChildren<Text>();
-
-            y -= 96f;
             RowLabel(box, "Volume", y);
             menu.volumeSlider = CozySlider(box, new Vector2(300, y - 10), new Vector2(340, 54), menu.SetVolume);
 
