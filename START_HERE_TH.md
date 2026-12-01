@@ -2,6 +2,8 @@
 
 เกมปริศนาสำหรับผู้เล่นสองคนบนคีย์บอร์ดเดียว (ไม่มีโหมดเล่นคนเดียว) ด่านแรกคือ **Floating Forest** ที่จัดผังใหม่บนเกาะ Forest V2
 
+เอกสารออกแบบ (เป้าหมายเกม ธีม สไตล์ปั้น 3D ผังด่าน และกลไกปริศนา) อยู่ใน [Docs](Docs/README_TH.md)
+
 ## เปิดเกมใน Unity
 
 1. ใน Unity Hub เลือก **Add → Add project from disk** แล้วเลือกโฟลเดอร์ [Final_Game](Final_Game/) เปิดด้วย **Unity 6000.6.7f1**
@@ -22,10 +24,10 @@ R เริ่มด่านใหม่ และ Esc พักเกม ท�
 | ด่าน | ปริศนา |
 | --- | --- |
 | Floating Forest | Tide (Heavy) ค้างแผ่นสีฟ้าให้ประตูหัวสะพานเปิด → Ember (Tiny) ลอดพุ่มไม้กดสวิตช์ สะพานเถาวัลย์งอกให้ Tide → Ember (Giant) ปีนขั้นหินกดสวิตช์ลม Tide (Feather) ลอยตามลมขึ้นไป → นั่งที่นั่งสีฟ้า (Tide Heavy) และสีอำพัน (Ember Giant) บน Team Arch พร้อมกัน |
-| Ancient Ruins | ลิฟต์ถ่วงน้ำหนักพาขึ้นระเบียง → Ember (Tiny) เข้าห้องลับเปิดสะพานกระจก → Tide (Feather) ข้ามกระจกแล้วเป็น Heavy ค้างแผ่นให้ม่านทองลงสำหรับ Ember |
+| Ancient Ruins | Ember (Giant) ถ่วงลิฟต์ส่ง Tide (Feather) ขึ้นระเบียง → Tide เหยียบสวิตช์ ขั้นหินยกขึ้นจากทรายให้ Ember (Giant) ปีนตาม → Ember (Tiny) ลอดลูกกรงเข้าห้องเลนส์ ลำแสงเปิดสะพานกระจก → Tide (Feather) ข้ามกระจกแล้วเป็น Heavy ค้างแผ่นให้ม่านทองลงสำหรับ Ember |
 | Crystal Sanctuary | Tide (Heavy) เดินฝ่าลมไปค้างแผ่นให้ลมสงบ → เก็บคริสตัลสองอัน (Ember ใช้ Tiny และ Giant, Tide ใช้ Feather ขึ้นลม) → Tide (Heavy) บนแผ่นพร้อม Ember (Giant) ใต้ระฆัง |
 
-ทดสอบด่าน Forest อัตโนมัติได้จาก **Tools → Puzzle Game → Forest V2 → Run co-op playtest** ผลอยู่ใน [Reports/Forest_V2](Final_Game/Reports/Forest_V2/PlaytestReport.md) โมเดลเกาะและทางเดินของ Forest อยู่ใน [Waygate_Isles_Forest_V2](Waygate_Isles_Forest_V2/README_TH.md)
+ทดสอบอัตโนมัติได้จาก **Tools → Puzzle Game → Forest V2 → Run co-op playtest** (ด่าน 1) และ **Run Ruins co-op playtest** (ด่าน 2) ผลอยู่ใน [Reports/Forest_V2](Final_Game/Reports/Forest_V2/PlaytestReport.md) และ [Reports/Ruins_V2](Final_Game/Reports/Ruins_V2/PlaytestReport.md) โมเดลต้นฉบับอยู่ใน [Waygate_Isles_Forest_V2](Waygate_Isles_Forest_V2/README_TH.md) และ [Waygate_Isles_Ruins_V2](Waygate_Isles_Ruins_V2/README_TH.md)
 
 Build Settings เปิดใช้สี่ฉากตามลำดับ MainMenu → Floating Forest → Ancient Ruins → Crystal Sanctuary ตรวจฉากด้วย [รายงานตรวจฉาก](Final_Game/Reports/ValidationReport.md)
 ## แพ็กเกจจากคลาส
