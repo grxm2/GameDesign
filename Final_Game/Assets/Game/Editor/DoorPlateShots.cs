@@ -137,6 +137,95 @@ namespace SkyIsle.EditorTools
             Debug.Log("[DoorPlate] cloud drift check in " + dir);
         }
 
+        [MenuItem("Tools/Puzzle Game/Capture Summit Step", priority = 96)]
+        public static void CaptureSummitStep()
+        {
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "DoorPlate"));
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
+            DynamicGI.UpdateEnvironment();
+            var step = GameObject.Find("SummitStep_Rock");
+            var cam = Camera.main;
+            var b = new Bounds(step.transform.position, Vector3.zero);
+            foreach (var r in step.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+            Debug.Log("[DoorPlate] summit step bounds " + b + " renderers " + step.GetComponentsInChildren<Renderer>().Length);
+            foreach (var r in step.GetComponentsInChildren<Renderer>())
+                Debug.Log("[DoorPlate]   " + r.name + " mats: " + string.Join(",", System.Array.ConvertAll(r.sharedMaterials, m => m ? m.name + "/" + m.shader.name + "/q" + m.renderQueue : "null")));
+            var rot = cam.transform.rotation;
+            cam.transform.position = b.center - cam.transform.forward * 60f;
+            cam.orthographicSize = 3.2f;
+            Render(cam, Path.Combine(dir, "Step_game.png"));
+            cam.transform.rotation = Quaternion.Euler(20f, 35f, 0f);
+            cam.transform.position = b.center - cam.transform.forward * 60f;
+            Render(cam, Path.Combine(dir, "Step_side.png"));
+            cam.transform.rotation = rot;
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
+        }
+
+        // Play-mode helpers for checking the vine bridge in the real game camera.
+        [MenuItem("Tools/Puzzle Game/Debug/Move Players To Vine Bridge", priority = 200)]
+        public static void DebugMovePlayers()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var g = Object.FindFirstObjectByType<VineBridgeGrow>();
+            if (!g || g.trailDots.Length == 0) return;
+            Vector3 at = g.trailDots[g.trailDots.Length - 1].transform.position + Vector3.up * 1.2f;
+            int i = 0;
+            foreach (var a in Object.FindObjectsByType<PlayerAbility>(FindObjectsSortMode.None))
+            {
+                var rb = a.GetComponentInParent<Rigidbody>();
+                var p = at + new Vector3(1.2f * i++, 0f, 0f);
+                if (rb) { rb.position = p; rb.linearVelocity = Vector3.zero; }
+                a.transform.root.position = p;
+            }
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Grow Vine Bridge", priority = 201)]
+        public static void DebugGrowVine()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var g = Object.FindFirstObjectByType<VineBridgeGrow>();
+            if (g && g.bridge) g.bridge.SetActive(true);
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Move Players To Wind Vent", priority = 202)]
+        public static void DebugMoveToVent()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var w = Object.FindFirstObjectByType<UpdraftWake>();
+            if (!w || !w.vent) return;
+            int i = 0;
+            foreach (var a in Object.FindObjectsByType<PlayerAbility>(FindObjectsSortMode.None))
+            {
+                var p = w.vent.position + new Vector3(2.2f + 1.2f * i++, 1f, -1.2f);
+                var rb = a.GetComponentInParent<Rigidbody>();
+                if (rb) { rb.position = p; rb.linearVelocity = Vector3.zero; }
+                a.transform.root.position = p;
+            }
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Wake Wind", priority = 203)]
+        public static void DebugWakeWind()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var w = Object.FindFirstObjectByType<UpdraftWake>();
+            if (w && w.updraft) w.updraft.SetActive(true);
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Show Stage Clear", priority = 204)]
+        public static void DebugShowClear()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var hud = GameHUD.Instance;
+            if (hud && hud.stageCompletePanel) hud.stageCompletePanel.SetActive(true);
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Show Loading Screen", priority = 205)]
+        public static void DebugShowLoading()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            LoadingScreen.Load(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, "Stage 1", "Floating Forest", 8f);
+        }
+
         static void Render(Camera cam, string path)
         {
             const int w = 1200, h = 900;

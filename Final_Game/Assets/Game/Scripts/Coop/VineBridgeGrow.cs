@@ -123,14 +123,14 @@ namespace SkyIsle
             for (float t = 0; t <= growTime + 0.45f; t += Time.deltaTime)
             {
                 float k = Mathf.Clamp01(t / growTime);
-                if (posts) posts.localScale = new Vector3(1f, Back(Mathf.Clamp01(t / 0.45f)), 1f);
-                if (unroll) unroll.localScale = new Vector3(1f, Mathf.Lerp(0.3f, 1f, Smooth(k)), Mathf.Max(0.001f, Smooth(k)));
+                if (posts) posts.localScale = new Vector3(1f, Mathf.Max(MinScale, Back(Mathf.Clamp01(t / 0.45f))), 1f);
+                if (unroll) unroll.localScale = new Vector3(1f, Mathf.Lerp(0.3f, 1f, Smooth(k)), Mathf.Max(MinScale, Smooth(k)));
                 for (int i = 0; i < pc; i++)
                 {
                     float start = (pc > 1 ? i / (float)(pc - 1) : 0f) * growTime * 0.85f;
                     float u = Mathf.Clamp01((t - start) / 0.32f);
                     var p = planks[i];
-                    p.localScale = plankScale[i] * Back(u);
+                    p.localScale = plankScale[i] * Mathf.Max(MinScale, Back(u));
                     p.localRotation = Quaternion.Euler((1f - u) * 35f, 0f, (1f - u) * (i % 2 == 0 ? 20f : -20f));
                     if (u > 0f && !popped[i])
                     {
@@ -160,9 +160,9 @@ namespace SkyIsle
 
         void ShrinkAll()
         {
-            for (int i = 0; i < planks.Length; i++) planks[i].localScale = Vector3.zero;
-            if (posts) posts.localScale = new Vector3(1f, 0f, 1f);
-            if (unroll) unroll.localScale = new Vector3(1f, 0.3f, 0.001f);
+            for (int i = 0; i < planks.Length; i++) planks[i].localScale = plankScale[i] * MinScale;
+            if (posts) posts.localScale = new Vector3(1f, MinScale, 1f);
+            if (unroll) unroll.localScale = new Vector3(1f, 0.3f, MinScale);
         }
 
         void Finish()
@@ -176,6 +176,10 @@ namespace SkyIsle
         }
 
         void OnDisable() { if (started && !grown) Finish(); }
+
+        // Never squash a part to exactly zero: a zero-height mesh gets infinite lighting normals,
+        // and the camera bloom spreads those broken pixels into a big white blob over the bridge.
+        const float MinScale = 0.02f;
 
         static float Smooth(float x) => x * x * (3f - 2f * x);
         static float Back(float x) { const float c = 1.9f; x -= 1f; return 1f + (c + 1f) * x * x * x + c * x * x; }

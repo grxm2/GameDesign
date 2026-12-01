@@ -68,9 +68,10 @@ namespace SkyIsle.EditorTools
             grow.launchClip = ctx.lib.pickup; grow.growClip = ctx.lib.vineGrow; grow.popClip = ctx.lib.click;
 
             // start shrunk so the bridge never pops in at full size, even for a frame
-            foreach (var p in pieces) p.localScale = Vector3.zero;
-            if (posts) posts.localScale = new Vector3(1f, 0f, 1f);
-            unroll.localScale = new Vector3(1f, 0.3f, 0.001f);
+            // start tiny, never exactly zero (a zero-height mesh breaks lighting and blooms white)
+            foreach (var p in pieces) p.localScale *= 0.02f;
+            if (posts) posts.localScale = new Vector3(1f, 0.02f, 1f);
+            unroll.localScale = new Vector3(1f, 0.3f, 0.02f);
             BiomeKit.Log($"vine bridge grow: {pieces.Count} planks, {grow.trailDots.Length} trail seeds");
             return grow;
         }

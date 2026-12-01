@@ -169,7 +169,7 @@ namespace SkyIsle.Testing
             Check(door.Angle < 3f, "Normal Tide (weight 1) does not open the gate");
             yield return SetPower(weight, 2);
             yield return Wait(2.3f);
-            Check(door.Angle > 120f, "Heavy Tide on the blue plate swings the gate doors open");
+            Check(door.Angle > door.openAngle - 10f, "Heavy Tide on the blue plate swings the gate doors open");
 
             yield return Route(ember, "WP_GateBack", "WP_GroveRope");
             Check(lastReached, "Ember passes the gate and crosses the rope bridge to the grove");
@@ -224,6 +224,7 @@ namespace SkyIsle.Testing
             Check(lastReached && ember.position.y > W("WP_WindSwitch").y - 0.4f, "Giant Ember reaches the wind switch on the summit");
             yield return Wait(0.6f);
             Check(updraft.activeSelf, "Wind switch wakes the updraft");
+            yield return Wait(3.6f);   // the wake-up show: gust down the wisps, vent burst, tubes rise
 
             yield return Walk(tide, "WP_Vent", 4f);
             yield return Wait(1.0f);
