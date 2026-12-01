@@ -1,0 +1,66 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace SkyIsle.EditorTools
+{
+    /// <summary>Overview + per-island screenshots of the Forest V2 scene into Reports/Forest_V2.</summary>
+    public static class ForestV2Shots
+    {
+        [MenuItem("Tools/Puzzle Game/Forest V2/Capture screenshots", priority = 90)]
+        public static void Capture()
+        {
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "Forest_V2"));
+            Directory.CreateDirectory(dir);
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
+            DynamicGI.UpdateEnvironment();
+            var cam = Camera.main;
+            var level = GameObject.Find("Level").transform;
+            var islets = level.Find("DistantIslets");
+            var bounds = new Bounds(level.Find("Islands").position, Vector3.zero);
+            foreach (var r in level.Find("Islands").GetComponentsInChildren<Renderer>()) bounds.Encapsulate(r.bounds);
+
+            var go = new GameObject("ShotCam");
+            var oc = go.AddComponent<Camera>();
+            oc.CopyFrom(cam);
+            oc.farClipPlane = 300f;
+            go.transform.rotation = cam.transform.rotation;
+
+            go.transform.position = bounds.center - go.transform.forward * 90f;
+            oc.orthographicSize = Mathf.Max(bounds.extents.x, bounds.extents.z) * 0.62f + 3f;
+            Render(oc, Path.Combine(dir, "Forest_V2_Overview.png"));
+
+            foreach (Transform island in level.Find("Islands"))
+            {
+                var b = new Bounds(island.position, Vector3.zero);
+                foreach (var r in island.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+                var top = new Vector3(island.position.x, island.position.y, island.position.z);
+                go.transform.position = top - go.transform.forward * 60f;
+                oc.orthographicSize = Mathf.Max(b.extents.x, b.extents.z) * 0.62f + 1f;
+                Render(oc, Path.Combine(dir, "Forest_V2_" + island.name + ".png"));
+            }
+            Object.DestroyImmediate(go);
+            Debug.Log("[ForestV2] screenshots in " + dir);
+        }
+
+        static void Render(Camera cam, string path)
+        {
+            const int w = 1600, h = 900;
+            var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            cam.targetTexture = rt;
+            cam.aspect = (float)w / h;
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            cam.targetTexture = null;
+            RenderTexture.active = null;
+            Object.DestroyImmediate(tex);
+            rt.Release();
+            Object.DestroyImmediate(rt);
+        }
+    }
+}

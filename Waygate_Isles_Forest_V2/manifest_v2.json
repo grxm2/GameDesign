@@ -1,0 +1,496 @@
+{
+ "new_models": [
+  {
+   "file": "Forest/Isle_Hub_L.fbx",
+   "triangles": 4458,
+   "meshes": [
+    "Terrain",
+    "Bedrock_Clusters",
+    "Large_Roots_And_Moss"
+   ],
+   "bounds_m": [
+    [
+     -13.7799,
+     -9.0,
+     -10.0
+    ],
+    [
+     13.0,
+     0.2706,
+     10.6004
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Isle_Court_M_A.fbx",
+   "triangles": 4458,
+   "meshes": [
+    "Terrain",
+    "Bedrock_Clusters",
+    "Large_Roots_And_Moss"
+   ],
+   "bounds_m": [
+    [
+     -10.5669,
+     -8.0,
+     -7.5
+    ],
+    [
+     10.0,
+     0.2181,
+     8.4528
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Isle_Court_M_B.fbx",
+   "triangles": 4458,
+   "meshes": [
+    "Terrain",
+    "Bedrock_Clusters",
+    "Large_Roots_And_Moss"
+   ],
+   "bounds_m": [
+    [
+     -10.1986,
+     -8.0,
+     -7.5
+    ],
+    [
+     10.5683,
+     0.22,
+     7.6138
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Isle_Terrace_S_A.fbx",
+   "triangles": 4458,
+   "meshes": [
+    "Terrain",
+    "Bedrock_Clusters",
+    "Large_Roots_And_Moss"
+   ],
+   "bounds_m": [
+    [
+     -6.6602,
+     -6.0,
+     -4.5
+    ],
+    [
+     6.4306,
+     0.2612,
+     4.5
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Isle_Terrace_S_B.fbx",
+   "triangles": 4458,
+   "meshes": [
+    "Terrain",
+    "Bedrock_Clusters",
+    "Large_Roots_And_Moss"
+   ],
+   "bounds_m": [
+    [
+     -6.4529,
+     -6.0,
+     -4.5
+    ],
+    [
+     6.3609,
+     0.2477,
+     4.8348
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Path_Straight_2m.fbx",
+   "triangles": 592,
+   "meshes": [
+    "Settled_Flagstones",
+    "Grass_Through_Seams"
+   ],
+   "bounds_m": [
+    [
+     -0.8952,
+     -0.0535,
+     -1.0114
+    ],
+    [
+     0.8749,
+     0.1141,
+     1.2072
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Path_Corner.fbx",
+   "triangles": 616,
+   "meshes": [
+    "Settled_Flagstones",
+    "Grass_Through_Seams"
+   ],
+   "bounds_m": [
+    [
+     -0.8209,
+     -0.0495,
+     -0.9472
+    ],
+    [
+     1.2631,
+     0.1138,
+     0.8373
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Path_T.fbx",
+   "triangles": 900,
+   "meshes": [
+    "Settled_Flagstones",
+    "Grass_Through_Seams"
+   ],
+   "bounds_m": [
+    [
+     -1.0579,
+     -0.0525,
+     -0.8508
+    ],
+    [
+     1.1688,
+     0.0882,
+     1.2699
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Path_End.fbx",
+   "triangles": 576,
+   "meshes": [
+    "Settled_Flagstones",
+    "Grass_Through_Seams"
+   ],
+   "bounds_m": [
+    [
+     -0.8505,
+     -0.0506,
+     -0.9174
+    ],
+    [
+     0.8468,
+     0.1043,
+     1.1179
+    ]
+   ],
+   "moving_pivots_m": {}
+  },
+  {
+   "file": "Forest/Path_Landing.fbx",
+   "triangles": 1364,
+   "meshes": [
+    "Settled_Flagstones",
+    "Grass_Through_Seams"
+   ],
+   "bounds_m": [
+    [
+     -1.6113,
+     -0.0533,
+     -1.1522
+    ],
+    [
+     1.7414,
+     0.0975,
+     1.28
+    ]
+   ],
+   "moving_pivots_m": {}
+  }
+ ],
+ "converted": [
+  {
+   "file": "Forest/Arrow_Engraved.fbx",
+   "roots": [
+    "Arrow_Engraved"
+   ],
+   "materials": [
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/CoopPlate_Ember.fbx",
+   "roots": [
+    "CoopPlate_Ember"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_D4D7AE",
+    "M_E8BC69_emit",
+    "M_FFAE50_emit"
+   ]
+  },
+  {
+   "file": "Forest/CoopPlate_Tide.fbx",
+   "roots": [
+    "CoopPlate_Tide"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_70D8F0_emit",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_D4D7AE",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/ExtendBridge.fbx",
+   "roots": [
+    "ExtendBridge"
+   ],
+   "materials": [
+    "M_515D68",
+    "M_586D65",
+    "M_986947",
+    "M_A87540",
+    "M_A98255",
+    "M_AD7852",
+    "M_BC8B5C",
+    "M_C99968",
+    "M_DBC395",
+    "M_F4D38C"
+   ]
+  },
+  {
+   "file": "Forest/Latch_Lever.fbx",
+   "roots": [
+    "Latch_Lever"
+   ],
+   "materials": [
+    "M_515D68",
+    "M_586D65",
+    "M_8B9891",
+    "M_986947",
+    "M_A1AA97",
+    "M_A87540",
+    "M_D4D7AE"
+   ]
+  },
+  {
+   "file": "Forest/Plaque_Stone.fbx",
+   "roots": [
+    "Plaque_Stone"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_D4D7AE",
+    "M_E8BC69_emit",
+    "M_F4D38C"
+   ]
+  },
+  {
+   "file": "Forest/RuneAxis_cm.fbx",
+   "roots": [
+    "RuneAxis_cm"
+   ],
+   "materials": [
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A87540",
+    "M_C6FFE0_emit",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/RuneAxis_m.fbx",
+   "roots": [
+    "RuneAxis_m"
+   ],
+   "materials": [
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A87540",
+    "M_C6FFE0_emit",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/RuneAxis_mm.fbx",
+   "roots": [
+    "RuneAxis_mm"
+   ],
+   "materials": [
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A87540",
+    "M_C6FFE0_emit",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/RuneBall.fbx",
+   "roots": [
+    "RuneBall"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_A6E8CB_emit",
+    "M_E8BC69"
+   ]
+  },
+  {
+   "file": "Forest/RuneSocket.fbx",
+   "roots": [
+    "RuneSocket"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_C6FFE0_emit",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/TeamArch.fbx",
+   "roots": [
+    "TeamArch"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_70D8F0_emit",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_B3B9A0",
+    "M_C6FFE0_emit",
+    "M_D4D7AE",
+    "M_E8BC69_emit",
+    "M_FFAE50_emit"
+   ]
+  },
+  {
+   "file": "Forest/UnitPedestal.fbx",
+   "roots": [
+    "UnitPedestal"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_B3B9A0",
+    "M_C6FFE0_emit",
+    "M_D4D7AE",
+    "M_E8BC69_emit",
+    "M_F4D38C"
+   ]
+  },
+  {
+   "file": "Forest/Waystone.fbx",
+   "roots": [
+    "Waystone"
+   ],
+   "materials": [
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_A1AA97",
+    "M_B3B9A0",
+    "M_C6FFE0_emit",
+    "M_D4D7AE",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/Windmill_Tower.fbx",
+   "roots": [
+    "Windmill_Tower"
+   ],
+   "materials": [
+    "M_515D68",
+    "M_586D65",
+    "M_669554",
+    "M_6B844A",
+    "M_7EAC60",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_986947",
+    "M_9ABC65",
+    "M_A1AA97",
+    "M_A87540",
+    "M_AD7852",
+    "M_B3B9A0",
+    "M_BC8B5C",
+    "M_C99968",
+    "M_CEB291",
+    "M_E8BC69_emit",
+    "M_F5DEB1"
+   ]
+  },
+  {
+   "file": "Forest/Windwheel_Bluebell.fbx",
+   "roots": [
+    "Windwheel_Bluebell"
+   ],
+   "materials": [
+    "M_515D68",
+    "M_586D65",
+    "M_6E95BB",
+    "M_7F8B81",
+    "M_829FEB",
+    "M_8B9891",
+    "M_986947",
+    "M_A1AA97",
+    "M_A87540",
+    "M_AD7852",
+    "M_BC8B5C",
+    "M_C99968",
+    "M_E8BC69_emit"
+   ]
+  },
+  {
+   "file": "Forest/Windwheel_Wildrose.fbx",
+   "roots": [
+    "Windwheel_Wildrose"
+   ],
+   "materials": [
+    "M_515D68",
+    "M_586D65",
+    "M_7F8B81",
+    "M_8B9891",
+    "M_986947",
+    "M_A1AA97",
+    "M_A87540",
+    "M_AD7852",
+    "M_BC8B5C",
+    "M_C8788F",
+    "M_C99968",
+    "M_E698A9",
+    "M_E8BC69_emit"
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@ namespace SkyIsle.EditorTools
             ConfigureProject();
             var lib = LibraryBuilder.Build();
             StageBuilders.BuildMainMenu(lib);
-            BiomeStages.BuildStage1(lib);
+            ForestV2Stage.Build(lib);   // Forest layout V2 (bigger islands); BiomeStages.BuildStage1 keeps the old layout
             BiomeStages.BuildStage2(lib);
             BiomeStages.BuildStage3(lib);
             ConfigureBuildSettings();
@@ -38,7 +38,10 @@ namespace SkyIsle.EditorTools
         public static void GenerateMenu() => One(StageBuilders.BuildMainMenu, GameFlow.MainMenuScene);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 1 - Floating Forest", priority = 41)]
-        public static void GenerateStage1() => One(BiomeStages.BuildStage1, GameFlow.StageScenes[0]);
+        public static void GenerateStage1() => One(ForestV2Stage.Build, GameFlow.StageScenes[0]);
+
+        [MenuItem("Tools/Puzzle Game/Generate Stage 1 - Floating Forest (old layout)", priority = 44)]
+        public static void GenerateStage1Old() => One(BiomeStages.BuildStage1, GameFlow.StageScenes[0]);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 2 - Ancient Ruins", priority = 42)]
         public static void GenerateStage2() => One(BiomeStages.BuildStage2, GameFlow.StageScenes[1]);
