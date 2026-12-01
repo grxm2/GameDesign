@@ -12,3 +12,6 @@
 /Final_Game/*.sln
 /Final_Game/*.slnx
 /Final_Game/.vs/
+
+# local archives (sources are committed unzipped)
+/*.zip

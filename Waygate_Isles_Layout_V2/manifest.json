@@ -1,0 +1,6042 @@
+{
+  "project": "Waygate Isles · Layout V2",
+  "art_direction": "GramG Biomes reference pass",
+  "authoring": "Maya 2027",
+  "units": "meter",
+  "up": "+Y",
+  "front": "+Z",
+  "terrain_walk_plane_y_m": 0,
+  "assets": [
+    {
+      "file": "Shared/Bridge_Railing_Curb.fbx",
+      "list_row": 6,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.15,
+          0.0,
+          -1.0
+        ],
+        [
+          0.15,
+          0.4,
+          1.0
+        ]
+      ],
+      "size_m": [
+        0.3,
+        0.4,
+        2.0
+      ],
+      "triangles": 480,
+      "meshes": {
+        "Bridge_Railing_Curb_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Bridge_Railing_Curb",
+          "faces": 208
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Shared/CoopPlate_Ember.fbx",
+      "list_row": 9,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.78463,
+          0.0,
+          -0.78463
+        ],
+        [
+          0.78463,
+          0.25547,
+          0.78463
+        ]
+      ],
+      "size_m": [
+        1.56926,
+        0.25547,
+        1.56926
+      ],
+      "triangles": 1376,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CoopPlate_Ember",
+          "faces": 100
+        },
+        "Top": {
+          "pivot_m": [
+            0.0,
+            0.12,
+            0.0
+          ],
+          "parent": "CoopPlate_Ember",
+          "faces": 482
+        }
+      },
+      "moving_parts": {
+        "Top": {
+          "motion": "translate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Shared/CoopPlate_Tide.fbx",
+      "list_row": 9,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.78463,
+          0.0,
+          -0.78463
+        ],
+        [
+          0.78463,
+          0.25547,
+          0.78463
+        ]
+      ],
+      "size_m": [
+        1.56926,
+        0.25547,
+        1.56926
+      ],
+      "triangles": 1296,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CoopPlate_Tide",
+          "faces": 100
+        },
+        "Top": {
+          "pivot_m": [
+            0.0,
+            0.12,
+            0.0
+          ],
+          "parent": "CoopPlate_Tide",
+          "faces": 447
+        }
+      },
+      "moving_parts": {
+        "Top": {
+          "motion": "translate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_Hub_L.fbx",
+      "list_row": 1,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -13.77441,
+          -9.0,
+          -10.54256
+        ],
+        [
+          13.34488,
+          0.0,
+          10.12953
+        ]
+      ],
+      "size_m": [
+        27.11929,
+        9.0,
+        20.67209
+      ],
+      "triangles": 7478,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 600
+        },
+        "Exposed_Roots_And_Moss": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 1582
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_Court_M_A.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.65396,
+          -8.0,
+          -8.05106
+        ],
+        [
+          10.33452,
+          0.0,
+          7.68178
+        ]
+      ],
+      "size_m": [
+        20.98848,
+        8.0,
+        15.73284
+      ],
+      "triangles": 7478,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 600
+        },
+        "Exposed_Roots_And_Moss": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 1582
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_Court_M_B.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.56698,
+          -8.0,
+          -8.07404
+        ],
+        [
+          10.49297,
+          0.0,
+          7.5852
+        ]
+      ],
+      "size_m": [
+        21.05995,
+        8.0,
+        15.65924
+      ],
+      "triangles": 7478,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 600
+        },
+        "Exposed_Roots_And_Moss": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 1582
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_Terrace_S_A.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.7065,
+          -6.0,
+          -5.01482
+        ],
+        [
+          6.52123,
+          0.0,
+          4.97665
+        ]
+      ],
+      "size_m": [
+        13.22773,
+        6.0,
+        9.99147
+      ],
+      "triangles": 7478,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 600
+        },
+        "Exposed_Roots_And_Moss": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 1582
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_Terrace_S_B.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.54113,
+          -6.0,
+          -5.05203
+        ],
+        [
+          6.30149,
+          0.0,
+          5.03276
+        ]
+      ],
+      "size_m": [
+        12.84262,
+        6.0,
+        10.08479
+      ],
+      "triangles": 7478,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 600
+        },
+        "Exposed_Roots_And_Moss": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 1582
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Path_Straight_2m.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.17653,
+          0.0,
+          -0.95409
+        ],
+        [
+          1.32745,
+          0.14757,
+          0.95732
+        ]
+      ],
+      "size_m": [
+        2.50398,
+        0.14757,
+        1.91141
+      ],
+      "triangles": 360,
+      "meshes": {
+        "Path_Straight_2m_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Straight_2m",
+          "faces": 156
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Path_Corner.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.11488,
+          0.0,
+          -1.02228
+        ],
+        [
+          2.05799,
+          0.14259,
+          1.48412
+        ]
+      ],
+      "size_m": [
+        3.17287,
+        0.14259,
+        2.5064
+      ],
+      "triangles": 660,
+      "meshes": {
+        "Path_Corner_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Corner",
+          "faces": 286
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Path_T.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.11427,
+          0.0,
+          -1.43073
+        ],
+        [
+          2.00168,
+          0.14687,
+          1.62263
+        ]
+      ],
+      "size_m": [
+        3.11595,
+        0.14687,
+        3.05336
+      ],
+      "triangles": 780,
+      "meshes": {
+        "Path_T_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_T",
+          "faces": 338
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Path_End.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.11806,
+          0.0,
+          -1.06752
+        ],
+        [
+          1.30486,
+          0.16538,
+          1.0069
+        ]
+      ],
+      "size_m": [
+        2.42292,
+        0.16538,
+        2.07442
+      ],
+      "triangles": 468,
+      "meshes": {
+        "Path_End_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_End",
+          "faces": 203
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Path_Landing.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.27334,
+          0.0,
+          -1.01961
+        ],
+        [
+          1.39869,
+          0.16538,
+          1.07452
+        ]
+      ],
+      "size_m": [
+        2.67203,
+        0.16538,
+        2.09413
+      ],
+      "triangles": 588,
+      "meshes": {
+        "Path_Landing_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Landing",
+          "faces": 255
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_EdgeCluster_A.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.18746,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.55011,
+          0.96,
+          0.86721
+        ]
+      ],
+      "size_m": [
+        2.73757,
+        0.96688,
+        1.65297
+      ],
+      "triangles": 1258,
+      "meshes": {
+        "Isle_EdgeCluster_A_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_A",
+          "faces": 584
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_EdgeCluster_B.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.18044,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.56067,
+          0.96,
+          0.83104
+        ]
+      ],
+      "size_m": [
+        2.74111,
+        0.96688,
+        1.6168
+      ],
+      "triangles": 1258,
+      "meshes": {
+        "Isle_EdgeCluster_B_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_B",
+          "faces": 584
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Isle_EdgeCluster_C.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.20509,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.50612,
+          0.96,
+          0.77922
+        ]
+      ],
+      "size_m": [
+        2.71121,
+        0.96688,
+        1.56498
+      ],
+      "triangles": 1258,
+      "meshes": {
+        "Isle_EdgeCluster_C_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_C",
+          "faces": 584
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/TeamArch.fbx",
+      "list_row": 7,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -2.425,
+          0.0,
+          -0.3872
+        ],
+        [
+          2.425,
+          4.1017,
+          1.31077
+        ]
+      ],
+      "size_m": [
+        4.85,
+        4.1017,
+        1.69797
+      ],
+      "triangles": 1988,
+      "meshes": {
+        "TeamArch_Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "TeamArch",
+          "faces": 488
+        },
+        "Seat_Ember": {
+          "pivot_m": [
+            -1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 166
+        },
+        "Seat_Tide": {
+          "pivot_m": [
+            1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 131
+        },
+        "TeamArch_Seal": {
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ],
+          "parent": "TeamArch",
+          "faces": 86
+        }
+      },
+      "moving_parts": {
+        "TeamArch_Seal": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/UnitPedestal.fbx",
+      "list_row": 8,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.8,
+          0.0,
+          -0.8
+        ],
+        [
+          0.8,
+          1.2,
+          0.8
+        ]
+      ],
+      "size_m": [
+        1.6,
+        1.2,
+        1.6
+      ],
+      "triangles": 756,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "UnitPedestal",
+          "faces": 124
+        },
+        "Display_Slot": {
+          "pivot_m": [
+            0.0,
+            1.2,
+            -0.058
+          ],
+          "parent": "UnitPedestal",
+          "faces": 132
+        },
+        "Plaque": {
+          "pivot_m": [
+            0.0,
+            0.69,
+            0.642
+          ],
+          "parent": "UnitPedestal",
+          "faces": 78
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/ExtendBridge.fbx",
+      "list_row": 10,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.0,
+          -0.395,
+          0.0
+        ],
+        [
+          1.0,
+          0.02398,
+          5.9875
+        ]
+      ],
+      "size_m": [
+        2.0,
+        0.41898,
+        5.9875
+      ],
+      "triangles": 3444,
+      "meshes": {
+        "Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 104
+        },
+        "Deck_01": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_02": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_03": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        }
+      },
+      "moving_parts": {
+        "Deck_01": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ]
+        },
+        "Deck_02": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ]
+        },
+        "Deck_03": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Latch_Lever.fbx",
+      "list_row": 11,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.3
+        ],
+        [
+          0.4,
+          1.19625,
+          0.3
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.19625,
+        0.6
+      ],
+      "triangles": 504,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 156
+        },
+        "Handle": {
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 61
+        }
+      },
+      "moving_parts": {
+        "Handle": {
+          "motion": "rotate",
+          "axis": "X",
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Plaque_Stone.fbx",
+      "list_row": 12,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.59,
+          0.0,
+          -0.125
+        ],
+        [
+          0.59,
+          1.0,
+          0.125
+        ]
+      ],
+      "size_m": [
+        1.18,
+        1.0,
+        0.25
+      ],
+      "triangles": 240,
+      "meshes": {
+        "Plaque_Stone_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Plaque_Stone",
+          "faces": 104
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Waystone.fbx",
+      "list_row": 13,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        [
+          0.4,
+          1.8,
+          0.4
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.8,
+        0.8
+      ],
+      "triangles": 380,
+      "meshes": {
+        "Stone": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Waystone",
+          "faces": 104
+        },
+        "Rune_Glow": {
+          "pivot_m": [
+            0.0,
+            1.06,
+            0.279
+          ],
+          "parent": "Waystone",
+          "faces": 63
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Windmill_Tower.fbx",
+      "list_row": 14,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -2.65983,
+          0.0,
+          -1.465
+        ],
+        [
+          2.65983,
+          7.04983,
+          1.465
+        ]
+      ],
+      "size_m": [
+        5.31966,
+        7.04983,
+        2.93
+      ],
+      "triangles": 6392,
+      "meshes": {
+        "Tower": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Windmill_Tower",
+          "faces": 2468
+        },
+        "Sails": {
+          "pivot_m": [
+            0.0,
+            4.39,
+            1.16
+          ],
+          "parent": "Windmill_Tower",
+          "faces": 394
+        }
+      },
+      "moving_parts": {
+        "Sails": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            4.39,
+            1.16
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Windwheel_Wildrose.fbx",
+      "list_row": 15,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.88067,
+          0.0,
+          -1.0
+        ],
+        [
+          0.96544,
+          3.50056,
+          0.7224
+        ]
+      ],
+      "size_m": [
+        1.84611,
+        3.50056,
+        1.7224
+      ],
+      "triangles": 740,
+      "meshes": {
+        "Post": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Windwheel_Wildrose",
+          "faces": 166
+        },
+        "Head": {
+          "pivot_m": [
+            0.0,
+            1.99,
+            0.0
+          ],
+          "parent": "Windwheel_Wildrose",
+          "faces": 137
+        },
+        "Vane_Arrow": {
+          "pivot_m": [
+            0.0,
+            2.16,
+            -0.37
+          ],
+          "parent": "Head",
+          "faces": 16
+        }
+      },
+      "moving_parts": {
+        "Head": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            1.99,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Windwheel_Bluebell.fbx",
+      "list_row": 15,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.88067,
+          0.0,
+          -1.0
+        ],
+        [
+          0.96544,
+          3.50056,
+          0.7224
+        ]
+      ],
+      "size_m": [
+        1.84611,
+        3.50056,
+        1.7224
+      ],
+      "triangles": 740,
+      "meshes": {
+        "Post": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Windwheel_Bluebell",
+          "faces": 166
+        },
+        "Head": {
+          "pivot_m": [
+            0.0,
+            1.99,
+            0.0
+          ],
+          "parent": "Windwheel_Bluebell",
+          "faces": 137
+        },
+        "Vane_Arrow": {
+          "pivot_m": [
+            0.0,
+            2.16,
+            -0.37
+          ],
+          "parent": "Head",
+          "faces": 16
+        }
+      },
+      "moving_parts": {
+        "Head": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            1.99,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Arrow_Engraved.fbx",
+      "list_row": 16,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.6,
+          0.0,
+          -0.6
+        ],
+        [
+          0.6,
+          0.11382,
+          0.6
+        ]
+      ],
+      "size_m": [
+        1.2,
+        0.11382,
+        1.2
+      ],
+      "triangles": 228,
+      "meshes": {
+        "Arrow_Engraved_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Arrow_Engraved",
+          "faces": 99
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/RuneBall.fbx",
+      "list_row": 17,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.45,
+          0.0,
+          -0.45
+        ],
+        [
+          0.45,
+          0.9,
+          0.45
+        ]
+      ],
+      "size_m": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "triangles": 524,
+      "meshes": {
+        "RuneBall_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "RuneBall",
+          "faces": 242
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/RuneSocket.fbx",
+      "list_row": 17,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.77274,
+          0.0,
+          -0.77274
+        ],
+        [
+          0.77274,
+          0.299,
+          0.77274
+        ]
+      ],
+      "size_m": [
+        1.54548,
+        0.299,
+        1.54548
+      ],
+      "triangles": 840,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "RuneSocket",
+          "faces": 118
+        },
+        "Socket_Ring": {
+          "pivot_m": [
+            0.0,
+            0.254,
+            0.0
+          ],
+          "parent": "RuneSocket",
+          "faces": 256
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/RuneAxis_mm.fbx",
+      "list_row": 18,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.07391,
+          0.0,
+          -0.07391
+        ],
+        [
+          0.07391,
+          0.3,
+          0.07391
+        ]
+      ],
+      "size_m": [
+        0.14782,
+        0.3,
+        0.14782
+      ],
+      "triangles": 412,
+      "meshes": {
+        "RuneAxis_mm_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "RuneAxis_mm",
+          "faces": 202
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/RuneAxis_cm.fbx",
+      "list_row": 18,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.10625,
+          0.0,
+          -0.10625
+        ],
+        [
+          0.10625,
+          1.2,
+          0.10625
+        ]
+      ],
+      "size_m": [
+        0.2125,
+        1.2,
+        0.2125
+      ],
+      "triangles": 412,
+      "meshes": {
+        "RuneAxis_cm_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "RuneAxis_cm",
+          "faces": 202
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/RuneAxis_m.fbx",
+      "list_row": 18,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.15706,
+          0.0,
+          -0.15706
+        ],
+        [
+          0.15706,
+          3.0,
+          0.15706
+        ]
+      ],
+      "size_m": [
+        0.31412,
+        3.0,
+        0.31412
+      ],
+      "triangles": 412,
+      "meshes": {
+        "RuneAxis_m_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "RuneAxis_m",
+          "faces": 202
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Orchard_Tree.fbx",
+      "list_row": 19,
+      "priority": "P3",
+      "bounds_m": [
+        [
+          -1.23,
+          -0.02234,
+          -1.11165
+        ],
+        [
+          1.20379,
+          3.5,
+          1.03141
+        ]
+      ],
+      "size_m": [
+        2.43379,
+        3.52234,
+        2.14306
+      ],
+      "triangles": 1512,
+      "meshes": {
+        "Orchard_Tree_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Orchard_Tree",
+          "faces": 672
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Forest/Bluebell_Patch.fbx",
+      "list_row": 20,
+      "priority": "P3",
+      "bounds_m": [
+        [
+          -0.58699,
+          -0.0071,
+          -0.71297
+        ],
+        [
+          0.66997,
+          0.37429,
+          0.60389
+        ]
+      ],
+      "size_m": [
+        1.25696,
+        0.38139,
+        1.31686
+      ],
+      "triangles": 864,
+      "meshes": {
+        "Bluebell_Patch_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Bluebell_Patch",
+          "faces": 400
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_Hub_L.fbx",
+      "list_row": 1,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -13.31136,
+          -9.0,
+          -10.40317
+        ],
+        [
+          13.24276,
+          0.0,
+          10.13639
+        ]
+      ],
+      "size_m": [
+        26.55412,
+        9.0,
+        20.53956
+      ],
+      "triangles": 8406,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 600
+        },
+        "Falling_Sand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 2200
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_Court_M_A.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.17025,
+          -8.0,
+          -7.8918
+        ],
+        [
+          10.39802,
+          0.0,
+          7.60211
+        ]
+      ],
+      "size_m": [
+        20.56827,
+        8.0,
+        15.49391
+      ],
+      "triangles": 8406,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 600
+        },
+        "Falling_Sand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 2200
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_Court_M_B.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.45772,
+          -8.0,
+          -7.89776
+        ],
+        [
+          10.12668,
+          0.0,
+          7.60091
+        ]
+      ],
+      "size_m": [
+        20.5844,
+        8.0,
+        15.49867
+      ],
+      "triangles": 8406,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 600
+        },
+        "Falling_Sand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 2200
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_Terrace_S_A.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.26834,
+          -6.0,
+          -4.90399
+        ],
+        [
+          6.0913,
+          0.0,
+          4.55533
+        ]
+      ],
+      "size_m": [
+        12.35964,
+        6.0,
+        9.45932
+      ],
+      "triangles": 8406,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 600
+        },
+        "Falling_Sand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 2200
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_Terrace_S_B.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.33429,
+          -6.0,
+          -4.93336
+        ],
+        [
+          6.12261,
+          0.0,
+          4.56013
+        ]
+      ],
+      "size_m": [
+        12.4569,
+        6.0,
+        9.49349
+      ],
+      "triangles": 8406,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 600
+        },
+        "Falling_Sand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 2200
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Path_Straight_2m.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.13955,
+          0.0,
+          -1.06067
+        ],
+        [
+          1.35035,
+          0.1487,
+          1.04442
+        ]
+      ],
+      "size_m": [
+        2.4899,
+        0.1487,
+        2.10509
+      ],
+      "triangles": 1080,
+      "meshes": {
+        "Path_Straight_2m_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Straight_2m",
+          "faces": 468
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Path_Corner.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.09559,
+          0.0,
+          -1.10685
+        ],
+        [
+          1.98612,
+          0.14611,
+          1.57967
+        ]
+      ],
+      "size_m": [
+        3.08171,
+        0.14611,
+        2.68652
+      ],
+      "triangles": 1140,
+      "meshes": {
+        "Path_Corner_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Corner",
+          "faces": 494
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Path_T.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.35713,
+          0.0,
+          -1.4708
+        ],
+        [
+          2.19018,
+          0.14643,
+          1.59734
+        ]
+      ],
+      "size_m": [
+        3.54731,
+        0.14643,
+        3.06814
+      ],
+      "triangles": 1320,
+      "meshes": {
+        "Path_T_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_T",
+          "faces": 572
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Path_End.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.17494,
+          0.0,
+          -0.99858
+        ],
+        [
+          1.42163,
+          0.16538,
+          1.04076
+        ]
+      ],
+      "size_m": [
+        2.59657,
+        0.16538,
+        2.03934
+      ],
+      "triangles": 828,
+      "meshes": {
+        "Path_End_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_End",
+          "faces": 359
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Path_Landing.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.2159,
+          0.0,
+          -1.08471
+        ],
+        [
+          1.57722,
+          0.16538,
+          1.10686
+        ]
+      ],
+      "size_m": [
+        2.79312,
+        0.16538,
+        2.19157
+      ],
+      "triangles": 1368,
+      "meshes": {
+        "Path_Landing_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Landing",
+          "faces": 593
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_EdgeCluster_A.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.15233,
+          -0.015,
+          -0.8045
+        ],
+        [
+          1.47564,
+          0.41098,
+          0.83363
+        ]
+      ],
+      "size_m": [
+        2.62797,
+        0.42598,
+        1.63813
+      ],
+      "triangles": 730,
+      "meshes": {
+        "Isle_EdgeCluster_A_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_A",
+          "faces": 352
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_EdgeCluster_B.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.21836,
+          -0.015,
+          -0.8045
+        ],
+        [
+          1.55758,
+          0.40806,
+          0.89584
+        ]
+      ],
+      "size_m": [
+        2.77594,
+        0.42306,
+        1.70034
+      ],
+      "triangles": 730,
+      "meshes": {
+        "Isle_EdgeCluster_B_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_B",
+          "faces": 352
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Isle_EdgeCluster_C.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.32715,
+          -0.015,
+          -0.8045
+        ],
+        [
+          1.47564,
+          0.3979,
+          0.75573
+        ]
+      ],
+      "size_m": [
+        2.80279,
+        0.4129,
+        1.56023
+      ],
+      "triangles": 730,
+      "meshes": {
+        "Isle_EdgeCluster_C_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_C",
+          "faces": 352
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/TeamArch.fbx",
+      "list_row": 7,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -2.425,
+          0.0,
+          -0.3872
+        ],
+        [
+          2.425,
+          4.1017,
+          1.31077
+        ]
+      ],
+      "size_m": [
+        4.85,
+        4.1017,
+        1.69797
+      ],
+      "triangles": 1988,
+      "meshes": {
+        "TeamArch_Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "TeamArch",
+          "faces": 488
+        },
+        "Seat_Ember": {
+          "pivot_m": [
+            -1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 166
+        },
+        "Seat_Tide": {
+          "pivot_m": [
+            1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 131
+        },
+        "TeamArch_Seal": {
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ],
+          "parent": "TeamArch",
+          "faces": 86
+        }
+      },
+      "moving_parts": {
+        "TeamArch_Seal": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/UnitPedestal.fbx",
+      "list_row": 8,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.8,
+          0.0,
+          -0.8
+        ],
+        [
+          0.8,
+          1.2,
+          0.8
+        ]
+      ],
+      "size_m": [
+        1.6,
+        1.2,
+        1.6
+      ],
+      "triangles": 756,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "UnitPedestal",
+          "faces": 124
+        },
+        "Display_Slot": {
+          "pivot_m": [
+            0.0,
+            1.2,
+            -0.058
+          ],
+          "parent": "UnitPedestal",
+          "faces": 132
+        },
+        "Plaque": {
+          "pivot_m": [
+            0.0,
+            0.69,
+            0.642
+          ],
+          "parent": "UnitPedestal",
+          "faces": 78
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/ExtendBridge.fbx",
+      "list_row": 10,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.0,
+          -0.395,
+          0.0
+        ],
+        [
+          1.0,
+          0.02398,
+          5.9875
+        ]
+      ],
+      "size_m": [
+        2.0,
+        0.41898,
+        5.9875
+      ],
+      "triangles": 3444,
+      "meshes": {
+        "Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 104
+        },
+        "Deck_01": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_02": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_03": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        }
+      },
+      "moving_parts": {
+        "Deck_01": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ]
+        },
+        "Deck_02": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ]
+        },
+        "Deck_03": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Latch_Lever.fbx",
+      "list_row": 11,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.3
+        ],
+        [
+          0.4,
+          1.19625,
+          0.3
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.19625,
+        0.6
+      ],
+      "triangles": 504,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 156
+        },
+        "Handle": {
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 61
+        }
+      },
+      "moving_parts": {
+        "Handle": {
+          "motion": "rotate",
+          "axis": "X",
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Plaque_Stone.fbx",
+      "list_row": 12,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.59,
+          0.0,
+          -0.125
+        ],
+        [
+          0.59,
+          1.0,
+          0.125
+        ]
+      ],
+      "size_m": [
+        1.18,
+        1.0,
+        0.25
+      ],
+      "triangles": 240,
+      "meshes": {
+        "Plaque_Stone_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Plaque_Stone",
+          "faces": 104
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Waystone.fbx",
+      "list_row": 13,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        [
+          0.4,
+          1.8,
+          0.4
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.8,
+        0.8
+      ],
+      "triangles": 380,
+      "meshes": {
+        "Stone": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Waystone",
+          "faces": 104
+        },
+        "Rune_Glow": {
+          "pivot_m": [
+            0.0,
+            1.06,
+            0.279
+          ],
+          "parent": "Waystone",
+          "faces": 63
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/BalanceScale.fbx",
+      "list_row": 21,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -2.495,
+          0.0,
+          -0.74
+        ],
+        [
+          2.495,
+          2.965,
+          0.74
+        ]
+      ],
+      "size_m": [
+        4.99,
+        2.965,
+        1.48
+      ],
+      "triangles": 1688,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "BalanceScale",
+          "faces": 282
+        },
+        "Beam": {
+          "pivot_m": [
+            0.0,
+            2.38,
+            0.09
+          ],
+          "parent": "BalanceScale",
+          "faces": 156
+        },
+        "Tray_L": {
+          "pivot_m": [
+            -1.62,
+            2.34,
+            0.11
+          ],
+          "parent": "Beam",
+          "faces": 132
+        },
+        "Tray_R": {
+          "pivot_m": [
+            1.62,
+            2.34,
+            0.11
+          ],
+          "parent": "Beam",
+          "faces": 132
+        },
+        "Pointer": {
+          "pivot_m": [
+            0.0,
+            2.38,
+            0.39
+          ],
+          "parent": "Beam",
+          "faces": 33
+        }
+      },
+      "moving_parts": {
+        "Beam": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            2.38,
+            0.09
+          ]
+        },
+        "Tray_L": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            -1.62,
+            2.34,
+            0.11
+          ]
+        },
+        "Tray_R": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            1.62,
+            2.34,
+            0.11
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Socket_A.fbx",
+      "list_row": 22,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.3,
+          0.0,
+          -0.28532
+        ],
+        [
+          0.3,
+          0.1,
+          0.28532
+        ]
+      ],
+      "size_m": [
+        0.6,
+        0.1,
+        0.57064
+      ],
+      "triangles": 280,
+      "meshes": {
+        "Socket_A_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Socket_A",
+          "faces": 125
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Socket_B.fbx",
+      "list_row": 22,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.3,
+          0.0,
+          -0.28532
+        ],
+        [
+          0.3,
+          0.1,
+          0.28532
+        ]
+      ],
+      "size_m": [
+        0.6,
+        0.1,
+        0.57064
+      ],
+      "triangles": 392,
+      "meshes": {
+        "Socket_B_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Socket_B",
+          "faces": 174
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Socket_C.fbx",
+      "list_row": 22,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.3,
+          0.0,
+          -0.28532
+        ],
+        [
+          0.3,
+          0.1,
+          0.28532
+        ]
+      ],
+      "size_m": [
+        0.6,
+        0.1,
+        0.57064
+      ],
+      "triangles": 344,
+      "meshes": {
+        "Socket_C_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Socket_C",
+          "faces": 153
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/BrassWeight_1kg.fbx",
+      "list_row": 23,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.2,
+          0.0,
+          -0.16739
+        ],
+        [
+          0.2,
+          0.39632,
+          0.16739
+        ]
+      ],
+      "size_m": [
+        0.4,
+        0.39632,
+        0.33478
+      ],
+      "triangles": 268,
+      "meshes": {
+        "BrassWeight_1kg_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "BrassWeight_1kg",
+          "faces": 128
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/BrassWeight_2kg.fbx",
+      "list_row": 23,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.24,
+          0.0,
+          -0.20086
+        ],
+        [
+          0.24,
+          0.4954,
+          0.20086
+        ]
+      ],
+      "size_m": [
+        0.48,
+        0.4954,
+        0.40172
+      ],
+      "triangles": 280,
+      "meshes": {
+        "BrassWeight_2kg_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "BrassWeight_2kg",
+          "faces": 134
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/BrassWeight_4kg.fbx",
+      "list_row": 23,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.29,
+          0.0,
+          -0.24271
+        ],
+        [
+          0.29,
+          0.64402,
+          0.24271
+        ]
+      ],
+      "size_m": [
+        0.58,
+        0.64402,
+        0.48542
+      ],
+      "triangles": 304,
+      "meshes": {
+        "BrassWeight_4kg_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "BrassWeight_4kg",
+          "faces": 146
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Counterweight_g.fbx",
+      "list_row": 24,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.145,
+          0.0,
+          -0.12135
+        ],
+        [
+          0.145,
+          0.29724,
+          0.12135
+        ]
+      ],
+      "size_m": [
+        0.29,
+        0.29724,
+        0.2427
+      ],
+      "triangles": 320,
+      "meshes": {
+        "Counterweight_g_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Counterweight_g",
+          "faces": 150
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Counterweight_kg.fbx",
+      "list_row": 24,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.305,
+          0.0,
+          -0.25526
+        ],
+        [
+          0.305,
+          0.79264,
+          0.25526
+        ]
+      ],
+      "size_m": [
+        0.61,
+        0.79264,
+        0.51052
+      ],
+      "triangles": 320,
+      "meshes": {
+        "Counterweight_kg_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Counterweight_kg",
+          "faces": 150
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Counterweight_t.fbx",
+      "list_row": 24,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.575,
+          0.0,
+          -0.48123
+        ],
+        [
+          0.575,
+          1.78344,
+          0.48123
+        ]
+      ],
+      "size_m": [
+        1.15,
+        1.78344,
+        0.96246
+      ],
+      "triangles": 320,
+      "meshes": {
+        "Counterweight_t_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Counterweight_t",
+          "faces": 150
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/WeightRack.fbx",
+      "list_row": 25,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.505,
+          0.0,
+          -0.41
+        ],
+        [
+          1.505,
+          1.18,
+          0.4335
+        ]
+      ],
+      "size_m": [
+        3.01,
+        1.18,
+        0.8435
+      ],
+      "triangles": 1008,
+      "meshes": {
+        "WeightRack_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "WeightRack",
+          "faces": 450
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/CrateDispenser.fbx",
+      "list_row": 26,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -0.99
+        ],
+        [
+          1.0,
+          2.502,
+          0.99
+        ]
+      ],
+      "size_m": [
+        2.0,
+        2.502,
+        1.98
+      ],
+      "triangles": 1496,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CrateDispenser",
+          "faces": 448
+        },
+        "Hatch": {
+          "pivot_m": [
+            0.0,
+            1.57,
+            0.81
+          ],
+          "parent": "CrateDispenser",
+          "faces": 208
+        }
+      },
+      "moving_parts": {
+        "Hatch": {
+          "motion": "rotate",
+          "axis": "X",
+          "pivot_m": [
+            0.0,
+            1.57,
+            0.81
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/Drawbridge.fbx",
+      "list_row": 27,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.995,
+          -0.4,
+          0.0
+        ],
+        [
+          0.995,
+          0.025,
+          6.0
+        ]
+      ],
+      "size_m": [
+        1.99,
+        0.425,
+        6.0
+      ],
+      "triangles": 3032,
+      "meshes": {
+        "Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Drawbridge",
+          "faces": 116
+        },
+        "Deck": {
+          "pivot_m": [
+            0.0,
+            -0.1,
+            0.15
+          ],
+          "parent": "Drawbridge",
+          "faces": 1196
+        }
+      },
+      "moving_parts": {
+        "Deck": {
+          "motion": "rotate",
+          "axis": "X",
+          "pivot_m": [
+            0.0,
+            -0.1,
+            0.15
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/HeavyLabel_Left.fbx",
+      "list_row": 28,
+      "priority": "P3",
+      "bounds_m": [
+        [
+          -0.5,
+          0.0,
+          -0.05
+        ],
+        [
+          0.5,
+          0.5,
+          0.054
+        ]
+      ],
+      "size_m": [
+        1.0,
+        0.5,
+        0.104
+      ],
+      "triangles": 516,
+      "meshes": {
+        "HeavyLabel_Left_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "HeavyLabel_Left",
+          "faces": 246
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Ruins/HeavyLabel_Right.fbx",
+      "list_row": 28,
+      "priority": "P3",
+      "bounds_m": [
+        [
+          -0.5,
+          0.0,
+          -0.05
+        ],
+        [
+          0.5,
+          0.5,
+          0.054
+        ]
+      ],
+      "size_m": [
+        1.0,
+        0.5,
+        0.104
+      ],
+      "triangles": 612,
+      "meshes": {
+        "HeavyLabel_Right_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "HeavyLabel_Right",
+          "faces": 294
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_Hub_L.fbx",
+      "list_row": 1,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -13.63213,
+          -9.0,
+          -10.70747
+        ],
+        [
+          13.15177,
+          0.0,
+          10.3295
+        ]
+      ],
+      "size_m": [
+        26.7839,
+        9.0,
+        21.03697
+      ],
+      "triangles": 5194,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 600
+        },
+        "Hanging_Crystals": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Hub_L",
+          "faces": 540
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_Court_M_A.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.58662,
+          -8.0,
+          -8.54888
+        ],
+        [
+          10.46434,
+          0.0,
+          7.64323
+        ]
+      ],
+      "size_m": [
+        21.05096,
+        8.0,
+        16.19211
+      ],
+      "triangles": 5194,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 600
+        },
+        "Hanging_Crystals": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_A",
+          "faces": 540
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_Court_M_B.fbx",
+      "list_row": 2,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -10.58525,
+          -8.0,
+          -8.08126
+        ],
+        [
+          10.61996,
+          0.0,
+          7.77138
+        ]
+      ],
+      "size_m": [
+        21.20521,
+        8.0,
+        15.85264
+      ],
+      "triangles": 5194,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 600
+        },
+        "Hanging_Crystals": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Court_M_B",
+          "faces": 540
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_Terrace_S_A.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.59201,
+          -6.0,
+          -5.32671
+        ],
+        [
+          6.46309,
+          0.0,
+          4.87671
+        ]
+      ],
+      "size_m": [
+        13.0551,
+        6.0,
+        10.20342
+      ],
+      "triangles": 5194,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 600
+        },
+        "Hanging_Crystals": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_A",
+          "faces": 540
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_Terrace_S_B.fbx",
+      "list_row": 3,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -6.80536,
+          -6.0,
+          -5.11825
+        ],
+        [
+          6.53927,
+          0.0,
+          5.23919
+        ]
+      ],
+      "size_m": [
+        13.34463,
+        6.0,
+        10.35744
+      ],
+      "triangles": 5194,
+      "meshes": {
+        "Terrain": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 1681
+        },
+        "Bedrock_Clusters": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 600
+        },
+        "Hanging_Crystals": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_Terrace_S_B",
+          "faces": 540
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Path_Straight_2m.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.21955,
+          0.0,
+          -0.932
+        ],
+        [
+          1.39271,
+          0.13968,
+          0.92958
+        ]
+      ],
+      "size_m": [
+        2.61226,
+        0.13968,
+        1.86158
+      ],
+      "triangles": 604,
+      "meshes": {
+        "Path_Straight_2m_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Straight_2m",
+          "faces": 262
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Path_Corner.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.94728,
+          0.0,
+          -1.08463
+        ],
+        [
+          2.07993,
+          0.14883,
+          1.56917
+        ]
+      ],
+      "size_m": [
+        3.02721,
+        0.14883,
+        2.6538
+      ],
+      "triangles": 844,
+      "meshes": {
+        "Path_Corner_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Corner",
+          "faces": 366
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Path_T.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.13635,
+          0.0,
+          -1.35486
+        ],
+        [
+          2.14502,
+          0.14678,
+          1.59813
+        ]
+      ],
+      "size_m": [
+        3.28137,
+        0.14678,
+        2.95299
+      ],
+      "triangles": 1148,
+      "meshes": {
+        "Path_T_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_T",
+          "faces": 498
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Path_End.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.07219,
+          0.0,
+          -1.00492
+        ],
+        [
+          1.41192,
+          0.16538,
+          1.07687
+        ]
+      ],
+      "size_m": [
+        2.48411,
+        0.16538,
+        2.08179
+      ],
+      "triangles": 592,
+      "meshes": {
+        "Path_End_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_End",
+          "faces": 257
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Path_Landing.fbx",
+      "list_row": 4,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.34003,
+          0.0,
+          -1.03969
+        ],
+        [
+          1.54844,
+          0.16538,
+          1.08882
+        ]
+      ],
+      "size_m": [
+        2.88847,
+        0.16538,
+        2.12851
+      ],
+      "triangles": 832,
+      "meshes": {
+        "Path_Landing_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Path_Landing",
+          "faces": 361
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_EdgeCluster_A.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.32804,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.52007,
+          1.34047,
+          0.85369
+        ]
+      ],
+      "size_m": [
+        2.84811,
+        1.34735,
+        1.63945
+      ],
+      "triangles": 740,
+      "meshes": {
+        "Isle_EdgeCluster_A_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_A",
+          "faces": 350
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_EdgeCluster_B.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.13051,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.54946,
+          1.39929,
+          0.8478
+        ]
+      ],
+      "size_m": [
+        2.67997,
+        1.40617,
+        1.63356
+      ],
+      "triangles": 740,
+      "meshes": {
+        "Isle_EdgeCluster_B_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_B",
+          "faces": 350
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Isle_EdgeCluster_C.fbx",
+      "list_row": 5,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -1.2045,
+          -0.00688,
+          -0.78576
+        ],
+        [
+          1.47564,
+          1.2759,
+          0.7655
+        ]
+      ],
+      "size_m": [
+        2.68014,
+        1.28278,
+        1.55126
+      ],
+      "triangles": 740,
+      "meshes": {
+        "Isle_EdgeCluster_C_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Isle_EdgeCluster_C",
+          "faces": 350
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/TeamArch.fbx",
+      "list_row": 7,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -2.425,
+          0.0,
+          -0.3872
+        ],
+        [
+          2.425,
+          4.1017,
+          1.31077
+        ]
+      ],
+      "size_m": [
+        4.85,
+        4.1017,
+        1.69797
+      ],
+      "triangles": 1988,
+      "meshes": {
+        "TeamArch_Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "TeamArch",
+          "faces": 488
+        },
+        "Seat_Ember": {
+          "pivot_m": [
+            -1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 166
+        },
+        "Seat_Tide": {
+          "pivot_m": [
+            1.93,
+            0.12,
+            0.84
+          ],
+          "parent": "TeamArch",
+          "faces": 131
+        },
+        "TeamArch_Seal": {
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ],
+          "parent": "TeamArch",
+          "faces": 86
+        }
+      },
+      "moving_parts": {
+        "TeamArch_Seal": {
+          "motion": "rotate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            3.38,
+            0.51
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/UnitPedestal.fbx",
+      "list_row": 8,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.8,
+          0.0,
+          -0.8
+        ],
+        [
+          0.8,
+          1.2,
+          0.8
+        ]
+      ],
+      "size_m": [
+        1.6,
+        1.2,
+        1.6
+      ],
+      "triangles": 756,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "UnitPedestal",
+          "faces": 124
+        },
+        "Display_Slot": {
+          "pivot_m": [
+            0.0,
+            1.2,
+            -0.058
+          ],
+          "parent": "UnitPedestal",
+          "faces": 132
+        },
+        "Plaque": {
+          "pivot_m": [
+            0.0,
+            0.69,
+            0.642
+          ],
+          "parent": "UnitPedestal",
+          "faces": 78
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/ExtendBridge.fbx",
+      "list_row": 10,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.0,
+          -0.395,
+          0.0
+        ],
+        [
+          1.0,
+          0.02398,
+          5.9875
+        ]
+      ],
+      "size_m": [
+        2.0,
+        0.41898,
+        5.9875
+      ],
+      "triangles": 3444,
+      "meshes": {
+        "Frame": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 104
+        },
+        "Deck_01": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_02": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        },
+        "Deck_03": {
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ],
+          "parent": "ExtendBridge",
+          "faces": 463
+        }
+      },
+      "moving_parts": {
+        "Deck_01": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            0.0
+          ]
+        },
+        "Deck_02": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            2.0
+          ]
+        },
+        "Deck_03": {
+          "motion": "translate",
+          "axis": "Z",
+          "pivot_m": [
+            0.0,
+            -0.12,
+            4.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Latch_Lever.fbx",
+      "list_row": 11,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.3
+        ],
+        [
+          0.4,
+          1.19625,
+          0.3
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.19625,
+        0.6
+      ],
+      "triangles": 504,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 156
+        },
+        "Handle": {
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ],
+          "parent": "Latch_Lever",
+          "faces": 61
+        }
+      },
+      "moving_parts": {
+        "Handle": {
+          "motion": "rotate",
+          "axis": "X",
+          "pivot_m": [
+            0.0,
+            0.38,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Plaque_Stone.fbx",
+      "list_row": 12,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.59,
+          0.0,
+          -0.125
+        ],
+        [
+          0.59,
+          1.0,
+          0.125
+        ]
+      ],
+      "size_m": [
+        1.18,
+        1.0,
+        0.25
+      ],
+      "triangles": 240,
+      "meshes": {
+        "Plaque_Stone_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Plaque_Stone",
+          "faces": 104
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Waystone.fbx",
+      "list_row": 13,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        [
+          0.4,
+          1.8,
+          0.4
+        ]
+      ],
+      "size_m": [
+        0.8,
+        1.8,
+        0.8
+      ],
+      "triangles": 380,
+      "meshes": {
+        "Stone": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Waystone",
+          "faces": 104
+        },
+        "Rune_Glow": {
+          "pivot_m": [
+            0.0,
+            1.06,
+            0.279
+          ],
+          "parent": "Waystone",
+          "faces": 63
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Mirror_Crescent.fbx",
+      "list_row": 29,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        [
+          0.75,
+          2.204,
+          0.75
+        ]
+      ],
+      "size_m": [
+        1.5,
+        2.204,
+        1.5
+      ],
+      "triangles": 1200,
+      "meshes": {
+        "Stand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Mirror_Crescent",
+          "faces": 132
+        },
+        "Mirror": {
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ],
+          "parent": "Mirror_Crescent",
+          "faces": 413
+        }
+      },
+      "moving_parts": {
+        "Mirror": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Mirror_Star.fbx",
+      "list_row": 29,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        [
+          0.75,
+          2.204,
+          0.75
+        ]
+      ],
+      "size_m": [
+        1.5,
+        2.204,
+        1.5
+      ],
+      "triangles": 1232,
+      "meshes": {
+        "Stand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Mirror_Star",
+          "faces": 132
+        },
+        "Mirror": {
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ],
+          "parent": "Mirror_Star",
+          "faces": 427
+        }
+      },
+      "moving_parts": {
+        "Mirror": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/Mirror_Sun.fbx",
+      "list_row": 29,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        [
+          0.75,
+          2.204,
+          0.75
+        ]
+      ],
+      "size_m": [
+        1.5,
+        2.204,
+        1.5
+      ],
+      "triangles": 1640,
+      "meshes": {
+        "Stand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "Mirror_Sun",
+          "faces": 132
+        },
+        "Mirror": {
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ],
+          "parent": "Mirror_Sun",
+          "faces": 357
+        },
+        "Cover_A": {
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.177
+          ],
+          "parent": "Mirror",
+          "faces": 144
+        },
+        "Cover_B": {
+          "pivot_m": [
+            0.0,
+            1.51,
+            -0.177
+          ],
+          "parent": "Mirror",
+          "faces": 102
+        }
+      },
+      "moving_parts": {
+        "Mirror": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            1.51,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/StarlightEmitter.fbx",
+      "list_row": 30,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.75,
+          0.0,
+          -0.75
+        ],
+        [
+          0.75,
+          2.5,
+          0.75
+        ]
+      ],
+      "size_m": [
+        1.5,
+        2.5,
+        1.5
+      ],
+      "triangles": 668,
+      "meshes": {
+        "Stand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "StarlightEmitter",
+          "faces": 246
+        },
+        "Lens": {
+          "pivot_m": [
+            0.0,
+            1.83,
+            0.425
+          ],
+          "parent": "StarlightEmitter",
+          "faces": 58
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/BeamReceiver.fbx",
+      "list_row": 31,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.9,
+          0.0,
+          -0.9
+        ],
+        [
+          0.9,
+          2.0,
+          0.9
+        ]
+      ],
+      "size_m": [
+        1.8,
+        2.0,
+        1.8
+      ],
+      "triangles": 652,
+      "meshes": {
+        "Stand": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "BeamReceiver",
+          "faces": 240
+        },
+        "Core": {
+          "pivot_m": [
+            0.0,
+            1.12,
+            0.0
+          ],
+          "parent": "BeamReceiver",
+          "faces": 60
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/LightBeam.fbx",
+      "list_row": 32,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.1,
+          -0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.1,
+          1.0
+        ]
+      ],
+      "size_m": [
+        0.2,
+        0.2,
+        1.0
+      ],
+      "triangles": 60,
+      "meshes": {
+        "LightBeam_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "LightBeam",
+          "faces": 26
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/CausewayModel_cm.fbx",
+      "list_row": 33,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.1934,
+          -0.0005,
+          0.0
+        ],
+        [
+          0.1934,
+          0.27,
+          0.6
+        ]
+      ],
+      "size_m": [
+        0.3868,
+        0.2705,
+        0.6
+      ],
+      "triangles": 508,
+      "meshes": {
+        "CausewayModel_cm_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CausewayModel_cm",
+          "faces": 228
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/CausewayModel_m.fbx",
+      "list_row": 33,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.24,
+          -0.0005,
+          0.0
+        ],
+        [
+          0.24,
+          0.27,
+          1.5
+        ]
+      ],
+      "size_m": [
+        0.48,
+        0.2705,
+        1.5
+      ],
+      "triangles": 844,
+      "meshes": {
+        "CausewayModel_m_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CausewayModel_m",
+          "faces": 374
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/CausewayModel_km.fbx",
+      "list_row": 33,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.31,
+          -0.0005,
+          0.0
+        ],
+        [
+          0.31,
+          0.27,
+          3.0
+        ]
+      ],
+      "size_m": [
+        0.62,
+        0.2705,
+        3.0
+      ],
+      "triangles": 1408,
+      "meshes": {
+        "CausewayModel_km_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CausewayModel_km",
+          "faces": 619
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/GlyphDial.fbx",
+      "list_row": 34,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -0.96593,
+          0.0,
+          -0.96593
+        ],
+        [
+          0.96593,
+          1.20142,
+          0.97495
+        ]
+      ],
+      "size_m": [
+        1.93186,
+        1.20142,
+        1.94088
+      ],
+      "triangles": 1404,
+      "meshes": {
+        "Base": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "GlyphDial",
+          "faces": 123
+        },
+        "Ring": {
+          "pivot_m": [
+            0.0,
+            0.95,
+            0.0
+          ],
+          "parent": "GlyphDial",
+          "faces": 216
+        },
+        "Glyph_01": {
+          "pivot_m": [
+            0.0,
+            1.12,
+            0.57
+          ],
+          "parent": "Ring",
+          "faces": 56
+        },
+        "Glyph_02": {
+          "pivot_m": [
+            0.57,
+            1.12,
+            0.0
+          ],
+          "parent": "Ring",
+          "faces": 70
+        },
+        "Glyph_03": {
+          "pivot_m": [
+            0.0,
+            1.12,
+            -0.57
+          ],
+          "parent": "Ring",
+          "faces": 112
+        },
+        "Glyph_04": {
+          "pivot_m": [
+            -0.57,
+            1.12,
+            -0.0
+          ],
+          "parent": "Ring",
+          "faces": 35
+        }
+      },
+      "moving_parts": {
+        "Ring": {
+          "motion": "rotate",
+          "axis": "Y",
+          "pivot_m": [
+            0.0,
+            0.95,
+            0.0
+          ]
+        }
+      },
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/SignalPlate.fbx",
+      "list_row": 35,
+      "priority": "P1",
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -0.3
+        ],
+        [
+          1.0,
+          1.5,
+          0.3
+        ]
+      ],
+      "size_m": [
+        2.0,
+        1.5,
+        0.6
+      ],
+      "triangles": 1492,
+      "meshes": {
+        "Plate": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "SignalPlate",
+          "faces": 170
+        },
+        "Glyph_Display": {
+          "pivot_m": [
+            0.0,
+            0.92,
+            0.228
+          ],
+          "parent": "SignalPlate",
+          "faces": 481
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/CrystalPedestal.fbx",
+      "list_row": 36,
+      "priority": "P2",
+      "bounds_m": [
+        [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        [
+          0.5,
+          0.7975,
+          0.5
+        ]
+      ],
+      "size_m": [
+        1.0,
+        0.7975,
+        1.0
+      ],
+      "triangles": 560,
+      "meshes": {
+        "CrystalPedestal_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "CrystalPedestal",
+          "faces": 248
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "Sanctuary/StarLantern.fbx",
+      "list_row": 37,
+      "priority": "P3",
+      "bounds_m": [
+        [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        [
+          0.25,
+          1.6,
+          0.25
+        ]
+      ],
+      "size_m": [
+        0.5,
+        1.6,
+        0.5
+      ],
+      "triangles": 376,
+      "meshes": {
+        "StarLantern_Mesh": {
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "StarLantern",
+          "faces": 168
+        }
+      },
+      "moving_parts": {},
+      "root_pivot_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "layouts": {
+    "Forest": {
+      "file": "Layouts_FBX/Forest_Layout_V2.fbx",
+      "zones": {
+        "A": {
+          "title": "Arrival Meadow",
+          "origin": [
+            0,
+            0,
+            24.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "B": {
+          "title": "Seed Court",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            26,
+            9,
+            20
+          ]
+        },
+        "C": {
+          "title": "Wildrose Orchard",
+          "origin": [
+            30,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "D": {
+          "title": "Bluebell Garden",
+          "origin": [
+            0,
+            0,
+            -24.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "E": {
+          "title": "Crown Arch",
+          "origin": [
+            -26,
+            0,
+            0
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "F": {
+          "title": "Summit",
+          "origin": [
+            -49,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "Ember": {
+          "title": "Canopy Relay Ember Terrace",
+          "origin": [
+            -26,
+            0,
+            -16
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Tide": {
+          "title": "Canopy Relay Tide Terrace",
+          "origin": [
+            -26,
+            0,
+            -32
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Far": {
+          "title": "Canopy Relay Far Console",
+          "origin": [
+            -45,
+            0,
+            -32
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Islet": {
+          "title": "Forest Islet",
+          "origin": [
+            17.5,
+            0,
+            17
+          ],
+          "size": [
+            4,
+            1.83,
+            3
+          ]
+        }
+      },
+      "crossings": [
+        {
+          "from": "A",
+          "to": "B",
+          "start": [
+            0,
+            0,
+            17
+          ],
+          "end": [
+            0,
+            0,
+            10
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "start": [
+            13,
+            0,
+            0
+          ],
+          "end": [
+            20,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "start": [
+            0,
+            0,
+            -10
+          ],
+          "end": [
+            0,
+            0,
+            -17
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "E",
+          "start": [
+            -13,
+            0,
+            0
+          ],
+          "end": [
+            -20,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "E",
+          "to": "F",
+          "start": [
+            -32,
+            0,
+            0
+          ],
+          "end": [
+            -39,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "E",
+          "to": "Ember",
+          "start": [
+            -26,
+            0,
+            -4.5
+          ],
+          "end": [
+            -26,
+            0,
+            -11.5
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "Ember",
+          "to": "Tide",
+          "start": [
+            -26,
+            0,
+            -20.5
+          ],
+          "end": [
+            -26,
+            0,
+            -27.5
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        },
+        {
+          "from": "Tide",
+          "to": "Far",
+          "start": [
+            -32,
+            0,
+            -32
+          ],
+          "end": [
+            -39,
+            0,
+            -32
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        }
+      ],
+      "reused_gramg_fbx": [
+        "Forest/Bush_A.fbx",
+        "Forest/CrystalCluster_Green.fbx",
+        "Forest/Fence_Broken.fbx",
+        "Forest/ForestIslet_01.fbx",
+        "Forest/Hedge.fbx",
+        "Forest/MeadowFlowers.fbx",
+        "Forest/Portal_Green.fbx",
+        "Forest/Rock_Boulder.fbx",
+        "Forest/Signpost.fbx",
+        "Forest/Tree_Broadleaf.fbx",
+        "Forest/Tree_Pine.fbx",
+        "Forest/Tree_Pine_Variation.fbx",
+        "Forest/Tree_Round.fbx",
+        "Forest/Woodland_Mushrooms.fbx",
+        "Shared/Gate.fbx",
+        "Shared/HoleFrame.fbx",
+        "Shared/SwitchButton.fbx"
+      ],
+      "bounds_m": [
+        -59.56698,
+        -9.0,
+        -37.05203,
+        40.33452,
+        7.04983,
+        32.18178
+      ],
+      "mesh_count": 160
+    },
+    "Ruins": {
+      "file": "Layouts_FBX/Ruins_Layout_V2.fbx",
+      "zones": {
+        "A": {
+          "title": "Arrival",
+          "origin": [
+            0,
+            0,
+            21.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "B": {
+          "title": "Weigh House",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            26,
+            9,
+            20
+          ]
+        },
+        "C": {
+          "title": "Brass Quarry",
+          "origin": [
+            30,
+            0,
+            -2.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "D": {
+          "title": "Iron Foundry",
+          "origin": [
+            3,
+            0,
+            -24.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "E": {
+          "title": "Copper Court",
+          "origin": [
+            30,
+            0,
+            -24.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "F": {
+          "title": "Balance Arch",
+          "origin": [
+            3,
+            0,
+            -43.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "G": {
+          "title": "Sanctum",
+          "origin": [
+            3,
+            0,
+            -62.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "Near": {
+          "title": "Counterweight Court Near",
+          "origin": [
+            22,
+            0,
+            -43.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Far": {
+          "title": "Counterweight Court Far Plate",
+          "origin": [
+            41,
+            0,
+            -48.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Release": {
+          "title": "Counterweight Court Release",
+          "origin": [
+            41,
+            0,
+            -38.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Islet": {
+          "title": "Ruins Islet",
+          "origin": [
+            -14,
+            0,
+            -17
+          ],
+          "size": [
+            4,
+            1.83,
+            3
+          ]
+        }
+      },
+      "crossings": [
+        {
+          "from": "A",
+          "to": "B",
+          "start": [
+            0,
+            0,
+            17
+          ],
+          "end": [
+            0,
+            0,
+            10
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "start": [
+            13,
+            0,
+            -1.25
+          ],
+          "end": [
+            20,
+            0,
+            -1.25
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "start": [
+            1.5,
+            0,
+            -10
+          ],
+          "end": [
+            1.5,
+            0,
+            -17
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "C",
+          "to": "E",
+          "start": [
+            30,
+            0,
+            -10
+          ],
+          "end": [
+            30,
+            0,
+            -17
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "D",
+          "to": "E",
+          "start": [
+            13,
+            0,
+            -24.5
+          ],
+          "end": [
+            20,
+            0,
+            -24.5
+          ],
+          "length_m": 7.0,
+          "type": "drawbridge"
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "start": [
+            3,
+            0,
+            -32
+          ],
+          "end": [
+            3,
+            0,
+            -39
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "F",
+          "to": "G",
+          "start": [
+            3,
+            0,
+            -48
+          ],
+          "end": [
+            3,
+            0,
+            -55
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "F",
+          "to": "Near",
+          "start": [
+            9,
+            0,
+            -43.5
+          ],
+          "end": [
+            16,
+            0,
+            -43.5
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "Near",
+          "to": "Far",
+          "start": [
+            28,
+            0,
+            -46.3
+          ],
+          "end": [
+            35,
+            0,
+            -46.3
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        },
+        {
+          "from": "Near",
+          "to": "Release",
+          "start": [
+            28,
+            0,
+            -40.7
+          ],
+          "end": [
+            35,
+            0,
+            -40.7
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        }
+      ],
+      "reused_gramg_fbx": [
+        "Forest/Barrel.fbx",
+        "Forest/Crate_Decor.fbx",
+        "Ruins/Barrier_Gold.fbx",
+        "Ruins/BrokenArch.fbx",
+        "Ruins/CrystalCluster_Gold.fbx",
+        "Ruins/FallenColumn.fbx",
+        "Ruins/HoleFrame.fbx",
+        "Ruins/Pillar_Broken_Warm.fbx",
+        "Ruins/Portal_Gold.fbx",
+        "Ruins/PressurePlate.fbx",
+        "Ruins/Rock_Boulder_Warm.fbx",
+        "Ruins/RuinsIslet_01.fbx",
+        "Ruins/Sand_Buried_Tiles.fbx",
+        "Ruins/Sand_Drift.fbx",
+        "Ruins/Tree_Broadleaf_Olive.fbx"
+      ],
+      "bounds_m": [
+        -15.91066,
+        -9.0,
+        -70.39776,
+        47.12261,
+        4.1017,
+        26.05533
+      ],
+      "mesh_count": 147
+    },
+    "Sanctuary": {
+      "file": "Layouts_FBX/Sanctuary_Layout_V2.fbx",
+      "zones": {
+        "A": {
+          "title": "Start",
+          "origin": [
+            0,
+            0,
+            21.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "B": {
+          "title": "Night Observatory",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            26,
+            9,
+            20
+          ]
+        },
+        "C": {
+          "title": "Crescent Terrace",
+          "origin": [
+            30,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "D": {
+          "title": "Star Gallery",
+          "origin": [
+            57,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "E": {
+          "title": "Sun Garden",
+          "origin": [
+            84,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "F": {
+          "title": "Zenith Arch",
+          "origin": [
+            0,
+            0,
+            -21.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "G": {
+          "title": "Altar",
+          "origin": [
+            0,
+            0,
+            -40.5
+          ],
+          "size": [
+            20,
+            8,
+            15
+          ]
+        },
+        "Signal": {
+          "title": "Signal Observatory Signal Plate",
+          "origin": [
+            19,
+            0,
+            -21.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Dial": {
+          "title": "Signal Observatory Ember Glyph Dial",
+          "origin": [
+            38,
+            0,
+            -21.5
+          ],
+          "size": [
+            12,
+            6,
+            9
+          ]
+        },
+        "Crystal1": {
+          "title": "Crystal Islet 1",
+          "origin": [
+            -21.73,
+            0,
+            0
+          ],
+          "size": [
+            4,
+            1.83,
+            3
+          ]
+        },
+        "Crystal2": {
+          "title": "Crystal Islet 2",
+          "origin": [
+            -9.3,
+            0,
+            18.4
+          ],
+          "size": [
+            4,
+            1.83,
+            3
+          ]
+        },
+        "Crystal3": {
+          "title": "Crystal Islet 3",
+          "origin": [
+            9.3,
+            0,
+            18.4
+          ],
+          "size": [
+            4,
+            1.83,
+            3
+          ]
+        }
+      },
+      "crossings": [
+        {
+          "from": "A",
+          "to": "B",
+          "start": [
+            0,
+            0,
+            17
+          ],
+          "end": [
+            0,
+            0,
+            10
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "start": [
+            13,
+            0,
+            0
+          ],
+          "end": [
+            20,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "start": [
+            40,
+            0,
+            0
+          ],
+          "end": [
+            47,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "D",
+          "to": "E",
+          "start": [
+            67,
+            0,
+            0
+          ],
+          "end": [
+            74,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "B",
+          "to": "F",
+          "start": [
+            0,
+            0,
+            -10
+          ],
+          "end": [
+            0,
+            0,
+            -17
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "F",
+          "to": "G",
+          "start": [
+            0,
+            0,
+            -26
+          ],
+          "end": [
+            0,
+            0,
+            -33
+          ],
+          "length_m": 7.0,
+          "type": "fixed"
+        },
+        {
+          "from": "F",
+          "to": "Signal",
+          "start": [
+            6,
+            0,
+            -21.5
+          ],
+          "end": [
+            13,
+            0,
+            -21.5
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        },
+        {
+          "from": "Signal",
+          "to": "Dial",
+          "start": [
+            25,
+            0,
+            -21.5
+          ],
+          "end": [
+            32,
+            0,
+            -21.5
+          ],
+          "length_m": 7.0,
+          "type": "extend"
+        },
+        {
+          "from": "B",
+          "to": "Crystal1",
+          "start": [
+            -13,
+            0,
+            0
+          ],
+          "end": [
+            -20,
+            0,
+            0
+          ],
+          "length_m": 7.0,
+          "type": "wind"
+        },
+        {
+          "from": "B",
+          "to": "Crystal2",
+          "start": [
+            -9.3,
+            0,
+            9.5
+          ],
+          "end": [
+            -9.3,
+            0,
+            17.05
+          ],
+          "length_m": 7.55,
+          "type": "wind"
+        },
+        {
+          "from": "B",
+          "to": "Crystal3",
+          "start": [
+            9.3,
+            0,
+            9.5
+          ],
+          "end": [
+            9.3,
+            0,
+            17.05
+          ],
+          "length_m": 7.55,
+          "type": "wind"
+        }
+      ],
+      "reused_gramg_fbx": [
+        "Sanctuary/AltarWall_East.fbx",
+        "Sanctuary/AltarWall_West.fbx",
+        "Sanctuary/CrystalCluster_Blue.fbx",
+        "Sanctuary/CrystalCluster_Purple.fbx",
+        "Sanctuary/GiantBell.fbx",
+        "Sanctuary/GlowingMushrooms.fbx",
+        "Sanctuary/HoleFrame.fbx",
+        "Sanctuary/Portal_Purple.fbx",
+        "Sanctuary/RuneCrystal_Blue.fbx",
+        "Sanctuary/RuneCrystal_Purple.fbx",
+        "Sanctuary/RuneSeal.fbx",
+        "Sanctuary/SanctuaryIslet_01.fbx",
+        "Sanctuary/SanctuaryIslet_02.fbx",
+        "Sanctuary/SanctuaryIslet_03.fbx",
+        "Sanctuary/Tree_Broadleaf_Teal.fbx",
+        "Sanctuary/Tree_Twisted.fbx",
+        "Sanctuary/Tree_Twisted_Variation.fbx",
+        "Sanctuary/Tree_Violet_Fruit.fbx"
+      ],
+      "bounds_m": [
+        -23.455,
+        -9.0,
+        -48.58126,
+        94.46434,
+        4.3,
+        26.37671
+      ],
+      "mesh_count": 161
+    }
+  },
+  "verification": {
+    "maya_version": "2027",
+    "round_trip_fbx_assets": 99,
+    "round_trip_fbx_layouts": 3,
+    "model_list_rows": 37,
+    "result": "pass"
+  }
+}
