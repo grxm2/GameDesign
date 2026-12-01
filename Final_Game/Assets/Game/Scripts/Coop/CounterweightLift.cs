@@ -19,6 +19,8 @@ namespace SkyIsle
         public float beamHeight = 5f;
         [Tooltip("Optional rope pivots at the beam (model ropes): stretched down to their platform.")]
         public Transform hangA, hangB;
+        [Tooltip("Height of the rope attachment above each platform pivot.")]
+        public float hangAnchorHeight;
         float restA, restB;
 
         Vector3 baseA, baseB;
@@ -28,8 +30,8 @@ namespace SkyIsle
         {
             baseA = platformA.position;
             baseB = platformB.position;
-            if (hangA) restA = Mathf.Max(0.05f, hangA.position.y - platformA.position.y);
-            if (hangB) restB = Mathf.Max(0.05f, hangB.position.y - platformB.position.y);
+            if (hangA) restA = Mathf.Max(0.05f, hangA.position.y - baseA.y - hangAnchorHeight);
+            if (hangB) restB = Mathf.Max(0.05f, hangB.position.y - baseB.y - hangAnchorHeight);
         }
 
         void FixedUpdate()
@@ -41,8 +43,13 @@ namespace SkyIsle
             Move(platformB, zoneB, baseB, ref liftB, targetB);
             Rope(ropeA, platformA.position);
             Rope(ropeB, platformB.position);
-            Hang(hangA, platformA.position, restA);
-            Hang(hangB, platformB.position, restB);
+        }
+
+        void LateUpdate()
+        {
+            // Match the interpolated deck height so the rope stays attached between physics ticks.
+            Hang(hangA, platformA.transform.position.y, restA);
+            Hang(hangB, platformB.transform.position.y, restB);
         }
 
         void Move(Rigidbody platform, WeightZone zone, Vector3 basePos, ref float lift, float target)
@@ -57,11 +64,11 @@ namespace SkyIsle
                 if (rider.TryGetComponent<TravelerMovement>(out var m)) m.Carry(v);
         }
 
-        static void Hang(Transform hang, Vector3 platformPos, float rest)
+        void Hang(Transform hang, float platformY, float rest)
         {
             if (!hang || rest <= 0f) return;
             var s = hang.localScale;
-            hang.localScale = new Vector3(s.x, Mathf.Max(0.04f, (hang.position.y - platformPos.y) / rest), s.z);
+            hang.localScale = new Vector3(s.x, Mathf.Max(0.04f, (hang.position.y - platformY - hangAnchorHeight) / rest), s.z);
         }
 
         void Rope(Transform rope, Vector3 platformPos)
