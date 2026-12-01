@@ -31,6 +31,11 @@ namespace SkyIsle.EditorTools
 
         public static void RunRuinsBatch() => RunStage(2);
 
+        [MenuItem("Tools/Puzzle Game/Forest V2/Run Sanctuary co-op playtest", priority = 96)]
+        public static void RunSanctuary() => RunStage(3);
+
+        public static void RunSanctuaryBatch() => RunStage(3);
+
         static void RunStage(int stage)
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -54,7 +59,7 @@ namespace SkyIsle.EditorTools
             if (s == PlayModeStateChange.EnteredPlayMode)
             {
                 var go = new GameObject("CoopPlaytest");
-                if (stage == 2) go.AddComponent<RuinsV2Playtest>(); else go.AddComponent<ForestV2Playtest>();
+                if (stage == 3) go.AddComponent<SanctuaryV2Playtest>(); else if (stage == 2) go.AddComponent<RuinsV2Playtest>(); else go.AddComponent<ForestV2Playtest>();
             }
             else if (s == PlayModeStateChange.EnteredEditMode)
             {
@@ -64,7 +69,7 @@ namespace SkyIsle.EditorTools
                 if (!ForestV2Playtest.Finished) { ForestV2Playtest.Log.Add("FAIL Play mode ended before the test finished"); ForestV2Playtest.Passed = false; }
                 int pass = 0, fail = 0;
                 var sb = new StringBuilder();
-                string title = stage == 2 ? "Ruins V2" : "Forest V2", folder = stage == 2 ? "Ruins_V2" : "Forest_V2";
+                string title = stage == 3 ? "Sanctuary V2" : stage == 2 ? "Ruins V2" : "Forest V2", folder = stage == 3 ? "Sanctuary_V2" : stage == 2 ? "Ruins_V2" : "Forest_V2";
                 sb.AppendLine($"# {title} co-op playtest");
                 sb.AppendLine();
                 sb.AppendLine($"Unity {Application.unityVersion}, {System.DateTime.Now:yyyy-MM-dd HH:mm}. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.");
