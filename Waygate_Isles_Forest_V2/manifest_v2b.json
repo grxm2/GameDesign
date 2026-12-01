@@ -1,0 +1,86 @@
+[
+ {
+  "file": "Forest/Path_Step_A.fbx",
+  "triangles": 208,
+  "meshes": [
+   "Settled_Flagstones",
+   "Grass_Through_Seams"
+  ],
+  "bounds_m": [
+   [
+    -0.9338,
+    -0.0417,
+    -0.399
+   ],
+   [
+    0.9605,
+    0.1158,
+    0.4367
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Forest/Path_Step_B.fbx",
+  "triangles": 268,
+  "meshes": [
+   "Settled_Flagstones",
+   "Grass_Through_Seams"
+  ],
+  "bounds_m": [
+   [
+    -0.9338,
+    -0.0384,
+    -0.4017
+   ],
+   [
+    0.9605,
+    0.109,
+    0.4746
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Forest/Path_Step_C.fbx",
+  "triangles": 208,
+  "meshes": [
+   "Settled_Flagstones",
+   "Grass_Through_Seams"
+  ],
+  "bounds_m": [
+   [
+    -0.9338,
+    -0.0432,
+    -0.399
+   ],
+   [
+    0.9605,
+    0.1147,
+    0.3892
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Forest/SummitStep_Rock.fbx",
+  "triangles": 694,
+  "meshes": [
+   "Ledge_Stone",
+   "Moss_Cap"
+  ],
+  "bounds_m": [
+   [
+    -1.7786,
+    0.0,
+    -1.0961
+   ],
+   [
+    1.6428,
+    2.48,
+    0.8233
+   ]
+  ],
+  "moving_pivots_m": {}
+ }
+]

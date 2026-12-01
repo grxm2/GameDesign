@@ -81,6 +81,50 @@ namespace SkyIsle.EditorTools
             StageKit.KeepClear(ctx, at, 1.8f, 1.6f);
         }
 
+        static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+        {
+            float t2 = t * t, t3 = t2 * t;
+            return 0.5f * (2f * p1 + (-p0 + p2) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (-p0 + 3f * p1 - 3f * p2 + p3) * t3);
+        }
+
+        /// <summary>
+        /// A winding flagstone trail through the control points: Catmull-Rom curve, one ~1 m stone step
+        /// (Path_Step_A/B/C) every 0.9 m, turned along the curve, with a little sideways wander. The first
+        /// and last steps are smaller so the trail fades into the grass instead of stopping square.
+        /// </summary>
+        static void PathCurve(StageContext ctx, params Vector3[] pts)
+        {
+            var samples = new List<Vector3>();
+            for (int s = 0; s < pts.Length - 1; s++)
+            {
+                Vector3 p0 = pts[Mathf.Max(s - 1, 0)], p1 = pts[s], p2 = pts[s + 1], p3 = pts[Mathf.Min(s + 2, pts.Length - 1)];
+                for (int k = 0; k < 24; k++) samples.Add(CatmullRom(p0, p1, p2, p3, k / 24f));
+            }
+            samples.Add(pts[pts.Length - 1]);
+
+            var cum = new float[samples.Count];
+            for (int i = 1; i < samples.Count; i++) cum[i] = cum[i - 1] + Vector3.Distance(samples[i - 1], samples[i]);
+            float total = cum[cum.Length - 1];
+            int steps = Mathf.Max(2, Mathf.RoundToInt(total / 0.9f));
+            string[] kinds = { F + "Path_Step_A", F + "Path_Step_B", F + "Path_Step_C" };
+            int j = 0;
+            for (int i = 0; i <= steps; i++)
+            {
+                float d = total * i / steps;
+                while (j < cum.Length - 2 && cum[j + 1] < d) j++;
+                float u = Mathf.InverseLerp(cum[j], cum[j + 1], d);
+                Vector3 p = Vector3.Lerp(samples[j], samples[j + 1], u);
+                Vector3 tan = samples[j + 1] - samples[j]; tan.y = 0f;
+                float yaw = Mathf.Atan2(tan.x, tan.z) * Mathf.Rad2Deg;
+                Vector3 side = new Vector3(tan.z, 0f, -tan.x).normalized;
+                p += side * (0.12f * Mathf.Sin(i * 1.7f) + ctx.R(-0.06f, 0.06f));
+                bool end = i == 0 || i == steps;
+                float scale = end ? 0.72f : (i == 1 || i == steps - 1) ? 0.9f : ctx.R(0.95f, 1.05f);
+                BiomeKit.Model(ctx, kinds[ctx.rng.Next(kinds.Length)], ctx.props, p, yaw + ctx.R(-10f, 10f) + (ctx.rng.Next(2) == 0 ? 0f : 180f), scale, "Path");
+                StageKit.KeepClear(ctx, p, 0.95f, 0.95f);
+            }
+        }
+
         static GameObject Waystone(StageContext ctx, Vector3 at, float yaw)
         {
             var w = BiomeKit.Decor(ctx, F + "Waystone", at, yaw, 1f, BiomeKit.Col.Small);
@@ -213,7 +257,9 @@ namespace SkyIsle.EditorTools
             // ================================================================ 3. summit: Giant step + wind switch + Feather updraft
             const float stepX = sumX + 1.7f, ventX = sumX - 2.3f;
             float stepZ = RimZ(summit, stepX, -1) + 0.25f - 0.8f;     // back face 0.25 m under the summit lip
-            BiomeKit.Block(ctx, F + "SummitStep", P(stepX, 0, stepZ));
+            // rocky ledge: the collider stays an exact 3.0 x 2.4 x 1.6 block so only a Giant (jump 3.0) climbs it
+            var step = BiomeKit.Model(ctx, F + "SummitStep_Rock", ctx.ruins, P(stepX, 0, stepZ), 0f, 1f, "SummitStep_Rock");
+            BiomeKit.Box(step, new Vector3(0, 1.2f, 0), new Vector3(3.0f, 2.4f, 1.6f));
             float ventZ = RimZ(summit, ventX, -1) - 1.25f;
             var updraft = BiomeKit.Updraft(ctx, F + "Updraft", P(ventX, 0, ventZ), 5.6f);
             updraft.SetActive(false);
@@ -286,23 +332,22 @@ namespace SkyIsle.EditorTools
             CoopKit.Checkpoint(ctx, P(sumX, Up, summitZ - 0.6f), P(9, 2, 2.4f));
             CoopKit.Checkpoint(ctx, P(sumX, Up, RimZ(court, sumX, -1) + 1.6f), P(3, 2, 1.6f));
 
-            // ================================================================ paths (Path_Straight_2m / Path_End / Path_Landing)
-            PathLine(ctx, P(-4.0f, 0, -1.8f), P(-4.4f, 0, 0.8f), true, false);
-            PathLine(ctx, P(-2.6f, 0, -3.0f), P(2.4f, 0, -1.2f), true, false);
-            PathLine(ctx, P(2.6f, 0, -0.6f), P(ropeX, 0, gateZ - 2.6f));
-            Landing(ctx, P(ropeX, 0, gateZ - 1.6f), 0f);
-            PathLine(ctx, P(vineX, 0, 4.2f), P(vineX, 0, rimM_vine - 1.4f), true, false);
+            // ================================================================ winding flagstone trails (Path_Step_A/B/C)
             float gRope = RimZ(grove, ropeX, -1), gVine = RimZ(grove, vineX, -1);
-            Landing(ctx, P(ropeX, 0, gRope + 1.2f), 180f);
-            PathLine(ctx, P(ropeX, 0, gRope + 2.4f), P(hollow.x - 0.4f, 0, hollow.z - 3.0f), false, true);
-            Landing(ctx, P(vineX, 0, gVine + 1.2f), 180f);
-            PathLine(ctx, P(vineX, 0, gVine + 2.4f), P(stepX - 0.4f, 0, stepZ - 1.8f));
-            PathLine(ctx, P(stepX + 0.4f, Up, summitZ - 0.2f), P(sumX, Up, rimS_N - 1.4f));
             float cNear = RimZ(court, sumX, -1);
-            Landing(ctx, P(sumX, Up, cNear + 1.2f), 180f);
-            PathLine(ctx, P(sumX, Up, cNear + 2.4f), P(arrowX - 0.8f, Up, archZ - 2.4f));
-            Landing(ctx, P(arrowX, Up, archZ - 1.4f), 0f);
-            PathLine(ctx, P(arrowX, Up, RimZ(islet, arrowX, -1) + 0.6f), P(arrowX, Up, isletZ - 0.4f), false, true);
+            // meadow: spawn -> blue plate, spawn -> garden gate, and a branch to the vine-bridge head
+            PathCurve(ctx, P(-3.4f, 0, -2.4f), P(-4.6f, 0, -0.9f), P(-4.3f, 0, 0.9f));
+            PathCurve(ctx, P(-2.6f, 0, -3.1f), P(-0.4f, 0, -2.6f), P(1.8f, 0, -0.6f), P(3.6f, 0, 2.6f), P(5.4f, 0, 4.6f), P(ropeX, 0, gateZ - 1.0f));
+            PathCurve(ctx, P(0.9f, 0, -1.5f), P(-0.4f, 0, 1.6f), P(-2.2f, 0, 3.6f), P(vineX, 0, rimM_vine - 0.6f));
+            // grove: rope landing -> hollow, vine landing -> step, and a cross link between the two
+            PathCurve(ctx, P(ropeX, 0, gRope + 0.6f), P(ropeX - 0.9f, 0, gRope + 2.4f), P(hollow.x - 1.4f, 0, hollow.z - 3.6f), P(hollow.x - 0.2f, 0, hollow.z - 2.8f));
+            PathCurve(ctx, P(vineX, 0, gVine + 0.6f), P(vineX - 1.6f, 0, gVine + 3.2f), P(stepX - 1.2f, 0, stepZ - 4.0f), P(stepX, 0, stepZ - 1.7f));
+            PathCurve(ctx, P(ropeX - 1.2f, 0, gRope + 3.4f), P(1.6f, 0, (gRope + gVine) * 0.5f + 5.4f), P(vineX - 1.2f, 0, gVine + 4.6f));
+            // summit: step top -> rope bridge
+            PathCurve(ctx, P(stepX, Up, RimZ(summit, stepX, -1) + 1.0f), P(sumX + 1.6f, Up, summitZ + 0.4f), P(sumX, Up, rimS_N - 0.5f));
+            // court: rope landing -> Team Arch, islet: bridge -> waygate
+            PathCurve(ctx, P(sumX, Up, cNear + 0.6f), P(sumX + 1.2f, Up, cNear + 3.0f), P(arrowX - 2.4f, Up, archZ - 4.6f), P(arrowX, Up, archZ - 1.5f));
+            PathCurve(ctx, P(arrowX, Up, RimZ(islet, arrowX, -1) + 0.5f), P(arrowX - 0.7f, Up, isletZ - 1.6f), P(arrowX, Up, isletZ - 0.1f));
 
             // ================================================================ solution waypoints (editor-only, used by ForestV2Playtest)
             WP(ctx, "WP_Spawn", P(spawn.x, 0, spawn.z));
