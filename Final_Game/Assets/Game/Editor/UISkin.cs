@@ -47,6 +47,7 @@ namespace SkyIsle.EditorTools
         static readonly Pal Cream = new Pal("#FFF4DF", "#DCC29A", "#FFFFFF", "#FFFAF0");
         static readonly Pal Rose = new Pal("#EF9B7F", "#C46A54", "#F8C2AC", "#F5AA90");
         static readonly Pal Teal = new Pal("#7FC6C1", "#4E918D", "#AADDD9", "#8FD2CD");
+        static readonly Pal Sun = new Pal("#F4B860", "#C9823A", "#FBD9A0", "#F7C578");
         static readonly Pal Slot = new Pal("#F3E1C0", "#E2C9A0", "#F9EBD3", "#F3E1C0");
 
         public enum Style { Primary, Secondary, Danger }
@@ -114,7 +115,7 @@ namespace SkyIsle.EditorTools
             fSemi = AssetDatabase.LoadAssetAtPath<Font>(FontDir + "/Fredoka-SemiBold.ttf");
             if (!fBold) fBold = AssetDatabase.LoadAssetAtPath<Font>(LibraryBuilder.InstructorFontPath);
             if (!fSemi) fSemi = fBold;
-            if (sSolid && sRing && sGem && sTailFull && sTailFill && sCircle) return;
+            if (sSolid && sRing && sGem && sTailFull && sTailFill && sCircle && IconsReady) return;
 
             // Rounded rect, radius 32 (display radius is set per-image with pixelsPerUnitMultiplier).
             sSolid = Save(Make(128, 128, (x, y) =>
@@ -151,6 +152,7 @@ namespace SkyIsle.EditorTools
             var tail = new[] { new Vector2(4, 62), new Vector2(82, 62), new Vector2(82, 6), new Vector2(4, 6), new Vector2(24, 34) };
             sTailFull = Save(Make(84, 68, (x, y) => new Color(1, 1, 1, Mathf.Clamp01(0.5f - PolySdf(new Vector2(x, y), tail)))), "Cozy_TailFull.png", 0);
             sTailFill = Save(Make(84, 68, (x, y) => new Color(1, 1, 1, Mathf.Clamp01(-3.5f - PolySdf(new Vector2(x, y), tail)))), "Cozy_TailFill.png", 0);
+            BuildIcons();
         }
 
         // ------------------------------------------------------------------ menu entry
@@ -176,6 +178,30 @@ namespace SkyIsle.EditorTools
             }
             if (!string.IsNullOrEmpty(previous) && !Application.isBatchMode) EditorSceneManager.OpenScene(previous);
             Debug.Log("[UISkin] Cozy UI skin applied to " + scenes.Count + " scenes.");
+        }
+
+        [MenuItem("Tools/Puzzle Game/Apply cozy UI skin (skip Stage 2)", priority = 47)]
+        public static void ApplySkipStage2()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            string previous = EditorSceneManager.GetActiveScene().path;
+            sSolid = null;
+            EnsureAssets();
+            BuildLoadingScreen();
+            var scenes = new List<string> { GameFlow.MainMenuScene };
+            foreach (var n in GameFlow.StageScenes) if (n != "Stage2_AncientRuins") scenes.Add(n);
+            foreach (var name in scenes)
+            {
+                var scene = EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(name), OpenSceneMode.Single);
+                var ui = GameObject.Find("UI");
+                if (!ui) { Debug.LogWarning("[UISkin] No UI canvas in " + name); continue; }
+                if (name == GameFlow.MainMenuScene) SkinMainMenu(ui.transform);
+                else SkinHud(ui.transform);
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+            if (!string.IsNullOrEmpty(previous) && !Application.isBatchMode) EditorSceneManager.OpenScene(previous);
+            Debug.Log("[UISkin] Cozy UI skin applied to " + scenes.Count + " scenes (Stage 2 skipped).");
         }
 
         /// <summary>Removes everything a previous skin pass added, keeping the real UI objects.</summary>
@@ -483,8 +509,15 @@ namespace SkyIsle.EditorTools
             var hint = (RectTransform)ui.Find("Hint");
             Place(hint, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 98), new Vector2(1000, 80));
             Card(hint, false);
-            var gem = Host(hint, Fx + "Gem", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 3), new Vector2(38, 44));
-            Img(gem, sGem, Color.white, Image.Type.Simple);
+            var badge = Host(hint, Fx + "LeafBadge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(48, 4), new Vector2(54, 54));
+            Img(badge, sCircle, Ink, Image.Type.Simple);
+            var badgeFill = Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(46, 46));
+            Img(badgeFill, sCircle, Teal.face, Image.Type.Simple);
+            var leaf = Host(badge, "Leaf", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 1), new Vector2(30, 38));
+            leaf.localEulerAngles = new Vector3(0, 0, -28f);
+            Img(leaf, sLeaf, Color.white, Image.Type.Simple);
+            var leafOrn = Get<UIOrnament>(leaf.gameObject);
+            leafOrn.bobHeight = 2f; leafOrn.bobSpeed = 2.4f;
             var hintLabel = hint.Find("HintLabel").GetComponent<Text>();
             var hlr = hintLabel.rectTransform;
             hlr.anchorMin = Vector2.zero; hlr.anchorMax = Vector2.one; hlr.pivot = new Vector2(0.5f, 0.5f);
@@ -552,16 +585,14 @@ namespace SkyIsle.EditorTools
             Card(bg, false);
 
             // coloured badge with the level icon
-            var badge = Host(card, "Badge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 4), new Vector2(56, 56));
+            var badge = Host(card, "Badge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 2), new Vector2(60, 60));
             Img(badge, sCircle, Ink, Image.Type.Simple);
-            var badgeFill = Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(48, 48));
-            Img(badgeFill, sCircle, accent, Image.Type.Simple);
-            var glyph = Host(badgeFill, "Glyph", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero).gameObject.AddComponent<Text>();
-            Stretch(glyph.rectTransform, Vector2.zero, Vector2.zero);
-            glyph.text = id == "Ember" ? "↕" : "kg";
-            StyleText(glyph, id == "Ember" ? 30 : 21, CreamText, TextAnchor.MiddleCenter, fBold);
-            if (id == "Ember") glyph.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            InkText(glyph, 2f, Vector2.zero, 0f);
+            var badgeRing = Host(badge, "Ring", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52, 52));
+            Img(badgeRing, sCircle, accent, Image.Type.Simple);
+            var badgeFill = Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(42, 42));
+            Img(badgeFill, sCircle, Parchment, Image.Type.Simple);
+            var buddy = Host(badge, "Buddy", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(46, 51));
+            Img(buddy, id == "Ember" ? sEmber : sTide, Color.white, Image.Type.Simple);
             pop = badge;
 
             var t = Host(card, "Title", new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -12), new Vector2(160, 22)).gameObject.AddComponent<Text>();
@@ -590,31 +621,47 @@ namespace SkyIsle.EditorTools
         {
             Overlay(comp);
             var box = (RectTransform)comp.Find("Box");
-            Place(box, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -20), new Vector2(800, 470));
+            Place(box, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -20), new Vector2(820, 500));
             Board(box);
             Intro(box, 0.05f, new Vector2(0, -40), 0.8f, 1.9f, 0.45f);
 
             var title = box.Find("Title").GetComponent<Text>();
-            Ribbon(box, title, isFinal ? "Sanctuary Restored!" : "Stage Clear!", Rose, isFinal ? 600 : 440);
+            Ribbon(box, title, isFinal ? "Sanctuary Restored!" : "Stage Clear!", Sun, isFinal ? 600 : 440);
 
-            // Three gems, like a little reward row.
-            var row = Host(box, Fx + "Gems", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -122), new Vector2(300, 100));
-            float[] xs = { -92f, 0f, 92f };
-            float[] sz = { 50f, 74f, 50f };
-            for (int i = 0; i < 3; i++)
+            // Waygate medallion: a spinning portal in a stone ring, Ember and Tide cheering on each side.
+            var row = Host(box, Fx + "Waygate", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -136), new Vector2(420, 130));
+            var glow = Host(row, "Glow", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(176, 176));
+            var glowImg = Img(glow, sCircle, H("#9EEBCB", 0.5f), Image.Type.Simple);
+            var glowOrn = Get<UIOrnament>(glow.gameObject);
+            glowOrn.breathe = glowImg; glowOrn.breatheAlpha = new Vector2(0.18f, 0.5f); glowOrn.breatheSpeed = 2.2f;
+            var portal = Host(row, "Portal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(128, 128));
+            var swirl = Host(portal, "Swirl", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+            Stretch(swirl, Vector2.zero, Vector2.zero);
+            Img(swirl, sPortalSwirl, Color.white, Image.Type.Simple);
+            Get<UIOrnament>(swirl.gameObject).spinSpeed = -70f;
+            var frame = Host(portal, "Frame", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+            Stretch(frame, Vector2.zero, Vector2.zero);
+            Img(frame, sPortalFrame, Color.white, Image.Type.Simple);
+            Intro(portal, 0.3f, Vector2.zero, 0.2f, 2.4f, 0.45f);
+            foreach (var side in new[] { -1, 1 })
             {
-                var holder = Host(row, "Gem" + i, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(xs[i], i == 1 ? 6 : -4), new Vector2(sz[i], sz[i] * 1.17f));
-                var g = Host(holder, "Art", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
-                Stretch(g, Vector2.zero, Vector2.zero);
-                Img(g, sGem, Color.white, Image.Type.Simple);
-                var orn = Get<UIOrnament>(g.gameObject);
-                orn.bobHeight = i == 1 ? 5f : 3f;
-                orn.bobSpeed = 2.2f + i * 0.3f;
-                Intro(holder, 0.35f + i * 0.1f, Vector2.zero, 0.2f, 2.6f, 0.4f);
+                // leaf sprig under each buddy
+                var sprig = Host(row, side < 0 ? "SprigL" : "SprigR", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(side * 88, -40), new Vector2(30, 38));
+                sprig.localEulerAngles = new Vector3(0, 0, side * -62f);
+                Img(sprig, sLeaf, Color.white, Image.Type.Simple);
+                var holder = Host(row, side < 0 ? "Tide" : "Ember", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(side * 128, -8), new Vector2(84, 92));
+                var art = Host(holder, "Art", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+                Stretch(art, Vector2.zero, Vector2.zero);
+                art.localEulerAngles = new Vector3(0, 0, side * -8f);
+                Img(art, side < 0 ? sTide : sEmber, Color.white, Image.Type.Simple);
+                var orn = Get<UIOrnament>(art.gameObject);
+                orn.bobHeight = 7f;
+                orn.bobSpeed = side < 0 ? 3.1f : 3.6f;
+                Intro(holder, side < 0 ? 0.42f : 0.5f, new Vector2(side * 40, -20), 0.3f, 2.4f, 0.42f);
             }
 
             var sub = box.Find("Subtitle").GetComponent<Text>();
-            Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -186), new Vector2(680, 100));
+            Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -214), new Vector2(680, 100));
             StyleText(sub, 25, TextBrown, TextAnchor.MiddleCenter, fSemi, 1.15f);
             Intro(sub, 0.4f, new Vector2(0, 12));
 
@@ -798,14 +845,29 @@ namespace SkyIsle.EditorTools
             var st = Layer(bg, Fx + "Stitch");
             Stretch(st, new Vector2(29, 36), new Vector2(-29, -29));
             RoundRing(st, Stitch, 10);
-            // little nails in the corners
-            foreach (var c in new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 1), new Vector2(1, 1) })
+            // little nails in the bottom corners
+            foreach (var c in new[] { new Vector2(0, 0), new Vector2(1, 0) })
             {
                 var nail = Layer(bg, Fx + "Nail");
                 nail.anchorMin = c; nail.anchorMax = c; nail.pivot = new Vector2(0.5f, 0.5f);
                 nail.anchoredPosition = new Vector2(c.x < 0.5f ? 11 : -11, c.y < 0.5f ? 16 : -11);
                 nail.sizeDelta = new Vector2(8, 8);
                 Round(nail, WoodLip, 4);
+            }
+            // leafy sprigs growing over the top corners
+            foreach (var side in new[] { -1f, 1f })
+            {
+                var corner = new Vector2(side < 0 ? 0 : 1, 1);
+                var leaves = new[] { (new Vector2(20, -16), 86f, 0.8f), (new Vector2(20, -16), 48f, 1f), (new Vector2(20, -16), 12f, 0.85f) };
+                foreach (var (pos, angle, scale) in leaves)
+                {
+                    var leaf = Layer(bg, Fx + "Leaf");
+                    leaf.anchorMin = corner; leaf.anchorMax = corner; leaf.pivot = new Vector2(0.5f, 0.15f);
+                    leaf.anchoredPosition = new Vector2(-side * pos.x, pos.y);
+                    leaf.sizeDelta = new Vector2(44, 56) * scale;
+                    leaf.localEulerAngles = new Vector3(0, 0, -side * angle);
+                    Img(leaf, sLeaf, Color.white, Image.Type.Simple);
+                }
             }
         }
 
@@ -844,7 +906,7 @@ namespace SkyIsle.EditorTools
         {
             var img = Get<Image>(rt.gameObject);
             img.sprite = null;
-            img.color = H("#3A2A20", 0.5f);
+            img.color = H("#1F3A44", 0.48f);
             Intro(rt, 0f, Vector2.zero, 1f, 0f, 0.2f);
         }
 

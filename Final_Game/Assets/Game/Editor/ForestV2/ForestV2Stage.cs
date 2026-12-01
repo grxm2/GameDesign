@@ -263,10 +263,14 @@ namespace SkyIsle.EditorTools
             // rocky ledge: the collider stays an exact 3.0 x 2.4 x 1.6 block so only a Giant (jump 3.0) climbs it
             var step = BiomeKit.Model(ctx, F + "SummitStep_Rock", ctx.ruins, P(stepX, 0, stepZ), 0f, 1f, "SummitStep_Rock");
             BiomeKit.Box(step, new Vector3(0, 1.2f, 0), new Vector3(3.0f, 2.4f, 1.6f));
+            SummitStepKit.Build(ctx, step);   // chunky stacked-rock ledge with the glowing Giant rune
             float ventZ = RimZ(summit, ventX, -1) - 1.25f;
             var updraft = BiomeKit.Updraft(ctx, F + "Updraft", P(ventX, 0, ventZ), 5.6f);
             updraft.SetActive(false);
             var windSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", P(sumX + 2.6f, Up, summitZ + 0.6f), 0f, G(updraft), null, "Switch_Wind");
+            // the vent stays visible asleep, a marker floats over the switch, wisps run from it down to the vent
+            WindWakeKit.Build(ctx, updraft, windSwitch, P(ventX, Up, RimZ(summit, ventX, -1) + 0.3f));
+            StageKit.Hint(ctx, P(stepX, Up, RimZ(summit, stepX, -1) + 1.1f), P(3.2f, 2, 2f), "You made it up, Ember! Follow the wind marker and step on its switch to wake the vent for Tide.", 6f);
 
             StageKit.Hint(ctx, P(stepX, 0, stepZ - 1.6f), P(3.6f, 2, 2.2f), "Too high to jump... unless Ember grows into a Giant (E).", 5f);
             StageKit.Hint(ctx, P(ventX, 0, ventZ - 1.4f), P(3, 2, 2.4f), "A sleeping wind vent. Maybe someone on the summit can wake it?", 5f);

@@ -7,7 +7,7 @@ namespace SkyIsle
 {
     /// <summary>
     /// Cozy loading screen: two banks of cloud roll in from the sides, a parchment card shows the
-    /// stage name, a progress bar with a hopping gem, bouncing dots and a tip, then the clouds part
+    /// stage name, a progress bar with Ember and Tide hopping along it, bouncing dots and a tip, then the clouds part
     /// to reveal the new scene (and the HUD slides in as they open). Lives in Resources so every
     /// scene can use it; survives scene loads.
     /// </summary>
@@ -18,10 +18,21 @@ namespace SkyIsle
         public RectTransform card;
         public CanvasGroup cardGroup;
         public Text tagLabel, titleLabel, tipLabel;
-        public RectTransform barFill, barRunner, runnerArt;
+        public RectTransform barFill, barRunner, runnerArt, runnerArt2;
         public RectTransform[] dots;
         public RectTransform[] sparkles;
         public Image blocker;
+        public Image sky;
+        public RectTransform[] banks;
+        public float[] bankSide, bankLead, bankReach;
+        Vector2[] bankBase;
+
+        void Awake()
+        {
+            if (banks == null) return;
+            bankBase = new Vector2[banks.Length];
+            for (int i = 0; i < banks.Length; i++) if (banks[i]) bankBase[i] = banks[i].anchoredPosition;
+        }
         [TextArea] public string[] tips;
 
         static LoadingScreen instance;
@@ -83,7 +94,7 @@ namespace SkyIsle
             SetCard(0f);
 
             // 1. Clouds roll in.
-            yield return Animate(0.6f, t => SetCover(EaseInOut(t)));
+            yield return Animate(0.85f, t => SetCover(t));
             HoldIntros = true;
 
             // 2. Card pops up.
@@ -128,9 +139,9 @@ namespace SkyIsle
 
             // 5. Clouds part to reveal the game; UI intros start as they open.
             bool released = false;
-            yield return Animate(0.8f, t =>
+            yield return Animate(1f, t =>
             {
-                SetCover(1f - EaseInOut(t));
+                SetCover(1f - t);
                 if (!released && t > 0.25f) { released = true; HoldIntros = false; }
             });
             HoldIntros = false;
@@ -143,6 +154,7 @@ namespace SkyIsle
         {
             shown += Time.unscaledDeltaTime;
             float time = shown;
+            if (cloudCover > 0.999f) SetCover(cloudCover);
 
             // Progress bar + the gem hopping along its tip.
             if (barFill)
@@ -150,14 +162,8 @@ namespace SkyIsle
                 barFill.anchorMax = new Vector2(Mathf.Max(0.001f, progress), 1f);
                 if (barRunner) barRunner.anchorMin = barRunner.anchorMax = new Vector2(Mathf.Max(0.001f, progress), 0.5f);
             }
-            if (runnerArt)
-            {
-                float hop = Mathf.Abs(Mathf.Sin(time * 7f));
-                runnerArt.anchoredPosition = new Vector2(0f, 6f + 16f * hop);
-                float squish = hop < 0.15f ? 1f - (0.15f - hop) * 1.6f : 1f;
-                runnerArt.localScale = new Vector3(2f - squish, squish, 1f);
-                runnerArt.localEulerAngles = new Vector3(0f, 0f, Mathf.Sin(time * 3.5f) * 8f);
-            }
+            Hop(runnerArt, time * 7f);
+            Hop(runnerArt2, time * 7f - 1.1f);
 
             // Three dots bounce one after another.
             if (dots != null)
@@ -178,17 +184,43 @@ namespace SkyIsle
                 }
         }
 
+        static void Hop(RectTransform art, float phase)
+        {
+            if (!art) return;
+            float hop = Mathf.Abs(Mathf.Sin(phase));
+            art.anchoredPosition = new Vector2(art.anchoredPosition.x, 16f * hop);
+            float squish = hop < 0.15f ? 1f - (0.15f - hop) * 1.6f : 1f;
+            art.localScale = new Vector3(2f - squish, squish, 1f);
+            art.localEulerAngles = new Vector3(0f, 0f, Mathf.Sin(phase * 0.5f) * 7f);
+        }
+
         void SetCover(float c)
         {
             cloudCover = c;
             float half = HalfWidth();
-            float off = half + 420f;
-            // Back clouds lead a little for depth; front clouds overlap slightly in the middle.
+            if (sky) sky.color = new Color(1f, 1f, 1f, Mathf.Clamp01(c * 1.4f - 0.2f));
+            if (banks != null && banks.Length > 0)
+            {
+                // Back layers lead on the way in and leave last on the way out; once closed the
+                // banks breathe a little so the clouds feel alive while the stage loads.
+                for (int i = 0; i < banks.Length; i++)
+                {
+                    if (!banks[i]) continue;
+                    float k = EaseInOut(Mathf.Clamp01(c * bankLead[i]));
+                    float off = half + bankReach[i] + 320f;
+                    float sway = Mathf.Sin(shown * 0.9f + i * 1.3f) * 14f * c;
+                    float bob = Mathf.Sin(shown * 0.7f + i * 0.8f) * 8f * c;
+                    Vector2 home = bankBase != null && i < bankBase.Length ? bankBase[i] : Vector2.zero;
+                    banks[i].anchoredPosition = home + new Vector2(bankSide[i] * (off * (1f - k) + sway), bob);
+                }
+                return;
+            }
+            float off0 = half + 420f;
             float back = Mathf.Clamp01(c * 1.15f);
-            if (cloudBackLeft) cloudBackLeft.anchoredPosition = new Vector2(-off * (1f - back), 0f);
-            if (cloudBackRight) cloudBackRight.anchoredPosition = new Vector2(off * (1f - back), 0f);
-            if (cloudLeft) cloudLeft.anchoredPosition = new Vector2(-off * (1f - c), 0f);
-            if (cloudRight) cloudRight.anchoredPosition = new Vector2(off * (1f - c), 0f);
+            if (cloudBackLeft) cloudBackLeft.anchoredPosition = new Vector2(-off0 * (1f - back), 0f);
+            if (cloudBackRight) cloudBackRight.anchoredPosition = new Vector2(off0 * (1f - back), 0f);
+            if (cloudLeft) cloudLeft.anchoredPosition = new Vector2(-off0 * (1f - c), 0f);
+            if (cloudRight) cloudRight.anchoredPosition = new Vector2(off0 * (1f - c), 0f);
         }
 
         float HalfWidth()

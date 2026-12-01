@@ -1,6 +1,6 @@
 # Forest V2 co-op playtest
 
-Unity 6000.6.7f1, 2569-12-01 23:21. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2026-12-02 00:43. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS Vine bridge starts hidden
@@ -9,7 +9,7 @@ Unity 6000.6.7f1, 2569-12-01 23:21. Two players (Ember + Tide) steered with the 
 - PASS Closed garden gate blocks Ember
 - PASS Tide reaches the blue plate
 - PASS Normal Tide (weight 1) does not open the gate
-- PASS Heavy Tide on the blue plate swings the gate doors open (100 deg)
+- PASS Heavy Tide on the blue plate swings the gate doors open
 - PASS Ember passes the gate and crosses the rope bridge to the grove
 - PASS Gate doors swing shut again once Tide steps off
 - PASS Tide cannot follow through the closed gate

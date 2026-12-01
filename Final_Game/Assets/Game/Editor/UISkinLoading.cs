@@ -14,7 +14,9 @@ namespace SkyIsle.EditorTools
             "Press E to use switches and pick things up.",
             "Pressure plates need something heavy resting on them.",
             "Press Esc at any time to pause.",
-            "In co-op, Ember and Tide each have their own keys.",
+            "Ember changes height (Q / E). Tide changes weight (, / .).",
+            "Only a Feather-light Tide can ride the wind vents.",
+            "Glowing seed trails show you where a puzzle leads.",
             "Some doors only open when two players work together.",
             "Take your time. The isles aren't going anywhere."
         };
@@ -44,11 +46,36 @@ namespace SkyIsle.EditorTools
                 Stretch(blocker, Vector2.zero, Vector2.zero);
                 screen.blocker = Img(blocker, null, Color.clear, Image.Type.Simple);
 
-                Color backFill = H("#D8EEEA");
-                screen.cloudBackLeft = Cloud(root, "CloudBackLeft", true, backFill, 150f, 11);
-                screen.cloudBackRight = Cloud(root, "CloudBackRight", false, backFill, 150f, 23);
-                screen.cloudLeft = Cloud(root, "CloudLeft", true, Parchment, 0f, 37);
-                screen.cloudRight = Cloud(root, "CloudRight", false, Parchment, 0f, 51);
+                // Soft sky wash behind the clouds (fades in with them).
+                var sky = Host(root, "Sky", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+                Stretch(sky, Vector2.zero, Vector2.zero);
+                screen.sky = Img(sky, SkySprite(), Color.white, Image.Type.Simple);
+                screen.sky.preserveAspect = false;
+
+                // Three layers of fluffy cloud per side, back to front. The banks reach past the
+                // middle so the two sides interlock and merge instead of meeting on a seam.
+                var layers = new[]
+                {
+                    (fill: H("#BCDDE6"), shade: H("#AED0DA"), reach: 260f, lead: 1.3f, seed: 11),
+                    (fill: H("#E4F1F0"), shade: H("#BFD9DB"), reach: -170f, lead: 1.14f, seed: 29),
+                    (fill: H("#FFF8EC"), shade: H("#E6D3B8"), reach: -470f, lead: 1f, seed: 47),
+                };
+                var banks = new System.Collections.Generic.List<RectTransform>();
+                var sides = new System.Collections.Generic.List<float>();
+                var leads = new System.Collections.Generic.List<float>();
+                var reaches = new System.Collections.Generic.List<float>();
+                foreach (var l in layers)
+                    foreach (var left in new[] { true, false })
+                    {
+                        banks.Add(CloudBank(root, (left ? "CloudL_" : "CloudR_") + banks.Count / 2, left, l.fill, l.shade, l.reach, l.seed + (left ? 0 : 100)));
+                        sides.Add(left ? -1f : 1f);
+                        leads.Add(l.lead);
+                        reaches.Add(l.reach);
+                    }
+                screen.banks = banks.ToArray();
+                screen.bankSide = sides.ToArray();
+                screen.bankLead = leads.ToArray();
+                screen.bankReach = reaches.ToArray();
 
                 BuildCard(root, screen);
                 screen.tips = Tips;
@@ -63,58 +90,68 @@ namespace SkyIsle.EditorTools
             Debug.Log("[UISkin] Loading screen saved to " + LoadingPrefabPath);
         }
 
+        static Sprite SkySprite()
+        {
+            Color top = H("#BFE3E6"), mid = H("#E9F1E8"), bottom = H("#FBE6CC");
+            return Save(Make(4, 256, (x, y) =>
+            {
+                float t = y / 256f;
+                return t > 0.5f ? Color.Lerp(mid, top, (t - 0.5f) * 2f) : Color.Lerp(bottom, mid, t * 2f);
+            }), "Cozy_LoadingSky.png", 0);
+        }
+
         /// <summary>
-        /// One bank of cloud covering half the screen, with a bumpy outlined edge towards the
-        /// middle. <paramref name="reach"/> pushes the edge further across (for the back layer).
+        /// Half-screen bank of cloud with a fluffy inner edge built from overlapping puffs, each with
+        /// a darker underside so the cloud reads as round and soft. No outline, so two banks merge.
         /// </summary>
-        static RectTransform Cloud(RectTransform root, string name, bool left, Color fill, float reach, int seed)
+        static RectTransform CloudBank(RectTransform root, string name, bool left, Color fill, Color shade, float reach, int seed)
         {
             var rng = new System.Random(seed);
             float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+            float dir = left ? 1f : -1f;
 
             var bank = Host(root, name, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             bank.anchorMin = new Vector2(left ? 0f : 0.5f, 0f);
             bank.anchorMax = new Vector2(left ? 0.5f : 1f, 1f);
             bank.pivot = new Vector2(0.5f, 0.5f);
-            // extend past the outer screen edge, and push the inner edge by `reach`
-            bank.offsetMin = new Vector2(left ? -300f : -reach, -120f);
-            bank.offsetMax = new Vector2(left ? reach : 300f, 120f);
-
+            bank.offsetMin = new Vector2(left ? -320f : -reach, -160f);
+            bank.offsetMax = new Vector2(left ? reach : 320f, 160f);
             float edgeX = left ? 1f : 0f;
-            const int count = 9;
-            var puffs = new (float y, float d, float x)[count];
-            for (int i = 0; i < count; i++)
-                puffs[i] = (i / (float)(count - 1), R(230f, 330f), R(-50f, 20f));
 
-            // ink outline pass
-            var inkBody = Host(bank, "InkBody", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
-            Stretch(inkBody, Vector2.zero, Vector2.zero);
-            Img(inkBody, null, Ink, Image.Type.Simple);
-            foreach (var p in puffs) Puff(bank, "InkPuff", edgeX, p.y, p.x * (left ? 1 : -1), p.d + 14f, Ink);
-            // fill pass
+            // puffs: big ones along the edge, a scallop of smaller ones poking out further,
+            // and a few huge ones inside so the body itself looks billowy.
+            var puffs = new System.Collections.Generic.List<(float ay, float x, float d)>();
+            int big = 11;
+            for (int i = 0; i < big; i++)
+                puffs.Add(((i + R(-0.3f, 0.3f)) / (big - 1), dir * R(-150f, -40f), R(260f, 380f)));
+            int small = 15;
+            for (int i = 0; i < small; i++)
+                puffs.Add(((i + R(-0.35f, 0.35f)) / (small - 1), dir * R(10f, 90f), R(120f, 200f)));
+            for (int i = 0; i < 6; i++)
+                puffs.Add((R(0f, 1f), dir * R(-520f, -260f), R(380f, 520f)));
+
+            // body behind the puffs
             var body = Host(bank, "Body", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
-            Stretch(body, new Vector2(left ? 0 : 7, 0), new Vector2(left ? -7 : 0, 0));
+            Stretch(body, Vector2.zero, Vector2.zero);
+            body.offsetMin = new Vector2(left ? 0 : 160, 0);
+            body.offsetMax = new Vector2(left ? -160 : 0, 0);
             Img(body, null, fill, Image.Type.Simple);
-            foreach (var p in puffs) Puff(bank, "Puff", edgeX, p.y, p.x * (left ? 1 : -1), p.d, fill);
-            // soft highlights on a few puffs
-            Color hi = Color.Lerp(fill, Color.white, 0.6f);
-            for (int i = 1; i < count; i += 2)
-            {
-                var p = puffs[i];
-                Puff(bank, "Shine", edgeX, p.y + 0.012f, p.x * (left ? 1 : -1) + (left ? -p.d * 0.12f : p.d * 0.12f), p.d * 0.45f, new Color(hi.r, hi.g, hi.b, 0.7f));
-            }
+
+            // undersides first, then the faces: only the lower rims of the silhouette stay shaded
+            for (int i = 0; i < big + small; i++) { var p = puffs[i]; Puff(bank, "Shade", edgeX, p.ay, p.x, -p.d * 0.06f, p.d, shade); }
+            foreach (var p in puffs) Puff(bank, "Puff", edgeX, p.ay, p.x, 0f, p.d, fill);
             return bank;
         }
 
-        static void Puff(RectTransform bank, string name, float anchorX, float anchorY, float x, float d, Color c)
+        static void Puff(RectTransform bank, string name, float anchorX, float anchorY, float x, float y, float d, Color c)
         {
-            var puff = Host(bank, name, new Vector2(anchorX, anchorY), new Vector2(0.5f, 0.5f), new Vector2(x, 0f), new Vector2(d, d));
+            var puff = Host(bank, name, new Vector2(anchorX, anchorY), new Vector2(0.5f, 0.5f), new Vector2(x, y), new Vector2(d, d));
             Img(puff, sCircle, c, Image.Type.Simple);
         }
 
         static void BuildCard(RectTransform root, LoadingScreen screen)
         {
-            var card = Host(root, "Card", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(780, 384));
+            var card = Host(root, "Card", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(800, 400));
             screen.card = card;
             screen.cardGroup = card.gameObject.AddComponent<CanvasGroup>();
             screen.cardGroup.blocksRaycasts = false;
@@ -126,7 +163,7 @@ namespace SkyIsle.EditorTools
             foreach (var intro in card.GetComponents<UIIntro>()) Object.DestroyImmediate(intro);
             screen.tagLabel = tag;
 
-            var title = Host(card, "Title", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -112), new Vector2(700, 76)).gameObject.AddComponent<Text>();
+            var title = Host(card, "Title", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -102), new Vector2(720, 76)).gameObject.AddComponent<Text>();
             title.text = "Floating Forest";
             StyleText(title, 60, TextBrown, TextAnchor.MiddleCenter, fBold);
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -134,7 +171,7 @@ namespace SkyIsle.EditorTools
             screen.titleLabel = title;
 
             // Progress bar.
-            var bar = Host(card, "Bar", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -204), new Vector2(560, 44));
+            var bar = Host(card, "Bar", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -212), new Vector2(580, 44));
             Round(bar, Ink, 22);
             var inset = Host(bar, "Inset", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             Stretch(inset, new Vector2(4, 4), new Vector2(-4, -4));
@@ -150,14 +187,8 @@ namespace SkyIsle.EditorTools
             Round(fillHi, Leaf.hi, 3);
             screen.barFill = fill;
 
-            var runner = Host(area, "Runner", new Vector2(0.35f, 0.5f), new Vector2(0.5f, 0f), new Vector2(0, 20), new Vector2(46, 54));
-            var art = Host(runner, "Gem", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(46, 54));
-            Img(art, sGem, Color.white, Image.Type.Simple);
-            screen.barRunner = runner;
-            screen.runnerArt = art;
-
             // "Loading" + bouncing dots.
-            var row = Host(card, "LoadingRow", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -264), new Vector2(220, 40));
+            var row = Host(card, "LoadingRow", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -274), new Vector2(220, 40));
             var label = Host(row, "Label", new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(150, 40)).gameObject.AddComponent<Text>();
             label.text = "Loading";
             StyleText(label, 28, TextBrown, TextAnchor.MiddleRight, fBold);
@@ -169,20 +200,12 @@ namespace SkyIsle.EditorTools
                 screen.dots[i] = dot;
             }
 
-            var tip = Host(card, "Tip", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -320), new Vector2(680, 40)).gameObject.AddComponent<Text>();
+            var tip = Host(card, "Tip", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -330), new Vector2(680, 40)).gameObject.AddComponent<Text>();
             tip.text = Tips[0];
             StyleText(tip, 21, TextSoft, TextAnchor.MiddleCenter, fSemi);
             screen.tipLabel = tip;
 
-            // Sparkles around the card.
-            var spots = new[] { new Vector2(-418, 150), new Vector2(408, 176), new Vector2(-404, -160), new Vector2(424, -140) };
-            screen.sparkles = new RectTransform[spots.Length];
-            for (int i = 0; i < spots.Length; i++)
-            {
-                var sp = Host(card, "Sparkle" + i, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), spots[i], new Vector2(34, 40));
-                Img(sp, sGem, Color.white, Image.Type.Simple);
-                screen.sparkles[i] = sp;
-            }
+            screen.sparkles = new RectTransform[0];
         }
     }
 }
