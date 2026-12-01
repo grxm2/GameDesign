@@ -14,6 +14,9 @@ namespace SkyIsle.EditorTools
         [MenuItem("Tools/Puzzle Game/Forest V2/Capture Ruins screenshots", priority = 93)]
         public static void CaptureRuins() => CaptureStage(1, "Ruins_V2");
 
+        [MenuItem("Tools/Puzzle Game/Forest V2/Capture Sanctuary screenshots", priority = 95)]
+        public static void CaptureSanctuary() => CaptureStage(2, "Sanctuary_V2");
+
         static void CaptureStage(int index, string folder)
         {
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", folder));

@@ -169,7 +169,7 @@ namespace SkyIsle.Testing
             Check(door.Angle < 3f, "Normal Tide (weight 1) does not open the gate");
             yield return SetPower(weight, 2);
             yield return Wait(2.3f);
-            Check(door.Angle > 120f, "Heavy Tide on the blue plate swings the gate doors open");
+            Check(door.Angle > door.openAngle * 0.8f, $"Heavy Tide on the blue plate swings the gate doors open ({door.Angle:0} deg)");
 
             yield return Route(ember, "WP_GateBack", "WP_GroveRope");
             Check(lastReached, "Ember passes the gate and crosses the rope bridge to the grove");

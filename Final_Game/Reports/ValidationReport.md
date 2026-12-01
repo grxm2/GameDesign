@@ -1,12 +1,12 @@
 # Validation report
 
-Generated 2569-12-01 14:36 by Tools > Puzzle Game > Validate.
+Generated 2569-12-01 22:30 by Tools > Puzzle Game > Validate.
 
 ## Build settings
 - ✅ Build settings list: MainMenu, Stage1_FloatingForest, Stage2_AncientRuins, Stage3_CrystalSanctuary
 
 ## MainMenu
-- ✅ No missing scripts (317 objects)
+- ✅ No missing scripts (320 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
@@ -14,13 +14,13 @@ Generated 2569-12-01 14:36 by Tools > Puzzle Game > Validate.
 - ✅ All 8 UI buttons have persistent click handlers
 
 ## Stage1_FloatingForest
-- ✅ No missing scripts (1500 objects)
+- ✅ No missing scripts (1605 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
 - ✅ Player uses capsule walking + CanJump with a Rigidbody
 - ✅ Orthographic camera follows the player through instructor CameraFollow
-- ✅ Instructor scripts used: HitAndShowHide ×4, HitAndPlayAnimation ×2, HitAndSetTransform ×1
+- ✅ Instructor scripts used: HitAndShowHide ×2, HitAndPlayAnimation ×2, HitAndSetTransform ×1
 - ✅ Exit portal shows the completion panel (StageCompletePanel)
 - ✅ All 7 UI buttons have persistent click handlers
 - ⚠️ 'Tree_Pine' at (-1.27, 0.00, 9.19) has no ground directly below
@@ -50,7 +50,7 @@ Generated 2569-12-01 14:36 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Lens beam' at (8.90, 5.35, 24.59) has no ground directly below
 
 ## Stage3_CrystalSanctuary
-- ✅ No missing scripts (866 objects)
+- ✅ No missing scripts (1226 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
@@ -59,14 +59,8 @@ Generated 2569-12-01 14:36 by Tools > Puzzle Game > Validate.
 - ✅ Instructor scripts used: HitAndShowHide ×1, HitAndPlayAnimation ×1, HitAndDestroy ×4, HitAndSetTransform ×1
 - ✅ Exit portal shows the completion panel (StageCompletePanel)
 - ✅ All 7 UI buttons have persistent click handlers
-- ⚠️ 'Tree_Broadleaf_Teal' at (3.25, 0.00, 17.39) has no ground directly below
-- ⚠️ 'Tree_Twisted_Variation' at (17.39, 0.00, 3.25) has no ground directly below
-- ⚠️ 'Spare door (fallen)' at (23.05, 0.20, 13.15) has no ground directly below
-- ⚠️ 'Tree_Twisted' at (25.31, 0.00, 34.65) has no ground directly below
-- ⚠️ 'Tree_Violet_Fruit' at (34.79, 0.00, 25.46) has no ground directly below
-- ⚠️ 'CrystalCluster_Purple' at (28.85, 0.00, 19.23) has no ground directly below
-- ⚠️ 'Wall' at (8.91, 0.00, 25.03) has no ground directly below
-- ⚠️ 'Wall' at (25.03, 0.00, 8.91) has no ground directly below
+- ⚠️ 'Tree_Tall_Teal' at (27.21, 0.00, 11.37) has no ground directly below
+- ⚠️ 'Tree_Twisted' at (25.22, 0.00, 35.68) has no ground directly below
 
 ## Summary
-Errors: 0, warnings: 22
+Errors: 0, warnings: 16

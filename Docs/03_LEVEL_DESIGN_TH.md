@@ -39,19 +39,19 @@
 ```
 ตัวสร้างฉาก: `Final_Game/Assets/Game/Editor/ForestV2/RuinsV2Stage.cs`
 
-### ด่าน 3 · Crystal Sanctuary (ผังเดิม รอจัดใหม่)
+### ด่าน 3 · Crystal Sanctuary (V2)
 ```
-[Start S] ─ทางลม→ [Hub (23×14) กำแพงล้อม] ─เชือก→ [Altar M]
+[Start S] ─ทางลม (Heavy)→ [Hub L: สวนคริสตัล, ช่องลม→หินลอย] ─ประตูผนึกคู่ + เชือก→ [Altar M: แผ่น + ระฆัง] ─ม่าน + เชือก→ [Portal S]
 ```
-ตัวสร้างฉาก: `Final_Game/Assets/Game/Editor/BiomeStages.cs` (BuildStage3)
-ปัญหาที่ต้องแก้: เกาะกลางมีกำแพงยาว 21 ม. กับกำแพงสวนล้อมเกือบทั้งเกาะ และสวนคริสตัลมองไม่เห็นข้างใน
+ตัวสร้างฉาก: `Final_Game/Assets/Game/Editor/ForestV2/SanctuaryV2Stage.cs` (ผังเดิมยังสร้างได้จาก BiomeStages.BuildStage3)
+สิ่งที่แก้จากผังเดิม: เอากำแพง 21 ม. ที่ผ่ากลาง Hub ออก ย้ายประตูผนึกไปหัวสะพาน สวนคริสตัลเป็นสวนมีกำแพงด้านหลังกับลูกกรงคริสตัลด้านหน้า หิ้งในสวนเป็นหินซ้อนชั้น ม่านสุดท้ายย้ายไปหัวสะพานสู่เกาะประตูมิติ เพิ่มโคมรูนตามทางเดิน
 
 ## 4. วิธีแก้ผังด่าน
 
 1. แก้ตำแหน่งหรือของในสคริปต์ตัวสร้างฉากของด่านนั้น (ไม่แก้ในฉากด้วยมือ เพราะกด Generate แล้วจะถูกเขียนทับ)
 2. กด **Tools → Puzzle Game → Generate Stage N**
 3. รันตัวทดสอบของด่าน และ Validate Generated Scenes
-4. ถ่ายภาพเช็กจาก **Tools → Puzzle Game → Forest V2 → Capture screenshots** (ด่าน 1) หรือ **Capture Ruins screenshots** (ด่าน 2)
+4. ถ่ายภาพเช็กจาก **Tools → Puzzle Game → Forest V2 → Capture screenshots** (ด่าน 1), **Capture Ruins screenshots** (ด่าน 2) หรือ **Capture Sanctuary screenshots** (ด่าน 3)
 5. commit พร้อมรายงานทดสอบ
 
 ## 5. รายการเช็กก่อนส่งด่าน

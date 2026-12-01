@@ -72,5 +72,6 @@
 | --- | --- |
 | `Waygate_Isles_Forest_V2/` | เกาะ Forest 5 ขนาด, ทางเดิน, หินขั้น, โมเดล Forest ที่แก้ชื่อวัสดุแล้ว |
 | `Waygate_Isles_Ruins_V2/` | เกาะ Ruins 3 ขนาด, ทางเดินหินทราย, ลูกกรง, แท่นเลนส์, ลำแสง |
+| `Waygate_Isles_Sanctuary_V2/` | เกาะ Sanctuary 4 ขนาด, ทางเดินหินรูน, ลูกกรงคริสตัล, หิ้งหินในสวน, โคมรูน |
 | `Waygate_Isles_Objects_FBX/`, `Waygate_Isles_Layout_V2/` | ชุดโมเดลเพิ่มเติมที่ปั้นร่วมกับ Codex |
 | `waygate-gramg-modeling/`, `Fix_GramG_Shading_Groups.py` | สคริปต์ Maya |
