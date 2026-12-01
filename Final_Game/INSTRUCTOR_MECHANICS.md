@@ -44,4 +44,4 @@ Example scenes: Assets/Session2/Laterns and candles/Laterns demo.unity, Assets/S
 
 Example scenes: Assets/Downloads/Session3/Scenes/LocalWorld.unity, Assets/Downloads/Session3/Scenes/MainGame.unity, Assets/Downloads/Session3/Scenes/TimerSample.unity.
 
-Session 2 includes old first-person UnityScript and instructor-bundled example props. Only the camera-facing script was integrated for shipped scene labels. See QA_STATIC.md for references in the unused course examples.
+Session 2 includes old first-person UnityScript and instructor-bundled example props. Only the camera-facing script was integrated for shipped scene labels. See Docs/Archive/QA_STATIC_old.md for references in the unused course examples.
