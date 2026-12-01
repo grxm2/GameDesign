@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2569-12-01 13:25 by Tools > Puzzle Game > Validate.
+Generated 2569-12-01 13:35 by Tools > Puzzle Game > Validate.
 
 ## Build settings
 - ✅ Build settings list: MainMenu, Stage1_FloatingForest, Stage2_AncientRuins, Stage3_CrystalSanctuary
@@ -14,7 +14,7 @@ Generated 2569-12-01 13:25 by Tools > Puzzle Game > Validate.
 - ✅ All 8 UI buttons have persistent click handlers
 
 ## Stage1_FloatingForest
-- ✅ No missing scripts (1468 objects)
+- ✅ No missing scripts (1500 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
@@ -30,7 +30,7 @@ Generated 2569-12-01 13:25 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Bush_A' at (28.67, 2.40, 41.68) has no ground directly below
 
 ## Stage2_AncientRuins
-- ✅ No missing scripts (893 objects)
+- ✅ No missing scripts (905 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
@@ -50,7 +50,7 @@ Generated 2569-12-01 13:25 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Pillar_Broken_Warm' at (2.26, 0.00, -7.07) has no ground directly below
 
 ## Stage3_CrystalSanctuary
-- ✅ No missing scripts (860 objects)
+- ✅ No missing scripts (866 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes

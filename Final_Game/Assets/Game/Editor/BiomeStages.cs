@@ -292,6 +292,8 @@ namespace SkyIsle.EditorTools
 
             BiomeKit.Scatter(ctx, new[] { R + "Ruin_Grass_Patch", R + "Sand_Buried_Tiles", R + "Courtyard_Pavers" }, 18);
 
+            BiomeKit.EdgeClusters(ctx, new[] { R + "Isle_EdgeCluster_A", R + "Isle_EdgeCluster_B", R + "Isle_EdgeCluster_C" });
+
             var hud = UIBuilder.BuildStageHud(lib, 2, GameFlow.StageTitles[1], "Balance each other up the ruins and reach the golden waygate together.", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;
             StageKit.Finish(ctx, false);
@@ -443,6 +445,8 @@ namespace SkyIsle.EditorTools
 
             BiomeKit.Scatter(ctx, new[] { C + "GlowingMushrooms", C + "CrystalShards", C + "Crystal_Accent", C + "Fireflies" }, 14, 0.8f, 1.1f, 1.6f);
             BiomeKit.Fireflies(ctx, P(-4f, 1.2f, -2f), P(4f, 1.2f, 2f), P(-8.5f, 1.2f, 15f), P(9f, 1.4f, 22f), P(-3f, 1.2f, 26f), P(-6f, 1.2f, 36f), P(6f, 1.2f, 42f));
+
+            BiomeKit.EdgeClusters(ctx, new[] { C + "Isle_EdgeCluster_A", C + "Isle_EdgeCluster_B", C + "Isle_EdgeCluster_C" });
 
             var hud = UIBuilder.BuildStageHud(lib, 3, GameFlow.StageTitles[2], "Break both seals, ring the crystal altar together and step into the violet waygate.", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;

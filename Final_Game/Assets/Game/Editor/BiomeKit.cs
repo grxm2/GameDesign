@@ -742,6 +742,54 @@ namespace SkyIsle.EditorTools
             }
         }
 
+        /// <summary>
+        /// The modeler's edge clusters (rock / moss / grass groups, ~2.7 x 1.4 m) along each walkable island's rim,
+        /// long side following the rim. A spot is used only when the whole footprint is on the island, outside every
+        /// kept-clear area (paths, bridges, puzzle pieces), away from props and other clusters, and not under a
+        /// higher island. Decor only: no colliders, so they can never block a route. Call last in a stage build.
+        /// </summary>
+        public static void EdgeClusters(StageContext ctx, string[] rels)
+        {
+            var taken = new List<Vector3>();
+            foreach (var group in new[] { ctx.environment, ctx.props, ctx.ruins, ctx.puzzle })   // not ground-cover foliage
+                foreach (Transform t in group)
+                    if (t != ctx.foliage && t != ctx.props && t != ctx.ruins) taken.Add(t.localPosition);
+            var placed = new List<Vector3>();
+            int total = 0;
+            foreach (var h in islands)
+            {
+                float avg = h.radius.Average();
+                int want = Mathf.Clamp(Mathf.RoundToInt(avg / 3.2f), 1, 4);
+                int done = 0;
+                for (int tries = 0; tries < 400 && done < want; tries++)
+                {
+                    float a = ctx.R(0f, Mathf.PI * 2f);
+                    int b = Mathf.FloorToInt(a / (Mathf.PI * 2f) * IslandHandle.Bins) % IslandHandle.Bins;
+                    var n = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    var tan = new Vector3(-n.z, 0f, n.x);
+                    var p = h.center + n * (h.radius[b] - ctx.R(1.1f, 1.9f));
+                    bool ok = true;
+                    foreach (var su in new[] { -1.4f, 0f, 1.4f })
+                        foreach (var sv in new[] { -0.75f, 0.75f })
+                        {
+                            var q = p + tan * su + n * sv;
+                            if (!h.Inside(q, 0.45f) || Blocked(ctx, q)) ok = false;
+                        }
+                    if (!ok) continue;
+                    if (islands.Any(o => o != h && o.center.y > h.center.y + 0.5f && o.Inside(p, -2.0f))) continue;
+                    if (solids.Any(s => Mathf.Abs(s.y - p.y) < 1.5f && Flat(s - p) < 2.4f)) continue;
+                    if (taken.Any(s => Mathf.Abs(s.y - p.y) < 1.5f && Flat(s - p) < 2.0f)) continue;
+                    if (placed.Any(s => Flat(s - p) < 4.5f)) continue;
+                    float yaw = Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg + (ctx.rng.Next(2) == 0 ? 0f : 180f);
+                    Model(ctx, rels[ctx.rng.Next(rels.Length)], ctx.environment, p, yaw, ctx.R(0.92f, 1.08f), "EdgeCluster");
+                    placed.Add(p);
+                    done++;
+                }
+                total += done;
+            }
+            Log($"Stage {ctx.stage}: placed {total} edge clusters");
+        }
+
         static float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;
 
         static bool Blocked(StageContext ctx, Vector3 p)

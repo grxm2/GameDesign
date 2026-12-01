@@ -437,11 +437,25 @@ namespace SkyIsle.EditorTools
             BiomeKit.Scatter(ctx, new[] { F + "GrassTuft", F + "Flowers", F + "MeadowFlowers", F + "MeadowClover" }, 16);
             BiomeKit.Scatter(ctx, new[] { F + "Woodland_Mushrooms", F + "Bush_A" }, 4, 0.8f, 1.05f, 2f);
 
+            BiomeKit.EdgeClusters(ctx, new[] { F + "Isle_EdgeCluster_A", F + "Isle_EdgeCluster_B", F + "Isle_EdgeCluster_C" });
+
             var hud = UIBuilder.BuildStageHud(lib, 1, GameFlow.StageTitles[0], "Help each other reach the waygate beyond the Team Arch. Both of you must step in!", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;
             StageKit.Finish(ctx, false);
             BiomeKit.ReportUnused();
             BiomeKit.WriteLog(1);
+        }
+
+        /// <summary>Batch: rebuilds the three stage scenes (not the main menu).</summary>
+        public static void BuildStagesBatch()
+        {
+            PuzzleGameMenu.ConfigureProject();
+            var lib = LibraryBuilder.Build();
+            Build(lib);
+            BiomeStages.BuildStage2(lib);
+            BiomeStages.BuildStage3(lib);
+            PuzzleGameMenu.ConfigureBuildSettings();
+            UnityEditor.AssetDatabase.SaveAssets();
         }
 
         /// <summary>Batch: Unity.exe -batchmode -projectPath ... -executeMethod SkyIsle.EditorTools.ForestV2Stage.BuildBatch -quit</summary>
