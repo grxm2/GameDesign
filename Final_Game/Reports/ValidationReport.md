@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2569-12-01 23:18 by Tools > Puzzle Game > Validate.
+Generated 2569-12-01 23:34 by Tools > Puzzle Game > Validate.
 
 ## Build settings
 - ✅ Build settings list: MainMenu, Stage1_FloatingForest, Stage2_AncientRuins, Stage3_CrystalSanctuary
@@ -50,7 +50,7 @@ Generated 2569-12-01 23:18 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Lens beam' at (8.90, 5.35, 24.59) has no ground directly below
 
 ## Stage3_CrystalSanctuary
-- ✅ No missing scripts (1266 objects)
+- ✅ No missing scripts (1287 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes

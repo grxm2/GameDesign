@@ -21,14 +21,15 @@
 | --- | --- | --- |
 | MoonCrystal | 3 × 5.8 × 3 | `Base`, `Crystal` (หมุน), `Halo` (หมุน) |
 | ShadeTile | 2 × 0.22 × 0.94 | `Tile_Solid`, `Tile_Ghost` |
-| MoonLedge | 2.4 × 2.42 × 8 | `Ledge_Stone`, `Ledge_Top` (ยอดเรียบ 2.42, Unity ยืดความยาวเอง) |
+| MoonLedge_Segment_A/B/C | 2.4 × 2.42 × 2 | `Ledge_Stone`, `Ledge_Top` (ยอดเรียบ 2.42) Unity ต่อเป็นแถวตามความยาวสัน |
+| MoonPlate | 2.1 × 0.37 | `Base`, `Top` แผ่นกดหกเหลี่ยมของด่านนี้ (แผ่นพิณลม, แผ่นช่องลม) |
 | MirrorBase_Heavy / MirrorBase_Giant | 2.4 / 2.6 × 0.45 | `Base`, `Top` (pivot ที่ผิวฐาน) |
 | MirrorPerch_Feather | 4.7 × 1.8 × 3.5 | `Perch`, `Top` (แผ่นกดครึ่งหน้า −z) ผิวบนที่ Y = 0.19 |
 | LightBridge | 2 × 0.34 × 6 | `Segment_01..06` (ผิวบนที่ Y = 0) |
 | StarChart | 2.5 × 3.1 × 2.9 | `Frame`, `ReadPlate_Base`, `Top` (แผ่นอ่านอยู่ +z 1.7) |
 | Glyph_Crescent/Star/Sun/Wave | 0.35 | `Icon` ไอคอนบนแผนที่ดาว |
 | GlyphTile_Crescent/Star/Sun/Wave | 1.6 × 0.25 × 1.4 | `Base`, `Top` |
-| StarWaygate | 3.6 × 4.3 × 0.9 | `Frame`, `Star_1..4`, `StarLit_1..4`, `Surface` |
+| StarWaygate | 3.9 × 5.2 × 0.9 | `Frame`, `Star_1..4`, `StarLit_1..4`, `Surface` (ใช้เป็นประตูขาเข้าตอนเริ่มด่านด้วย ดาวติดครบ) |
 | WindHarp | 1.6 × 2.85 × 0.5 | `Frame`, `Strings` |
 
 แปลงจากโมเดลใน `Waygate_Isles_Objects_FBX/Sanctuary` (เปลี่ยนจากหน่วยซม. เป็นเมตร และเปลี่ยนชื่อวัสดุเป็น `M_`): Mirror_Crescent, Mirror_Star, Mirror_Sun, BeamReceiver, StarlightEmitter และ StarBeam (จาก LightBeam)

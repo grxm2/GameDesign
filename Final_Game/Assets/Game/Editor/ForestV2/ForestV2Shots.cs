@@ -17,6 +17,42 @@ namespace SkyIsle.EditorTools
         [MenuItem("Tools/Puzzle Game/Forest V2/Capture Sanctuary screenshots", priority = 95)]
         public static void CaptureSanctuary() => CaptureStage(2, "Sanctuary_V2");
 
+        /// <summary>Close-ups (game camera angle) of the Starlight pieces into Reports/Sanctuary_V2/Closeups.</summary>
+        [MenuItem("Tools/Puzzle Game/Forest V2/Capture Sanctuary close-ups", priority = 96)]
+        public static void CaptureSanctuaryCloseups()
+        {
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "Sanctuary_V2", "Closeups"));
+            Directory.CreateDirectory(dir);
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[2]), OpenSceneMode.Single);
+            DynamicGI.UpdateEnvironment();
+            var cam = Camera.main;
+            var level = GameObject.Find("Level").transform;
+            var go = new GameObject("ShotCam");
+            var oc = go.AddComponent<Camera>();
+            oc.CopyFrom(cam);
+            oc.farClipPlane = 300f;
+            go.transform.rotation = cam.transform.rotation;
+            var shots = new (string path, float size)[]
+            {
+                ("Environment/ArrivalWaygate", 3.6f), ("Puzzle/WindHarp", 3.4f), ("Environment/Ruins/MoonLedge", 8f),
+                ("Puzzle/ShadeBridge", 5f), ("Puzzle/MoonCrystal", 5.5f), ("Puzzle/Mirrors/Mirror_Crescent", 3.4f),
+                ("Puzzle/Mirrors/Mirror_Star", 3.4f), ("Puzzle/Mirrors/SunPerch", 4f), ("Puzzle/VentPlate", 3f),
+                ("Puzzle/StarChart", 3.4f), ("Puzzle/BeamReceiver", 2.6f), ("Puzzle/GlyphTiles", 4f), ("Puzzle/StarWaygate", 3.8f),
+            };
+            foreach (var (path, size) in shots)
+            {
+                var t = level.Find(path);
+                if (!t) { Debug.LogWarning("[ForestV2] close-up target missing: " + path); continue; }
+                var b = new Bounds(t.position, Vector3.zero);
+                foreach (var r in t.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+                go.transform.position = b.center - go.transform.forward * 50f;
+                oc.orthographicSize = size;
+                Render(oc, Path.Combine(dir, t.name + ".png"));
+            }
+            Object.DestroyImmediate(go);
+            Debug.Log("[ForestV2] close-ups in " + dir);
+        }
+
         static void CaptureStage(int index, string folder)
         {
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", folder));

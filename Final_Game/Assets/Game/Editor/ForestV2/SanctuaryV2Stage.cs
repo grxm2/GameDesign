@@ -49,6 +49,18 @@ namespace SkyIsle.EditorTools
             return go;
         }
 
+        /// <summary>The waygate the players arrive through: the star waygate, every star lit and its surface swirling.</summary>
+        static void ArrivalGate(StageContext ctx, Vector3 at, float yaw)
+        {
+            var g = BiomeKit.Model(ctx, C + "StarWaygate", ctx.environment, at, yaw, 1f, "ArrivalWaygate", false);
+            foreach (var sx in new[] { -1.42f, 1.42f }) BiomeKit.Box(g, new Vector3(sx, 1.6f, 0), new Vector3(0.6f, 3.2f, 0.7f));
+            for (int i = 1; i <= 4; i++) { var dim = BiomeKit.Part(g, "Star_" + i); if (dim) dim.gameObject.SetActive(false); }
+            var surface = BiomeKit.Part(g, "Surface");
+            if (surface) foreach (var sr in surface.GetComponentsInChildren<MeshRenderer>()) sr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            BiomeKit.Glow(g, new Vector3(0, 1.8f, 0.8f), new Color(0.85f, 0.8f, 1f), 4.5f, 0.8f);
+            StageKit.KeepClear(ctx, at, 2.2f, 1.6f);
+        }
+
         /// <summary>A pad that counts weight (or a Giant): model sunk so its top sits just above the ground, trigger zone, glow.</summary>
         static WeightPlate Pad(StageContext ctx, string rel, Transform parent, string name, Vector3 localPos, float required, bool giantOnly,
                                Vector3 zoneCenter, Vector3 zoneSize, Color color, string tooLight, float sink = 0.26f)
@@ -145,7 +157,7 @@ namespace SkyIsle.EditorTools
             StageKit.SpawnPlayer(ctx, spawn);
             StageKit.CreateCamera(ctx);
             StageKit.CreateKillZone(ctx);
-            BiomeKit.PortalParts(ctx, C + "Portal_Purple_Frame", C + "Portal_Purple_Surface", P(-3.6f, 0, -2.6f), -20f);
+            ArrivalGate(ctx, P(-3.6f, 0, -2.6f), -20f);
 
             // ================================================================ 1. wind causeway + wind harp
             var causeway = BiomeKit.Model(ctx, C + "WindCauseway", ctx.bridges, P(causeX, -0.6f, causeMid), 0f, 1f, "WindCauseway");
@@ -154,10 +166,10 @@ namespace SkyIsle.EditorTools
             var wind = BiomeKit.Wind(ctx, C + "WindStream", C + "WindStream_Calm", P(causeX, 0, causeMid), 0f, new Vector3(3.4f, 4.5f, hNear - sRim + 0.6f), Vector3.right);
             wind.wind.GetComponent<WindStream>().strength = 14f;   // a Giant (weight 2) is pushed at 7 m/s: faster than it walks
             var windPlatePos = P(causeX + 3.6f, 0, hNear + 2.6f);
-            var windPlate = BiomeKit.Plate(ctx, C + "PressurePlate", null, windPlatePos, 0f, 3f,
+            var windPlate = BiomeKit.Plate(ctx, C + "MoonPlate", null, windPlatePos, 0f, 3f,
                 "Too light to still the harp. Tide, turn Heavy (.) and hold the plate.");
             windPlate.transform.parent.name = "WindPlate";
-            var harp = BiomeKit.Model(ctx, C + "WindHarp", ctx.puzzle, windPlatePos + P(2.0f, 0, 0.4f), -70f, 1f, "WindHarp", false);
+            var harp = BiomeKit.Model(ctx, C + "WindHarp", ctx.puzzle, windPlatePos + P(2.6f, 0, 0.7f), -70f, 1f, "WindHarp", false);
             BiomeKit.Box(harp, new Vector3(0, 1.3f, 0), new Vector3(1.4f, 2.6f, 0.5f));
             var strings = BiomeKit.Part(harp, "Strings");
             var windControl = new GameObject("WindControl");
@@ -197,9 +209,17 @@ namespace SkyIsle.EditorTools
 
             float ledgeZ0 = hFarLedge - 1.6f, ledgeZ1 = cNearLedge + 1.0f, ledgeLen = ledgeZ1 - ledgeZ0;
             BiomeKit.Log($"  ledge z {ledgeZ0:0.00}..{ledgeZ1:0.00} (hub rim {hFarLedge:0.00}, court rim {cNearLedge:0.00}); islet rims z {iNear:0.00}..{Rim(islet, portalX, +1):0.00}");
-            var ledge = BiomeKit.Model(ctx, C + "MoonLedge", ctx.ruins, P(ledgeX, 0, (ledgeZ0 + ledgeZ1) * 0.5f), 0f, 1f, "MoonLedge");
-            ledge.transform.localScale = new Vector3(1f, 1f, ledgeLen / 8f);
-            BiomeKit.Box(ledge, new Vector3(0, 1.21f, 0), new Vector3(2.4f, 2.42f, 8f));    // only a Giant (jump 3.0) climbs 2.4 m
+            // the ledge is a row of 2 m floating moonstone columns (three variants), never stretched more than a few %
+            var ledge = Empty(ctx.ruins, "MoonLedge", P(ledgeX, 0, (ledgeZ0 + ledgeZ1) * 0.5f));
+            int segs = Mathf.Max(1, Mathf.RoundToInt(ledgeLen / 2f));
+            float segLen = ledgeLen / segs;
+            for (int i = 0; i < segs; i++)
+            {
+                var seg = BiomeKit.Model(ctx, C + "MoonLedge_Segment_" + "ABC"[(i * 2 + 1) % 3], ledge.transform,
+                    P(0, 0, -ledgeLen * 0.5f + segLen * (i + 0.5f)), (i % 2) * 180f, 1f, "Segment_" + i);
+                seg.transform.localScale = new Vector3(1f, 1f, segLen / 1.97f);
+            }
+            BiomeKit.Box(ledge, new Vector3(0, 1.21f, 0), new Vector3(2.4f, 2.42f, ledgeLen));    // only a Giant (jump 3.0) climbs 2.4 m
             StageKit.KeepClear(ctx, P(ledgeX, 0, (ledgeZ0 + ledgeZ1) * 0.5f), 1.6f, ledgeLen * 0.5f + 1.4f);
 
             // the moon crystal floats upstream of the light, over the void on the low-x side
@@ -265,7 +285,7 @@ namespace SkyIsle.EditorTools
                 if (t.name.StartsWith("Wind_Tube", System.StringComparison.Ordinal)) tubes.Add(t.gameObject);
             foreach (var g in tubes) g.SetActive(false);
             var ventPlatePos = vent + P(3.0f, 0, -1.4f);
-            var ventPlate = BiomeKit.Plate(ctx, C + "PressurePlate", null, ventPlatePos, 0f, 2f,
+            var ventPlate = BiomeKit.Plate(ctx, C + "MoonPlate", null, ventPlatePos, 0f, 2f,
                 "This plate wakes the updraft, but it needs a Giant or someone Heavy on it.");
             ventPlate.transform.parent.name = "VentPlate";
             var ventControl = Empty(ctx.puzzle, "VentControl", Vector3.zero);
