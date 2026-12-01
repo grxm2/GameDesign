@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2569-12-01 22:30 by Tools > Puzzle Game > Validate.
+Generated 2569-12-01 23:18 by Tools > Puzzle Game > Validate.
 
 ## Build settings
 - ✅ Build settings list: MainMenu, Stage1_FloatingForest, Stage2_AncientRuins, Stage3_CrystalSanctuary
@@ -50,17 +50,17 @@ Generated 2569-12-01 22:30 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Lens beam' at (8.90, 5.35, 24.59) has no ground directly below
 
 ## Stage3_CrystalSanctuary
-- ✅ No missing scripts (1226 objects)
+- ✅ No missing scripts (1266 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
 - ✅ Player uses capsule walking + CanJump with a Rigidbody
 - ✅ Orthographic camera follows the player through instructor CameraFollow
-- ✅ Instructor scripts used: HitAndShowHide ×1, HitAndPlayAnimation ×1, HitAndDestroy ×4, HitAndSetTransform ×1
+- ✅ Instructor scripts used: HitAndSetTransform ×1
 - ✅ Exit portal shows the completion panel (StageCompletePanel)
 - ✅ All 7 UI buttons have persistent click handlers
-- ⚠️ 'Tree_Tall_Teal' at (27.21, 0.00, 11.37) has no ground directly below
-- ⚠️ 'Tree_Twisted' at (25.22, 0.00, 35.68) has no ground directly below
+- ⚠️ 'CrystalCluster_Purple' at (25.36, 0.00, 34.41) has no ground directly below
+- ⚠️ 'MoonLedge' at (23.49, 0.00, 27.49) has no ground directly below
 
 ## Summary
 Errors: 0, warnings: 16
