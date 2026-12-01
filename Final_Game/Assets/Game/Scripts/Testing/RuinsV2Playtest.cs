@@ -5,7 +5,7 @@ namespace SkyIsle.Testing
 {
     /// <summary>
     /// Plays Stage 2 (Ruins layout V2) as two co-op players with real physics, using the helpers of
-    /// <see cref="ForestV2Playtest"/>: seesaw lift, rising step, Tiny-only lens vault, sky-glass for Feather,
+    /// <see cref="ForestV2Playtest"/>: seesaw lift, sunstone stair, Tiny-only lens vault, sky-glass for Feather,
     /// Heavy plate holding the golden barrier, and the two-player waygate.
     /// </summary>
     public class RuinsV2Playtest : ForestV2Playtest
@@ -25,13 +25,23 @@ namespace SkyIsle.Testing
             yield return Wait(0.5f);
         }
 
+        IEnumerator ObserveGlassStart(SkyGlassReveal reveal)
+        {
+            float deadline = Time.time + 10f;
+            while (!reveal.gameObject.activeSelf && Time.time < deadline) yield return null;
+            bool closed = reveal.gameObject.activeSelf && reveal.beam.activeSelf && !reveal.Ready;
+            foreach (GameObject blocker in reveal.edgeBlockers) closed &= blocker && blocker.activeSelf;
+            foreach (Collider collider in reveal.GetComponentsInChildren<Collider>()) closed &= !collider.enabled;
+            Check(closed, "The lens fires first and the crossing stays locked while the original glass tiles assemble");
+        }
+
         protected override IEnumerator Run()
         {
             var lift = Object.FindFirstObjectByType<CounterweightLift>();
-            var rampLink = level.Find("Puzzle/Stone step (rises)").GetComponent<PuzzleLink>();
-            var ramp = rampLink.transform;
-            float rampDown = ramp.position.y;
+            var stair = Find<SunstoneStair>("Puzzle/Sunstone stair");
+            var stairLink = stair.GetComponent<PuzzleLink>();
             var glass = level.Find("Puzzle/SkyGlass").gameObject;
+            var glassReveal = glass.GetComponent<SkyGlassReveal>();
             var beam = level.Find("Environment/Props/Lens beam").gameObject;
             var barrier = Find<PuzzleLink>("Puzzle/Barrier");
             var field = barrier.movers[0];
@@ -39,7 +49,18 @@ namespace SkyIsle.Testing
             float up = W("WP_TerraceA").y;
 
             Check(!glass.activeSelf && !beam.activeSelf, "Glass bridge and lens beam start dark");
-            Check(!rampLink.IsOn, "The stone step starts buried");
+            Check(!stairLink.IsOn && !stair.IsWalkable, "Sunstone stays out of reach before Tide uses the switch");
+
+            var footing = level.Find("Environment/Ruins/Lens vault sandstone footing");
+            var terrain = level.Find("Islands/Isle_Hub_L").GetComponentInChildren<MeshCollider>();
+            bool supported = true;
+            foreach (float x in new[] { -0.46f, 0.46f })
+                foreach (float z in new[] { -0.46f, 0.46f })
+                {
+                    Vector3 point = footing.TransformPoint(new Vector3(x, -0.5f, z));
+                    supported &= terrain.Raycast(new Ray(point + Vector3.up * 1.2f, Vector3.down), out _, 1.23f);
+                }
+            Check(supported, "All four corners of the vault footing sit on the terrace");
 
             // ---- 1. the seesaw lift
             yield return Route(ember, "WP_LiftFront", "WP_LiftA");
@@ -57,21 +78,39 @@ namespace SkyIsle.Testing
             yield return Route(tide, "WP_TerraceB");
             Check(lastReached && tide.position.y > up - 0.5f, "Tide steps off the lift onto the terrace");
             yield return SetPower(weight, 1);
-            Check(ember.position.y < 1.0f, "Ember is still below: the lift never carries both up");
+            Check(ember.GetComponent<CapsuleCollider>().bounds.min.y < up - 2f,
+                "Ember is still below: the lift never carries both up");
 
-            // ---- the rising step
+            // ---- the sunstone stair
             yield return Route(ember, "WP_LiftFront", "WP_RampFront");
-            Check(lastReached, "Giant Ember walks to the buried step under the cliff");
-            yield return Jump(ember, "WP_TerraceRamp");
-            Check(ember.position.y < up - 1.5f, "Without the step even a Giant cannot jump the 3.6 m cliff");
+            Check(lastReached, "Giant Ember walks to the sunstone approach");
+            yield return Jump(ember, "WP_TerraceRamp", 99f);
+            Check(ember.position.y < up - 1.5f, "Before the reveal, Giant Ember cannot jump to the terrace");
             yield return Walk(ember, "WP_RampFront", 4f);
             yield return Route(tide, "WP_TerraceMid", "WP_RampSwitch");
-            yield return Wait(2.0f);
-            Check(rampLink.IsOn && ramp.position.y > rampDown + 0.8f, "Tide's switch raises the old step out of the sand");
-            yield return Walk(ember, "WP_RampTop", 5f, 0.4f);
-            Note($"Ember on the step at {Local(ember.position)}");
-            yield return Jump(ember, "WP_TerraceRamp", 99f, 3.0f);
-            Check(ember.position.y > up - 0.4f, "Giant Ember climbs step + cliff to the terrace");
+            yield return Wait(2.7f);
+            Check(stairLink.IsOn && stair.IsWalkable, "Tide's switch assembles a solid sunstone stair");
+            yield return Walk(ember, "WP_SunstoneMid", 6f, 0.16f);
+            Check(lastReached && ember.position.y >= W("WP_SunstoneMid").y - 0.55f, "Giant Ember walks onto the sunstone");
+            var jump = ember.GetComponent<CanJump>();
+            yield return Wait(0.25f);
+            bool wasGrounded = jump.TryGetGroundNormal(out _);
+            float standingY = ember.position.y;
+            jump.RequestJump();
+            yield return Wait(0.24f);
+            float jumpRise = ember.position.y - standingY;
+            // Wait for the physics contact instead of estimating Giant Ember's airtime.
+            float deadline = Time.time + 2.2f;
+            while (!jump.TryGetGroundNormal(out _) && Time.time < deadline)
+                yield return new WaitForFixedUpdate();
+            bool landed = jump.TryGetGroundNormal(out _);
+            float landingOffset = ember.position.y - standingY;
+            bool jumpPassed = wasGrounded && jumpRise > 0.5f && Mathf.Abs(landingOffset) < 0.25f && landed;
+            Check(jumpPassed,
+                "Giant Ember can jump and land back on the sunstone");
+            if (!jumpPassed) Note($"Sunstone jump: supported initially {wasGrounded}, rise {jumpRise:0.00} m, landing offset {landingOffset:0.00} m, supported on landing {landed}.");
+            yield return Walk(ember, "WP_TerraceRamp", 6f);
+            Check(lastReached && ember.position.y > up - 0.4f, "Giant Ember walks all the way up to Tide");
 
             // ---- 2. the lens vault
             yield return SetPower(height, 1);
@@ -81,16 +120,18 @@ namespace SkyIsle.Testing
             Check(!Near(ember, "WP_VaultIn", 1.0f), "Normal Ember cannot squeeze through the bent bars");
             yield return Walk(ember, "WP_VaultFront", 4f);
             yield return SetPower(height, 0);
+            StartCoroutine(ObserveGlassStart(glassReveal));
             yield return Route(ember, "WP_VaultHole", "WP_VaultIn");
             Check(lastReached, "Tiny Ember crawls into the vault to the lens switch");
-            yield return Wait(0.6f);
-            Check(glass.activeSelf && beam.activeSelf, "The lens lights up and its beam raises the sky-glass bridge");
+            float revealDeadline = Time.time + 2.5f;
+            while (!glassReveal.Ready && Time.time < revealDeadline) yield return null;
+            Check(glassReveal.Ready && beam.activeSelf, "All sky-glass tiles settle before the banks open");
             yield return Route(ember, "WP_VaultHole", "WP_VaultFront");
             Check(lastReached, "Tiny Ember crawls back out");
             yield return SetPower(height, 1);
 
             // ---- 3. sky-glass and the golden barrier
-            yield return Route(tide, "WP_TerraceMid", "WP_GlassStart");
+            yield return Route(tide, "WP_TerraceMid", "WP_GlassApproach", "WP_GlassStart");
             yield return SetPower(weight, 0);
             yield return Route(tide, "WP_GlassEnd");
             Check(lastReached && tide.position.y > up - 0.5f, "Feather Tide floats over the sky-glass to the sanctum");

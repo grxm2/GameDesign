@@ -1,24 +1,27 @@
 # Ruins V2 co-op playtest
 
-Unity 6000.6.7f1, 2569-12-01 23:22. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2569-12-02 01:18. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS Glass bridge and lens beam start dark
-- PASS The stone step starts buried
+- PASS Sunstone stays out of reach before Tide uses the switch
+- PASS All four corners of the vault footing sit on the terrace
 - PASS Both players stand on the two lift platforms
 - PASS Equal weights (Normal + Normal) leave the lift still
-- PASS Giant Ember (2) lifts Feather Tide (0.1) to the terrace (Tide at 4.2 m)
+- PASS Giant Ember (2) lifts Feather Tide (0.1) to the terrace (Tide at 6.2 m)
 - PASS Tide steps off the lift onto the terrace
 - PASS Ember is still below: the lift never carries both up
-- PASS Giant Ember walks to the buried step under the cliff
-- PASS Without the step even a Giant cannot jump the 3.6 m cliff
-- PASS Tide's switch raises the old step out of the sand
-- INFO Ember on the step at (4.70, 1.70, 6.80)
-- PASS Giant Ember climbs step + cliff to the terrace
+- PASS Giant Ember walks to the sunstone approach
+- PASS Before the reveal, Giant Ember cannot jump to the terrace
+- PASS Tide's switch assembles a solid sunstone stair
+- PASS Giant Ember walks onto the sunstone
+- PASS Giant Ember can jump and land back on the sunstone
+- PASS Giant Ember walks all the way up to Tide
 - PASS Ember reaches the lens vault
 - PASS Normal Ember cannot squeeze through the bent bars
+- PASS The lens fires first and the crossing stays locked while the original glass tiles assemble
 - PASS Tiny Ember crawls into the vault to the lens switch
-- PASS The lens lights up and its beam raises the sky-glass bridge
+- PASS All sky-glass tiles settle before the banks open
 - PASS Tiny Ember crawls back out
 - PASS Feather Tide floats over the sky-glass to the sanctum
 - PASS The golden barrier stops Ember at the end of the stone bridge
@@ -28,4 +31,4 @@ Unity 6000.6.7f1, 2569-12-01 23:22. Two players (Ember + Tide) steered with the 
 - PASS One player alone does not finish the stage
 - PASS Both players in the golden waygate complete the stage
 
-**Result: 23 passed, 0 failed.**
+**Result: 27 passed, 0 failed.**
