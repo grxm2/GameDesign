@@ -13,7 +13,7 @@ namespace SkyIsle.EditorTools
         public Sprite uiPanel, uiButton;
         public Font font;
         public AnimationClip plateDown, plateUp, buttonDown, buttonUp, bridgeRise, spin;
-        public AudioClip click, chime, pickup;
+        public AudioClip click, chime, pickup, doorUnlock, doorRumble, doorThud, vineGrow;
         public PhysicsMaterial pmBall, pmCrate, pmWalker;
         public readonly Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
 
@@ -129,6 +129,10 @@ namespace SkyIsle.EditorTools
             lib.click = AssetIO.SaveWav(P + "/Audio/SFX_Click.wav", AudioSynth.Click(), AudioSynth.Rate);
             lib.chime = AssetIO.SaveWav(P + "/Audio/SFX_StageClear.wav", AudioSynth.Chime(), AudioSynth.Rate);
             lib.pickup = AssetIO.SaveWav(P + "/Audio/SFX_Pickup.wav", AudioSynth.Pickup(), AudioSynth.Rate);
+            lib.doorUnlock = AssetIO.SaveWav(P + "/Audio/SFX_DoorUnlock.wav", AudioSynth.DoorUnlock(), AudioSynth.Rate);
+            lib.doorRumble = AssetIO.SaveWav(P + "/Audio/SFX_DoorRumble.wav", AudioSynth.DoorRumble(), AudioSynth.Rate);
+            lib.vineGrow = AssetIO.SaveWav(P + "/Audio/SFX_VineGrow.wav", AudioSynth.VineGrow(), AudioSynth.Rate);
+            lib.doorThud = AssetIO.SaveWav(P + "/Audio/SFX_DoorThud.wav", AudioSynth.DoorThud(), AudioSynth.Rate);
 
             lib.pmBall = SavePhysics(P + "/Materials/Physics/PM_Ball.asset", 0.8f, 0.8f, 0f);
             lib.pmWalker = SavePhysics(P + "/Materials/Physics/PM_Walker.asset", 0f, 0f, 0f, PhysicsMaterialCombine.Minimum);

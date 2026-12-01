@@ -1,9 +1,12 @@
 Forest V2: lanes rope x 6.00 / vine x -3.00, meadow rim 7.08/6.72, grove z 22.18, rope gap 6.74, vine gap 6.70
+door cap material: M_D4D7AE
+door cut: 138 segments, 15 loops
 Stage 1 Isle_Court_M_A: opening at (6.0, 7.1) r1.3 removed 4 rail segments
 Stage 1 Isle_Court_M_A: opening at (-3.0, 6.7) r1.6 removed 6 rail segments (locked until revealed)
 Stage 1 Isle_Hub_L: opening at (6.0, 13.8) r1.6 removed 4 rail segments
 Stage 1 Isle_Hub_L: opening at (-3.0, 13.4) r1.6 removed 5 rail segments (locked until revealed)
 Stage 1 Isle_Hub_L: opening at (-5.0, 31.6) r4.4 removed 11 rail segments
+vine bridge grow: 72 planks, 13 trail seeds
 Stage 1 Isle_Terrace_S_A: opening at (-3.3, 30.8) r1.7 removed 10 rail segments
 Stage 1 Isle_Terrace_S_A: opening at (-7.3, 30.9) r1.9 removed 12 rail segments
 Stage 1 Isle_Terrace_S_A: opening at (-5.0, 39.6) r1.6 removed 11 rail segments

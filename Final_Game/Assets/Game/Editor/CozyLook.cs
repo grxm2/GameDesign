@@ -241,11 +241,14 @@ namespace SkyIsle.EditorTools
                 var p = new Vector3(Mathf.Lerp(minX, maxX, lane), ground - R(15f, 19f), c.z + R(-ez - 10f, ez + 6f));
                 Spawn("Sea cloud", p, R(3.6f, 5.4f));
             }
-            // Puffs drifting between the isles, a little below the ground so play stays clear.
+            // Puffs drifting between the isles: deep under the islands, and only in lanes behind or in
+            // front of the whole level, so a drifting puff never floats over a bridge gap and hides it.
             int placed = 0;
             for (int tries = 0; tries < 120 && placed < 6; tries++)
             {
-                var p = new Vector3(R(c.x - ex - 4f, c.x + ex + 4f), ground - R(7f, 10f), R(c.z - ez - 4f, c.z + ez + 2f));
+                bool far = rng.NextDouble() < 0.6;
+                float laneZ = far ? R(c.z + ez + 4f, c.z + ez + 9f) : R(c.z - ez - 9f, c.z - ez - 5f);
+                var p = new Vector3(R(c.x - ex - 4f, c.x + ex + 4f), ground - R(14f, 17f), laneZ);
                 float s = R(1.4f, 2.3f);
                 if (OverLand(p, s * 2.4f)) continue;
                 Spawn("Drift cloud", p, s);

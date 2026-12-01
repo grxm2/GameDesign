@@ -327,31 +327,41 @@ namespace SkyIsle.EditorTools
         }
 
         // ================================================================== puzzle pieces
-        /// <summary>Pressure plate that counts weight points. The plate top sinks with the course Plate_Down clip.</summary>
+        /// <summary>
+        /// Pressure plate that counts weight points. The top springs down while pressed (and stays
+        /// visible); a glowing ring, ripple and floating weight gems make it stand out.
+        /// </summary>
         public static WeightPlate Plate(StageContext ctx, string plateRel, string tabletRel, Vector3 center, float yaw, float requiredWeight, string tooLightHint)
         {
             var root = Obj(ctx.puzzle, "Plate", center, yaw);
-            var model = Model(ctx, plateRel, root.transform, new Vector3(0, -0.19f, 0), 0f, 1f, "Model", false);
+            var model = Model(ctx, plateRel, root.transform, new Vector3(0, -0.19f, 0), 0f, 1.12f, "Model", false);
             var top = Part(model, "Top");
-            var mover = Wrap(top, "Mover");
-            var anim = LegacyAnimation(mover.gameObject, ctx.lib.plateDown, ctx.lib.plateUp);
 
             var zone = Obj(root.transform, "Zone", Vector3.zero);
-            Box(zone, new Vector3(0, 0.7f, 0), new Vector3(2.1f, 1.4f, 2.1f), true);
+            Box(zone, new Vector3(0, 0.7f, 0), new Vector3(2.3f, 1.4f, 2.3f), true);
             zone.AddComponent<WeightZone>();
             var wp = zone.AddComponent<WeightPlate>();
             wp.requiredWeight = requiredWeight;
-            wp.plateAnimation = anim;
-            wp.downClip = ctx.lib.plateDown.name;
-            wp.upClip = ctx.lib.plateUp.name;
-            wp.glow = Glow(root, new Vector3(0, 0.6f, 0), new Color(1f, 0.75f, 0.4f), 3.2f, 1.3f);
+            wp.plateAnimation = null;              // the old clip set an absolute height and sank the top out of sight
+            wp.pressTop = top;
+            wp.pressDepth = 0.09f;
+            Color c = plateRel.Contains("Tide") ? new Color(0.44f, 0.85f, 0.94f)
+                    : plateRel.Contains("Ember") ? new Color(1f, 0.6f, 0.32f)
+                    : new Color(1f, 0.78f, 0.4f);
+            wp.idleColor = c;
+            wp.glow = Glow(root, new Vector3(0, 0.6f, 0), c, 3.6f, 1.6f);
             wp.tooLightHint = tooLightHint;
             if (tabletRel != null)
             {
-                var tab = Model(ctx, tabletRel, root.transform, new Vector3(0, 0, -1.65f), 0f, 1f, "WeightTablet");
+                var tab = Model(ctx, tabletRel, root.transform, new Vector3(0, 0, -1.75f), 0f, 1f, "WeightTablet");
                 BoxFromBounds(tab);
             }
-            StageKit.KeepClear(ctx, center, 1.6f, 1.9f);
+            var mb = LocalBounds(model, root.transform);
+            float topY = mb.max.y;
+            float plateR = Mathf.Max(mb.extents.x, mb.extents.z);
+            Vector3 gems = tabletRel != null ? new Vector3(0, topY + 1.35f, -1.75f) : new Vector3(0, topY + 1.25f, -1.55f);
+            DoorPlateKit.Beacon(ctx, root, wp, c, Mathf.Max(1, Mathf.RoundToInt(requiredWeight)), gems, plateR + 0.06f, Mathf.Max(0.12f, topY - 0.04f));
+            StageKit.KeepClear(ctx, center, 1.8f, 2.1f);
             Solid(center);
             return wp;
         }
@@ -377,7 +387,11 @@ namespace SkyIsle.EditorTools
             return root;
         }
 
-        /// <summary>Gate model with posts (solid) and a door that slides into the ground when its link turns on.</summary>
+        /// <summary>
+        /// Gate model with posts (solid) and a stone double door: the modeler's door is split in two
+        /// leaves that unlock, swing open on their hinges and slam shut (GateDoor). The returned door
+        /// transform is null: pass the gate root to Link and GateDoor follows that link.
+        /// </summary>
         public static (GameObject root, Transform door) Gate(StageContext ctx, string rel, Vector3 center, float yaw, string doorPart = "Gate_Door")
         {
             var go = Model(ctx, rel, ctx.puzzle, center, yaw, 1f, "Gate", false);
@@ -386,14 +400,14 @@ namespace SkyIsle.EditorTools
                 Box(cols, new Vector3(sx, CapTop * 0.5f, 0), new Vector3(0.55f, CapTop, 0.9f));
             Box(cols, new Vector3(0, (3.35f + CapTop) * 0.5f, 0), new Vector3(2.4f, CapTop - 3.35f, 0.9f));
             var door = Part(go, doorPart);
-            Transform pivot = null;
-            if (door)
-            {
-                pivot = Wrap(door, "DoorSlide");
-                BoxFromBounds(door.gameObject);
-            }
+            if (door) DoorPlateKit.DoubleDoor(ctx, go, door, yaw);
+            else Log("gate " + rel + ": no " + doorPart + " part, door left out");
+            // the open leaves fold back in front of the posts
+            float s = Mathf.Cos(yaw * Mathf.Deg2Rad) >= -0.01f ? -1f : 1f;
+            Vector3 front = Quaternion.Euler(0, yaw, 0) * new Vector3(0, 0, s * 1.2f);
             StageKit.KeepClear(ctx, center, 2.2f, 2.0f);
-            return (go, pivot);
+            StageKit.KeepClear(ctx, center + front, 1.6f, 1.4f);
+            return (go, null);
         }
 
         public static PuzzleLink Link(GameObject host, PuzzleSensor[] sensors, bool latch, GameObject[] show, GameObject[] hide, Transform[] movers, Vector3 offset, string hint = null, string objective = null)
@@ -407,6 +421,8 @@ namespace SkyIsle.EditorTools
             link.moveOffset = offset;
             link.onHint = hint;
             link.onObjective = objective;
+            var door = host.GetComponent<GateDoor>();
+            if (door) door.link = link;
             return link;
         }
 

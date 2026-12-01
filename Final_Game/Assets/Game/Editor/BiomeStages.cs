@@ -17,6 +17,7 @@ namespace SkyIsle.EditorTools
         static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
         static GameObject[] G(params GameObject[] g) => g;
         static Transform[] T(params Transform[] t) => t;
+        static Vector3 OnLeaf(GameObject gate, Transform leaf, Vector3 gateLocal) => leaf.InverseTransformPoint(gate.transform.TransformPoint(gateLocal));
         static readonly Vector3 Down = new Vector3(0f, -3.3f, 0f);
         const string S = "Shared/", F = "Forest/", R = "Ruins/", C = "Sanctuary/";
 
@@ -357,12 +358,14 @@ namespace SkyIsle.EditorTools
             BiomeKit.Wall(ctx, C + "SanctumWall", P(0, 0, 24.0f), 0f, 21f, 3.4f, 3.3f, 0.8f, 0.05f);
             foreach (var sx in new[] { -11.4f, 11.4f }) BiomeKit.Wall(ctx, C + "Wall", P(sx, 0, 24.0f), 0f, 2f, 0, 0, 0.8f, 0.3f);
             var gate = BiomeKit.Gate(ctx, C + "Gate", P(0, 0, 24.0f), 180f);
-            var sealA = BiomeKit.Seal(ctx, C + "RuneSeal", gate.door, new Vector3(-0.6f, 2.0f, 0.48f));
-            var sealB = BiomeKit.Seal(ctx, C + "RuneSeal", gate.door, new Vector3(0.6f, 2.0f, 0.48f));
+            // one seal on each door leaf, so they swing away with the leaves
+            var gateDoor = gate.root.GetComponent<GateDoor>();
+            var sealA = BiomeKit.Seal(ctx, C + "RuneSeal", gateDoor.leftLeaf, OnLeaf(gate.root, gateDoor.leftLeaf, new Vector3(-0.6f, 2.0f, 0.48f)));
+            var sealB = BiomeKit.Seal(ctx, C + "RuneSeal", gateDoor.rightLeaf, OnLeaf(gate.root, gateDoor.rightLeaf, new Vector3(0.6f, 2.0f, 0.48f)));
             var seals = gate.root.AddComponent<SealSensor>();
             seals.seals = new[] { sealA, sealB };
             BiomeKit.Link(gate.root, new PuzzleSensor[] { seals }, true, null, null, T(gate.door), Down,
-                "Both seals are broken. The sanctum gate sinks open!", "Ring the crystal altar together: Heavy plate AND Giant bell at the same time.");
+                "Both seals are broken. The sanctum doors swing open!", "Ring the crystal altar together: Heavy plate AND Giant bell at the same time.");
             StageKit.Hint(ctx, P(0, 0, 21.8f), P(4, 2, 2.4f), "Two seals lock the gate. Each of you must fetch one crystal.", 6f);
 
             // west: crystal garden (Tiny in, switch, Giant up)

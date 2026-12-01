@@ -1,3 +1,5 @@
+door cap material: M_AB8BCA
+door cut: 138 segments, 15 loops
 Stage 3 Sanctuary_Start: opening at (0.0, 4.8) r1.9 removed 12 rail segments
 Stage 3 Sanctuary_Hub: opening at (0.0, 13.5) r1.9 removed 9 rail segments
 Stage 3 Sanctuary_Hub: opening at (0.0, 26.9) r1.8 removed 7 rail segments
