@@ -125,5 +125,90 @@ namespace SkyIsle.EditorTools
             }
             return s;
         }
+
+        /// <summary>Lock releasing: a low clunk, then a bright little ping.</summary>
+        public static float[] DoorUnlock()
+        {
+            int n = (int)(Rate * 0.7f);
+            var s = new float[n];
+            var rng = new System.Random(11);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float clunk = (Mathf.Sin(2f * Mathf.PI * 140f * t) * 0.6f + (float)(rng.NextDouble() - 0.5) * 0.35f) * Mathf.Exp(-t * 28f);
+                float t2 = t - 0.12f;
+                float ping = t2 > 0f ? (Mathf.Sin(2f * Mathf.PI * 1180f * t2) * 0.22f + Mathf.Sin(2f * Mathf.PI * 1770f * t2) * 0.1f) * Mathf.Exp(-t2 * 9f) : 0f;
+                s[i] = clunk + ping;
+            }
+            return s;
+        }
+
+        /// <summary>Heavy stone leaves grinding on their hinges.</summary>
+        public static float[] DoorRumble()
+        {
+            float dur = 1.4f;
+            int n = (int)(Rate * dur);
+            var s = new float[n];
+            var rng = new System.Random(23);
+            float lp = 0f, lp2 = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp += (noise - lp) * 0.035f;          // low rumble
+                lp2 += (noise - lp2) * 0.22f;         // gritty scrape
+                float grit = lp2 * (0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * 13f * t)) * 0.18f;
+                float env = Mathf.Clamp01(t / 0.12f) * Mathf.Clamp01((dur - t) / 0.45f);
+                s[i] = (lp * 2.6f + grit + Mathf.Sin(2f * Mathf.PI * 52f * t) * 0.18f) * env;
+            }
+            return s;
+        }
+
+        /// <summary>Stone slab landing: a deep thump with a dusty tail.</summary>
+        public static float[] DoorThud()
+        {
+            float dur = 0.8f;
+            int n = (int)(Rate * dur);
+            var s = new float[n];
+            var rng = new System.Random(31);
+            float phase = 0f, lp = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float f = Mathf.Lerp(95f, 38f, Mathf.Clamp01(t / 0.25f));
+                phase += 2f * Mathf.PI * f / Rate;
+                lp += ((float)(rng.NextDouble() * 2.0 - 1.0) - lp) * 0.08f;
+                s[i] = (Mathf.Sin(phase) * 0.85f * Mathf.Exp(-t * 7f) + lp * 1.6f * Mathf.Exp(-t * 12f)) * Mathf.Clamp01(t * 400f);
+            }
+            return s;
+        }
+
+        /// <summary>Leafy rustle under a rising, sparkly arpeggio: something magical growing.</summary>
+        public static float[] VineGrow()
+        {
+            float dur = 2.2f;
+            int n = (int)(Rate * dur);
+            var s = new float[n];
+            var rng = new System.Random(41);
+            float hp = 0f, prev = 0f;
+            float[] notes = { 392f, 493.88f, 587.33f, 739.99f, 783.99f, 987.77f };
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                hp = 0.92f * (hp + noise - prev); prev = noise;            // bright rustle
+                float rustle = hp * 0.09f * (0.6f + 0.4f * Mathf.Sin(2f * Mathf.PI * 9f * t)) * Mathf.Clamp01(t / 0.2f) * Mathf.Clamp01((1.9f - t) / 0.5f);
+                float tone = 0f;
+                for (int k = 0; k < notes.Length; k++)
+                {
+                    float st = k * 0.26f, tt = t - st;
+                    if (tt <= 0f) continue;
+                    float env = Mathf.Exp(-tt * 3.2f) * Mathf.Clamp01(tt * 150f);
+                    tone += (Mathf.Sin(2f * Mathf.PI * notes[k] * tt) + 0.25f * Mathf.Sin(2f * Mathf.PI * notes[k] * 2f * tt)) * env * 0.16f;
+                }
+                s[i] = rustle + tone;
+            }
+            return s;
+        }
     }
 }

@@ -146,8 +146,7 @@ namespace SkyIsle.Testing
         protected virtual IEnumerator Run()
         {
             var gateLink = Find<PuzzleLink>("Puzzle/Gate");
-            var door = gateLink.movers[0];
-            float doorUp = door.position.y;
+            var door = gateLink.GetComponent<GateDoor>();
             var vine = level.Find("Bridges/VineBridge").gameObject;
             var updraft = level.Find("Puzzle/Updraft").gameObject;
             var barrier = Find<PuzzleLink>("Puzzle/Barrier");
@@ -167,10 +166,10 @@ namespace SkyIsle.Testing
             yield return Route(tide, "WP_TidePlate");
             Check(lastReached, "Tide reaches the blue plate");
             yield return Wait(0.8f);
-            Check(door.position.y > doorUp - 0.3f, "Normal Tide (weight 1) does not open the gate");
+            Check(door.Angle < 3f, "Normal Tide (weight 1) does not open the gate");
             yield return SetPower(weight, 2);
-            yield return Wait(1.8f);
-            Check(door.position.y < doorUp - 2.5f, "Heavy Tide on the blue plate sinks the gate");
+            yield return Wait(2.3f);
+            Check(door.Angle > 120f, "Heavy Tide on the blue plate swings the gate doors open");
 
             yield return Route(ember, "WP_GateBack", "WP_GroveRope");
             Check(lastReached, "Ember passes the gate and crosses the rope bridge to the grove");
@@ -178,7 +177,7 @@ namespace SkyIsle.Testing
             yield return SetPower(weight, 1);
             yield return Route(tide, "WP_MeadowMid");
             yield return Wait(1.8f);
-            Check(door.position.y > doorUp - 0.3f, "Gate closes again once Tide steps off");
+            Check(door.Angle < 3f, "Gate doors swing shut again once Tide steps off");
             yield return Walk(tide, "WP_GateFront");
             yield return Walk(tide, "WP_GateBack", 4f);
             Check(!Near(tide, "WP_GateBack", 0.9f), "Tide cannot follow through the closed gate");

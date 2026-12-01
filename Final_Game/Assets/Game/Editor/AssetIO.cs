@@ -45,7 +45,8 @@ namespace SkyIsle.EditorTools
                 existing.indexFormat = mesh.indexFormat;
                 existing.SetVertices(mesh.vertices);
                 existing.SetUVs(0, mesh.uv);
-                existing.SetTriangles(mesh.triangles, 0);
+                existing.subMeshCount = mesh.subMeshCount;      // keep every material slot
+                for (int sm = 0; sm < mesh.subMeshCount; sm++) existing.SetTriangles(mesh.GetTriangles(sm), sm);
                 existing.normals = mesh.normals;
                 existing.tangents = mesh.tangents;
                 existing.RecalculateBounds();

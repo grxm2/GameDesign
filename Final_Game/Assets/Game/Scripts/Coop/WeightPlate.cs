@@ -18,6 +18,7 @@ namespace SkyIsle
         public Transform pressTop;
         public float pressDepth = 0.12f;
         Vector3 topBase;
+        float press, pressVel;
         public Color idleColor = new Color(1f, 0.75f, 0.4f), activeColor = new Color(0.55f, 1f, 0.6f);
         [TextArea] public string tooLightHint = "Too light! This plate needs something much heavier.";
 
@@ -25,6 +26,8 @@ namespace SkyIsle
         bool active, hinted;
 
         public override bool Active => active;
+        public float CurrentWeight => zone ? zone.TotalWeight : 0f;
+        public WeightZone Zone => zone;
 
         void Awake()
         {
@@ -41,7 +44,15 @@ namespace SkyIsle
                 if (plateAnimation && !string.IsNullOrEmpty(active ? downClip : upClip)) plateAnimation.Play(active ? downClip : upClip);
                 if (GameHUD.Instance) GameHUD.Instance.PlayClick();
             }
-            if (pressTop) pressTop.localPosition = Vector3.MoveTowards(pressTop.localPosition, topBase + (active ? Vector3.down * pressDepth : Vector3.zero), Time.deltaTime * 0.8f);
+            if (pressTop)
+            {
+                // springy press: dips, bounces a touch, and always stays visible above the base
+                float target = active ? pressDepth : (zone.Occupants.Count > 0 ? pressDepth * 0.25f : 0f);
+                float dt = Time.deltaTime, k = 320f, c = 2f * 0.42f * Mathf.Sqrt(k);
+                pressVel += (k * (target - press) - c * pressVel) * dt;
+                press = Mathf.Clamp(press + pressVel * dt, -pressDepth * 0.35f, pressDepth * 1.25f);
+                pressTop.localPosition = topBase + Vector3.down * press;
+            }
             if (glow) glow.color = Color.Lerp(glow.color, active ? activeColor : idleColor, Time.deltaTime * 6f);
 
             // first time someone stands here without enough weight, explain once

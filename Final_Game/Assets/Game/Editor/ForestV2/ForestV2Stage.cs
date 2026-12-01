@@ -255,7 +255,7 @@ namespace SkyIsle.EditorTools
             var vineSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", hollow, 0f, G(vine), null, "Switch_VineBridge");
 
             StageKit.Hint(ctx, hollow + P(0, 0, -3.2f), P(3, 2, 2.2f), "A tiny hollow in the hedge. Ember, shrink (Q) and crawl through!", 6f);
-            StageKit.Hint(ctx, hollow, P(3, 2, 2.4f), "This switch grows a vine bridge back to Tide's side of the meadow.", 5f);
+            StageKit.Hint(ctx, hollow, P(3, 2, 2.4f), "Step on the switch: the glowing seeds carry its magic to the vine bridge for Tide!", 5f);
 
             // ================================================================ 3. summit: Giant step + wind switch + Feather updraft
             const float stepX = sumX + 1.7f, ventX = sumX - 2.3f;
@@ -323,8 +323,14 @@ namespace SkyIsle.EditorTools
             BiomeKit.Guard(ctx, meadow, new BiomeKit.Opening(P(ropeX, 0, rimM_rope), 1.3f), vineGapMeadow);
             BiomeKit.Guard(ctx, grove, new BiomeKit.Opening(P(ropeX, 0, RimZ(grove, ropeX, -1)), 1.6f), vineGapGrove,
                 new BiomeKit.Opening(P(sumX, 0, groveFar), 4.4f));
+            // the switch shows the bridge (course HitAndShowHide); VineBridgeGrow then grows it in with a
+            // seed trail from the hollow, and opens the gap only once the bridge is fully grown
+            var vineBlockers = new System.Collections.Generic.List<GameObject>();
             foreach (var gap in new[] { vineGapMeadow, vineGapGrove })
-                if (gap.blocker) Wire.ShowHide(vineSwitch, "Player", gap.blocker, false, false);
+                if (gap.blocker) vineBlockers.Add(gap.blocker);
+            VineGrowKit.Build(ctx, vine, vineSwitch, hollow + P(0, 0, -2.7f), P(vineX, 0, RimZ(grove, vineX, -1) + 1.1f), vineBlockers.ToArray());
+            var vineSwitchGlow = vineSwitch.GetComponentInChildren<Light>();
+            if (vineSwitchGlow) { vineSwitchGlow.color = new Color(0.55f, 1f, 0.5f); vineSwitchGlow.intensity = 1.6f; }
             BiomeKit.Guard(ctx, summit, new BiomeKit.Opening(P(stepX, Up, RimZ(summit, stepX, -1)), 1.7f),
                 new BiomeKit.Opening(P(ventX, Up, RimZ(summit, ventX, -1)), 1.9f), new BiomeKit.Opening(P(sumX, Up, rimS_N), 1.6f));
             BiomeKit.Guard(ctx, court, new BiomeKit.Opening(P(sumX, Up, RimZ(court, sumX, -1)), 1.6f), new BiomeKit.Opening(P(arrowX, Up, courtFar), 2.0f));
