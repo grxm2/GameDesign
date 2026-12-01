@@ -9,11 +9,16 @@ namespace SkyIsle.EditorTools
     public static class ForestV2Shots
     {
         [MenuItem("Tools/Puzzle Game/Forest V2/Capture screenshots", priority = 90)]
-        public static void Capture()
+        public static void Capture() => CaptureStage(0, "Forest_V2");
+
+        [MenuItem("Tools/Puzzle Game/Forest V2/Capture Ruins screenshots", priority = 93)]
+        public static void CaptureRuins() => CaptureStage(1, "Ruins_V2");
+
+        static void CaptureStage(int index, string folder)
         {
-            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "Forest_V2"));
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", folder));
             Directory.CreateDirectory(dir);
-            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[index]), OpenSceneMode.Single);
             DynamicGI.UpdateEnvironment();
             var cam = Camera.main;
             var level = GameObject.Find("Level").transform;
@@ -29,7 +34,7 @@ namespace SkyIsle.EditorTools
 
             go.transform.position = bounds.center - go.transform.forward * 90f;
             oc.orthographicSize = Mathf.Max(bounds.extents.x, bounds.extents.z) * 0.62f + 3f;
-            Render(oc, Path.Combine(dir, "Forest_V2_Overview.png"));
+            Render(oc, Path.Combine(dir, folder + "_Overview.png"));
 
             foreach (Transform island in level.Find("Islands"))
             {
@@ -38,7 +43,7 @@ namespace SkyIsle.EditorTools
                 var top = new Vector3(island.position.x, island.position.y, island.position.z);
                 go.transform.position = top - go.transform.forward * 60f;
                 oc.orthographicSize = Mathf.Max(b.extents.x, b.extents.z) * 0.62f + 1f;
-                Render(oc, Path.Combine(dir, "Forest_V2_" + island.name + ".png"));
+                Render(oc, Path.Combine(dir, folder + "_" + island.name + ".png"));
             }
             Object.DestroyImmediate(go);
             Debug.Log("[ForestV2] screenshots in " + dir);

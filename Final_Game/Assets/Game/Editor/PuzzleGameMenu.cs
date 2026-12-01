@@ -19,7 +19,7 @@ namespace SkyIsle.EditorTools
             var lib = LibraryBuilder.Build();
             StageBuilders.BuildMainMenu(lib);
             ForestV2Stage.Build(lib);   // Forest layout V2 (bigger islands); BiomeStages.BuildStage1 keeps the old layout
-            BiomeStages.BuildStage2(lib);
+            RuinsV2Stage.Build(lib);    // Ruins layout V2; BiomeStages.BuildStage2 keeps the old layout
             BiomeStages.BuildStage3(lib);
             ConfigureBuildSettings();
             AssetDatabase.SaveAssets();
@@ -44,7 +44,10 @@ namespace SkyIsle.EditorTools
         public static void GenerateStage1Old() => One(BiomeStages.BuildStage1, GameFlow.StageScenes[0]);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 2 - Ancient Ruins", priority = 42)]
-        public static void GenerateStage2() => One(BiomeStages.BuildStage2, GameFlow.StageScenes[1]);
+        public static void GenerateStage2() => One(RuinsV2Stage.Build, GameFlow.StageScenes[1]);
+
+        [MenuItem("Tools/Puzzle Game/Generate Stage 2 - Ancient Ruins (old layout)", priority = 45)]
+        public static void GenerateStage2Old() => One(BiomeStages.BuildStage2, GameFlow.StageScenes[1]);
 
         [MenuItem("Tools/Puzzle Game/Generate Stage 3 - Crystal Sanctuary", priority = 43)]
         public static void GenerateStage3() => One(BiomeStages.BuildStage3, GameFlow.StageScenes[2]);

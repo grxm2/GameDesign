@@ -1,0 +1,221 @@
+[
+ {
+  "file": "Ruins/Isle_Hub_L.fbx",
+  "triangles": 3788,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Falling_Sand"
+  ],
+  "bounds_m": [
+   [
+    -13.659,
+    -9.0,
+    -10.0
+   ],
+   [
+    13.0,
+    0.2706,
+    10.5783
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/Isle_Court_M_A.fbx",
+  "triangles": 3788,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Falling_Sand"
+  ],
+  "bounds_m": [
+   [
+    -10.0,
+    -8.0,
+    -7.5
+   ],
+   [
+    10.0,
+    0.2181,
+    8.2822
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/Isle_Court_M_B.fbx",
+  "triangles": 3788,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Falling_Sand"
+  ],
+  "bounds_m": [
+   [
+    -9.9968,
+    -8.0,
+    -7.5
+   ],
+   [
+    10.3282,
+    0.22,
+    7.5457
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/Path_Step_A.fbx",
+  "triangles": 176,
+  "meshes": [
+   "Worn_Pavers",
+   "Sand_In_Seams"
+  ],
+  "bounds_m": [
+   [
+    -1.005,
+    -0.05,
+    -0.4411
+   ],
+   [
+    1.0208,
+    0.0745,
+    0.4367
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/Path_Step_B.fbx",
+  "triangles": 236,
+  "meshes": [
+   "Worn_Pavers",
+   "Sand_In_Seams"
+  ],
+  "bounds_m": [
+   [
+    -1.005,
+    -0.05,
+    -0.4411
+   ],
+   [
+    1.0208,
+    0.0708,
+    0.4746
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/Path_Step_C.fbx",
+  "triangles": 176,
+  "meshes": [
+   "Worn_Pavers",
+   "Sand_In_Seams"
+  ],
+  "bounds_m": [
+   [
+    -1.005,
+    -0.05,
+    -0.4411
+   ],
+   [
+    1.0208,
+    0.0545,
+    0.4003
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/IronGrille_2m.fbx",
+  "triangles": 724,
+  "meshes": [
+   "Iron_Bars",
+   "Sandstone_Sill_And_Brass"
+  ],
+  "bounds_m": [
+   [
+    -1.0,
+    0,
+    -0.17
+   ],
+   [
+    1.0,
+    2.7,
+    0.17
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/IronGrille_Crawl.fbx",
+  "triangles": 908,
+  "meshes": [
+   "Iron_Bars",
+   "Sandstone_Sill_And_Brass"
+  ],
+  "bounds_m": [
+   [
+    -1.0,
+    0,
+    -0.17
+   ],
+   [
+    1.0,
+    2.7,
+    0.2455
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Ruins/LensPedestal.fbx",
+  "triangles": 390,
+  "meshes": [
+   "Pedestal",
+   "Brass_Ring",
+   "Lens_Glass"
+  ],
+  "bounds_m": [
+   [
+    -0.54,
+    0,
+    -0.55
+   ],
+   [
+    0.54,
+    2.29,
+    0.55
+   ]
+  ],
+  "moving_pivots_m": {
+   "Lens_Glass": [
+    0,
+    1.75,
+    0
+   ]
+  }
+ },
+ {
+  "file": "Ruins/LightBeam.fbx",
+  "triangles": 20,
+  "meshes": [
+   "Beam"
+  ],
+  "bounds_m": [
+   [
+    -0.0606,
+    -0.07,
+    0
+   ],
+   [
+    0.0606,
+    0.07,
+    1
+   ]
+  ],
+  "moving_pivots_m": {}
+ }
+]

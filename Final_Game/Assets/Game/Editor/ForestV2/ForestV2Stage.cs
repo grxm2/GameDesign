@@ -28,7 +28,7 @@ namespace SkyIsle.EditorTools
         static Transform[] T(params Transform[] t) => t;
 
         /// <summary>Level z of an island's rim along a line of constant x (sign +1 = far side, -1 = near side).</summary>
-        static float RimZ(BiomeKit.IslandHandle h, float x, int sign)
+        internal static float RimZ(BiomeKit.IslandHandle h, float x, int sign)
         {
             float last = h.center.z;
             for (float d = 0f; d < 40f; d += 0.04f)
@@ -40,7 +40,7 @@ namespace SkyIsle.EditorTools
             return last;
         }
 
-        static void MoveIsland(BiomeKit.IslandHandle h, Vector3 c)
+        internal static void MoveIsland(BiomeKit.IslandHandle h, Vector3 c)
         {
             h.center = c;
             h.go.transform.localPosition = c;
@@ -92,7 +92,10 @@ namespace SkyIsle.EditorTools
         /// (Path_Step_A/B/C) every 0.9 m, turned along the curve, with a little sideways wander. The first
         /// and last steps are smaller so the trail fades into the grass instead of stopping square.
         /// </summary>
-        static void PathCurve(StageContext ctx, params Vector3[] pts)
+        static void PathCurve(StageContext ctx, params Vector3[] pts) => Trail(ctx, F, pts);
+
+        /// <summary>Winding trail from a stage folder's Path_Step_A/B/C ("Forest/", "Ruins/" ...).</summary>
+        internal static void Trail(StageContext ctx, string folder, params Vector3[] pts)
         {
             var samples = new List<Vector3>();
             for (int s = 0; s < pts.Length - 1; s++)
@@ -106,7 +109,7 @@ namespace SkyIsle.EditorTools
             for (int i = 1; i < samples.Count; i++) cum[i] = cum[i - 1] + Vector3.Distance(samples[i - 1], samples[i]);
             float total = cum[cum.Length - 1];
             int steps = Mathf.Max(2, Mathf.RoundToInt(total / 0.9f));
-            string[] kinds = { F + "Path_Step_A", F + "Path_Step_B", F + "Path_Step_C" };
+            string[] kinds = { folder + "Path_Step_A", folder + "Path_Step_B", folder + "Path_Step_C" };
             int j = 0;
             for (int i = 0; i <= steps; i++)
             {
@@ -452,7 +455,7 @@ namespace SkyIsle.EditorTools
             PuzzleGameMenu.ConfigureProject();
             var lib = LibraryBuilder.Build();
             Build(lib);
-            BiomeStages.BuildStage2(lib);
+            RuinsV2Stage.Build(lib);
             BiomeStages.BuildStage3(lib);
             PuzzleGameMenu.ConfigureBuildSettings();
             UnityEditor.AssetDatabase.SaveAssets();

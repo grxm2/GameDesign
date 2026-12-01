@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2569-12-01 13:35 by Tools > Puzzle Game > Validate.
+Generated 2569-12-01 14:36 by Tools > Puzzle Game > Validate.
 
 ## Build settings
 - ✅ Build settings list: MainMenu, Stage1_FloatingForest, Stage2_AncientRuins, Stage3_CrystalSanctuary
@@ -30,24 +30,24 @@ Generated 2569-12-01 13:35 by Tools > Puzzle Game > Validate.
 - ⚠️ 'Bush_A' at (28.67, 2.40, 41.68) has no ground directly below
 
 ## Stage2_AncientRuins
-- ✅ No missing scripts (905 objects)
+- ✅ No missing scripts (1153 objects)
 - ✅ All renderers have valid materials/shaders
 - ✅ All mesh filters have meshes
 - ✅ All mesh colliders have meshes
 - ✅ Player uses capsule walking + CanJump with a Rigidbody
 - ✅ Orthographic camera follows the player through instructor CameraFollow
-- ✅ Instructor scripts used: HitAndShowHide ×4, HitAndPlayAnimation ×2, HitAndSetTransform ×1
+- ✅ Instructor scripts used: HitAndShowHide ×4, HitAndPlayAnimation ×1, HitAndSetTransform ×1
 - ✅ Exit portal shows the completion panel (StageCompletePanel)
 - ✅ All 7 UI buttons have persistent click handlers
-- ⚠️ 'TreasureChest' at (7.28, 3.60, 17.04) has no ground directly below
-- ⚠️ 'CrystalCluster_Gold' at (0.71, 3.60, 10.61) has no ground directly below
-- ⚠️ 'StoneSteps' at (-5.59, 0.00, 4.17) has no ground directly below
-- ⚠️ 'Sand_Drift' at (2.26, 0.00, -6.22) has no ground directly below
-- ⚠️ 'Tree_Broadleaf_Olive' at (15.84, 3.60, 6.51) has no ground directly below
-- ⚠️ 'CounterweightLift_Platform' at (19.73, 3.60, 29.06) has no ground directly below
-- ⚠️ 'Pillar_Broken_Warm' at (5.66, 1.10, 14.99) has no ground directly below
-- ⚠️ 'Wall' at (22.27, 3.60, 12.23) has no ground directly below
-- ⚠️ 'Pillar_Broken_Warm' at (2.26, 0.00, -7.07) has no ground directly below
+- ⚠️ 'Rock_Boulder_Warm' at (20.11, 3.60, 31.99) has no ground directly below
+- ⚠️ 'CounterweightLift_Platform' at (27.32, 3.60, 36.66) has no ground directly below
+- ⚠️ 'Wall' at (9.67, 3.60, 26.08) has no ground directly below
+- ⚠️ 'Wall' at (6.92, 3.60, 24.88) has no ground directly below
+- ⚠️ 'Wall' at (8.26, 3.60, 26.22) has no ground directly below
+- ⚠️ 'IronGrille_2m' at (6.99, 3.60, 23.39) has no ground directly below
+- ⚠️ 'Pillar_Intact_Warm' at (6.21, 3.60, 24.17) has no ground directly below
+- ⚠️ 'Pillar_Intact_Warm' at (8.90, 3.60, 26.86) has no ground directly below
+- ⚠️ 'Lens beam' at (8.90, 5.35, 24.59) has no ground directly below
 
 ## Stage3_CrystalSanctuary
 - ✅ No missing scripts (866 objects)

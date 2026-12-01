@@ -15,13 +15,13 @@ namespace SkyIsle.Testing
         public static readonly List<string> Log = new List<string>();
         public static bool Passed = true, Finished;
 
-        Transform level, waypoints;
-        LocalCoopSession coop;
-        Rigidbody ember, tide;
-        PlayerAbility height, weight;
-        readonly Dictionary<Rigidbody, Vector2> input = new Dictionary<Rigidbody, Vector2>();
+        protected Transform level, waypoints;
+        protected LocalCoopSession coop;
+        protected Rigidbody ember, tide;
+        protected PlayerAbility height, weight;
+        protected readonly Dictionary<Rigidbody, Vector2> input = new Dictionary<Rigidbody, Vector2>();
 
-        IEnumerator Start()
+        protected IEnumerator Start()
         {
             Log.Clear(); Passed = true; Finished = false;
             for (int i = 0; i < 30 && (GameHUD.Instance == null || GameHUD.Instance.Coop == null || GameHUD.Instance.Coop.Second == null); i++)
@@ -49,7 +49,7 @@ namespace SkyIsle.Testing
             Done();
         }
 
-        void Done()
+        protected void Done()
         {
             Finished = true;
 #if UNITY_EDITOR
@@ -58,23 +58,23 @@ namespace SkyIsle.Testing
         }
 
         // ---------------------------------------------------------------- helpers
-        void Check(bool ok, string msg)
+        protected void Check(bool ok, string msg)
         {
             Log.Add((ok ? "PASS" : "FAIL") + " " + msg);
             Debug.Log("[ForestV2 Playtest] " + Log[Log.Count - 1]);
             if (!ok) Passed = false;
         }
 
-        void Note(string msg) { Log.Add("INFO " + msg); Debug.Log("[ForestV2 Playtest] INFO " + msg); }
+        protected void Note(string msg) { Log.Add("INFO " + msg); Debug.Log("[ForestV2 Playtest] INFO " + msg); }
 
-        Vector3 W(string name)
+        protected Vector3 W(string name)
         {
             var t = waypoints.Find(name);
             if (!t) throw new System.Exception("Waypoint missing: " + name);
             return t.position;
         }
 
-        T Find<T>(string path) where T : Component
+        protected T Find<T>(string path) where T : Component
         {
             var t = level.Find(path);
             if (!t) throw new System.Exception("Missing " + path);
@@ -82,25 +82,25 @@ namespace SkyIsle.Testing
         }
 
         // keyboard input is polled in Update; the test writes after it, before physics
-        void LateUpdate()
+        protected void LateUpdate()
         {
             foreach (var kv in input)
                 kv.Key.GetComponent<TravelerMovement>().SetMoveInput(kv.Value);
         }
 
-        void Steer(Rigidbody who, Vector3 target, float maxSpeed = 1f)
+        protected void Steer(Rigidbody who, Vector3 target, float maxSpeed = 1f)
         {
             Vector3 d = target - who.position; d.y = 0f;
             Vector2 v = new Vector2(d.x, d.z) * 0.9f;
             input[who] = Vector2.ClampMagnitude(v, maxSpeed);
         }
 
-        void Stop(Rigidbody who) => input[who] = Vector2.zero;
+        protected void Stop(Rigidbody who) => input[who] = Vector2.zero;
 
-        float Flat(Vector3 a, Vector3 b) { a.y = 0; b.y = 0; return (a - b).magnitude; }
+        protected float Flat(Vector3 a, Vector3 b) { a.y = 0; b.y = 0; return (a - b).magnitude; }
 
         /// <summary>Walks one character to a waypoint; returns through 'reached' whether it arrived.</summary>
-        IEnumerator Walk(Rigidbody who, string wp, float timeout = 14f, float arrive = 0.5f)
+        protected IEnumerator Walk(Rigidbody who, string wp, float timeout = 14f, float arrive = 0.5f)
         {
             Vector3 target = W(wp);
             float t = 0f;
@@ -115,9 +115,9 @@ namespace SkyIsle.Testing
             Stop(who);
             for (int i = 0; i < 12; i++) yield return new WaitForFixedUpdate();
         }
-        bool lastReached;
+        protected bool lastReached;
 
-        IEnumerator Route(Rigidbody who, params string[] wps)
+        protected IEnumerator Route(Rigidbody who, params string[] wps)
         {
             bool all = true;
             foreach (var wp in wps)
@@ -128,22 +128,22 @@ namespace SkyIsle.Testing
             lastReached = all;
         }
 
-        string Name(Rigidbody who) => who == ember ? "Ember" : "Tide";
-        Vector3 Local(Vector3 world) { var l = level.InverseTransformPoint(world); return new Vector3(Mathf.Round(l.x * 10) / 10, Mathf.Round(l.y * 10) / 10, Mathf.Round(l.z * 10) / 10); }
+        protected string Name(Rigidbody who) => who == ember ? "Ember" : "Tide";
+        protected Vector3 Local(Vector3 world) { var l = level.InverseTransformPoint(world); return new Vector3(Mathf.Round(l.x * 10) / 10, Mathf.Round(l.y * 10) / 10, Mathf.Round(l.z * 10) / 10); }
 
-        IEnumerator Wait(float s) { yield return new WaitForSeconds(s); }
+        protected IEnumerator Wait(float s) { yield return new WaitForSeconds(s); }
 
-        IEnumerator SetPower(PlayerAbility who, int lvl)
+        protected IEnumerator SetPower(PlayerAbility who, int lvl)
         {
             bool ok = who.SetLevel(lvl);
             if (!ok) Note($"{who.Caption} could not change to level {lvl} here");
             yield return Wait(0.6f);
         }
 
-        bool Near(Rigidbody who, string wp, float r = 1.2f) => Flat(who.position, W(wp)) < r;
+        protected bool Near(Rigidbody who, string wp, float r = 1.2f) => Flat(who.position, W(wp)) < r;
 
         // ---------------------------------------------------------------- the stage
-        IEnumerator Run()
+        protected virtual IEnumerator Run()
         {
             var gateLink = Find<PuzzleLink>("Puzzle/Gate");
             var door = gateLink.movers[0];
@@ -292,7 +292,7 @@ namespace SkyIsle.Testing
         }
 
         /// <summary>Runs at the step and jumps (Ember or Tide) at the face.</summary>
-        IEnumerator ClimbStep(bool useTide)
+        protected IEnumerator ClimbStep(bool useTide)
         {
             var who = useTide ? tide : ember;
             Vector3 top = W("WP_StepTop");

@@ -24,16 +24,24 @@ namespace SkyIsle.EditorTools
         }
 
         [MenuItem("Tools/Puzzle Game/Forest V2/Run co-op playtest", priority = 91)]
-        public static void Run()
+        public static void Run() => RunStage(1);
+
+        [MenuItem("Tools/Puzzle Game/Forest V2/Run Ruins co-op playtest", priority = 94)]
+        public static void RunRuins() => RunStage(2);
+
+        public static void RunRuinsBatch() => RunStage(2);
+
+        static void RunStage(int stage)
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             SessionState.SetBool(Key, true);
+            SessionState.SetInt(Key + ".stage", stage);
             SessionState.SetBool(BatchKey, Application.isBatchMode);
             SessionState.SetBool(Key + ".prevEnabled", EditorSettings.enterPlayModeOptionsEnabled);
             SessionState.SetInt(Key + ".prevOpts", (int)EditorSettings.enterPlayModeOptions);
             EditorSettings.enterPlayModeOptionsEnabled = true;
             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
-            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[0]), OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[stage - 1]), OpenSceneMode.Single);
             EditorApplication.isPlaying = true;
         }
 
@@ -42,8 +50,12 @@ namespace SkyIsle.EditorTools
         static void OnChange(PlayModeStateChange s)
         {
             if (!SessionState.GetBool(Key, false)) return;
+            int stage = SessionState.GetInt(Key + ".stage", 1);
             if (s == PlayModeStateChange.EnteredPlayMode)
-                new GameObject("ForestV2Playtest").AddComponent<ForestV2Playtest>();
+            {
+                var go = new GameObject("CoopPlaytest");
+                if (stage == 2) go.AddComponent<RuinsV2Playtest>(); else go.AddComponent<ForestV2Playtest>();
+            }
             else if (s == PlayModeStateChange.EnteredEditMode)
             {
                 SessionState.SetBool(Key, false);
@@ -52,7 +64,8 @@ namespace SkyIsle.EditorTools
                 if (!ForestV2Playtest.Finished) { ForestV2Playtest.Log.Add("FAIL Play mode ended before the test finished"); ForestV2Playtest.Passed = false; }
                 int pass = 0, fail = 0;
                 var sb = new StringBuilder();
-                sb.AppendLine("# Forest V2 co-op playtest");
+                string title = stage == 2 ? "Ruins V2" : "Forest V2", folder = stage == 2 ? "Ruins_V2" : "Forest_V2";
+                sb.AppendLine($"# {title} co-op playtest");
                 sb.AppendLine();
                 sb.AppendLine($"Unity {Application.unityVersion}, {System.DateTime.Now:yyyy-MM-dd HH:mm}. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.");
                 sb.AppendLine();
@@ -64,7 +77,7 @@ namespace SkyIsle.EditorTools
                 }
                 sb.AppendLine();
                 sb.AppendLine($"**Result: {pass} passed, {fail} failed.**");
-                string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "Forest_V2"));
+                string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", folder));
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(Path.Combine(dir, "PlaytestReport.md"), sb.ToString());
                 Debug.Log(sb.ToString());
