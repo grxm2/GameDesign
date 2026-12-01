@@ -1,0 +1,216 @@
+[
+ {
+  "file": "Sanctuary/Isle_Hub_L.fbx",
+  "triangles": 4044,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Hanging_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -13.0974,
+    -9.0,
+    -10.0
+   ],
+   [
+    13.0,
+    0.2706,
+    10.7466
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Isle_Court_M_A.fbx",
+  "triangles": 4044,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Hanging_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -10.4169,
+    -8.0,
+    -7.5
+   ],
+   [
+    10.0,
+    0.2181,
+    8.0816
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Isle_Terrace_S_A.fbx",
+  "triangles": 4044,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Hanging_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -6.3888,
+    -6.0,
+    -4.5
+   ],
+   [
+    6.2762,
+    0.2612,
+    4.5137
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Isle_Terrace_S_B.fbx",
+  "triangles": 4044,
+  "meshes": [
+   "Terrain",
+   "Bedrock_Clusters",
+   "Hanging_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -6.0,
+    -6.0,
+    -4.5
+   ],
+   [
+    6.0566,
+    0.2477,
+    4.7893
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Path_Step_A.fbx",
+  "triangles": 196,
+  "meshes": [
+   "Rune_Stones",
+   "Moss_And_Glow"
+  ],
+  "bounds_m": [
+   [
+    -0.929,
+    -0.0417,
+    -0.4023
+   ],
+   [
+    0.9686,
+    0.082,
+    0.4367
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Path_Step_B.fbx",
+  "triangles": 256,
+  "meshes": [
+   "Rune_Stones",
+   "Moss_And_Glow"
+  ],
+  "bounds_m": [
+   [
+    -0.929,
+    -0.0384,
+    -0.4023
+   ],
+   [
+    0.9686,
+    0.082,
+    0.4746
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/Path_Step_C.fbx",
+  "triangles": 196,
+  "meshes": [
+   "Rune_Stones",
+   "Moss_And_Glow"
+  ],
+  "bounds_m": [
+   [
+    -0.929,
+    -0.0432,
+    -0.4023
+   ],
+   [
+    0.9686,
+    0.082,
+    0.3892
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/CrystalGrille_2m.fbx",
+  "triangles": 724,
+  "meshes": [
+   "Rune_Iron_Bars",
+   "Stone_Sill_And_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -1.0,
+    0,
+    -0.17
+   ],
+   [
+    1.0,
+    2.72,
+    0.17
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/CrystalGrille_Crawl.fbx",
+  "triangles": 912,
+  "meshes": [
+   "Rune_Iron_Bars",
+   "Stone_Sill_And_Crystals"
+  ],
+  "bounds_m": [
+   [
+    -1.0,
+    0,
+    -0.17
+   ],
+   [
+    1.0,
+    2.72,
+    0.2336
+   ]
+  ],
+  "moving_pivots_m": {}
+ },
+ {
+  "file": "Sanctuary/RuneLantern.fbx",
+  "triangles": 336,
+  "meshes": [
+   "Lantern_Post",
+   "Lantern_Glow"
+  ],
+  "bounds_m": [
+   [
+    -0.22,
+    0,
+    -0.22
+   ],
+   [
+    0.22,
+    1.78,
+    0.22
+   ]
+  ],
+  "moving_pivots_m": {}
+ }
+]

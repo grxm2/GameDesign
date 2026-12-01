@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace SkyIsle.EditorTools
@@ -5,10 +6,10 @@ namespace SkyIsle.EditorTools
     /// <summary>
     /// Stage 2 ANCIENT RUINS, layout V2 (bigger sandstone islands from Waygate_Isles_Ruins_V2). Same three
     /// co-op beats as BiomeStages.BuildStage2, staged so every mechanism shows what it does:
-    ///   1. Seesaw lift up the 3.6 m cliff to the terrace. It only moves when one side is much heavier, so the
+    ///   1. Seesaw lift up the 5.2 m cliff to the terrace. It only moves when one side is much heavier, so the
     ///      pair can never both ride up: Giant Ember sends Feather Tide up, Tide steps on the switch by the cliff
-    ///      and an old stone step rises out of the sand below; from it a Giant climbs the rest.
-    ///   2. The lens vault: a small walled room at the terrace's back edge. Its front and side are iron grilles,
+    ///      and reveals a sunstone stair for Ember to climb.
+    ///   2. The lens vault: a small walled room on the terrace. Its front and side are iron grilles,
     ///      so the inside stays in view; bent bars leave a 1.0 x 1.1 m gap only Tiny Ember fits through. The
     ///      switch inside lights the sky-glass lens, whose beam shines through the grille and raises the glass
     ///      bridge to the sanctum.
@@ -19,7 +20,8 @@ namespace SkyIsle.EditorTools
     public static class RuinsV2Stage
     {
         const string S = "Shared/", R = "Ruins/";
-        const float Up = 3.6f;
+        const float Up = 5.2f;
+        const float EntryRailHeight = 4.4f;
         static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
         static GameObject[] G(params GameObject[] g) => g;
         static Transform[] T(params Transform[] t) => t;
@@ -33,6 +35,101 @@ namespace SkyIsle.EditorTools
             go.localPosition = at;
             go.localRotation = Quaternion.Euler(0, yaw, 0);
             return go;
+        }
+
+        static void Detail(Transform parent, string name, PrimitiveType shape, Vector3 position,
+            Vector3 scale, Vector3 rotation, Material material, bool walkable = false)
+        {
+            var part = GameObject.CreatePrimitive(shape);
+            part.name = name;
+            part.transform.SetParent(parent, false);
+            part.transform.localPosition = position;
+            part.transform.localScale = scale;
+            part.transform.localRotation = Quaternion.Euler(rotation);
+            part.GetComponent<MeshRenderer>().sharedMaterial = material;
+            if (!walkable) Object.DestroyImmediate(part.GetComponent<Collider>());
+        }
+
+        static void FinishLift(CounterweightLift lift)
+        {
+            const float dockRise = 0.49f;
+            const float ropeEye = 0.4f;
+            const float towerScale = 1.5f;
+            lift.travel -= dockRise;
+            lift.hangAnchorHeight = ropeEye;
+
+            // Reuse the frame palette to keep the sandstone and metal consistent with the rest of the lift.
+            var root = lift.transform;
+            var frame = BiomeKit.Part(lift.gameObject, "Frame").GetComponent<MeshRenderer>();
+            float originalHeight = BiomeKit.LocalBounds(frame.gameObject, root).max.y;
+            frame.transform.localScale = P(1, towerScale, 1);
+            root.Find("Frame posts").localScale = P(1, towerScale, 1);
+            var materials = frame.sharedMaterials;
+            Material stone = materials[0], timber = materials[1], brass = materials[2];
+            var slope = P(-16, 0, 0);
+
+            // The slope ends just shy of the deck's travel path, with a nearly flush transition at rest.
+            Detail(root, "Sandstone boarding ramp", PrimitiveType.Cube, P(0, 0.47f, -2.48f),
+                P(4.54f, 0.2f, 2.17f), slope, stone, walkable: true);
+            Detail(root, "Brass dock threshold", PrimitiveType.Cube, P(0, 0.827f, -1.59f),
+                P(4.48f, 0.05f, 0.16f), slope, brass);
+
+            foreach (float x in new[] { -2.78f, 2.78f })
+            {
+                Detail(root, "Sandstone post footing", PrimitiveType.Cube, P(x, 0.32f, 0),
+                    P(0.73f, 0.34f, 0.83f), Vector3.zero, stone);
+                Detail(root, "Brass footing collar", PrimitiveType.Cube, P(x, 0.49f, 0),
+                    P(0.58f, 0.11f, 0.64f), Vector3.zero, brass);
+            }
+
+            foreach (var (platform, hang) in new[] { (lift.platformA, lift.hangA), (lift.platformB, lift.hangB) })
+            {
+                var deck = platform.transform;
+                deck.localPosition += Vector3.up * dockRise;
+                hang.localPosition += Vector3.up * (originalHeight * (towerScale - 1f));
+
+                // The source FBX shows one deck raised, so the two rope meshes have different lengths.
+                // Map both between the same two attachment points before the runtime scales the hang pivot.
+                var rope = hang.GetChild(0);
+                var bounds = rope.GetComponent<MeshFilter>().sharedMesh.bounds;
+                float length = hang.localPosition.y - deck.localPosition.y - ropeEye;
+                float scaleY = length / bounds.size.y;
+                var scale = rope.localScale;
+                rope.localScale = P(scale.x, scaleY, scale.z);
+                var offset = rope.localPosition;
+                rope.localPosition = P(offset.x, -bounds.max.y * scaleY, offset.z);
+
+                float x = hang.localPosition.x, y = hang.localPosition.y;
+                var axle = P(90, 0, 0);
+                Detail(root, "Recessed pulley housing", PrimitiveType.Cylinder, P(x, y, -0.365f),
+                    P(0.92f, 0.21f, 0.92f), axle, timber);
+                Detail(root, "Brass sheave", PrimitiveType.Cylinder, P(x, y, -0.60f),
+                    P(0.76f, 0.06f, 0.76f), axle, brass);
+                Detail(root, "Pulley axle cap", PrimitiveType.Cube, P(x, y, -0.685f),
+                    P(0.26f, 0.26f, 0.09f), P(0, 0, 45), stone);
+                Detail(deck, "Brass deck edge", PrimitiveType.Cube, P(0, 0.194f, -1.406f),
+                    P(1.89f, 0.085f, 0.06f), Vector3.zero, brass);
+            }
+        }
+
+        static SunstoneStair BuildSunstoneStair(StageContext ctx, WeightPlate plate,
+            Vector3 start, Vector3 crest, Vector3 landing)
+        {
+            const string materials = AssetIO.Root + "/Materials/";
+            var root = Group(ctx, "Sunstone stair", Vector3.zero).gameObject;
+            var stair = root.AddComponent<SunstoneStair>();
+            stair.start = start;
+            stair.crest = crest;
+            stair.landing = landing;
+            stair.switchPoint = plate.transform;
+            stair.sandstone = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone.mat");
+            stair.gold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Crystal_Gold.mat");
+            stair.spectralGold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone_Trace.mat");
+            stair.chime = ctx.lib.pickup;
+            stair.assembly = ctx.lib.vineGrow;
+            BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
+            StageKit.KeepClear(ctx, (start + crest) * 0.5f, 1.35f, (crest.z - start.z) * 0.5f);
+            return stair;
         }
 
         /// <summary>Floor switch as a weight sensor (anyone counts), so it can drive a PuzzleLink. The cap sinks.</summary>
@@ -73,7 +170,7 @@ namespace SkyIsle.EditorTools
                 sunColor = new Color(1f, 0.86f, 0.68f),
                 sunIntensity = 1.2f,
                 sunEuler = new Vector3(40f, 72f, 0f),
-                orthoSize = 10.5f,
+                orthoSize = 11.1f,
                 style = IslandStyle.Ruins,
             };
             var ctx = StageKit.Begin(lib, theme, 2);
@@ -83,7 +180,7 @@ namespace SkyIsle.EditorTools
             var terrace = BiomeKit.Island(ctx, R + "Isle_Hub_L", P(0, Up, 0));
             var sanctum = BiomeKit.Island(ctx, R + "Isle_Court_M_B", P(0, Up, 0));
 
-            // terrace floats 3.6 m up. The lift (5.9 m frame, two 2.2 m platforms) goes where the terrace's near edge
+            // The lift (5.9 m frame, two 2.2 m platforms) goes where the terrace's near edge
             // is straightest, and that edge lines up with the platforms' far edge, so a rider steps straight across
             // and no platform rises into the terrace cliff.
             ForestV2Stage.MoveIsland(terrace, P(0, Up, 0));
@@ -140,34 +237,34 @@ namespace SkyIsle.EditorTools
             StageKit.CreateKillZone(ctx);
             BiomeKit.PortalParts(ctx, R + "Portal_Gold_Frame", R + "Portal_Gold_Surface", P(-6.4f, 0, -4.0f), 20f);
 
-            // ================================================================ 1. seesaw lift + rising step
+            // ================================================================ 1. seesaw lift + sunstone stair
             var lift = BiomeKit.Lift(ctx, R + "CounterweightLift", P(liftX, -0.3f, entryRimLift - 0.9f), 0f, Up, 1.8f);
+            FinishLift(lift);
             Vector3 L(Vector3 world) => ctx.level.InverseTransformPoint(world);
             Vector3 pa = L(lift.platformA.transform.position), pb = L(lift.platformB.transform.position);
 
-            // buried with its top edge just showing in the sand (too low to stand on usefully)
-            var rampRoot = Group(ctx, "Stone step (rises)", P(rampX, -0.9f, rampZ));
-            var ramp = BiomeKit.Model(ctx, R + "Ramp_Stone", rampRoot, Vector3.zero, 0f, 1f, "Ramp_Stone", false);
-            BiomeKit.MeshColliders(ramp, null, true);
             var rampGap = new BiomeKit.Opening(P(rampX, 0, Rim(entry, rampX, +1)), 2.2f, true);
-            // the step switch stands well inland of the lip, beside (not above) the open edge over the step
+            // The switch stands inland of the sunstone landing.
             float switchX = rampX - 2.6f;
             var switchAt = P(switchX, Up, Mathf.Max(Rim(terrace, switchX, -1), terraceNearRamp) + 3.0f);
-            var rampSwitch = SwitchSensor(ctx, switchAt, "Switch_Step",
-                "The worn switch grinds... the old step below is rising!");
-            var rampLink = BiomeKit.Link(rampRoot.gameObject, new PuzzleSensor[] { rampSwitch }, true, null, null,
-                T(rampRoot), new Vector3(0, 0.9f, 0), "An old stone step rises out of the sand below the cliff.");
-            rampLink.moveSpeed = 0.8f;
-            StageKit.KeepClear(ctx, P(rampX, 0, rampZ), 1.9f, 2.1f);
+            var rampSwitch = SwitchSensor(ctx, switchAt, "Switch_Sunstone stair", "Golden light gathers along the cliff.");
+            var stairStart = P(rampX, -0.10f, rampZ - 5.05f);
+            var stairCrest = P(rampX, Up + 0.04f, terraceNearRamp - 0.55f);
+            var stairLanding = P(rampX, Up + 0.04f, terraceNearRamp + 1.6f);
+            var stairApproach = stairStart + P(0, 0.1f, -0.6f);
+            var sunstone = BuildSunstoneStair(ctx, rampSwitch, stairStart, stairCrest, stairLanding);
 
             StageKit.Hint(ctx, spawn, P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(liftX, 0, entryRimLift - 3.2f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
-            StageKit.Hint(ctx, P(rampX, 0, rampZ - 2.6f), P(3.4f, 2, 2f), "Sand-buried stonework under the cliff... something here could rise to give a Giant a head start.", 6f);
-            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This switch raises the old step below the cliff.", 5f);
+            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Tide can awaken the sunstone stair from above.", 6f);
+            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for Ember.", 5f);
 
             // ================================================================ 2. the lens vault
-            float vaultX = glassX - 4.6f;
-            var vault = P(vaultX, Up, Rim(terrace, vaultX, +1) - 2.9f);
+            var vault = P(glassX - 1.6f, Up, terraceZ + 4.6f);
+            var glassApproach = vault + P(4.8f, 0, 3.4f);
+            var foundation = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Sunstone.mat");
+            Detail(ctx.ruins, "Lens vault sandstone footing", PrimitiveType.Cube, vault + P(-0.025f, -0.18f, 0),
+                P(7.25f, 0.37f, 4.68f), Vector3.zero, foundation, walkable: true);
             // north + west: stone walls; south + east: iron grilles (see-through); corners: pillars
             foreach (var x in new[] { -2f, 0f, 2f })
                 BiomeKit.Wall(ctx, R + "Wall", vault + P(x, 0, 1.9f), 0f, 2f, 0, 0, 0.9f, 0.02f);
@@ -194,7 +291,12 @@ namespace SkyIsle.EditorTools
             beam.SetActive(false);
             var glassGapT = new BiomeKit.Opening(P(glassX, Up, tFarG), 1.9f, true);
             var glassGapS = new BiomeKit.Opening(P(glassX, Up, sNearG), 1.9f, true);
-            var lensSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, G(glass, beam), null, "Switch_SkyGlass");
+            BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, G(glass), null, "Switch_SkyGlass");
+            var glassReveal = glass.AddComponent<SkyGlassReveal>();
+            glassReveal.beam = beam;
+            glassReveal.sparkMesh = AssetDatabase.LoadAssetAtPath<Mesh>(AssetIO.Root + "/Generated/VineBridge/TrailSeed.asset");
+            glassReveal.sparkMaterial = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Glow_Cyan.mat");
+            glassReveal.assembly = lib.vineGrow;
 
             StageKit.Hint(ctx, vault + P(0, 0, -3.3f), P(3, 2, 2.2f), "Bent bars! Only someone tiny could squeeze into the lens vault. Ember, shrink (Q).", 6f);
             StageKit.Hint(ctx, vault + P(0.8f, 0, -0.2f), P(2.6f, 2, 2.4f), "The sky-glass lens! This switch lights it and its beam raises a glass bridge.", 5f);
@@ -215,13 +317,22 @@ namespace SkyIsle.EditorTools
             // ================================================================ rails
             BiomeKit.Guard(ctx, entry, new BiomeKit.Opening(new Vector3(pa.x, 0, Rim(entry, pa.x, +1)), 1.9f),
                 new BiomeKit.Opening(new Vector3(pb.x, 0, Rim(entry, pb.x, +1)), 1.9f), rampGap);
-            if (rampGap.blocker) rampLink.hideWhenOn = G(rampGap.blocker);
+            // Raise the entry rail tops out of Giant jump range so they cannot serve as stepping stones.
+            foreach (var rail in entry.go.transform.Find("EdgeGuard (invisible)").GetComponentsInChildren<BoxCollider>())
+            {
+                var size = rail.size;
+                var center = rail.center;
+                size.y = EntryRailHeight;
+                center.y = EntryRailHeight * 0.5f;
+                rail.size = size;
+                rail.center = center;
+            }
+            sunstone.entryBlocker = rampGap.blocker;
             BiomeKit.Guard(ctx, terrace, new BiomeKit.Opening(new Vector3(pa.x, Up, Rim(terrace, pa.x, -1)), 1.25f),
                 new BiomeKit.Opening(new Vector3(pb.x, Up, Rim(terrace, pb.x, -1)), 1.25f),
                 new BiomeKit.Opening(P(rampX, Up, terraceNearRamp), 2.0f), glassGapT, new BiomeKit.Opening(P(stoneX, Up, tFarS), 1.9f));
             BiomeKit.Guard(ctx, sanctum, glassGapS, new BiomeKit.Opening(P(stoneX, Up, sNearS), 1.5f));
-            foreach (var gap in new[] { glassGapT, glassGapS })
-                if (gap.blocker) Wire.ShowHide(lensSwitch, "Player", gap.blocker, false, false);
+            glassReveal.edgeBlockers = G(glassGapT.blocker, glassGapS.blocker);
 
             CoopKit.Checkpoint(ctx, P(liftX + 0.5f, Up, tNearLift + 2.0f), P(9, 2, 1.8f));
             CoopKit.Checkpoint(ctx, P(glassX, Up, sNearG + 1.6f), P(3, 2, 1.6f));
@@ -232,7 +343,7 @@ namespace SkyIsle.EditorTools
             ForestV2Stage.Trail(ctx, R, P(-0.6f, 0, -1.6f), P(2.6f, 0, -0.8f), P(rampX - 0.4f, 0, rampZ - 2.6f));
             ForestV2Stage.Trail(ctx, R, P(liftX + 0.6f, Up, tNearLift + 1.6f), P(1.0f, Up, tNearLift + 3.4f), P(rampX - 1.6f, Up, terraceNearRamp + 3.2f));
             ForestV2Stage.Trail(ctx, R, P(liftX - 0.4f, Up, tNearLift + 2.2f), P(vault.x + 1.6f, Up, vault.z - 5.6f), P(vault.x + 0.2f, Up, vault.z - 3.0f));
-            ForestV2Stage.Trail(ctx, R, P(vault.x + 1.6f, Up, vault.z - 3.4f), P(glassX + 0.6f, Up, tFarG - 3.0f), P(glassX, Up, tFarG - 0.6f));
+            ForestV2Stage.Trail(ctx, R, vault + P(4.8f, 0, -3.4f), glassApproach, P(glassX, Up, tFarG - 0.6f));
             ForestV2Stage.Trail(ctx, R, P(1.0f, Up, tNearLift + 3.8f), P(stoneX - 1.0f, Up, tFarS - 3.4f), P(stoneX, Up, tFarS - 0.6f));
             ForestV2Stage.Trail(ctx, R, P(glassX, Up, sNearG + 0.6f), P(glassX + 1.6f, Up, sNearG + 2.4f), P(platePos.x - 1.4f, Up, platePos.z));
             ForestV2Stage.Trail(ctx, R, P(stoneX, Up, sNearS + 1.6f), P(stoneX - 1.8f, Up, sanctZ + 1.0f), P(0.6f, Up, sanctZ + 2.0f));
@@ -245,13 +356,14 @@ namespace SkyIsle.EditorTools
             WP(ctx, "WP_TerraceA", new Vector3(pa.x, Up, tNearLift + 1.8f));
             WP(ctx, "WP_TerraceB", new Vector3(pb.x, Up, tNearLift + 1.8f));
             WP(ctx, "WP_RampSwitch", switchAt);
-            WP(ctx, "WP_RampFront", P(rampX, 0, rampZ - 2.6f));
-            WP(ctx, "WP_RampTop", P(rampX, 1.0f, rampZ + 1.2f));
+            WP(ctx, "WP_RampFront", stairApproach);
+            WP(ctx, "WP_SunstoneMid", Vector3.Lerp(stairStart, stairCrest, 0.5f));
             WP(ctx, "WP_TerraceRamp", P(rampX, Up, terraceNearRamp + 1.6f));
             WP(ctx, "WP_TerraceMid", P(1.0f, Up, tNearLift + 3.6f));
             WP(ctx, "WP_VaultFront", vault + P(0, 0, -3.4f));
             WP(ctx, "WP_VaultHole", vault + P(0, 0, -1.9f));
             WP(ctx, "WP_VaultIn", vault + P(0.8f, 0, -0.2f));
+            WP(ctx, "WP_GlassApproach", glassApproach);
             WP(ctx, "WP_GlassStart", P(glassX, Up, tFarG - 1.4f));
             WP(ctx, "WP_GlassEnd", P(glassX, Up, sNearG + 1.4f));
             WP(ctx, "WP_StoneStart", P(stoneX, Up, tFarS - 1.4f));

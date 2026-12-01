@@ -466,7 +466,7 @@ namespace SkyIsle.EditorTools
             var lib = LibraryBuilder.Build();
             Build(lib);
             RuinsV2Stage.Build(lib);
-            BiomeStages.BuildStage3(lib);
+            SanctuaryV2Stage.Build(lib);
             PuzzleGameMenu.ConfigureBuildSettings();
             UnityEditor.AssetDatabase.SaveAssets();
         }
