@@ -272,21 +272,18 @@ namespace SkyIsle.EditorTools
         }
 
         /// <summary>Who-does-this highlights: amber = Ember, blue = Tide, both colours = either one / both together.</summary>
-        static void BuildRoleCues(StageContext ctx, CounterweightLift lift, SunstoneStair stair, GameObject glass, GameObject portal)
+        static void BuildRoleCues(StageContext ctx, SunstoneStair stair, GameObject glass, GameObject portal)
         {
             var E = RoleCue.Role.Ember; var Td = RoleCue.Role.Tide; var B = RoleCue.Role.Both;
             var stairDone = stair.GetComponent<PuzzleLink>();
             var barrierDone = ctx.puzzle.Find("Barrier").GetComponent<PuzzleLink>();
             var gateOpen = portal.transform.Find("Swirl").gameObject;
 
-            // seesaw lift: one heavy, one light, either way round
-            RoleCueKit.OnDeck(ctx, lift.platformA.transform, "Lift deck cue (left)", B, 0.8f).doneLink = stairDone;
-            RoleCueKit.OnDeck(ctx, lift.platformB.transform, "Lift deck cue (right)", B, 0.8f).doneLink = stairDone;
             RoleCueKit.AtWaypoint(ctx, "WP_RampSwitch", B, 0.75f).doneLink = stairDone;
 
             // lens vault: only Tiny Ember fits through the bent bars
             var hole = RoleCueKit.AtWaypoint(ctx, "WP_VaultHole", E, 0.6f, new Vector3(0, 0, -0.45f));
-            hole.showColumn = false; hole.showGem = false; hole.doneWhenActive = glass;
+            hole.showColumn = false; hole.doneWhenActive = glass;
             RoleCueKit.AtWaypoint(ctx, "WP_VaultIn", E, 0.7f).doneWhenActive = glass;
 
             // sky-glass for Feather Tide; the heavy plate is Tide's; the rope bridge is Ember's
@@ -297,6 +294,9 @@ namespace SkyIsle.EditorTools
             // sun seed relay
             RoleCueKit.AtWaypoint(ctx, "WP_SeedRelease", Td, 1.0f).doneWhenActive = gateOpen;
             RoleCueKit.AtWaypoint(ctx, "WP_RailLever", E, 1.4f).doneWhenActive = gateOpen;   // wider than the junction ring
+
+            foreach (var cue in ctx.puzzle.Find("Role cues").GetComponentsInChildren<RoleCue>())
+                cue.showGem = false;
         }
 
         static void BuildSunrail(StageContext ctx, GameObject portal)
@@ -589,7 +589,7 @@ namespace SkyIsle.EditorTools
 
             RevealCueKit.Build(ctx, "SkyGlass", glassSwitch.transform, GlassCyan,
                 new[] { vault + P(0.8f, 0, -0.2f), vault + P(-0.4f, 0, -0.5f), lensAt + P(0.5f, 0, -0.2f) },
-                new[] { true, true, true }, glass, null, G(beam, glass), 0.55f);
+                new[] { true, true, true }, glass, null, G(beam), 0.55f);
             RevealCueKit.Build(ctx, "Sunstone", rampSwitch.transform.parent, SunGold,
                 new[] { switchAt, stairLanding, stairCrest + P(0, 0.12f, 0), stairStart + P(0, 0.18f, 0) },
                 new[] { true, true, false, false }, null, sunstone.GetComponent<PuzzleLink>(), null, 0.6f);
@@ -608,7 +608,7 @@ namespace SkyIsle.EditorTools
             var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.9f), 180f);
             var platePos = P((glassX + stoneX) * 0.5f + 1.2f, Up, sNearS + 2.6f);
             var plate = BiomeKit.Plate(ctx, R + "PressurePlate", R + "WeightTablet", platePos, 0f, 3f,
-                "Too light! Tide, turn Heavy (.) to clear the storm.", RoleCue.TideColor);
+                "Too light! Tide, turn Heavy (.) to clear the storm.", RoleCue.TideColor, showWeightGems: false);
             BiomeKit.Link(barrier.root, new PuzzleSensor[] { plate }, true, G(wood), null, T(barrier.field), new Vector3(0, -3f, 0));
             var woodLife = BridgeLifeKit.Build(ctx, wood);
             var woodGrow = VineGrowKit.Build(ctx, wood, plate.gameObject, platePos, P(stoneX, Up, sNearS + 0.4f), System.Array.Empty<GameObject>());
@@ -709,7 +709,7 @@ namespace SkyIsle.EditorTools
             BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 6.0f), 90f, 0.8f, N);
             BuildSunrail(ctx, portal);
             BuildPassage(ctx, woodGrow);
-            BuildRoleCues(ctx, lift, sunstone, glass, portal);
+            BuildRoleCues(ctx, sunstone, glass, portal);
             PuzzleTidy.ClearPathsUnderPuzzle(ctx);
 
             BiomeKit.Islet(ctx, R + "RuinsIslet_01", P(-19f, -3f, 8f), 20f, 1.3f);

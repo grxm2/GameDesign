@@ -332,7 +332,7 @@ namespace SkyIsle.EditorTools
         /// visible); a glowing ring, ripple and floating weight gems make it stand out.
         /// </summary>
         public static WeightPlate Plate(StageContext ctx, string plateRel, string tabletRel, Vector3 center, float yaw, float requiredWeight, string tooLightHint,
-            Color? roleColor = null)
+            Color? roleColor = null, bool showWeightGems = true)
         {
             var root = Obj(ctx.puzzle, "Plate", center, yaw);
             var model = Model(ctx, plateRel, root.transform, new Vector3(0, -0.19f, 0), 0f, 1.12f, "Model", false);
@@ -362,7 +362,8 @@ namespace SkyIsle.EditorTools
             float topY = mb.max.y;
             float plateR = Mathf.Max(mb.extents.x, mb.extents.z);
             Vector3 gems = tabletRel != null ? new Vector3(0, topY + 1.35f, -1.75f) : new Vector3(0, topY + 1.25f, -1.55f);
-            DoorPlateKit.Beacon(ctx, root, wp, c, Mathf.Max(1, Mathf.RoundToInt(requiredWeight)), gems, plateR + 0.06f, Mathf.Max(0.12f, topY - 0.04f));
+            int gemCount = showWeightGems ? Mathf.Max(1, Mathf.RoundToInt(requiredWeight)) : 0;
+            DoorPlateKit.Beacon(ctx, root, wp, c, gemCount, gems, plateR + 0.06f, Mathf.Max(0.12f, topY - 0.04f));
             StageKit.KeepClear(ctx, center, 1.8f, 2.1f);
             Solid(center);
             return wp;
