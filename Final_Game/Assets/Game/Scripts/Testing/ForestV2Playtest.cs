@@ -10,6 +10,7 @@ namespace SkyIsle.Testing
     /// and requests jumps through CanJump. It checks both that each puzzle opens with the intended moves
     /// and that the shortcuts it should block stay blocked. Added by ForestV2PlaytestRunner in play mode.
     /// </summary>
+    [DefaultExecutionOrder(500)]   // after the third-person cameras, so the world-axis override below wins
     public class ForestV2Playtest : MonoBehaviour
     {
         public static readonly List<string> Log = new List<string>();
@@ -84,6 +85,15 @@ namespace SkyIsle.Testing
         // keyboard input is polled in Update; the test writes after it, before physics
         protected void LateUpdate()
         {
+            // the test steers in world axes, so it also works in the split-screen view
+            // (no turn-and-walk controls, no camera-relative movement while it drives)
+            if (ember && tide)
+                foreach (var body in new[] { ember, tide })
+                {
+                    var move = body.GetComponent<TravelerMovement>();
+                    move.TankControls = false;
+                    move.ViewYaw = 0f;
+                }
             foreach (var kv in input)
                 kv.Key.GetComponent<TravelerMovement>().SetMoveInput(kv.Value);
         }
@@ -245,11 +255,56 @@ namespace SkyIsle.Testing
             Check(Near(tide, "WP_SummitVent", 1.4f) && tide.position.y > W("WP_SummitVent").y - 0.4f, "Tide drifts onto the summit");
             yield return SetPower(weight, 1);
 
+            // ---- 3b. mushroom seesaw across the gap (slam must be 4x the flyer's weight)
+            var seesaw = level.GetComponentInChildren<MushroomSeesaw>();
+            Check(seesaw != null, "The mushroom seesaw stands on the summit");
+            yield return Walk(ember, "WP_SeesawLane");
+            yield return Walk(ember, "WP_CourtLanding", 5f);
+            Check(!Near(ember, "WP_CourtLanding", 2.5f), "Nobody can walk across the gap to the court");
+
+            // round 1, too heavy a flyer: Normal Tide on the low end, Giant Ember lands on the high end
+            yield return Route(tide, "WP_SeesawLane", "WP_SeesawLaneFront", "WP_SeesawLaunch");
+            Check(lastReached, "Tide walks onto the low launch end of the seesaw");
+            yield return Slam(ember);
+            yield return Wait(1.6f);
+            Check(seesaw.WeakHops > 0 && !Near(tide, "WP_CourtLanding", 3f), $"Giant Ember (2) cannot fling Normal Tide (1): a boing hop back onto the plank (slam {seesaw.LastSlam:0.0})");
+            yield return Walk(ember, "WP_SeesawRun");
+
+            // round 1, right: Feather Tide flies
+            yield return SetPower(weight, 0);
+            yield return Walk(tide, "WP_SeesawLaunch");
+            yield return Slam(ember);
+            yield return Wait(2.8f);
+            Check(Near(tide, "WP_CourtLanding", 1.8f) && tide.position.y > W("WP_CourtLanding").y - 0.4f,
+                $"Giant Ember lands on the high end and Feather Tide flies across to the court (launches {seesaw.Launches})");
+            yield return SetPower(weight, 1);
+            yield return Walk(ember, "WP_SeesawRun");
+
+            // round 2 from the court: the bell mushroom yanks the vine
+            yield return SetPower(height, 1);
+            yield return Route(ember, "WP_SeesawLane", "WP_SeesawLaneFront", "WP_SeesawLaunch");
+            Check(lastReached, "Ember walks onto the low launch end");
+            yield return Route(tide, "WP_BellFront", "WP_Bell");
+            yield return Wait(1.6f);
+            Check(!Near(ember, "WP_CourtLanding", 3f), "Normal Tide on the bell mushroom cannot fling Normal Ember");
+            yield return SetPower(weight, 2);
+            yield return Wait(1.6f);
+            Check(!Near(ember, "WP_CourtLanding", 3f), "Turning Heavy on the bell (3) still cannot fling Normal Ember (1)");
+            yield return Walk(tide, "WP_BellFront");
+            yield return SetPower(height, 0);
+            yield return Walk(ember, "WP_SeesawLaunch");
+            yield return Walk(tide, "WP_Bell");
+            yield return Wait(2.8f);
+            Check(Near(ember, "WP_CourtLanding", 1.8f) && ember.position.y > W("WP_CourtLanding").y - 0.4f,
+                "Heavy Tide steps on the bell mushroom and flings Tiny Ember across");
+            yield return SetPower(weight, 1);
+            yield return SetPower(height, 2);
+
             // ---- 4. Team Arch two-key lock
-            yield return Route(ember, "WP_SummitBridge", "WP_CourtLanding", "WP_CourtMid");
-            Check(lastReached, "Giant Ember crosses the second rope bridge to the waygate court");
-            yield return Route(tide, "WP_SummitBridge", "WP_CourtLanding", "WP_CourtMid");
-            Check(lastReached, "Tide crosses to the waygate court");
+            yield return Route(ember, "WP_CourtMid");
+            Check(lastReached, "Giant Ember walks from the landing pad to the waygate court");
+            yield return Route(tide, "WP_CourtMid");
+            Check(lastReached, "Tide walks to the waygate court");
             yield return Walk(ember, "WP_ArchBack", 5f);
             Check(!Near(ember, "WP_ArchBack", 1.0f), "Leaf barrier blocks the arch");
 
@@ -289,6 +344,26 @@ namespace SkyIsle.Testing
             while (Time.realtimeSinceStartup < end && !GameHUD.Instance.IsCompleted) yield return null;
             Check(GameHUD.Instance.IsCompleted, "Both players in the green waygate complete the stage");
             Check(Time.timeScale == 0f, "Stage complete panel pauses the game");
+        }
+
+        /// <summary>Runs up behind the seesaw and jumps onto its high end (a slam).</summary>
+        protected IEnumerator Slam(Rigidbody who)
+        {
+            yield return Walk(who, "WP_SeesawRun");
+            Vector3 end = W("WP_SeesawSlam");
+            bool jumped = false;
+            for (float t = 0; t < 3f; t += Time.fixedDeltaTime)
+            {
+                if (Flat(who.position, end) > 0.25f) Steer(who, end, 0.7f); else Stop(who);
+                if (!jumped && Flat(who.position, end) < 2.0f)
+                {
+                    who.GetComponent<CanJump>().RequestJump();
+                    jumped = true;
+                }
+                yield return new WaitForFixedUpdate();
+            }
+            Stop(who);
+            yield return Wait(0.4f);
         }
 
         /// <summary>Runs at the step and jumps (Ember or Tide) at the face.</summary>

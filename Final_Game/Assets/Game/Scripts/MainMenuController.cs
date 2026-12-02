@@ -14,6 +14,10 @@ namespace SkyIsle
         public Transform orbitPivot;
         public float orbitSpeed = 4f;
 
+        [Header("View mode")]
+        [Tooltip("Isometric / split-screen picker shown by Start Game (Tools > Puzzle Game > Build view mode select).")]
+        public ModeSelectScreen modeSelect;
+
         [Header("Settings")]
         public GameObject settingsPanel;
         public Text fullscreenLabel;
@@ -47,7 +51,14 @@ namespace SkyIsle
 
         public void StartGame()
         {
-            if (LoadingScreen.Busy) return;
+            if (LoadingScreen.Busy || SkyDiveTransition.Busy) return;
+            if (modeSelect)
+            {
+                if (modeSelect.IsOpen) return;
+                Click();
+                modeSelect.Open();
+                return;
+            }
             Click();
             GameFlow.LoadStage(1);
         }
@@ -100,7 +111,7 @@ namespace SkyIsle
 #endif
         }
 
-        void Click()
+        internal void Click()
         {
             if (sfx && clickClip) sfx.PlayOneShot(clickClip, 0.6f);
         }

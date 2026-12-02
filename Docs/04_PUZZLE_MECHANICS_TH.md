@@ -43,6 +43,7 @@
 1. Tide Heavy ยืนแผ่นฟ้า → ประตูหัวสะพานเชือกจมค้างไว้ → Ember ข้ามไปเกาะ Grove (Tide ตามไม่ได้)
 2. Ember Tiny ลอดคอกพุ่มไม้ เหยียบสวิตช์ → สะพานเถาวัลย์งอกกลับไปหา Tide
 3. Ember Giant ปีนขั้นหิน 2.4 ม. กดสวิตช์ลมบน Summit → Tide Feather ลอยตามลมขึ้นไป
+3b. **กระดานหกเห็ด** (แทนสะพานเชือกไปลานซุ้ม): Ember Giant กระโดดลงปลายสูง → Tide Feather บินข้ามเหว → Tide Heavy เหยียบเห็ดระฆังบนลาน เถาวัลย์กระชาก → Ember Tiny บินข้ามมา (คนกระแทกต้องหนัก ≥ 4 เท่าของคนบิน) รายละเอียดใน [06_MUSHROOM_SEESAW_TH.md](06_MUSHROOM_SEESAW_TH.md)
 4. Tide Heavy นั่งที่นั่งฟ้า + Ember Giant นั่งที่นั่งอำพันบน Team Arch พร้อมกัน → ม่านใบไม้ลงค้าง → ข้ามสะพานยืดไปประตูมิติ
 
 ### ด่าน 2 · Ancient Ruins
@@ -77,7 +78,7 @@
 
 | เครื่องมือ | ใช้ทำอะไร |
 | --- | --- |
-| **Tools → Puzzle Game → Forest V2 → Run co-op playtest** | บังคับ Ember + Tide เล่นด่าน 1 ด้วยฟิสิกส์จริง ตรวจทั้งทางที่ถูกและทางลัดที่ต้องกัน (37 ข้อ) ผลที่ `Final_Game/Reports/Forest_V2/PlaytestReport.md` |
+| **Tools → Puzzle Game → Forest V2 → Run co-op playtest** | บังคับ Ember + Tide เล่นด่าน 1 ด้วยฟิสิกส์จริง ตรวจทั้งทางที่ถูกและทางลัดที่ต้องกัน (46 ข้อ ผ่านได้ทั้งโหมด Isometric และ Split Screen) ผลที่ `Final_Game/Reports/Forest_V2/PlaytestReport.md` |
 | **Tools → Puzzle Game → Forest V2 → Run Ruins co-op playtest** | ทดสอบด่าน 2 ตั้งแต่ลิฟต์ขึ้นระเบียงจนถึงรางลูกแก้วตะวัน ผลที่ `Final_Game/Reports/Ruins_V2/PlaytestReport.md` |
 | **Tools → Puzzle Game → Forest V2 → Run Sanctuary co-op playtest** | แบบเดียวกันสำหรับด่าน 3 (41 ข้อ) ผลที่ `Final_Game/Reports/Sanctuary_V2/PlaytestReport.md` |
 | **Tools → Puzzle Game → Validate Generated Scenes** | เช็กสคริปต์หาย วัสดุ ปุ่ม และการเชื่อมประตูท้ายด่าน |

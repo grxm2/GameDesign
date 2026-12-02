@@ -3,11 +3,47 @@ using UnityEngine.SceneManagement;
 
 namespace SkyIsle
 {
+    /// <summary>How the two players see the stage.</summary>
+    public enum ViewMode
+    {
+        /// <summary>One shared orthographic camera that frames both players (the original view).</summary>
+        Isometric = 0,
+        /// <summary>Two third-person cameras side by side, one per player.</summary>
+        SplitThirdPerson = 1
+    }
+
     /// <summary>
     /// Scene names and stage progression helpers shared by the menu and the in-game HUD.
     /// </summary>
     public static class GameFlow
     {
+        const string ModeKey = "SkyIsle.ViewMode";
+        const string IntroOnPlayKey = "SkyIsle.IntroOnPlay";
+
+        /// <summary>The view chosen on the mode select screen (saved between sessions).</summary>
+        public static ViewMode Mode
+        {
+            get => (ViewMode)Mathf.Clamp(PlayerPrefs.GetInt(ModeKey, 0), 0, 1);
+            set { PlayerPrefs.SetInt(ModeKey, (int)value); PlayerPrefs.Save(); }
+        }
+
+        /// <summary>Set by the menu's sky-dive transition: the next stage opens with its fly-in shot.</summary>
+        public static bool IntroPending;
+
+        /// <summary>True while a camera shot plays: players can't move and the HUD waits.</summary>
+        public static bool CinematicPlaying;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            IntroPending = false;
+            CinematicPlaying = false;
+#if UNITY_EDITOR
+            // Tools > Puzzle Game > View mode > "Play the fly-in shot when entering Play mode".
+            IntroPending = PlayerPrefs.GetInt(IntroOnPlayKey, 0) == 1;
+#endif
+        }
+
         public const string MainMenuScene = "MainMenu";
 
         public static readonly string[] StageScenes =

@@ -23,6 +23,22 @@ namespace SkyIsle
 
         public float SpeedMultiplier => ability ? ability.SpeedMultiplier : 1f;
 
+        /// <summary>
+        /// Yaw (degrees) of the camera this player steers by. 0 keeps the world axes of the
+        /// isometric view; the third-person camera sets its own yaw so W / Up is "away from me".
+        /// </summary>
+        public float ViewYaw { get; set; }
+
+        /// <summary>
+        /// Classic third-person keyboard controls (split screen): left / right turn the character,
+        /// forward / back walk along <see cref="Facing"/>, and the camera stays locked behind it.
+        /// </summary>
+        public bool TankControls { get; set; }
+        /// <summary>Yaw (degrees) the character faces with <see cref="TankControls"/>.</summary>
+        public float Facing { get; set; }
+        public const float TurnSpeed = 165f;
+        const float BackwardSpeed = 0.6f;
+
         void Awake()
         {
             body = GetComponent<Rigidbody>();
@@ -33,6 +49,12 @@ namespace SkyIsle
         void Update()
         {
             if (Time.timeScale == 0f) { moveInput = Vector2.zero; return; }
+            if (GameFlow.CinematicPlaying)
+            {
+                moveInput = Vector2.zero;
+                footing.ReadDefaultInput = false;
+                return;
+            }
             var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
             if (GameFlow.CurrentStage == 0 || coop == null)
             {
@@ -43,6 +65,11 @@ namespace SkyIsle
             SetMoveInput(SecondPlayer
                 ? new Vector2(Axis(KeyCode.LeftArrow, KeyCode.RightArrow), Axis(KeyCode.DownArrow, KeyCode.UpArrow))
                 : new Vector2(Axis(KeyCode.A, KeyCode.D), Axis(KeyCode.S, KeyCode.W)));
+            if (TankControls)
+            {
+                Facing = Mathf.Repeat(Facing + moveInput.x * TurnSpeed * Time.deltaTime, 360f);
+                ViewYaw = Facing;
+            }
             // Right Ctrl, or Right Option on a Mac keyboard (no right Ctrl key there).
             if (SecondPlayer && (Input.GetKeyDown(KeyCode.RightControl) || Input.GetKeyDown(KeyCode.RightAlt)))
                 footing.RequestJump();
@@ -72,7 +99,10 @@ namespace SkyIsle
 
         void FixedUpdate()
         {
-            Vector3 walk = new Vector3(moveInput.x, 0f, moveInput.y) * walkSpeed * SpeedMultiplier;
+            Vector3 local = TankControls
+                ? new Vector3(0f, 0f, moveInput.y < 0f ? moveInput.y * BackwardSpeed : moveInput.y)
+                : new Vector3(moveInput.x, 0f, moveInput.y);
+            Vector3 walk = Quaternion.Euler(0f, ViewYaw, 0f) * local * walkSpeed * SpeedMultiplier;
             Vector3 extra = new Vector3(push.x, 0f, push.z);
             push = Vector3.zero;
             Vector3 ride = carrier;

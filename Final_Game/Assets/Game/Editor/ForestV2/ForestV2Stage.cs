@@ -12,6 +12,9 @@ namespace SkyIsle.EditorTools
     ///      steps on the switch: the vine bridge grows back to Tide's side of the meadow.
     ///   3. Summit (Isle_Terrace_S_A, 2.4 m up): Giant Ember climbs the stone step and wakes the wind;
     ///      Feather Tide rides the updraft up beside the step.
+    ///   3b. Mushroom seesaw (no bridge to the court): Giant Ember lands on the high end and flings
+    ///      Feather Tide over the gap; Heavy Tide steps on the court's bell mushroom, whose vine yanks
+    ///      the seesaw and flings Tiny Ember across. The slam must be 4x the flyer's weight.
     ///   4. Waygate court (Isle_Court_M_B): Heavy Tide on the blue plate AND Giant Ember on the amber
     ///      plate together drop the leaf barrier inside the Team Arch. The extending bridge leads to the
     ///      portal islet (Isle_Terrace_S_B) and both players step into the green waygate.
@@ -276,8 +279,20 @@ namespace SkyIsle.EditorTools
             StageKit.Hint(ctx, P(ventX, 0, ventZ - 1.4f), P(3, 2, 2.4f), "A sleeping wind vent. Maybe someone on the summit can wake it?", 5f);
             StageKit.Hint(ctx, P(sumX + 2.6f, Up, summitZ + 0.6f), P(3, 2, 2.4f), "Wake the wind! Tide, turn Feather (,) and ride the updraft up.", 6f);
 
+            // ================================================================ 3b. mushroom seesaw across the gap to the court
+            // (replaces the second rope bridge) Land hard on the high end to fling whoever stands on the
+            // low end over the gap; the slam must be 4x the flyer's weight. Giant Ember (2) flings Feather
+            // Tide (0.1); then Heavy Tide (3) on the court's bell mushroom yanks the vine and flings Tiny Ember (0.5).
             float rimS_N = RimZ(summit, sumX, +1);
-            BiomeKit.Bridge(ctx, S + "RopeBridge", P(sumX, Up, bridge2Mid), 0f, 7.8f);
+            float cNearSee = RimZ(court, sumX, -1);
+            const float bellX = sumX + 3.0f;   // right of the landing pad (the windmill stands on the left)
+            var seesawAt = P(sumX, Up, rimS_N - 2.45f);
+            var landingAt = P(sumX, Up, cNearSee + 2.3f);
+            var bellAt = P(bellX, Up, RimZ(court, bellX, -1) + 2.2f);
+            var seesaw = MushroomSeesawKit.Build(ctx, seesawAt, landingAt, bellAt);
+            BiomeKit.Log($"Forest V2: seesaw at z {seesawAt.z:0.00} (summit rim {rimS_N:0.00}), gap to court {cNearSee - rimS_N:0.00} m, landing z {landingAt.z:0.00}, bell ({bellAt.x:0.0}, {bellAt.z:0.0})");
+            StageKit.Hint(ctx, seesawAt + P(1.4f, 0, -1.0f), P(3f, 2, 3.4f), "A mushroom seesaw aimed at the court! Land hard on the high end to fling whoever waits on the low end.", 7f);
+            StageKit.Hint(ctx, landingAt, P(3f, 2, 3f), "Made it! The bell mushroom is tied to the seesaw by a vine: step on it to give the seesaw a yank.", 7f);
 
             // ================================================================ 4. waygate court: two keys at the Team Arch
             float archZ = courtFar - 0.75f;
@@ -335,15 +350,16 @@ namespace SkyIsle.EditorTools
             VineGrowKit.Build(ctx, vine, vineSwitch, hollow + P(0, 0, -2.7f), P(vineX, 0, RimZ(grove, vineX, -1) + 1.1f), vineBlockers.ToArray());
             var vineSwitchGlow = vineSwitch.GetComponentInChildren<Light>();
             if (vineSwitchGlow) { vineSwitchGlow.color = new Color(0.55f, 1f, 0.5f); vineSwitchGlow.intensity = 1.6f; }
+            // no openings between the summit and the court any more: the only way across is the seesaw
             BiomeKit.Guard(ctx, summit, new BiomeKit.Opening(P(stepX, Up, RimZ(summit, stepX, -1)), 1.7f),
-                new BiomeKit.Opening(P(ventX, Up, RimZ(summit, ventX, -1)), 1.9f), new BiomeKit.Opening(P(sumX, Up, rimS_N), 1.6f));
-            BiomeKit.Guard(ctx, court, new BiomeKit.Opening(P(sumX, Up, RimZ(court, sumX, -1)), 1.6f), new BiomeKit.Opening(P(arrowX, Up, courtFar), 2.0f));
+                new BiomeKit.Opening(P(ventX, Up, RimZ(summit, ventX, -1)), 1.9f));
+            BiomeKit.Guard(ctx, court, new BiomeKit.Opening(P(arrowX, Up, courtFar), 2.0f));
             BiomeKit.Guard(ctx, islet, new BiomeKit.Opening(P(arrowX, Up, RimZ(islet, arrowX, -1)), 1.4f));
 
             CoopKit.Checkpoint(ctx, P(ropeX, 0, RimZ(grove, ropeX, -1) + 1.6f), P(3, 2, 1.6f));
             CoopKit.Checkpoint(ctx, P(vineX, 0, RimZ(grove, vineX, -1) + 1.6f), P(3, 2, 1.6f));
             CoopKit.Checkpoint(ctx, P(sumX, Up, summitZ - 0.6f), P(9, 2, 2.4f));
-            CoopKit.Checkpoint(ctx, P(sumX, Up, RimZ(court, sumX, -1) + 1.6f), P(3, 2, 1.6f));
+            CoopKit.Checkpoint(ctx, landingAt, P(3.4f, 2, 3.4f));
 
             // ================================================================ winding flagstone trails (Path_Step_A/B/C)
             float gRope = RimZ(grove, ropeX, -1), gVine = RimZ(grove, vineX, -1);
@@ -356,10 +372,10 @@ namespace SkyIsle.EditorTools
             PathCurve(ctx, P(ropeX, 0, gRope + 0.6f), P(ropeX - 0.9f, 0, gRope + 2.4f), P(hollow.x - 1.4f, 0, hollow.z - 3.6f), P(hollow.x - 0.2f, 0, hollow.z - 2.8f));
             PathCurve(ctx, P(vineX, 0, gVine + 0.6f), P(vineX - 1.6f, 0, gVine + 3.2f), P(stepX - 1.2f, 0, stepZ - 4.0f), P(stepX, 0, stepZ - 1.7f));
             PathCurve(ctx, P(ropeX - 1.2f, 0, gRope + 3.4f), P(1.6f, 0, (gRope + gVine) * 0.5f + 5.4f), P(vineX - 1.2f, 0, gVine + 4.6f));
-            // summit: step top -> rope bridge
-            PathCurve(ctx, P(stepX, Up, RimZ(summit, stepX, -1) + 1.0f), P(sumX + 1.6f, Up, summitZ + 0.4f), P(sumX, Up, rimS_N - 0.5f));
-            // court: rope landing -> Team Arch, islet: bridge -> waygate
-            PathCurve(ctx, P(sumX, Up, cNear + 0.6f), P(sumX + 1.2f, Up, cNear + 3.0f), P(arrowX - 2.4f, Up, archZ - 4.6f), P(arrowX, Up, archZ - 1.5f));
+            // summit: step top -> the seesaw's side lane
+            PathCurve(ctx, P(stepX, Up, RimZ(summit, stepX, -1) + 1.0f), P(sumX + 1.8f, Up, summitZ + 0.4f), seesawAt + P(1.45f, 0, -1.4f));
+            // court: landing pad -> Team Arch, islet: bridge -> waygate
+            PathCurve(ctx, landingAt + P(0.4f, 0, 1.6f), P(sumX + 0.9f, Up, cNear + 5.4f), P(arrowX - 2.4f, Up, archZ - 4.6f), P(arrowX, Up, archZ - 1.5f));
             PathCurve(ctx, P(arrowX, Up, RimZ(islet, arrowX, -1) + 0.5f), P(arrowX - 0.7f, Up, isletZ - 1.6f), P(arrowX, Up, isletZ - 0.1f));
 
             // ================================================================ solution waypoints (editor-only, used by ForestV2Playtest)
@@ -381,8 +397,14 @@ namespace SkyIsle.EditorTools
             WP(ctx, "WP_VentFront", P(ventX, 0, ventZ - 2.4f));
             WP(ctx, "WP_Vent", P(ventX, 0, ventZ));
             WP(ctx, "WP_SummitVent", P(ventX, Up, RimZ(summit, ventX, -1) + 1.6f));
-            WP(ctx, "WP_SummitBridge", P(sumX, Up, rimS_N - 1.2f));
-            WP(ctx, "WP_CourtLanding", P(sumX, Up, cNear + 1.8f));
+            WP(ctx, "WP_SeesawLane", seesawAt + P(1.45f, 0, -0.6f));
+            WP(ctx, "WP_SeesawLaneFront", seesawAt + P(1.45f, 0, 1.25f));   // past the axle post, beside the low end
+            WP(ctx, "WP_SeesawLaunch", seesawAt + P(0, 0, 1.15f));
+            WP(ctx, "WP_SeesawSlam", seesawAt + P(0, 0, -1.1f));
+            WP(ctx, "WP_SeesawRun", seesawAt + P(0, 0, -3.4f));
+            WP(ctx, "WP_CourtLanding", landingAt);
+            WP(ctx, "WP_Bell", bellAt);
+            WP(ctx, "WP_BellFront", bellAt + P(-2.0f, 0, 0.3f));   // from the landing pad side
             WP(ctx, "WP_CourtMid", P(arrowX - 0.2f, Up, archZ - 4.6f));
             WP(ctx, "WP_TideSeat", tideKey.transform.localPosition);
             WP(ctx, "WP_EmberSeat", emberKey.transform.localPosition);

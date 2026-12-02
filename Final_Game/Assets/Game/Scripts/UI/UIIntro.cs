@@ -57,7 +57,7 @@ namespace SkyIsle
         void Update()
         {
             if (t >= duration) return;
-            if (LoadingScreen.HoldIntros)
+            if (LoadingScreen.HoldIntros || GameFlow.CinematicPlaying)
             {
                 // Wait under the loading clouds so the entrance plays as they part.
                 t = -delay;

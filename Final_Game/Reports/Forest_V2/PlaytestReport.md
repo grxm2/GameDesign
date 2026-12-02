@@ -1,6 +1,6 @@
 # Forest V2 co-op playtest
 
-Unity 6000.6.7f1, 2026-12-02 00:43. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2569-12-03 02:22. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS Vine bridge starts hidden
@@ -29,8 +29,17 @@ Unity 6000.6.7f1, 2026-12-02 00:43. Two players (Ember + Tide) steered with the 
 - PASS Normal Tide is not lifted by the updraft
 - PASS Feather Tide rides the updraft (peak 5.6 m)
 - PASS Tide drifts onto the summit
-- PASS Giant Ember crosses the second rope bridge to the waygate court
-- PASS Tide crosses to the waygate court
+- PASS The mushroom seesaw stands on the summit
+- PASS Nobody can walk across the gap to the court
+- PASS Tide walks onto the low launch end of the seesaw
+- PASS Giant Ember (2) cannot fling Normal Tide (1): a boing hop back onto the plank (slam 2.0)
+- PASS Giant Ember lands on the high end and Feather Tide flies across to the court (launches 1)
+- PASS Ember walks onto the low launch end
+- PASS Normal Tide on the bell mushroom cannot fling Normal Ember
+- PASS Turning Heavy on the bell (3) still cannot fling Normal Ember (1)
+- PASS Heavy Tide steps on the bell mushroom and flings Tiny Ember across
+- PASS Giant Ember walks from the landing pad to the waygate court
+- PASS Tide walks to the waygate court
 - PASS Leaf barrier blocks the arch
 - PASS Giant Ember alone on the blue seat (weight 2) keeps the barrier up
 - PASS Normal Tide + Giant Ember is not enough
@@ -41,4 +50,4 @@ Unity 6000.6.7f1, 2026-12-02 00:43. Two players (Ember + Tide) steered with the 
 - PASS Both players in the green waygate complete the stage
 - PASS Stage complete panel pauses the game
 
-**Result: 37 passed, 0 failed.**
+**Result: 46 passed, 0 failed.**

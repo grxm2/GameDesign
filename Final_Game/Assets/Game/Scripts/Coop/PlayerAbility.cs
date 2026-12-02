@@ -84,7 +84,8 @@ namespace SkyIsle
         {
             if (Time.timeScale == 0f) return;
             blockedHintTimer -= Time.deltaTime;
-            if (!movement) return;
+            // no size or weight changes mid-flight (the mushroom seesaw turns movement off while flying)
+            if (!movement || !movement.enabled || GameFlow.CinematicPlaying) return;
             if (Input.GetKeyDown(lowerKey)) SetLevel(level - 1);
             if (Input.GetKeyDown(raiseKey)) SetLevel(level + 1);
         }
