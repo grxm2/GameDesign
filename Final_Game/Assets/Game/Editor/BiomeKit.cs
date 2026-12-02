@@ -331,7 +331,8 @@ namespace SkyIsle.EditorTools
         /// Pressure plate that counts weight points. The top springs down while pressed (and stays
         /// visible); a glowing ring, ripple and floating weight gems make it stand out.
         /// </summary>
-        public static WeightPlate Plate(StageContext ctx, string plateRel, string tabletRel, Vector3 center, float yaw, float requiredWeight, string tooLightHint)
+        public static WeightPlate Plate(StageContext ctx, string plateRel, string tabletRel, Vector3 center, float yaw, float requiredWeight, string tooLightHint,
+            Color? roleColor = null)
         {
             var root = Obj(ctx.puzzle, "Plate", center, yaw);
             var model = Model(ctx, plateRel, root.transform, new Vector3(0, -0.19f, 0), 0f, 1.12f, "Model", false);
@@ -348,6 +349,7 @@ namespace SkyIsle.EditorTools
             Color c = plateRel.Contains("Tide") ? new Color(0.44f, 0.85f, 0.94f)
                     : plateRel.Contains("Ember") ? new Color(1f, 0.6f, 0.32f)
                     : new Color(1f, 0.78f, 0.4f);
+            if (roleColor.HasValue) c = roleColor.Value;     // who stands here: Ember amber / Tide blue (see RoleCue)
             wp.idleColor = c;
             wp.glow = Glow(root, new Vector3(0, 0.6f, 0), c, 3.6f, 1.6f);
             wp.tooLightHint = tooLightHint;

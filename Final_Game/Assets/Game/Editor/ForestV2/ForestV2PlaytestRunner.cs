@@ -31,16 +31,23 @@ namespace SkyIsle.EditorTools
 
         public static void RunRuinsBatch() => RunStage(2);
 
+        /// <summary>Stage 2 alternate route: Heavy Tide sends Ember up the lift. Writes Reports/Ruins_V2/HeavyLiftReport.md.</summary>
+        [MenuItem("Tools/Puzzle Game/Forest V2/Run Ruins heavy-lift playtest", priority = 95)]
+        public static void RunRuinsHeavyLift() => RunStage(2, heavyLift: true);
+
+        public static void RunRuinsHeavyLiftBatch() => RunRuinsHeavyLift();
+
         [MenuItem("Tools/Puzzle Game/Forest V2/Run Sanctuary co-op playtest", priority = 96)]
         public static void RunSanctuary() => RunStage(3);
 
         public static void RunSanctuaryBatch() => RunStage(3);
 
-        static void RunStage(int stage)
+        static void RunStage(int stage, bool heavyLift = false)
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             SessionState.SetBool(Key, true);
             SessionState.SetInt(Key + ".stage", stage);
+            SessionState.SetBool(Key + ".heavyLift", heavyLift);
             SessionState.SetBool(BatchKey, Application.isBatchMode);
             SessionState.SetBool(Key + ".prevEnabled", EditorSettings.enterPlayModeOptionsEnabled);
             SessionState.SetInt(Key + ".prevOpts", (int)EditorSettings.enterPlayModeOptions);
@@ -56,10 +63,14 @@ namespace SkyIsle.EditorTools
         {
             if (!SessionState.GetBool(Key, false)) return;
             int stage = SessionState.GetInt(Key + ".stage", 1);
+            bool heavyLift = stage == 2 && SessionState.GetBool(Key + ".heavyLift", false);
             if (s == PlayModeStateChange.EnteredPlayMode)
             {
                 var go = new GameObject("CoopPlaytest");
-                if (stage == 3) go.AddComponent<SanctuaryV2Playtest>(); else if (stage == 2) go.AddComponent<RuinsV2Playtest>(); else go.AddComponent<ForestV2Playtest>();
+                if (stage == 3) go.AddComponent<SanctuaryV2Playtest>();
+                else if (heavyLift) go.AddComponent<RuinsV2HeavyLiftPlaytest>();
+                else if (stage == 2) go.AddComponent<RuinsV2Playtest>();
+                else go.AddComponent<ForestV2Playtest>();
             }
             else if (s == PlayModeStateChange.EnteredEditMode)
             {
@@ -70,6 +81,7 @@ namespace SkyIsle.EditorTools
                 int pass = 0, fail = 0;
                 var sb = new StringBuilder();
                 string title = stage == 3 ? "Sanctuary V2" : stage == 2 ? "Ruins V2" : "Forest V2", folder = stage == 3 ? "Sanctuary_V2" : stage == 2 ? "Ruins_V2" : "Forest_V2";
+                if (heavyLift) title += " heavy-lift route";
                 sb.AppendLine($"# {title} co-op playtest");
                 sb.AppendLine();
                 sb.AppendLine($"Unity {Application.unityVersion}, {System.DateTime.Now:yyyy-MM-dd HH:mm}. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.");
@@ -84,7 +96,7 @@ namespace SkyIsle.EditorTools
                 sb.AppendLine($"**Result: {pass} passed, {fail} failed.**");
                 string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", folder));
                 Directory.CreateDirectory(dir);
-                File.WriteAllText(Path.Combine(dir, "PlaytestReport.md"), sb.ToString());
+                File.WriteAllText(Path.Combine(dir, heavyLift ? "HeavyLiftReport.md" : "PlaytestReport.md"), sb.ToString());
                 Debug.Log(sb.ToString());
                 if (SessionState.GetBool(BatchKey, false)) EditorApplication.Exit(ForestV2Playtest.Passed ? 0 : 3);
             }

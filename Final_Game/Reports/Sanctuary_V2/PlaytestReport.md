@@ -1,6 +1,6 @@
 # Sanctuary V2 co-op playtest
 
-Unity 6000.6.7f1, 2569-12-01 23:33. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2569-12-02 17:51. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS The gale blows across the causeway at the start

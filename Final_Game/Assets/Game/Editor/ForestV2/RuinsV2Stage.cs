@@ -1,28 +1,30 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 namespace SkyIsle.EditorTools
 {
     /// <summary>
-    /// Stage 2 ANCIENT RUINS, layout V2 (bigger sandstone islands from Waygate_Isles_Ruins_V2). Same three
-    /// co-op beats as BiomeStages.BuildStage2, staged so every mechanism shows what it does:
+    /// Stage 2 ANCIENT RUINS, layout V2 (bigger sandstone islands from Waygate_Isles_Ruins_V2):
     ///   1. Seesaw lift up the 5.2 m cliff to the terrace. It only moves when one side is much heavier, so the
-    ///      pair can never both ride up: Giant Ember sends Feather Tide up, Tide steps on the switch by the cliff
-    ///      and reveals a sunstone stair for Ember to climb.
+    ///      pair can never both ride up: Giant Ember sends Feather Tide up (or Heavy Tide sends Ember up), and
+    ///      the rider steps on the switch by the cliff to reveal a sunstone stair for the partner to climb.
     ///   2. The lens vault: a small walled room on the terrace. Its front and side are iron grilles,
     ///      so the inside stays in view; bent bars leave a 1.0 x 1.1 m gap only Tiny Ember fits through. The
     ///      switch inside lights the sky-glass lens, whose beam shines through the grille and raises the glass
     ///      bridge to the sanctum.
-    ///   3. Feather Tide floats over the sky-glass (it cracks under anyone heavier), turns Heavy on the plate
-    ///      that faces the golden barrier, and Ember crosses the stone bridge while she holds it.
+    ///   3. Feather Tide floats over the sky-glass, then turns Heavy on the far bank's plate to clear
+    ///      a sandstorm from the stone bridge and lower the barrier for Ember.
+    ///   4. Tide lowers the sun seed from its cradle, and Ember turns the rail toward the waygate.
     /// Level space as in StageKit: x = screen down-right, z = screen up-right, y = up.
     /// </summary>
     public static class RuinsV2Stage
     {
-        const string S = "Shared/", R = "Ruins/", F = "Forest/";
-        static readonly Color SunGold = new Color(1f, 0.72f, 0.3f), GlassCyan = new Color(0.5f, 0.93f, 1f);
+        const string S = "Shared/", R = "Ruins/";
         const float Up = 5.2f;
         const float EntryRailHeight = 4.4f;
+        const string StormApproachHint = "The sandstorm pushes back. Tide, take the sky-glass route and use Heavy (.) on the far plate.";
+        const string StormPlateHint = "Tide, turn Heavy (.) on this plate to clear the storm and open the stone bridge for Ember.";
         static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
         static GameObject[] G(params GameObject[] g) => g;
         static Transform[] T(params Transform[] t) => t;
@@ -38,7 +40,7 @@ namespace SkyIsle.EditorTools
             return go;
         }
 
-        static void Detail(Transform parent, string name, PrimitiveType shape, Vector3 position,
+        static Transform Detail(Transform parent, string name, PrimitiveType shape, Vector3 position,
             Vector3 scale, Vector3 rotation, Material material, bool walkable = false)
         {
             var part = GameObject.CreatePrimitive(shape);
@@ -49,6 +51,7 @@ namespace SkyIsle.EditorTools
             part.transform.localRotation = Quaternion.Euler(rotation);
             part.GetComponent<MeshRenderer>().sharedMaterial = material;
             if (!walkable) Object.DestroyImmediate(part.GetComponent<Collider>());
+            return part.transform;
         }
 
         static void FinishLift(CounterweightLift lift)
@@ -69,11 +72,9 @@ namespace SkyIsle.EditorTools
             Material stone = materials[0], timber = materials[1], brass = materials[2];
             var slope = P(-16, 0, 0);
 
-            // The slope ends just shy of the deck's travel path, with a nearly flush transition at rest.
-            Detail(root, "Sandstone boarding ramp", PrimitiveType.Cube, P(0, 0.47f, -2.48f),
-                P(4.54f, 0.2f, 2.17f), slope, stone, walkable: true);
-            Detail(root, "Brass dock threshold", PrimitiveType.Cube, P(0, 0.827f, -1.59f),
-                P(4.48f, 0.05f, 0.16f), slope, brass);
+            Detail(root, "Sandstone boarding ramp", PrimitiveType.Cube, Vector3.zero,
+                Vector3.one, slope, stone, walkable: true);
+            Detail(root, "Brass dock threshold", PrimitiveType.Cube, Vector3.zero, Vector3.one, slope, brass);
 
             foreach (float x in new[] { -2.78f, 2.78f })
             {
@@ -89,17 +90,6 @@ namespace SkyIsle.EditorTools
                 deck.localPosition += Vector3.up * dockRise;
                 hang.localPosition += Vector3.up * (originalHeight * (towerScale - 1f));
 
-                // The source FBX shows one deck raised, so the two rope meshes have different lengths.
-                // Map both between the same two attachment points before the runtime scales the hang pivot.
-                var rope = hang.GetChild(0);
-                var bounds = rope.GetComponent<MeshFilter>().sharedMesh.bounds;
-                float length = hang.localPosition.y - deck.localPosition.y - ropeEye;
-                float scaleY = length / bounds.size.y;
-                var scale = rope.localScale;
-                rope.localScale = P(scale.x, scaleY, scale.z);
-                var offset = rope.localPosition;
-                rope.localPosition = P(offset.x, -bounds.max.y * scaleY, offset.z);
-
                 float x = hang.localPosition.x, y = hang.localPosition.y;
                 var axle = P(90, 0, 0);
                 Detail(root, "Recessed pulley housing", PrimitiveType.Cylinder, P(x, y, -0.365f),
@@ -113,13 +103,78 @@ namespace SkyIsle.EditorTools
             }
         }
 
+        static void BuildLowerDock(CounterweightLift lift, MeshCollider[] terrain)
+        {
+            const float raisedRest = 0.26f, desiredDrop = 0.36f;
+            var root = lift.transform;
+            lift.travel -= raisedRest;
+
+            var shore = root.Find("Sandstone boarding ramp");
+            shore.localPosition = P(0, 0.315f, -3.02f);
+            shore.localScale = P(4.54f, 0.2f, 1.1f);
+            Vector3 hingePoint = root.InverseTransformPoint(shore.TransformPoint(P(0, 0.5f, 0.5f)));
+            var trim = root.Find("Brass dock threshold");
+            trim.localPosition = hingePoint + P(0, 0.017f, -0.07f);
+            trim.localScale = P(4.48f, 0.045f, 0.14f);
+
+            var materials = BiomeKit.Part(lift.gameObject, "Frame").GetComponent<MeshRenderer>().sharedMaterials;
+            lift.boardingA = FitRamp(lift.platformA, lift.hangA);
+            lift.boardingB = FitRamp(lift.platformB, lift.hangB);
+            Physics.SyncTransforms();
+            lift.counterweightDrop = Mathf.Min(SafeDrop(lift.platformA), SafeDrop(lift.platformB));
+
+            LiftBoardingRamp FitRamp(Rigidbody platform, Transform hang)
+            {
+                var deck = platform.transform;
+                deck.localPosition += Vector3.up * raisedRest;
+
+                // Fit both FBX rope meshes between the same two attachment points at rest.
+                var rope = hang.GetChild(0);
+                var bounds = rope.GetComponent<MeshFilter>().sharedMesh.bounds;
+                float length = hang.localPosition.y - deck.localPosition.y - lift.hangAnchorHeight;
+                float scaleY = length / bounds.size.y;
+                rope.localScale = P(rope.localScale.x, scaleY, rope.localScale.z);
+                rope.localPosition = P(rope.localPosition.x, -bounds.max.y * scaleY, rope.localPosition.z);
+
+                var hinge = StageKit.Group(root, deck.name + " boarding hinge");
+                hinge.localPosition = hingePoint + Vector3.right * deck.localPosition.x;
+                var ramp = hinge.gameObject.AddComponent<LiftBoardingRamp>();
+                var tread = StageKit.Group(hinge, "Hinged tread");
+                ramp.tread = tread.gameObject.AddComponent<Rigidbody>();
+                ramp.tread.isKinematic = true;
+                ramp.tread.useGravity = false;
+                ramp.tread.interpolation = RigidbodyInterpolation.Interpolate;
+                ramp.board = Detail(tread, "Boarding plank", PrimitiveType.Cube, P(0, -0.065f, 0),
+                    P(2.17f, 0.13f, 1), Vector3.zero, materials[1], walkable: true);
+                var box = platform.GetComponent<BoxCollider>();
+                ramp.deckTip = hinge.InverseTransformPoint(deck.TransformPoint(P(box.center.x,
+                    box.center.y + box.size.y * 0.5f, box.center.z - box.size.z * 0.5f - 0.054f)));
+                ramp.Align(0f, instant: true);
+                return ramp;
+            }
+
+            float SafeDrop(Rigidbody platform)
+            {
+                const float margin = 0.045f;
+                var deck = platform.transform;
+                var bounds = BiomeKit.LocalBounds(platform.gameObject, deck);
+                float drop = desiredDrop;
+                foreach (var hit in Physics.BoxCastAll(deck.TransformPoint(bounds.center), bounds.extents, Vector3.down,
+                    deck.rotation, desiredDrop + margin, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                {
+                    if (hit.collider is MeshCollider floor && System.Array.IndexOf(terrain, floor) >= 0)
+                        drop = Mathf.Min(drop, Mathf.Max(0f, hit.distance - margin));
+                }
+                return drop;
+            }
+        }
+
         static SunstoneStair BuildSunstoneStair(StageContext ctx, WeightPlate plate,
             Vector3 start, Vector3 crest, Vector3 landing)
         {
             const string materials = AssetIO.Root + "/Materials/";
             var root = Group(ctx, "Sunstone stair", Vector3.zero).gameObject;
-            // the wired link must exist before SunstoneStair, or its RequireComponent adds an empty one
-            // that GetComponent<PuzzleLink>() finds first and the switch never reaches the stair
+            // The link goes on first: SunstoneStair requires a PuzzleLink and would otherwise add an empty one of its own.
             BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
             var stair = root.AddComponent<SunstoneStair>();
             stair.start = start;
@@ -161,6 +216,234 @@ namespace SkyIsle.EditorTools
             Build(lib);
             PuzzleGameMenu.ConfigureBuildSettings();
             UnityEditor.AssetDatabase.SaveAssets();
+        }
+
+        static void BuildPassage(StageContext ctx)
+        {
+            Vector3 At(string waypoint) => ctx.waypoints.Find(waypoint).localPosition;
+            var passageRoot = Group(ctx, "Ruins passage", Vector3.zero);
+            var passage = passageRoot.gameObject.AddComponent<RuinsPassage>();
+            passage.lift = ctx.puzzle.Find("CounterweightLift").GetComponent<CounterweightLift>();
+            passage.stair = ctx.puzzle.Find("Sunstone stair").GetComponent<SunstoneStair>();
+            passage.glass = ctx.puzzle.Find("SkyGlass").GetComponent<SkyGlassReveal>();
+            var lens = ctx.puzzle.Find("Switch_SkyGlass");
+            passage.lensSwitch = lens.gameObject.AddComponent<WeightZone>();
+
+            var barrier = ctx.puzzle.Find("Barrier").GetComponent<PuzzleLink>();
+            barrier.latch = true;
+            barrier.onHint = "The sandstorm clears and the barrier sinks. Ember, cross the stone bridge.";
+            barrier.onObjective = "Cross the cleared stone bridge, then send the sun seed to the waygate.";
+            var plate = (WeightPlate)barrier.sensors[0];
+            plate.tooLightHint = "This plate needs Heavy Tide (.) to clear the storm.";
+            passage.stormLatch = barrier;
+
+            Vector3 stoneStart = At("WP_StoneStart"), stoneEnd = At("WP_StoneEnd"), glassEnd = At("WP_GlassEnd");
+            passage.terraceHeight = At("WP_TerraceA").y;
+            passage.terraceStart = Mathf.Min(At("WP_TerraceRamp").z - 1.6f, At("WP_TerraceA").z - 1.8f) - 0.25f;
+            float nearRim = stoneStart.z + 1.4f, farRim = stoneEnd.z - 2f;
+            passage.channelMid = (nearRim + farRim) * 0.5f;
+            passage.stoneLanding = farRim + 0.85f;
+            passage.glassLanding = glassEnd.z - 0.85f;
+
+            passage.entryReturn = Recovery("Entry return", At("WP_Spawn"));
+            passage.glassReturn = Recovery("Sky-glass bank return", At("WP_GlassStart"));
+            passage.stoneReturn = Recovery("Stone bank return", stoneStart);
+            Transform Recovery(string name, Vector3 at)
+            {
+                var bank = StageKit.Group(passageRoot, name);
+                bank.localPosition = at;
+                return bank;
+            }
+
+            var gust = Group(ctx, "Sandstorm headwind", P(stoneStart.x, stoneStart.y, passage.channelMid));
+            BiomeKit.Box(gust.gameObject, P(0, 2.5f, 0), P(3.75f, 7f, farRim - nearRim + 1.4f), true);
+            var wind = gust.gameObject.AddComponent<WindStream>();
+            wind.localDirection = Vector3.back;
+            wind.strength = 15.5f;
+
+            var plume = Group(ctx, "Sandstorm", P(stoneStart.x, stoneStart.y + 1.35f, farRim + 0.15f));
+            var storm = plume.gameObject.AddComponent<RuinsSandstorm>();
+            storm.headwind = wind;
+            storm.latch = barrier;
+            storm.sandShader = AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/RuinsSandstorm.shader");
+            ctx.puzzle.Find("Sunrail waygate").GetComponent<SunsealWaygate>().passage = passage;
+        }
+
+        /// <summary>Who-does-this highlights: amber = Ember, blue = Tide, both colours = either one / both together.</summary>
+        static void BuildRoleCues(StageContext ctx, CounterweightLift lift, SunstoneStair stair, GameObject glass, GameObject portal)
+        {
+            var E = RoleCue.Role.Ember; var Td = RoleCue.Role.Tide; var B = RoleCue.Role.Both;
+            var stairDone = stair.GetComponent<PuzzleLink>();
+            var barrierDone = ctx.puzzle.Find("Barrier").GetComponent<PuzzleLink>();
+            var gateOpen = portal.transform.Find("Swirl").gameObject;
+
+            // seesaw lift: one heavy, one light, either way round
+            RoleCueKit.OnDeck(ctx, lift.platformA.transform, "Lift deck cue (left)", B, 0.8f).doneLink = stairDone;
+            RoleCueKit.OnDeck(ctx, lift.platformB.transform, "Lift deck cue (right)", B, 0.8f).doneLink = stairDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_RampSwitch", B, 0.75f).doneLink = stairDone;
+
+            // lens vault: only Tiny Ember fits through the bent bars
+            var hole = RoleCueKit.AtWaypoint(ctx, "WP_VaultHole", E, 0.6f, new Vector3(0, 0, -0.45f));
+            hole.showColumn = false; hole.showGem = false; hole.doneWhenActive = glass;
+            RoleCueKit.AtWaypoint(ctx, "WP_VaultIn", E, 0.7f).doneWhenActive = glass;
+
+            // sky-glass for Feather Tide; the heavy plate is Tide's; the stone bridge is Ember's
+            RoleCueKit.AtWaypoint(ctx, "WP_GlassStart", Td, 0.85f);
+            RoleCueKit.AtWaypoint(ctx, "WP_Plate", Td, 1.0f).doneLink = barrierDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_StoneStart", E, 0.85f);
+
+            // sun seed relay
+            RoleCueKit.AtWaypoint(ctx, "WP_SeedRelease", Td, 1.0f).doneWhenActive = gateOpen;
+            RoleCueKit.AtWaypoint(ctx, "WP_RailLever", E, 1.4f).doneWhenActive = gateOpen;   // wider than the junction ring
+        }
+
+        static void BuildSunrail(StageContext ctx, GameObject portal)
+        {
+            var root = Group(ctx, "Sunrail waygate", Vector3.zero);
+            var puzzle = root.gameObject.AddComponent<SunsealWaygate>();
+            var frame = ctx.environment.Find("CounterweightLift_Frame");
+            var deck = ctx.environment.Find("CounterweightLift_Platform");
+            var mosaic = ctx.environment.Find("RuinsMosaic");
+            var frameAt = ctx.level.InverseTransformPoint(frame.position);
+            var tideAt = frameAt + P(1.55f, 0, -1.95f);
+            var emberAt = ctx.level.InverseTransformPoint(mosaic.position) - P(2.45f, 0.01f, 0);
+            puzzle.tidePad = SunrailStation(root, "Tide release", tideAt, 2.9f);
+            puzzle.emberPad = SunrailStation(root, "Ember rail lever", emberAt, 2.8f);
+            var plate = BiomeKit.Model(ctx, R + "PressurePlate", puzzle.tidePad.transform,
+                P(0, -0.19f, 0), 0f, 1.12f, "Cradle release", false);
+            puzzle.pressTop = BiomeKit.Part(plate, "Top");
+            var cap = BiomeKit.LocalBounds(puzzle.pressTop.gameObject, puzzle.pressTop);
+            var blue = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Crystal_Blue.mat");
+            Detail(puzzle.pressTop, "Blue winch inlay", PrimitiveType.Cylinder, P(cap.center.x, cap.max.y + 0.008f, cap.center.z),
+                P(0.91f, 0.022f, 0.91f), Vector3.zero, blue);
+
+            deck.SetParent(root, true);
+            StageKit.ClearStatic(deck.gameObject);
+            foreach (var collider in deck.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(collider);
+            var deckBounds = BiomeKit.LocalBounds(deck.gameObject, root);
+            float deckLift = Mathf.Clamp(deckBounds.min.y - frameAt.y, 1.4f, 2.15f);
+            deck.localPosition += Vector3.up * (frameAt.y + deckLift - deckBounds.min.y);
+            deckBounds = BiomeKit.LocalBounds(deck.gameObject, root);
+            var frameBounds = BiomeKit.LocalBounds(frame.gameObject, root);
+            puzzle.deck = deck;
+            puzzle.deckTravel = deckLift - 0.35f;
+            puzzle.ropes = new Transform[2];
+            puzzle.ropeTops = new Vector3[2];
+            puzzle.ropeDeckEyes = new Vector3[2];
+            var timber = frame.GetComponentInChildren<MeshRenderer>().sharedMaterials[1];
+            for (int i = 0; i < puzzle.ropes.Length; i++)
+            {
+                float z = deckBounds.center.z + (i == 0 ? -1f : 1f) * deckBounds.extents.z * 0.68f;
+                Vector3 eye = P(deckBounds.center.x, deckBounds.max.y, z);
+                Vector3 top = P(frameBounds.center.x, frameBounds.max.y - 0.15f,
+                    Mathf.Clamp(z, frameBounds.min.z + 0.12f, frameBounds.max.z - 0.12f));
+                var rope = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                rope.name = "Winch rope " + (i + 1);
+                rope.transform.SetParent(root, false);
+                rope.transform.localPosition = (top + eye) * 0.5f;
+                rope.transform.localRotation = Quaternion.FromToRotation(Vector3.up, top - eye);
+                rope.transform.localScale = P(0.05f, Vector3.Distance(top, eye) * 0.5f, 0.05f);
+                rope.GetComponent<MeshRenderer>().sharedMaterial = timber;
+                Object.DestroyImmediate(rope.GetComponent<Collider>());
+                puzzle.ropes[i] = rope.transform;
+                puzzle.ropeTops[i] = top;
+                puzzle.ropeDeckEyes[i] = deck.InverseTransformPoint(root.TransformPoint(eye));
+            }
+
+            var fork = BiomeKit.Model(ctx, R + "Sunrail_Turntable", root, emberAt, 0f, 1f, "Sandstone junction", false);
+            puzzle.guide = BiomeKit.Part(fork, "Guide");
+            var deckCenter = P(deckBounds.center.x, frameAt.y, deckBounds.center.z);
+            var railStart = Vector3.MoveTowards(deckCenter, emberAt, 0.93f) + P(0, 0.34f, 0);
+            Vector3 incoming = Vector3.ProjectOnPlane(emberAt - railStart, Vector3.up).normalized;
+            var gateAt = ctx.level.InverseTransformPoint(portal.transform.position);
+            var receiver = gateAt + P(0, 0, -0.78f);
+            Vector3 outgoing = (receiver - emberAt).normalized;
+            // rails stop at the junction's outer ring and at the receiver pedestal (0.53 m) instead of cutting into them
+            var forkBounds = BiomeKit.LocalBounds(fork, root);
+            float forkRadius = Mathf.Max(0.92f, Mathf.Max(forkBounds.extents.x, forkBounds.extents.z) + 0.03f);
+            AddRails(ctx, root, railStart, emberAt - incoming * forkRadius + P(0, 0.19f, 0));
+            AddRails(ctx, root, emberAt + outgoing * forkRadius + P(0, 0.19f, 0),
+                receiver - outgoing * 0.57f + P(0, 0.06f, 0));
+
+            var brass = frame.GetComponentInChildren<MeshRenderer>().sharedMaterials[2];
+            var sandstone = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Sunstone.mat");
+            Detail(root, "Seed receiver pedestal", PrimitiveType.Cylinder, receiver + P(0, 0.06f, 0),
+                P(1.06f, 0.105f, 1.06f), Vector3.zero, sandstone);
+            Detail(root, "Seed receiver inlay", PrimitiveType.Cylinder, receiver + P(0, 0.169f, 0),
+                P(0.82f, 0.028f, 0.82f), Vector3.zero, brass);
+            puzzle.seed = BiomeKit.Model(ctx, R + "Sunrail_Seed", root, P(deckCenter.x, deckBounds.max.y + 0.45f, deckCenter.z),
+                0f, 1f, "Sun seed", false).transform;
+            puzzle.guide.localRotation = Quaternion.LookRotation(-incoming, Vector3.up);
+            puzzle.guideExit = Quaternion.LookRotation(outgoing, Vector3.up);
+            puzzle.railHead = railStart + P(0, 0.57f, 0);
+            puzzle.junction = emberAt + P(0, 0.81f, 0);
+            puzzle.socket = receiver + P(0, 0.63f, 0);
+
+            puzzle.exitTrigger = portal.GetComponent<Collider>();
+            puzzle.exitTrigger.enabled = false;
+            puzzle.portalSurface = portal.transform.Find("Swirl");
+            puzzle.portalSurface.gameObject.SetActive(false);
+            puzzle.portalLight = portal.GetComponentInChildren<Light>(true);
+            puzzle.portalLight.enabled = false;
+            puzzle.lightShader = AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/SunsealLight.shader");
+            puzzle.pull = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_DoorRumble.wav");
+            puzzle.ignition = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_DoorUnlock.wav");
+
+            StageKit.Hint(ctx, emberAt + P(0, 0, -1.55f), P(10f, 2, 2.8f),
+                "Tide: walk to the blue release. Ember: walk to the amber rail. Either can go first.", 8f);
+            StageKit.KeepClear(ctx, tideAt, 1.5f, 1.5f);
+            StageKit.KeepClear(ctx, emberAt, 1.75f, 1.75f);
+            WP(ctx, "WP_SeedRelease", tideAt);
+            WP(ctx, "WP_RailLever", emberAt);
+            WP(ctx, "WP_WaygateFront", gateAt + P(0, 0, -1.65f));
+        }
+
+        static void AddRails(StageContext ctx, Transform root, Vector3 from, Vector3 to)
+        {
+            Vector3 run = to - from;
+            float distance = run.magnitude;
+            int pieces = Mathf.Max(1, Mathf.RoundToInt(distance / 1.16f));
+            for (int i = 0; i < pieces; i++)
+            {
+                Vector3 center = Vector3.Lerp(from, to, (i + 0.5f) / pieces);
+                var tile = BiomeKit.Model(ctx, R + "Sunrail_Channel", root, center, 0f, 1f, "Sandstone sunrail");
+                tile.transform.localRotation = Quaternion.LookRotation(run, Vector3.up);
+                tile.transform.localScale = P(1f, 1f, distance / (pieces * 1.2f) * 0.98f);
+                StageKit.KeepClear(ctx, center, 0.68f, 0.68f);
+                Pier(tile);
+            }
+
+            // A raised rail piece gets a sandstone pier with a brass cap so it rests on something.
+            void Pier(GameObject tile)
+            {
+                Physics.SyncTransforms();
+                var b = BiomeKit.LocalBounds(tile, root);
+                var down = Physics.RaycastAll(root.TransformPoint(P(b.center.x, b.min.y + 0.05f, b.center.z)), Vector3.down, 3f,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                    .Where(h => !h.collider.transform.IsChildOf(root)).OrderBy(h => h.distance).ToArray();
+                if (down.Length == 0) return;
+                float ground = root.InverseTransformPoint(down[0].point).y;
+                float gap = b.min.y - ground;
+                if (gap < 0.1f) return;
+                var stone = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Sunstone.mat");
+                var frame = ctx.environment.Find("CounterweightLift_Frame");
+                var brass = frame ? frame.GetComponentInChildren<MeshRenderer>().sharedMaterials[2] : stone;
+                float h = gap + 0.06f;
+                Detail(root, "Sunrail pier", PrimitiveType.Cube, P(b.center.x, ground + h * 0.5f - 0.04f, b.center.z),
+                    P(0.56f, h, 0.46f), tile.transform.localEulerAngles.y * Vector3.up, stone);
+                Detail(root, "Sunrail pier base", PrimitiveType.Cube, P(b.center.x, ground + 0.03f, b.center.z),
+                    P(0.72f, 0.1f, 0.6f), tile.transform.localEulerAngles.y * Vector3.up, stone);
+                Detail(root, "Sunrail pier cap", PrimitiveType.Cube, P(b.center.x, b.min.y - 0.02f, b.center.z),
+                    P(0.62f, 0.05f, 0.52f), tile.transform.localEulerAngles.y * Vector3.up, brass);
+            }
+        }
+
+        static WeightZone SunrailStation(Transform parent, string name, Vector3 at, float width)
+        {
+            var obj = StageKit.Group(parent, name);
+            obj.localPosition = at;
+            BiomeKit.Box(obj.gameObject, P(0, 0.8f, 0), P(width, 1.6f, width), true);
+            return obj.gameObject.AddComponent<WeightZone>();
         }
 
         public static void Build(Lib lib)
@@ -243,6 +526,7 @@ namespace SkyIsle.EditorTools
             // ================================================================ 1. seesaw lift + sunstone stair
             var lift = BiomeKit.Lift(ctx, R + "CounterweightLift", P(liftX, -0.3f, entryRimLift - 0.9f), 0f, Up, 1.8f);
             FinishLift(lift);
+            BuildLowerDock(lift, ctx.islands.GetComponentsInChildren<MeshCollider>());
             Vector3 L(Vector3 world) => ctx.level.InverseTransformPoint(world);
             Vector3 pa = L(lift.platformA.transform.position), pb = L(lift.platformB.transform.position);
 
@@ -259,8 +543,8 @@ namespace SkyIsle.EditorTools
 
             StageKit.Hint(ctx, spawn, P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(liftX, 0, entryRimLift - 3.2f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
-            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Tide can awaken the sunstone stair from above.", 6f);
-            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for Ember.", 5f);
+            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Whoever rode the lift up can awaken the sunstone stair from above.", 6f);
+            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for your partner.", 5f);
 
             // ================================================================ 2. the lens vault
             var vault = P(glassX - 1.6f, Up, terraceZ + 4.6f);
@@ -293,50 +577,27 @@ namespace SkyIsle.EditorTools
             foreach (var r in beam.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             beam.SetActive(false);
             var glassGapT = new BiomeKit.Opening(P(glassX, Up, tFarG), 1.9f, true);
-            var woodGapT = new BiomeKit.Opening(P(stoneX, Up, tFarS), 1.9f, true);
-            var woodGapS = new BiomeKit.Opening(P(stoneX, Up, sNearS), 1.9f, true);
             var glassGapS = new BiomeKit.Opening(P(glassX, Up, sNearG), 1.9f, true);
-            var glassSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, G(glass), null, "Switch_SkyGlass");
+            BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, null, null, "Switch_SkyGlass");
             var glassReveal = glass.AddComponent<SkyGlassReveal>();
             glassReveal.beam = beam;
             glassReveal.sparkMesh = AssetDatabase.LoadAssetAtPath<Mesh>(AssetIO.Root + "/Generated/VineBridge/TrailSeed.asset");
             glassReveal.sparkMaterial = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Glow_Cyan.mat");
             glassReveal.assembly = lib.vineGrow;
 
-            // Stage 1 language: marker over each switch, seeds showing where its power goes, and a
-            // see-through ghost of what it wakes (the lens beam and the sky-glass bridge).
-            RevealCueKit.Build(ctx, "SkyGlass", glassSwitch.transform, GlassCyan,
-                new[] { vault + P(0.8f, 0, -0.2f), vault + P(-0.4f, 0, -0.5f), lensAt + P(0.5f, 0, -0.2f) },
-                new[] { true, true, true }, glass, null, G(beam, glass), 0.55f);
-            RevealCueKit.Build(ctx, "Sunstone", rampSwitch.transform.parent, SunGold,
-                new[] { switchAt, stairLanding, stairCrest + P(0, 0.12f, 0), stairStart + P(0, 0.18f, 0) },
-                new[] { true, true, false, false }, null, sunstone.GetComponent<PuzzleLink>(), null, 0.6f);
-
             StageKit.Hint(ctx, vault + P(0, 0, -3.3f), P(3, 2, 2.2f), "Bent bars! Only someone tiny could squeeze into the lens vault. Ember, shrink (Q).", 6f);
             StageKit.Hint(ctx, vault + P(0.8f, 0, -0.2f), P(2.6f, 2, 2.4f), "The sky-glass lens! This switch lights it and its beam raises a glass bridge.", 5f);
 
             // ================================================================ 3. sky-glass for Feather, stone bridge behind the barrier
-            // Stage 1's wooden rope bridge, scaled to rest ~0.6 m on each rim. It sleeps as a glowing ghost until
-            // Heavy Tide first weighs the sanctum plate, then grows plank by plank like the forest's vine bridge.
-            float woodLen = sNearS - tFarS + 1.2f;
-            var wood = BiomeKit.Bridge(ctx, S + "RopeBridge", P(stoneX, Up, (tFarS + sNearS) * 0.5f), 0f, 7.8f);
-            wood.name = "RopeBridge (sanctum)";
-            wood.transform.localScale = Vector3.one * (woodLen / 7.8f);
-            var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.9f), 180f);
+            BiomeKit.Bridge(ctx, R + "StoneBridge", P(stoneX, Up, (tFarS + sNearS) * 0.5f), 0f, 6f, true, null, 0.3f);
+            var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.6f), 180f);
             var platePos = P((glassX + stoneX) * 0.5f + 1.2f, Up, sNearS + 2.6f);
             var plate = BiomeKit.Plate(ctx, R + "PressurePlate", R + "WeightTablet", platePos, 0f, 3f,
-                "Too light! Tide, turn Heavy (.) to hold the golden barrier down.");
+                "Too light! Tide, turn Heavy (.) to hold the golden barrier down.", RoleCue.TideColor);
             BiomeKit.Link(barrier.root, new PuzzleSensor[] { plate }, false, null, null, T(barrier.field), new Vector3(0, -3f, 0));
-            var woodLife = BridgeLifeKit.Build(ctx, wood);
-            var woodGrow = VineGrowKit.Build(ctx, wood, plate.gameObject, platePos, P(stoneX, Up, sNearS + 0.4f), new GameObject[0]);
-            BridgeLifeKit.SetPlanks(woodLife, woodGrow.planks, woodGrow.leapTime + woodGrow.trailTime + woodGrow.growTime * 0.55f);
-            woodGrow.grownHint = "The rope bridge is awake! Tide, keep holding the plate while Ember crosses.";
-            var woodWake = Group(ctx, "RopeBridgeWake", Vector3.zero).gameObject;
-            BiomeKit.Link(woodWake, new PuzzleSensor[] { plate }, true, G(wood), null, null, Vector3.zero);
-            wood.SetActive(false);
             StageKit.Hint(ctx, P(glassX, Up, tFarG - 1.4f), P(2.6f, 2, 2), "Sky-glass only holds a Feather. Tide, turn Feather (,) to cross!", 6f);
-            StageKit.Hint(ctx, P(stoneX, Up, tFarS - 1.4f), P(2.6f, 2, 2), "A sleeping rope bridge and a golden barrier! Tide, stand Heavy (.) on the sanctum plate to wake them.", 5f);
-            StageKit.Hint(ctx, platePos, P(3.4f, 2, 3f), "Stand Heavy (.) here: the rope bridge grows, and the barrier stays down while you hold on.", 5f);
+            StageKit.Hint(ctx, P(stoneX, Up, tFarS - 1.4f), P(2.6f, 2, 2), StormApproachHint, 7f);
+            StageKit.Hint(ctx, platePos, P(3.4f, 2, 3f), StormPlateHint, 6f);
 
             var portal = BiomeKit.Portal(ctx, R + "Portal_Gold", P(0.6f, Up, sanctZ + 3.2f), 180f, null);
 
@@ -356,9 +617,8 @@ namespace SkyIsle.EditorTools
             sunstone.entryBlocker = rampGap.blocker;
             BiomeKit.Guard(ctx, terrace, new BiomeKit.Opening(new Vector3(pa.x, Up, Rim(terrace, pa.x, -1)), 1.25f),
                 new BiomeKit.Opening(new Vector3(pb.x, Up, Rim(terrace, pb.x, -1)), 1.25f),
-                new BiomeKit.Opening(P(rampX, Up, terraceNearRamp), 2.0f), glassGapT, woodGapT);
-            BiomeKit.Guard(ctx, sanctum, glassGapS, woodGapS);
-            woodGrow.gapBlockers = G(woodGapT.blocker, woodGapS.blocker);
+                new BiomeKit.Opening(P(rampX, Up, terraceNearRamp), 2.0f), glassGapT, new BiomeKit.Opening(P(stoneX, Up, tFarS), 1.9f));
+            BiomeKit.Guard(ctx, sanctum, glassGapS, new BiomeKit.Opening(P(stoneX, Up, sNearS), 1.5f));
             glassReveal.edgeBlockers = G(glassGapT.blocker, glassGapS.blocker);
 
             CoopKit.Checkpoint(ctx, P(liftX + 0.5f, Up, tNearLift + 2.0f), P(9, 2, 1.8f));
@@ -399,7 +659,7 @@ namespace SkyIsle.EditorTools
             WP(ctx, "WP_Portal", P(0.6f, Up, sanctZ + 3.2f));
 
             // ================================================================ dressing
-            var Tr = BiomeKit.Col.Trunk; var N = BiomeKit.Col.None; var Sm = BiomeKit.Col.Small;
+            var Tr = BiomeKit.Col.Trunk; var N = BiomeKit.Col.None;
             BiomeKit.Block(ctx, R + "Pillar_Intact_Warm", P(-7.6f, 0, -1.6f));
             BiomeKit.Block(ctx, R + "Pillar_Broken_Warm", P(7.4f, 0, -3.8f), 70f);
             BiomeKit.Decor(ctx, R + "FallenColumn", P(-7.0f, 0, 2.4f), 30f);
@@ -425,7 +685,11 @@ namespace SkyIsle.EditorTools
             BiomeKit.Decor(ctx, R + "Rock_Boulder_Warm", P(-8.4f, Up, sanctZ - 2.4f), 110f, 0.9f);
             BiomeKit.Decor(ctx, S + "TreasureChest", P(4.6f, Up, sanctZ + 3.6f), 190f, 0.9f);
             BiomeKit.Decor(ctx, R + "CounterweightLift_Frame", P(-6.6f, Up, sanctZ + 4.6f), 90f, 0.8f, N);
-            BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 6.0f), 90f, 0.8f, Sm);
+            BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 6.0f), 90f, 0.8f, N);
+            BuildSunrail(ctx, portal);
+            BuildPassage(ctx);
+            BuildRoleCues(ctx, lift, sunstone, glass, portal);
+            PuzzleTidy.ClearPathsUnderPuzzle(ctx);
 
             BiomeKit.Islet(ctx, R + "RuinsIslet_01", P(-19f, -3f, 8f), 20f, 1.3f);
             BiomeKit.Islet(ctx, R + "RuinsIslet_02", P(19f, -2f, terraceZ), 140f, 1.3f);
@@ -434,18 +698,6 @@ namespace SkyIsle.EditorTools
 
             BiomeKit.Scatter(ctx, new[] { R + "Ruin_Grass_Patch", R + "Sand_Buried_Tiles", R + "Courtyard_Pavers" }, 12);
             BiomeKit.EdgeClusters(ctx, new[] { R + "Isle_EdgeCluster_A", R + "Isle_EdgeCluster_B", R + "Isle_EdgeCluster_C" });
-            // overgrown ruins: the same tufts and flowers as the Floating Forest so both stages feel like one world
-            BiomeKit.Scatter(ctx, new[] { F + "GrassTuft", F + "Flowers", F + "MeadowClover", R + "Ruin_Grass_Patch" }, 14);
-            BiomeKit.Scatter(ctx, new[] { F + "Bush_A" }, 3, 0.8f, 1.0f, 2f);
-
-            // floating rune gems turning over the ruins, like the forest's portal islet
-            foreach (var (at, h) in new[] { (P(-2.4f, Up, sanctZ + 4.0f), 3.6f), (P(-7.6f, 0, -1.6f), 3.6f), (vault + P(1.9f, 0, 1.1f), 1.6f) })
-            {
-                var gem = BiomeKit.Decor(ctx, S + "RuneCrystal_Gem", at + P(0, h, 0), 0f, 0.9f, N);
-                StageKit.ClearStatic(gem);
-                gem.AddComponent<SpinAxis>().degreesPerSecond = 40f;
-                gem.AddComponent<FloatBob>();
-            }
 
             var hud = UIBuilder.BuildStageHud(lib, 2, GameFlow.StageTitles[1], "Balance each other up the ruins and reach the golden waygate together.", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;
