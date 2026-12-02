@@ -24,6 +24,9 @@ public class CanJump : MonoBehaviour
 
     public void RequestJump() { jumpRequested = true; }
 
+    public bool IsSupportedBy(Collider surface) => surface && surface.enabled
+        && supports.TryGetValue(surface, out Vector3 normal) && normal.y >= MinimumGroundDot;
+
     public bool TryGetGroundNormal(out Vector3 normal)
     {
         normal = Vector3.zero;

@@ -48,7 +48,10 @@
 ### ด่าน 2 · Ancient Ruins
 1. Ember Giant ถ่วงลิฟต์ส่ง Tide Feather ขึ้นระเบียง (ลิฟต์ไม่มีทางพาขึ้นทั้งคู่) → Tide เหยียบสวิตช์ → ขั้นหินยกขึ้นจากทราย → Ember Giant ปีนขั้นหิน + หน้าผาขึ้นมา
 2. Ember Tiny ลอดลูกกรงที่ถูกงัดเข้าห้องเลนส์ กดสวิตช์ → เลนส์ยิงลำแสง สะพานกระจกปรากฏ
-3. Tide Feather ข้ามกระจก → ยืน Heavy บนแผ่นที่หันหาม่านทอง → Ember ข้ามสะพานหิน → เข้าประตูมิติด้วยกัน
+3. พายุทรายพัดสวนทางบนสะพานหิน → Tide ใช้ Feather ข้ามสะพานกระจกที่ Ember เปิดไว้ → เปลี่ยนเป็น Heavy บนแผ่นฝั่งปลายทางเพื่อสลายพายุและลดม่านทอง → Ember ข้ามสะพานหินได้โดยที่ Tide เดินออกจากแผ่นแล้วก็ได้
+4. Tide เดินแตะจุดสีฟ้าให้แท่นไม้หย่อนลูกแก้วตะวันลงรางหิน ส่วน Ember เดินแตะรางหมุนสีอำพันให้หันไปทางประตู ทำคนละเวลาและสลับลำดับได้ ลูกแก้วรอที่จุดหมุนจนทางพร้อม พอถึงปลายรางจะจุดประตูทองให้ทั้งคู่เดินเข้าไปด้วยกัน
+
+ด่านตรวจว่าขึ้นระเบียงด้วยลิฟต์และขั้นหิน แล้วข้ามตามสะพานของแต่ละคนก่อนใช้รางลูกแก้ว หากกระโดดอ้อมทางข้าม ระบบจะส่งกลับฝั่งเดิมพร้อมคำใบ้
 
 ### ด่าน 3 · Starlight Observatory (เกาะ Crystal Sanctuary)
 รายละเอียดอยู่ใน [05_STAGE3_STARLIGHT_TH.md](05_STAGE3_STARLIGHT_TH.md)
@@ -75,7 +78,7 @@
 | เครื่องมือ | ใช้ทำอะไร |
 | --- | --- |
 | **Tools → Puzzle Game → Forest V2 → Run co-op playtest** | บังคับ Ember + Tide เล่นด่าน 1 ด้วยฟิสิกส์จริง ตรวจทั้งทางที่ถูกและทางลัดที่ต้องกัน (37 ข้อ) ผลที่ `Final_Game/Reports/Forest_V2/PlaytestReport.md` |
-| **Tools → Puzzle Game → Forest V2 → Run Ruins co-op playtest** | แบบเดียวกันสำหรับด่าน 2 (23 ข้อ) ผลที่ `Final_Game/Reports/Ruins_V2/PlaytestReport.md` |
+| **Tools → Puzzle Game → Forest V2 → Run Ruins co-op playtest** | ทดสอบด่าน 2 ตั้งแต่ลิฟต์ขึ้นระเบียงจนถึงรางลูกแก้วตะวัน ผลที่ `Final_Game/Reports/Ruins_V2/PlaytestReport.md` |
 | **Tools → Puzzle Game → Forest V2 → Run Sanctuary co-op playtest** | แบบเดียวกันสำหรับด่าน 3 (41 ข้อ) ผลที่ `Final_Game/Reports/Sanctuary_V2/PlaytestReport.md` |
 | **Tools → Puzzle Game → Validate Generated Scenes** | เช็กสคริปต์หาย วัสดุ ปุ่ม และการเชื่อมประตูท้ายด่าน |
 

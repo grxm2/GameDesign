@@ -1,0 +1,76 @@
+[
+  {
+    "file": "Ruins/Sunrail_Channel.fbx",
+    "triangles": 828,
+    "bounds_m": [
+      [
+        -0.54,
+        0.0,
+        -0.6
+      ],
+      [
+        0.54,
+        0.245,
+        0.6
+      ]
+    ],
+    "mesh_pivots_m": {
+      "Sandstone_Channel": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "file": "Ruins/Sunrail_Turntable.fbx",
+    "triangles": 1764,
+    "bounds_m": [
+      [
+        -1.01,
+        0.0,
+        -0.9606
+      ],
+      [
+        1.01,
+        0.4725,
+        0.9606
+      ]
+    ],
+    "mesh_pivots_m": {
+      "Sandstone_Base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Guide": [
+        0.0,
+        0.225,
+        0.0
+      ]
+    }
+  },
+  {
+    "file": "Ruins/Sunrail_Seed.fbx",
+    "triangles": 784,
+    "bounds_m": [
+      [
+        -0.4735,
+        -0.466,
+        -0.4284
+      ],
+      [
+        0.4284,
+        0.466,
+        0.4284
+      ]
+    ],
+    "mesh_pivots_m": {
+      "Seed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

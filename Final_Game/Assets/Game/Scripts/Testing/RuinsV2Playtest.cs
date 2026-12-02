@@ -6,7 +6,7 @@ namespace SkyIsle.Testing
     /// <summary>
     /// Plays Stage 2 (Ruins layout V2) as two co-op players with real physics, using the helpers of
     /// <see cref="ForestV2Playtest"/>: seesaw lift, sunstone stair, Tiny-only lens vault, sky-glass for Feather,
-    /// Heavy plate holding the golden barrier, and the two-player waygate.
+    /// Heavy plate clearing the sandstorm and golden barrier, and the sun seed relay that opens the waygate.
     /// </summary>
     public class RuinsV2Playtest : ForestV2Playtest
     {
@@ -35,6 +35,50 @@ namespace SkyIsle.Testing
             Check(closed, "The lens fires first and the crossing stays locked while the original glass tiles assemble");
         }
 
+        void PlaceInGlide(Rigidbody traveler, Vector3 at, float speed)
+        {
+            traveler.position = traveler.transform.position = level.TransformPoint(at);
+            traveler.linearVelocity = level.forward * speed;
+            traveler.GetComponent<CanJump>().ClearGround();
+        }
+
+        void CheckLowerDock(Rigidbody deck, Rigidbody rider, LiftBoardingRamp ramp, float restHeight, string side)
+        {
+            var platform = deck.GetComponent<BoxCollider>();
+            var traveler = rider.GetComponent<CapsuleCollider>();
+            bool intersectsIsland = false;
+            foreach (var terrain in level.Find("Islands").GetComponentsInChildren<MeshCollider>())
+            {
+                intersectsIsland |= Physics.ComputePenetration(platform, deck.position, deck.rotation,
+                    terrain, terrain.transform.position, terrain.transform.rotation, out _, out _);
+            }
+            float sunk = restHeight - deck.position.y;
+            float feetGap = traveler.bounds.min.y - platform.bounds.max.y;
+            float jointGap = ramp.board.TransformPoint(new Vector3(0f, 0.5f, 0.5f)).y - platform.bounds.max.y;
+            Check(sunk >= 0.22f && !intersectsIsland, $"{side} deck settles visibly and clears the island ({sunk:0.00} m down)");
+            Check(Mathf.Abs(feetGap) < 0.09f && Mathf.Abs(jointGap) < 0.045f,
+                $"{side} rider stays on the planks and the hinged tread meets the lowered deck");
+            if (Mathf.Abs(feetGap) >= 0.09f || Mathf.Abs(jointGap) >= 0.045f)
+                Note($"{side} dock clearances: feet {feetGap:0.000} m, tread {jointGap:0.000} m.");
+        }
+
+        IEnumerator ObserveDescent(Rigidbody deck, Rigidbody rider, int tidePower, string side)
+        {
+            var plank = deck.GetComponent<BoxCollider>();
+            var feet = rider.GetComponent<CapsuleCollider>();
+            float minGap = float.MaxValue, maxGap = float.MinValue;
+            weight.SetLevel(tidePower);
+            for (float t = 0f; t < 0.72f; t += Time.fixedDeltaTime)
+            {
+                yield return new WaitForFixedUpdate();
+                float gap = feet.bounds.min.y - plank.bounds.max.y;
+                minGap = Mathf.Min(minGap, gap);
+                maxGap = Mathf.Max(maxGap, gap);
+            }
+            Check(minGap >= -0.035f && maxGap <= 0.09f,
+                $"{side} rider follows the deck throughout descent (foot gap {minGap:0.000} to {maxGap:0.000} m)");
+        }
+
         protected override IEnumerator Run()
         {
             var lift = Object.FindFirstObjectByType<CounterweightLift>();
@@ -44,6 +88,9 @@ namespace SkyIsle.Testing
             var glassReveal = glass.GetComponent<SkyGlassReveal>();
             var beam = level.Find("Environment/Props/Lens beam").gameObject;
             var barrier = Find<PuzzleLink>("Puzzle/Barrier");
+            var sunrail = Find<SunsealWaygate>("Puzzle/Sunrail waygate");
+            var passage = Find<RuinsPassage>("Puzzle/Ruins passage");
+            var storm = Find<RuinsSandstorm>("Puzzle/Sandstorm");
             var field = barrier.movers[0];
             float fieldUp = field.position.y;
             float up = W("WP_TerraceA").y;
@@ -63,6 +110,13 @@ namespace SkyIsle.Testing
             Check(supported, "All four corners of the vault footing sit on the terrace");
 
             // ---- 1. the seesaw lift
+            yield return SetPower(weight, 0);
+            PlaceInGlide(tide, level.InverseTransformPoint(W("WP_TerraceB")) + Vector3.up * 1.25f, 5f);
+            yield return Wait(0.3f);
+            Check(!passage.TideDocked && tide.position.y < up - 1f,
+                "A Feather landing above the first cliff is sent back until the co-op lift docks");
+            yield return SetPower(weight, 1);
+
             yield return Route(ember, "WP_LiftFront", "WP_LiftA");
             yield return Route(tide, "WP_LiftFront", "WP_LiftB");
             Check(Near(ember, "WP_LiftA", 0.9f) && Near(tide, "WP_LiftB", 0.9f), "Both players stand on the two lift platforms");
@@ -70,10 +124,20 @@ namespace SkyIsle.Testing
             yield return Wait(1.5f);
             Check(Mathf.Abs(lift.platformA.position.y - aY) < 0.1f && Mathf.Abs(lift.platformB.position.y - bY) < 0.1f,
                 "Equal weights (Normal + Normal) leave the lift still");
+
+            yield return ObserveDescent(lift.platformB, tide, 2, "Right");
+            CheckLowerDock(lift.platformB, tide, lift.boardingB, bY, "Right");
+            yield return SetPower(weight, 1);
+            yield return Wait(1.1f);
+            Check(Mathf.Abs(lift.platformA.position.y - aY) < 0.08f && Mathf.Abs(lift.platformB.position.y - bY) < 0.08f,
+                "Both decks return to the boarding dock when their loads balance again");
+
             yield return SetPower(height, 2);
-            yield return SetPower(weight, 0);
-            yield return Wait(3.0f);
-            Check(tide.position.y > up - 0.6f, $"Giant Ember (2) lifts Feather Tide (0.1) to the terrace (Tide at {tide.position.y - level.position.y:0.0} m)");
+            yield return ObserveDescent(lift.platformA, ember, 0, "Left");
+            yield return Wait(2.9f);
+            Check(passage.TideDocked && tide.position.y > up - 0.6f,
+                $"Giant Ember (2) lifts Feather Tide (0.1) to the terrace (Tide at {tide.position.y - level.position.y:0.0} m)");
+            CheckLowerDock(lift.platformA, ember, lift.boardingA, aY, "Left");
             // Tide stays Feather until she is off the platform (turning Normal on it would lower the lift again)
             yield return Route(tide, "WP_TerraceB");
             Check(lastReached && tide.position.y > up - 0.5f, "Tide steps off the lift onto the terrace");
@@ -82,7 +146,9 @@ namespace SkyIsle.Testing
                 "Ember is still below: the lift never carries both up");
 
             // ---- the sunstone stair
-            yield return Route(ember, "WP_LiftFront", "WP_RampFront");
+            yield return Walk(ember, "WP_LiftFront");
+            Check(lastReached, "Giant Ember walks off the lowered lift along the hinged tread");
+            yield return Route(ember, "WP_RampFront");
             Check(lastReached, "Giant Ember walks to the sunstone approach");
             yield return Jump(ember, "WP_TerraceRamp", 99f);
             Check(ember.position.y < up - 1.5f, "Before the reveal, Giant Ember cannot jump to the terrace");
@@ -113,6 +179,14 @@ namespace SkyIsle.Testing
             Check(lastReached && ember.position.y > up - 0.4f, "Giant Ember walks all the way up to Tide");
 
             // ---- 2. the lens vault
+            yield return Route(tide, "WP_TerraceMid", "WP_GlassApproach", "WP_GlassStart");
+            yield return SetPower(weight, 0);
+            yield return Jump(tide, "WP_GlassEnd", 99f);
+            Check(!passage.TideAcross && !Near(tide, "WP_GlassEnd", 1f) && !glass.activeSelf,
+                "Feather Tide jumping at the gap cannot cross before Tiny Ember fires the lens");
+            yield return Route(tide, "WP_GlassStart", "WP_GlassApproach", "WP_TerraceMid");
+            yield return SetPower(weight, 1);
+
             yield return SetPower(height, 1);
             yield return Route(ember, "WP_TerraceMid", "WP_VaultFront");
             Check(lastReached, "Ember reaches the lens vault");
@@ -130,28 +204,74 @@ namespace SkyIsle.Testing
             Check(lastReached, "Tiny Ember crawls back out");
             yield return SetPower(height, 1);
 
-            // ---- 3. sky-glass and the golden barrier
+            // ---- 3. sky-glass and the sandstorm
+            yield return Route(ember, "WP_TerraceMid", "WP_StoneStart");
+            yield return SetPower(height, 2);
+            yield return Jump(ember, "WP_StoneEnd", 99f);
+            Check(storm.Blowing && !passage.EmberAcross && !Near(ember, "WP_StoneEnd", 1f),
+                "Giant Ember cannot jump past the sandstorm or the golden barrier");
+            yield return SetPower(height, 1);
+
             yield return Route(tide, "WP_TerraceMid", "WP_GlassApproach", "WP_GlassStart");
             yield return SetPower(weight, 0);
+            // Recreate an airborne arrival above the rim, lateral to both legal crossings.
+            PlaceInGlide(tide, new Vector3(8f, passage.terraceHeight + 2.1f, passage.channelMid + 0.35f), weight.SpeedMultiplier * 5f);
+            yield return Wait(0.2f);
+            Check(!passage.TideAcross && Near(tide, "WP_GlassStart", 1f),
+                "An airborne Feather outside both bridge lanes is returned to the sky-glass bank");
+
             yield return Route(tide, "WP_GlassEnd");
-            Check(lastReached && tide.position.y > up - 0.5f, "Feather Tide floats over the sky-glass to the sanctum");
+            Check(lastReached && tide.position.y > up - 0.5f && passage.TideAcross,
+                "Feather Tide floats over the sky-glass to the sanctum");
+            if (!passage.TideAcross) Note($"Sky-glass crossing ended at {Local(tide.position)} with {weight.LevelName} Tide.");
             yield return SetPower(weight, 1);
 
-            yield return Route(ember, "WP_TerraceMid", "WP_StoneStart");
             yield return Walk(ember, "WP_StoneEnd", 6f);
-            Check(!Near(ember, "WP_StoneEnd", 1.0f), "The golden barrier stops Ember at the end of the stone bridge");
+            Check(!passage.EmberAcross && !Near(ember, "WP_StoneEnd", 1.0f), "The storm stops Normal Ember from walking across");
             yield return Route(tide, "WP_Plate");
             yield return Wait(1.0f);
-            Check(field.position.y > fieldUp - 0.3f, "Normal Tide on the plate is too light for the barrier");
+            Check(storm.Blowing && field.position.y > fieldUp - 0.3f, "Normal Tide on the plate is too light to clear the storm");
             yield return SetPower(weight, 2);
             yield return Wait(2.0f);
-            Check(field.position.y < fieldUp - 2.5f, "Heavy Tide holds the barrier down");
-            yield return Route(ember, "WP_StoneEnd");
-            Check(lastReached, "Ember crosses the stone bridge into the sanctum");
+            Check(!storm.Blowing && field.position.y < fieldUp - 2.5f, "Heavy Tide clears the storm and lowers the golden barrier");
             yield return SetPower(weight, 1);
+            Check(!storm.Blowing && barrier.IsOn, "The storm and barrier stay clear after Tide leaves Heavy form");
+            yield return Route(ember, "WP_StoneEnd");
+            Check(lastReached && passage.EmberAcross, "Ember crosses the cleared stone bridge into the sanctum");
 
-            // ---- the waygate (the complete panel pauses time, so walk in real time)
+            // ---- 4. the sun seed relay
+            Check(!sunrail.IsOpen && !sunrail.portalSurface.gameObject.activeSelf, "The golden waygate begins dormant");
             yield return Route(ember, "WP_Portal");
+            yield return Route(tide, "WP_Portal");
+            Check(Near(ember, "WP_Portal", 0.6f) && Near(tide, "WP_Portal", 0.6f) && !GameHUD.Instance.IsCompleted,
+                "Even both travelers inside the dormant arch cannot clear the stage");
+
+            float deckRest = sunrail.deck.position.y;
+            yield return Route(tide, "WP_WaygateFront", "WP_SeedRelease");
+            yield return Route(tide, "WP_WaygateFront");
+            float junctionDeadline = Time.time + 3f;
+            while (!sunrail.IsWaitingAtJunction && Time.time < junctionDeadline) yield return null;
+            Check(weight.level == 1 && sunrail.Released && sunrail.deck.position.y < deckRest - 0.7f,
+                "Normal Tide releases the sun seed by walking past the blue marker, and can leave immediately");
+            Vector3 parkedSeed = sunrail.seed.position;
+            yield return Wait(1.6f);
+            Check(sunrail.IsWaitingAtJunction && !sunrail.GuideReady && !sunrail.IsOpen
+                && (sunrail.seed.position - parkedSeed).sqrMagnitude < 0.001f,
+                "The sun seed waits safely at the junction for Ember with no timing window");
+
+            yield return Route(ember, "WP_WaygateFront", "WP_RailLever");
+            float seedDeadline = Time.time + 3f;
+            while (!sunrail.IsRevealing && Time.time < seedDeadline) yield return null;
+            Check(height.level == 1 && sunrail.GuideReady && sunrail.IsRevealing
+                && !sunrail.IsOpen && !sunrail.portalSurface.gameObject.activeSelf,
+                "Normal Ember turns the rail and the rolling seed reaches the still-locked waygate");
+            float gateDeadline = Time.time + 2f;
+            while (!sunrail.IsOpen && Time.time < gateDeadline) yield return null;
+            Check(sunrail.IsOpen && sunrail.portalSurface.gameObject.activeSelf && !sunrail.IsRevealing,
+                "The golden waygate opens after the seed lights the arch");
+
+            // The complete panel pauses time, so walk in real time when the second traveler enters.
+            yield return Route(ember, "WP_WaygateFront", "WP_Portal");
             Check(!GameHUD.Instance.IsCompleted, "One player alone does not finish the stage");
             float until = Time.realtimeSinceStartup + 16f;
             while (Time.realtimeSinceStartup < until && !GameHUD.Instance.IsCompleted)
@@ -161,6 +281,7 @@ namespace SkyIsle.Testing
             }
             Stop(tide);
             Check(GameHUD.Instance.IsCompleted, "Both players in the golden waygate complete the stage");
+            if (!GameHUD.Instance.IsCompleted) Note($"Waygate positions: Ember {Local(ember.position)}, Tide {Local(tide.position)}.");
         }
     }
 }

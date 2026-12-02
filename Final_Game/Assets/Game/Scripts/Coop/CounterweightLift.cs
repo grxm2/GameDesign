@@ -15,6 +15,9 @@ namespace SkyIsle
         public float travel = 3.2f;
         public float speed = 1.8f;
         public float requiredDifference = 2f;
+        [Min(0f), Tooltip("How far the heavier platform settles below its lower dock.")]
+        public float counterweightDrop;
+        public LiftBoardingRamp boardingA, boardingB;
         public Transform ropeA, ropeB;   // optional visuals stretched between beam and platform
         public float beamHeight = 5f;
         [Tooltip("Optional rope pivots at the beam (model ropes): stretched down to their platform.")]
@@ -25,11 +28,14 @@ namespace SkyIsle
 
         Vector3 baseA, baseB;
         float liftA, liftB;
+        Collider deckA, deckB;
 
         void Start()
         {
             baseA = platformA.position;
             baseB = platformB.position;
+            deckA = platformA.GetComponent<Collider>();
+            deckB = platformB.GetComponent<Collider>();
             if (hangA) restA = Mathf.Max(0.05f, hangA.position.y - baseA.y - hangAnchorHeight);
             if (hangB) restB = Mathf.Max(0.05f, hangB.position.y - baseB.y - hangAnchorHeight);
         }
@@ -37,10 +43,12 @@ namespace SkyIsle
         void FixedUpdate()
         {
             float wa = zoneA.TotalWeight, wb = zoneB.TotalWeight;
-            float targetA = wb - wa >= requiredDifference - 0.01f ? travel : 0f;
-            float targetB = wa - wb >= requiredDifference - 0.01f ? travel : 0f;
-            Move(platformA, zoneA, baseA, ref liftA, targetA);
-            Move(platformB, zoneB, baseB, ref liftB, targetB);
+            bool raiseA = wb - wa >= requiredDifference - 0.01f;
+            bool raiseB = wa - wb >= requiredDifference - 0.01f;
+            float targetA = raiseA ? travel : raiseB ? -counterweightDrop : 0f;
+            float targetB = raiseB ? travel : raiseA ? -counterweightDrop : 0f;
+            Move(platformA, zoneA, deckA, boardingA, baseA, ref liftA, targetA);
+            Move(platformB, zoneB, deckB, boardingB, baseB, ref liftB, targetB);
             Rope(ropeA, platformA.position);
             Rope(ropeB, platformB.position);
         }
@@ -52,16 +60,26 @@ namespace SkyIsle
             Hang(hangB, platformB.transform.position.y, restB);
         }
 
-        void Move(Rigidbody platform, WeightZone zone, Vector3 basePos, ref float lift, float target)
+        void Move(Rigidbody platform, WeightZone zone, Collider deck, LiftBoardingRamp boarding,
+            Vector3 basePos, ref float lift, float target)
         {
             float before = lift;
-            lift = Mathf.MoveTowards(lift, target, speed * Time.fixedDeltaTime);
+            bool atLowerDock = lift < 0f || (lift == 0f && target < 0f);
+            float destination = atLowerDock ? Mathf.Min(0f, target) : Mathf.Max(0f, target);
+            float moveSpeed = atLowerDock ? counterweightDrop / 0.55f : speed;
+            lift = Mathf.MoveTowards(lift, destination, moveSpeed * Time.fixedDeltaTime);
             float dy = lift - before;
             platform.MovePosition(basePos + Vector3.up * lift);
             if (Mathf.Abs(dy) < 1e-5f) return;
+            if (boarding && (before < 0f || lift < 0f)) boarding.Align(lift);
             Vector3 v = Vector3.up * (dy / Time.fixedDeltaTime);
             foreach (var rider in zone.Occupants)
-                if (rider.TryGetComponent<TravelerMovement>(out var m)) m.Carry(v);
+            {
+                if (!rider.TryGetComponent<TravelerMovement>(out var movement)) continue;
+                // A traveler beside a sinking deck can touch its trigger from the shore.
+                if (counterweightDrop > 0f && dy < 0f && !rider.GetComponent<CanJump>().IsSupportedBy(deck)) continue;
+                movement.Carry(v);
+            }
         }
 
         void Hang(Transform hang, float platformY, float rest)

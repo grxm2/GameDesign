@@ -1,0 +1,98 @@
+using UnityEngine;
+
+namespace SkyIsle
+{
+    /// <summary>Enforces the two routes through Ancient Ruins, including airborne approaches.</summary>
+    [DefaultExecutionOrder(30)]
+    public sealed class RuinsPassage : MonoBehaviour
+    {
+        public CounterweightLift lift;
+        public SunstoneStair stair;
+        public WeightZone lensSwitch;
+        public SkyGlassReveal glass;
+        public PuzzleLink stormLatch;
+        public Transform entryReturn, glassReturn, stoneReturn;
+        public float terraceHeight, terraceStart;
+        public float channelMid, glassLanding, stoneLanding;
+
+        public bool TideDocked { get; private set; }
+        public bool TideAcross { get; private set; }
+        public bool EmberAcross { get; private set; }
+
+        const float LaneHalfWidth = 1.55f;
+        PlayerAbility ember, tide;
+        Rigidbody emberBody, tideBody;
+        float lastHint;
+
+        void FixedUpdate()
+        {
+            if (!ember)
+            {
+                var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
+                if (!coop || !coop.Height || !coop.Weight) return;
+                ember = coop.Height;
+                tide = coop.Weight;
+                emberBody = ember.GetComponent<Rigidbody>();
+                tideBody = tide.GetComponent<Rigidbody>();
+            }
+
+            if (!TideDocked && ember.IsGiant && tide.IsFeather)
+                TideDocked = AtLiftDock(lift.platformA, lift.zoneA, lift.zoneB)
+                    || AtLiftDock(lift.platformB, lift.zoneB, lift.zoneA);
+
+            if (TideDocked && stair.IsWalkable && !glass.gameObject.activeSelf && ember.IsTiny && lensSwitch.Occupants.Contains(ember))
+                glass.gameObject.SetActive(true);
+
+            if (!TideAcross)
+                TideAcross = CheckRoute(tideBody, TideDocked, glass.Ready && tide.IsFeather, glassReturn, glassLanding,
+                    "Take the lift with Giant Ember and Feather Tide.", "Tide, cross the lit sky-glass bridge as Feather (,).");
+
+            if (!EmberAcross)
+                EmberAcross = CheckRoute(emberBody, stair.IsWalkable, stormLatch.IsOn, stoneReturn, stoneLanding,
+                    "Use the sunstone stair after Tide calls it.", "Ember, use the stone bridge once Tide clears the sandstorm.");
+        }
+
+        bool AtLiftDock(Rigidbody deck, WeightZone riders, WeightZone counterweight)
+        {
+            return transform.InverseTransformPoint(deck.position).y >= terraceHeight - 0.85f
+                && riders.Occupants.Contains(tide) && counterweight.Occupants.Contains(ember);
+        }
+
+        bool CheckRoute(Rigidbody traveler, bool canEnterTerrace, bool canCross,
+            Transform bank, float landing, string terraceHint, string crossingHint)
+        {
+            Vector3 at = transform.InverseTransformPoint(traveler.position);
+            if (!canEnterTerrace && at.y >= terraceHeight && at.z >= terraceStart)
+            {
+                ReturnTo(traveler, entryReturn, terraceHint);
+                return false;
+            }
+
+            // A fall still uses the usual checkpoint. Above the cliffs, the whole gap is checked,
+            // including routes outside the two bridges and jumps that clear a collider's top.
+            if (at.z < channelMid || at.y < terraceHeight - 1.15f) return false;
+            if (!canCross || Mathf.Abs(at.x - bank.localPosition.x) > LaneHalfWidth)
+            {
+                ReturnTo(traveler, bank, crossingHint);
+                return false;
+            }
+            return at.z >= landing;
+        }
+
+        void ReturnTo(Rigidbody traveler, Transform bank, string message)
+        {
+            Vector3 safe = bank.position + Vector3.up * (0.58f * traveler.transform.localScale.y);
+            traveler.position = safe;
+            traveler.transform.position = safe;
+            traveler.linearVelocity = Vector3.zero;
+            traveler.angularVelocity = Vector3.zero;
+            traveler.GetComponent<CanJump>().ClearGround();
+            traveler.GetComponent<PlayerRespawn>().checkpoint = bank;
+            if (GameHUD.Instance && Time.time >= lastHint)
+            {
+                lastHint = Time.time + 2f;
+                GameHUD.Instance.ShowHint(message, 5f);
+            }
+        }
+    }
+}
