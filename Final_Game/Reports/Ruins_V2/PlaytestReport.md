@@ -1,6 +1,6 @@
 # Ruins V2 co-op playtest
 
-Unity 6000.6.7f1, 2569-12-02 17:48. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2569-12-02 22:56. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS Glass bridge and lens beam start dark
@@ -40,7 +40,8 @@ Unity 6000.6.7f1, 2569-12-02 17:48. Two players (Ember + Tide) steered with the 
 - PASS Normal Tide on the plate is too light to clear the storm
 - PASS Heavy Tide clears the storm and lowers the golden barrier
 - PASS The storm and barrier stay clear after Tide leaves Heavy form
-- PASS Ember crosses the cleared stone bridge into the sanctum
+- PASS The rope bridge finishes growing and both entrances open after Tide leaves Heavy form
+- PASS Ember crosses the grown rope bridge into the sanctum
 - PASS The golden waygate begins dormant
 - PASS Even both travelers inside the dormant arch cannot clear the stage
 - PASS Normal Tide releases the sun seed by walking past the blue marker, and can leave immediately
@@ -50,4 +51,4 @@ Unity 6000.6.7f1, 2569-12-02 17:48. Two players (Ember + Tide) steered with the 
 - PASS One player alone does not finish the stage
 - PASS Both players in the golden waygate complete the stage
 
-**Result: 46 passed, 0 failed.**
+**Result: 47 passed, 0 failed.**

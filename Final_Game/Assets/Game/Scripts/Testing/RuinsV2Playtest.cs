@@ -91,6 +91,7 @@ namespace SkyIsle.Testing
             var sunrail = Find<SunsealWaygate>("Puzzle/Sunrail waygate");
             var passage = Find<RuinsPassage>("Puzzle/Ruins passage");
             var storm = Find<RuinsSandstorm>("Puzzle/Sandstorm");
+            var ropeBridge = Find<VineBridgeGrow>("Puzzle/VineBridgeLink");
             var field = barrier.movers[0];
             float fieldUp = field.position.y;
             float up = W("WP_TerraceA").y;
@@ -236,8 +237,12 @@ namespace SkyIsle.Testing
             Check(!storm.Blowing && field.position.y < fieldUp - 2.5f, "Heavy Tide clears the storm and lowers the golden barrier");
             yield return SetPower(weight, 1);
             Check(!storm.Blowing && barrier.IsOn, "The storm and barrier stay clear after Tide leaves Heavy form");
+            yield return Wait(3.0f);
+            Check(ropeBridge && ropeBridge.IsGrown && ropeBridge.gapBlockers.Length == 2
+                && !ropeBridge.gapBlockers[0].activeSelf && !ropeBridge.gapBlockers[1].activeSelf,
+                "The rope bridge finishes growing and both entrances open after Tide leaves Heavy form");
             yield return Route(ember, "WP_StoneEnd");
-            Check(lastReached && passage.EmberAcross, "Ember crosses the cleared stone bridge into the sanctum");
+            Check(lastReached && passage.EmberAcross, "Ember crosses the grown rope bridge into the sanctum");
 
             // ---- 4. the sun seed relay
             Check(!sunrail.IsOpen && !sunrail.portalSurface.gameObject.activeSelf, "The golden waygate begins dormant");

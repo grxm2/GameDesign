@@ -42,6 +42,7 @@ namespace SkyIsle
         Material[] dotMats, ghostMats;
         bool started, grown;
         float glowAll;
+        public bool IsGrown => grown;
 
         void Start()
         {

@@ -11,6 +11,7 @@ namespace SkyIsle
         public WeightZone lensSwitch;
         public SkyGlassReveal glass;
         public PuzzleLink stormLatch;
+        public VineBridgeGrow ropeBridge;
         public Transform entryReturn, glassReturn, stoneReturn;
         public float terraceHeight, terraceStart;
         public float channelMid, glassLanding, stoneLanding;
@@ -59,9 +60,10 @@ namespace SkyIsle
                     "Tide, cross the lit sky-glass bridge as Feather (,).");
 
             if (!EmberAcross)
-                EmberAcross = CheckRoute(emberBody, EmberDocked || (TideDocked && stair.IsWalkable), stormLatch.IsOn, stoneReturn, stoneLanding,
+                EmberAcross = CheckRoute(emberBody, EmberDocked || (TideDocked && stair.IsWalkable),
+                    stormLatch.IsOn && (!ropeBridge || ropeBridge.IsGrown), stoneReturn, stoneLanding,
                     TideDocked ? "Use the sunstone stair after Tide calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
-                    "Ember, use the stone bridge once Tide clears the sandstorm.");
+                    ropeBridge ? "Ember, wait for Tide to clear the storm and the rope bridge to grow." : "Ember, use the stone bridge once Tide clears the sandstorm.");
         }
 
         bool AtLiftDock(Rigidbody deck, WeightZone riders, WeightZone counterweight, PlayerAbility rider, PlayerAbility anchor)
