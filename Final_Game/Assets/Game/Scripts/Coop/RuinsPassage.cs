@@ -56,13 +56,13 @@ namespace SkyIsle
 
             if (!TideAcross)
                 TideAcross = CheckRoute(tideBody, TideDocked || (EmberDocked && stair.IsWalkable), glass.Ready && tide.IsFeather, glassReturn, glassLanding,
-                    EmberDocked ? "Use the sunstone stair after Ember calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
+                    EmberDocked ? "Use the sunwood stair after Ember calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
                     "Tide, cross the lit sky-glass bridge as Feather (,).");
 
             if (!EmberAcross)
                 EmberAcross = CheckRoute(emberBody, EmberDocked || (TideDocked && stair.IsWalkable),
                     stormLatch.IsOn && (!ropeBridge || ropeBridge.IsGrown), stoneReturn, stoneLanding,
-                    TideDocked ? "Use the sunstone stair after Tide calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
+                    TideDocked ? "Use the sunwood stair after Tide calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
                     ropeBridge ? "Ember, wait for Tide to clear the storm and the rope bridge to grow." : "Ember, use the stone bridge once Tide clears the sandstorm.");
         }
 

@@ -1,0 +1,62 @@
+WP_TerraceMid (8.77, 5.20, 7.35)
+WP_RampSwitch (9.29, 5.20, 6.32)
+WP_TerraceA (7.96, 5.20, 5.61)
+WP_TerraceB (6.32, 5.20, 7.25)
+switch (9.29, 5.20, 6.32)
+t=0.00 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.00 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.05 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.05 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.10 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.10 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.15 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.15 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.20 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.20 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.25 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.25 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.30 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.30 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.30 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.35 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.35 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.35 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.40 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.40 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.40 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.45 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.45 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.45 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.50 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.50 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.50 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.55 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.55 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.55 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.60 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.60 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.60 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.65 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.65 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.65 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.70 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.70 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.70 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.75 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.75 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.75 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.80 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.80 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.80 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.85 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.85 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.85 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.90 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.90 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.90 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=0.95 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=0.95 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=0.95 Checkpoint trigger=True path=Level/Puzzle/Checkpoint
+t=1.00 Hint_3 trigger=True path=Level/HintZones/Hint_3
+t=1.00 Zone trigger=True path=Level/Puzzle/Switch_Sunstone stair/Zone
+t=1.00 Checkpoint trigger=True path=Level/Puzzle/Checkpoint

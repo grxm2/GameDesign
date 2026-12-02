@@ -254,7 +254,7 @@ namespace SkyIsle.Testing
             float deckRest = sunrail.deck.position.y;
             yield return Route(tide, "WP_WaygateFront", "WP_SeedRelease");
             yield return Route(tide, "WP_WaygateFront");
-            float junctionDeadline = Time.time + 3f;
+            float junctionDeadline = Time.time + 7f;   // the seed now really rolls: cradle, tip, ramp, settle
             while (!sunrail.IsWaitingAtJunction && Time.time < junctionDeadline) yield return null;
             Check(weight.level == 1 && sunrail.Released && sunrail.deck.position.y < deckRest - 0.7f,
                 "Normal Tide releases the sun seed by walking past the blue marker, and can leave immediately");
@@ -265,7 +265,7 @@ namespace SkyIsle.Testing
                 "The sun seed waits safely at the junction for Ember with no timing window");
 
             yield return Route(ember, "WP_WaygateFront", "WP_RailLever");
-            float seedDeadline = Time.time + 3f;
+            float seedDeadline = Time.time + 5f;
             while (!sunrail.IsRevealing && Time.time < seedDeadline) yield return null;
             Check(height.level == 1 && sunrail.GuideReady && sunrail.IsRevealing
                 && !sunrail.IsOpen && !sunrail.portalSurface.gameObject.activeSelf,

@@ -1,0 +1,15 @@
+root pos (17.66, 5.20, 24.73) rot (0.00, 45.00, 0.00) scale (1.00, 1.00, 1.00) active True
+Level/Puzzle/SkyGlass lp (-5.00, 5.20, 29.98) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00)
+Level/Puzzle/SkyGlass/Tile_01 lp (0.00, 0.00, -2.63) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_01 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_02 lp (0.00, 0.00, -1.58) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_02 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_03 lp (0.00, 0.00, -0.53) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_03 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_04 lp (0.00, 0.00, 0.53) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_04 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_05 lp (0.00, 0.00, 1.58) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_05 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_06 lp (0.00, 0.00, 2.63) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) mesh Tile_06 bounds (0.00, 0.06, 0.00) (2.00, 0.11, 1.05) mat M_C5A08A/Standard mat M_DAAA59/Standard mat M_55B7E2_veil/Standard mat M_D0FAFF_emit/Standard mat M_7ADBEF_emit/Standard col BoxCollider trig False
+Level/Puzzle/SkyGlass/Tile_01_Zone lp (0.00, 0.00, -2.63) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Tile_02_Zone lp (0.00, 0.00, -1.58) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Tile_03_Zone lp (0.00, 0.00, -0.53) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Tile_04_Zone lp (0.00, 0.00, 0.53) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Tile_05_Zone lp (0.00, 0.00, 1.58) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Tile_06_Zone lp (0.00, 0.00, 2.63) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig True
+Level/Puzzle/SkyGlass/Rails (invisible) lp (0.00, 0.00, 0.00) lr (0.00, 0.00, 0.00) ls (1.00, 1.00, 1.00) col BoxCollider trig False col BoxCollider trig False

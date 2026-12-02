@@ -183,6 +183,16 @@ namespace SkyIsle.EditorTools
             stair.landing = landing;
             stair.switchPoint = plate.transform;
             stair.sandstone = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone.mat");
+            Color Hex(string h) { ColorUtility.TryParseHtmlString(h, out var c); return c; }
+            stair.wood = AssetIO.SaveMaterial(materials + "Sunwood_Plank.mat", Hex("#B07B4F"), null, 0.18f, Color.black, false);
+            stair.beam = AssetIO.SaveMaterial(materials + "Sunwood_Beam.mat", Hex("#6E4631"), null, 0.12f, Color.black, false);
+            stair.rope = AssetIO.SaveMaterial(materials + "Sunwood_Rope.mat", Hex("#D6B386"), null, 0.05f, Color.black, false);
+            stair.brass = AssetIO.SaveMaterial(materials + "Sunwood_Brass.mat", Hex("#E2B04F"), null, 0.55f, Hex("#E2B04F") * 0.12f, false);
+            stair.lanternGlow = AssetIO.SaveMaterial(materials + "Sunwood_LanternGlow.mat", Hex("#FFE3A8"), null, 0.3f, Hex("#FFB347") * 1.2f, false);
+            var flagHex = new[] { "#EF9B7F", "#7FC6C1", "#F4B860", "#8DC26F", "#FFF4DF", "#B99BD8" };
+            stair.flags = new Material[flagHex.Length];
+            for (int i = 0; i < flagHex.Length; i++)
+                stair.flags[i] = AssetIO.SaveMaterial(materials + "Sunwood_Flag" + i + ".mat", Hex(flagHex[i]), null, 0.15f, Hex(flagHex[i]) * 0.06f, false);
             stair.gold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Crystal_Gold.mat");
             stair.spectralGold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone_Trace.mat");
             stair.chime = ctx.lib.pickup;
@@ -293,7 +303,7 @@ namespace SkyIsle.EditorTools
 
             // sun seed relay
             RoleCueKit.AtWaypoint(ctx, "WP_SeedRelease", Td, 1.0f).doneWhenActive = gateOpen;
-            RoleCueKit.AtWaypoint(ctx, "WP_RailLever", E, 1.4f).doneWhenActive = gateOpen;   // wider than the junction ring
+            RoleCueKit.AtWaypoint(ctx, "WP_RailLever", E, 1.1f).doneWhenActive = gateOpen;
 
             foreach (var cue in ctx.puzzle.Find("Role cues").GetComponentsInChildren<RoleCue>())
                 cue.showGem = false;
@@ -310,7 +320,6 @@ namespace SkyIsle.EditorTools
             var tideAt = frameAt + P(1.55f, 0, -1.95f);
             var emberAt = ctx.level.InverseTransformPoint(mosaic.position) - P(2.45f, 0.01f, 0);
             puzzle.tidePad = SunrailStation(root, "Tide release", tideAt, 2.9f);
-            puzzle.emberPad = SunrailStation(root, "Ember rail lever", emberAt, 2.8f);
             var plate = BiomeKit.Model(ctx, R + "PressurePlate", puzzle.tidePad.transform,
                 P(0, -0.19f, 0), 0f, 1.12f, "Cradle release", false);
             puzzle.pressTop = BiomeKit.Part(plate, "Top");
@@ -323,12 +332,14 @@ namespace SkyIsle.EditorTools
             StageKit.ClearStatic(deck.gameObject);
             foreach (var collider in deck.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(collider);
             var deckBounds = BiomeKit.LocalBounds(deck.gameObject, root);
-            float deckLift = Mathf.Clamp(deckBounds.min.y - frameAt.y, 1.4f, 2.15f);
+            // the cradle hangs higher so the seed has a real ramp to roll down once it is lowered
+            float deckLift = Mathf.Clamp(deckBounds.min.y - frameAt.y, 1.9f, 2.3f);
             deck.localPosition += Vector3.up * (frameAt.y + deckLift - deckBounds.min.y);
             deckBounds = BiomeKit.LocalBounds(deck.gameObject, root);
             var frameBounds = BiomeKit.LocalBounds(frame.gameObject, root);
             puzzle.deck = deck;
-            puzzle.deckTravel = deckLift - 0.35f;
+            puzzle.deckTravel = 0.8f;
+            float seedY = deckBounds.max.y + 0.45f;
             puzzle.ropes = new Transform[2];
             puzzle.ropeTops = new Vector3[2];
             puzzle.ropeDeckEyes = new Vector3[2];
@@ -355,7 +366,9 @@ namespace SkyIsle.EditorTools
             var fork = BiomeKit.Model(ctx, R + "Sunrail_Turntable", root, emberAt, 0f, 1f, "Sandstone junction", false);
             puzzle.guide = BiomeKit.Part(fork, "Guide");
             var deckCenter = P(deckBounds.center.x, frameAt.y, deckBounds.center.z);
-            var railStart = Vector3.MoveTowards(deckCenter, emberAt, 0.93f) + P(0, 0.34f, 0);
+            // the ramp starts just past the cradle's corner, a little below where the tipped seed rolls off
+            var railStart = Vector3.MoveTowards(deckCenter, emberAt, 1.5f);
+            railStart.y = seedY - puzzle.deckTravel - 0.45f - 0.57f;
             Vector3 incoming = Vector3.ProjectOnPlane(emberAt - railStart, Vector3.up).normalized;
             var gateAt = ctx.level.InverseTransformPoint(portal.transform.position);
             var receiver = gateAt + P(0, 0, -0.78f);
@@ -391,13 +404,77 @@ namespace SkyIsle.EditorTools
             puzzle.pull = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_DoorRumble.wav");
             puzzle.ignition = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_DoorUnlock.wav");
 
+            // Ember gets a plate of their own beside the turntable, so the rolling seed never runs through Ember
+            var front = gateAt + P(0, 0, -1.65f);
+            var leverAt = EmberPlateSpot(root, emberAt, -incoming, outgoing, front, receiver, tideAt);
+            bool separatePlate = (leverAt - emberAt).sqrMagnitude > 0.01f;
+            puzzle.emberPad = SunrailStation(root, "Ember rail lever", leverAt, separatePlate ? 2.2f : 2.8f);
+            if (separatePlate)
+            {
+                var turnPlate = BiomeKit.Model(ctx, R + "PressurePlate", puzzle.emberPad.transform,
+                    P(0, -0.19f, 0), 0f, 0.86f, "Rail turn plate", false);
+                puzzle.leverTop = BiomeKit.Part(turnPlate, "Top");
+                var leverCap = BiomeKit.LocalBounds(puzzle.leverTop.gameObject, puzzle.leverTop);
+                var amber = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Crystal_Gold.mat");
+                Detail(puzzle.leverTop, "Amber turn inlay", PrimitiveType.Cylinder, P(leverCap.center.x, leverCap.max.y + 0.008f, leverCap.center.z),
+                    P(0.91f, 0.022f, 0.91f), Vector3.zero, amber ? amber : brass);
+            }
+            BiomeKit.Log($"Ruins V2: Ember turn plate at {leverAt} ({(separatePlate ? "beside" : "on")} the turntable at {emberAt})");
+            puzzle.thud = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_DoorThud.wav");
+
             StageKit.Hint(ctx, emberAt + P(0, 0, -1.55f), P(10f, 2, 2.8f),
-                "Tide: walk to the blue release. Ember: walk to the amber rail. Either can go first.", 8f);
+                "Tide: stand on the blue ring to drop the sun seed. Ember: stand on the amber plate to turn the rail. Either can go first.", 8f);
             StageKit.KeepClear(ctx, tideAt, 1.5f, 1.5f);
             StageKit.KeepClear(ctx, emberAt, 1.75f, 1.75f);
+            StageKit.KeepClear(ctx, leverAt, 1.3f, 1.3f);
             WP(ctx, "WP_SeedRelease", tideAt);
-            WP(ctx, "WP_RailLever", emberAt);
+            WP(ctx, "WP_RailLever", leverAt);
             WP(ctx, "WP_WaygateFront", gateAt + P(0, 0, -1.65f));
+        }
+
+        /// <summary>
+        /// Finds open, flat ground for Ember's turn plate on the side of the turntable away from both rails,
+        /// where walking there from the waygate does not cross the turntable. Falls back to the turntable itself.
+        /// </summary>
+        static Vector3 EmberPlateSpot(Transform root, Vector3 turntable, Vector3 railIn, Vector3 railOut, Vector3 front, Vector3 receiver, Vector3 tide)
+        {
+            Physics.SyncTransforms();
+            railIn.y = 0; railOut.y = 0;
+            Vector3 away = -(railIn.normalized + railOut.normalized).normalized;
+            foreach (float turn in new[] { 0f, -25f, 25f, -45f, 45f, -65f, 65f })
+                foreach (float distance in new[] { 2.4f, 2.7f, 2.2f })
+                {
+                    Vector3 spot = turntable + Quaternion.Euler(0, turn, 0) * away * distance;
+                    if (Vector3.Distance(spot, receiver) < 2.0f || Vector3.Distance(spot, tide) < 3.2f) continue;
+                    if (SegmentDistance(turntable, front, spot) < 1.8f) continue;   // the walk from the waygate skirts the turntable
+                    Vector3 world = root.TransformPoint(spot);
+                    var hits = Physics.RaycastAll(world + Vector3.up * 3f, Vector3.down, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                        .Where(h => !h.collider.transform.IsChildOf(root)).OrderBy(h => h.distance).ToArray();
+                    if (hits.Length == 0) continue;
+                    float ground = root.InverseTransformPoint(hits[0].point).y;
+                    if (Mathf.Abs(ground - turntable.y) > 0.22f) continue;
+                    bool rimOk = true;
+                    for (int k = 0; k < 8 && rimOk; k++)
+                    {
+                        Vector3 edge = world + Quaternion.Euler(0, k * 45f, 0) * root.forward * 1.05f;
+                        rimOk = Physics.Raycast(edge + Vector3.up * 3f, Vector3.down, out var rim, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                            && !rim.collider.transform.IsChildOf(root) && Mathf.Abs(root.InverseTransformPoint(rim.point).y - turntable.y) < 0.25f;
+                    }
+                    if (!rimOk) continue;
+                    var blockers = Physics.OverlapSphere(world + Vector3.up * 0.95f, 0.8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                    if (blockers.Length > 0) continue;
+                    spot.y = turntable.y;
+                    return spot;
+                }
+            return turntable;
+        }
+
+        static float SegmentDistance(Vector3 point, Vector3 a, Vector3 b)
+        {
+            point.y = a.y = b.y = 0;
+            Vector3 ab = b - a;
+            float t = ab.sqrMagnitude > 0f ? Mathf.Clamp01(Vector3.Dot(point - a, ab) / ab.sqrMagnitude) : 0f;
+            return Vector3.Distance(point, a + ab * t);
         }
 
         static void AddRails(StageContext ctx, Transform root, Vector3 from, Vector3 to)
@@ -545,8 +622,8 @@ namespace SkyIsle.EditorTools
 
             StageKit.Hint(ctx, spawn, P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(liftX, 0, entryRimLift - 3.2f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
-            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Whoever rode the lift up can awaken the sunstone stair from above.", 6f);
-            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for your partner.", 5f);
+            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Whoever rode the lift up can wake the sunwood stair from above.", 6f);
+            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune builds the sunwood stair for your partner.", 5f);
 
             // ================================================================ 2. the lens vault
             var vault = P(glassX - 1.6f, Up, terraceZ + 4.6f);
@@ -586,6 +663,15 @@ namespace SkyIsle.EditorTools
             glassReveal.sparkMesh = AssetDatabase.LoadAssetAtPath<Mesh>(AssetIO.Root + "/Generated/VineBridge/TrailSeed.asset");
             glassReveal.sparkMaterial = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Glow_Cyan.mat");
             glassReveal.assembly = lib.vineGrow;
+            {
+                string mats = AssetIO.Root + "/Materials/";
+                var cyan = new Color(0.39f, 0.87f, 1f);
+                glassReveal.pane = AssetIO.SaveMaterial(mats + "SkyGlass_Pane.mat", new Color(0.66f, 0.93f, 1f, 0.42f), null, 0.92f, cyan * 0.12f, true);
+                glassReveal.ripple = AssetIO.SaveMaterial(mats + "SkyGlass_Ripple.mat", new Color(0.75f, 0.97f, 1f, 0.8f), null, 0.5f, cyan * 1.2f, true);
+                glassReveal.gold = AssetIO.SaveMaterial(mats + "SkyGlass_Brass.mat", new Color(0.88f, 0.69f, 0.36f), null, 0.6f, new Color(0.88f, 0.69f, 0.36f) * 0.08f, false);
+                glassReveal.stone = AssetIO.SaveMaterial(mats + "SkyGlass_Stone.mat", new Color(0.91f, 0.78f, 0.65f), null, 0.12f, Color.black, false);
+                glassReveal.chime = lib.pickup;
+            }
 
             RevealCueKit.Build(ctx, "SkyGlass", glassSwitch.transform, GlassCyan,
                 new[] { vault + P(0.8f, 0, -0.2f), vault + P(-0.4f, 0, -0.5f), lensAt + P(0.5f, 0, -0.2f) },
