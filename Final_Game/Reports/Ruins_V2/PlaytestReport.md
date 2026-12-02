@@ -1,6 +1,6 @@
 # Ruins V2 co-op playtest
 
-Unity 6000.6.7f1, 2569-12-02 01:18. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2026-12-02 02:06. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS Glass bridge and lens beam start dark
@@ -19,10 +19,12 @@ Unity 6000.6.7f1, 2569-12-02 01:18. Two players (Ember + Tide) steered with the 
 - PASS Giant Ember walks all the way up to Tide
 - PASS Ember reaches the lens vault
 - PASS Normal Ember cannot squeeze through the bent bars
+- INFO EMBER could not change to level 0 here
 - PASS The lens fires first and the crossing stays locked while the original glass tiles assemble
 - PASS Tiny Ember crawls into the vault to the lens switch
 - PASS All sky-glass tiles settle before the banks open
 - PASS Tiny Ember crawls back out
+- INFO EMBER could not change to level 1 here
 - PASS Feather Tide floats over the sky-glass to the sanctum
 - PASS The golden barrier stops Ember at the end of the stone bridge
 - PASS Normal Tide on the plate is too light for the barrier

@@ -19,7 +19,8 @@ namespace SkyIsle.EditorTools
     /// </summary>
     public static class RuinsV2Stage
     {
-        const string S = "Shared/", R = "Ruins/";
+        const string S = "Shared/", R = "Ruins/", F = "Forest/";
+        static readonly Color SunGold = new Color(1f, 0.72f, 0.3f), GlassCyan = new Color(0.5f, 0.93f, 1f);
         const float Up = 5.2f;
         const float EntryRailHeight = 4.4f;
         static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
@@ -117,6 +118,9 @@ namespace SkyIsle.EditorTools
         {
             const string materials = AssetIO.Root + "/Materials/";
             var root = Group(ctx, "Sunstone stair", Vector3.zero).gameObject;
+            // the wired link must exist before SunstoneStair, or its RequireComponent adds an empty one
+            // that GetComponent<PuzzleLink>() finds first and the switch never reaches the stair
+            BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
             var stair = root.AddComponent<SunstoneStair>();
             stair.start = start;
             stair.crest = crest;
@@ -127,7 +131,6 @@ namespace SkyIsle.EditorTools
             stair.spectralGold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone_Trace.mat");
             stair.chime = ctx.lib.pickup;
             stair.assembly = ctx.lib.vineGrow;
-            BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
             StageKit.KeepClear(ctx, (start + crest) * 0.5f, 1.35f, (crest.z - start.z) * 0.5f);
             return stair;
         }
@@ -290,27 +293,50 @@ namespace SkyIsle.EditorTools
             foreach (var r in beam.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             beam.SetActive(false);
             var glassGapT = new BiomeKit.Opening(P(glassX, Up, tFarG), 1.9f, true);
+            var woodGapT = new BiomeKit.Opening(P(stoneX, Up, tFarS), 1.9f, true);
+            var woodGapS = new BiomeKit.Opening(P(stoneX, Up, sNearS), 1.9f, true);
             var glassGapS = new BiomeKit.Opening(P(glassX, Up, sNearG), 1.9f, true);
-            BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, G(glass), null, "Switch_SkyGlass");
+            var glassSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, G(glass), null, "Switch_SkyGlass");
             var glassReveal = glass.AddComponent<SkyGlassReveal>();
             glassReveal.beam = beam;
             glassReveal.sparkMesh = AssetDatabase.LoadAssetAtPath<Mesh>(AssetIO.Root + "/Generated/VineBridge/TrailSeed.asset");
             glassReveal.sparkMaterial = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Glow_Cyan.mat");
             glassReveal.assembly = lib.vineGrow;
 
+            // Stage 1 language: marker over each switch, seeds showing where its power goes, and a
+            // see-through ghost of what it wakes (the lens beam and the sky-glass bridge).
+            RevealCueKit.Build(ctx, "SkyGlass", glassSwitch.transform, GlassCyan,
+                new[] { vault + P(0.8f, 0, -0.2f), vault + P(-0.4f, 0, -0.5f), lensAt + P(0.5f, 0, -0.2f) },
+                new[] { true, true, true }, glass, null, G(beam, glass), 0.55f);
+            RevealCueKit.Build(ctx, "Sunstone", rampSwitch.transform.parent, SunGold,
+                new[] { switchAt, stairLanding, stairCrest + P(0, 0.12f, 0), stairStart + P(0, 0.18f, 0) },
+                new[] { true, true, false, false }, null, sunstone.GetComponent<PuzzleLink>(), null, 0.6f);
+
             StageKit.Hint(ctx, vault + P(0, 0, -3.3f), P(3, 2, 2.2f), "Bent bars! Only someone tiny could squeeze into the lens vault. Ember, shrink (Q).", 6f);
             StageKit.Hint(ctx, vault + P(0.8f, 0, -0.2f), P(2.6f, 2, 2.4f), "The sky-glass lens! This switch lights it and its beam raises a glass bridge.", 5f);
 
             // ================================================================ 3. sky-glass for Feather, stone bridge behind the barrier
-            BiomeKit.Bridge(ctx, R + "StoneBridge", P(stoneX, Up, (tFarS + sNearS) * 0.5f), 0f, 6f, true, null, 0.3f);
-            var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.6f), 180f);
+            // Stage 1's wooden rope bridge, scaled to rest ~0.6 m on each rim. It sleeps as a glowing ghost until
+            // Heavy Tide first weighs the sanctum plate, then grows plank by plank like the forest's vine bridge.
+            float woodLen = sNearS - tFarS + 1.2f;
+            var wood = BiomeKit.Bridge(ctx, S + "RopeBridge", P(stoneX, Up, (tFarS + sNearS) * 0.5f), 0f, 7.8f);
+            wood.name = "RopeBridge (sanctum)";
+            wood.transform.localScale = Vector3.one * (woodLen / 7.8f);
+            var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.9f), 180f);
             var platePos = P((glassX + stoneX) * 0.5f + 1.2f, Up, sNearS + 2.6f);
             var plate = BiomeKit.Plate(ctx, R + "PressurePlate", R + "WeightTablet", platePos, 0f, 3f,
                 "Too light! Tide, turn Heavy (.) to hold the golden barrier down.");
             BiomeKit.Link(barrier.root, new PuzzleSensor[] { plate }, false, null, null, T(barrier.field), new Vector3(0, -3f, 0));
+            var woodLife = BridgeLifeKit.Build(ctx, wood);
+            var woodGrow = VineGrowKit.Build(ctx, wood, plate.gameObject, platePos, P(stoneX, Up, sNearS + 0.4f), new GameObject[0]);
+            BridgeLifeKit.SetPlanks(woodLife, woodGrow.planks, woodGrow.leapTime + woodGrow.trailTime + woodGrow.growTime * 0.55f);
+            woodGrow.grownHint = "The rope bridge is awake! Tide, keep holding the plate while Ember crosses.";
+            var woodWake = Group(ctx, "RopeBridgeWake", Vector3.zero).gameObject;
+            BiomeKit.Link(woodWake, new PuzzleSensor[] { plate }, true, G(wood), null, null, Vector3.zero);
+            wood.SetActive(false);
             StageKit.Hint(ctx, P(glassX, Up, tFarG - 1.4f), P(2.6f, 2, 2), "Sky-glass only holds a Feather. Tide, turn Feather (,) to cross!", 6f);
-            StageKit.Hint(ctx, P(stoneX, Up, tFarS - 1.4f), P(2.6f, 2, 2), "A golden barrier blocks the far end. It drops while its plate is weighed down.", 5f);
-            StageKit.Hint(ctx, platePos, P(3.4f, 2, 3f), "Stand Heavy (.) on the plate and keep the barrier down while Ember crosses.", 5f);
+            StageKit.Hint(ctx, P(stoneX, Up, tFarS - 1.4f), P(2.6f, 2, 2), "A sleeping rope bridge and a golden barrier! Tide, stand Heavy (.) on the sanctum plate to wake them.", 5f);
+            StageKit.Hint(ctx, platePos, P(3.4f, 2, 3f), "Stand Heavy (.) here: the rope bridge grows, and the barrier stays down while you hold on.", 5f);
 
             var portal = BiomeKit.Portal(ctx, R + "Portal_Gold", P(0.6f, Up, sanctZ + 3.2f), 180f, null);
 
@@ -330,8 +356,9 @@ namespace SkyIsle.EditorTools
             sunstone.entryBlocker = rampGap.blocker;
             BiomeKit.Guard(ctx, terrace, new BiomeKit.Opening(new Vector3(pa.x, Up, Rim(terrace, pa.x, -1)), 1.25f),
                 new BiomeKit.Opening(new Vector3(pb.x, Up, Rim(terrace, pb.x, -1)), 1.25f),
-                new BiomeKit.Opening(P(rampX, Up, terraceNearRamp), 2.0f), glassGapT, new BiomeKit.Opening(P(stoneX, Up, tFarS), 1.9f));
-            BiomeKit.Guard(ctx, sanctum, glassGapS, new BiomeKit.Opening(P(stoneX, Up, sNearS), 1.5f));
+                new BiomeKit.Opening(P(rampX, Up, terraceNearRamp), 2.0f), glassGapT, woodGapT);
+            BiomeKit.Guard(ctx, sanctum, glassGapS, woodGapS);
+            woodGrow.gapBlockers = G(woodGapT.blocker, woodGapS.blocker);
             glassReveal.edgeBlockers = G(glassGapT.blocker, glassGapS.blocker);
 
             CoopKit.Checkpoint(ctx, P(liftX + 0.5f, Up, tNearLift + 2.0f), P(9, 2, 1.8f));
@@ -407,6 +434,18 @@ namespace SkyIsle.EditorTools
 
             BiomeKit.Scatter(ctx, new[] { R + "Ruin_Grass_Patch", R + "Sand_Buried_Tiles", R + "Courtyard_Pavers" }, 12);
             BiomeKit.EdgeClusters(ctx, new[] { R + "Isle_EdgeCluster_A", R + "Isle_EdgeCluster_B", R + "Isle_EdgeCluster_C" });
+            // overgrown ruins: the same tufts and flowers as the Floating Forest so both stages feel like one world
+            BiomeKit.Scatter(ctx, new[] { F + "GrassTuft", F + "Flowers", F + "MeadowClover", R + "Ruin_Grass_Patch" }, 14);
+            BiomeKit.Scatter(ctx, new[] { F + "Bush_A" }, 3, 0.8f, 1.0f, 2f);
+
+            // floating rune gems turning over the ruins, like the forest's portal islet
+            foreach (var (at, h) in new[] { (P(-2.4f, Up, sanctZ + 4.0f), 3.6f), (P(-7.6f, 0, -1.6f), 3.6f), (vault + P(1.9f, 0, 1.1f), 1.6f) })
+            {
+                var gem = BiomeKit.Decor(ctx, S + "RuneCrystal_Gem", at + P(0, h, 0), 0f, 0.9f, N);
+                StageKit.ClearStatic(gem);
+                gem.AddComponent<SpinAxis>().degreesPerSecond = 40f;
+                gem.AddComponent<FloatBob>();
+            }
 
             var hud = UIBuilder.BuildStageHud(lib, 2, GameFlow.StageTitles[1], "Balance each other up the ruins and reach the golden waygate together.", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;

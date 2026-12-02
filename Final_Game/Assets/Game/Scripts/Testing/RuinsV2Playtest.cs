@@ -144,7 +144,7 @@ namespace SkyIsle.Testing
             yield return Wait(1.0f);
             Check(field.position.y > fieldUp - 0.3f, "Normal Tide on the plate is too light for the barrier");
             yield return SetPower(weight, 2);
-            yield return Wait(2.0f);
+            yield return Wait(5.0f);   // the rope bridge grows (spark leap + trail + planks) before the gap opens
             Check(field.position.y < fieldUp - 2.5f, "Heavy Tide holds the barrier down");
             yield return Route(ember, "WP_StoneEnd");
             Check(lastReached, "Ember crosses the stone bridge into the sanctum");
