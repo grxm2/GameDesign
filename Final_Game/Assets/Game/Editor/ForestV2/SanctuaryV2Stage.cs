@@ -167,7 +167,7 @@ namespace SkyIsle.EditorTools
             wind.wind.GetComponent<WindStream>().strength = 14f;   // a Giant (weight 2) is pushed at 7 m/s: faster than it walks
             var windPlatePos = P(causeX + 3.6f, 0, hNear + 2.6f);
             var windPlate = BiomeKit.Plate(ctx, C + "MoonPlate", null, windPlatePos, 0f, 3f,
-                "Too light to still the harp. Tide, turn Heavy (.) and hold the plate.");
+                "Too light to still the harp. Tide, turn Heavy (.) and hold the plate.", RoleCue.TideColor);
             windPlate.transform.parent.name = "WindPlate";
             var harp = BiomeKit.Model(ctx, C + "WindHarp", ctx.puzzle, windPlatePos + P(2.6f, 0, 0.7f), -70f, 1f, "WindHarp", false);
             BiomeKit.Box(harp, new Vector3(0, 1.3f, 0), new Vector3(1.4f, 2.6f, 0.5f));
@@ -286,7 +286,7 @@ namespace SkyIsle.EditorTools
             foreach (var g in tubes) g.SetActive(false);
             var ventPlatePos = vent + P(3.0f, 0, -1.4f);
             var ventPlate = BiomeKit.Plate(ctx, C + "MoonPlate", null, ventPlatePos, 0f, 2f,
-                "This plate wakes the updraft, but it needs a Giant or someone Heavy on it.");
+                "This plate wakes the updraft, but it needs a Giant or someone Heavy on it.", RoleCue.EmberColor);
             ventPlate.transform.parent.name = "VentPlate";
             var ventControl = Empty(ctx.puzzle, "VentControl", Vector3.zero);
             BiomeKit.Link(ventControl, new PuzzleSensor[] { ventPlate }, false, tubes.ToArray(), null, null, Vector3.zero,
@@ -488,6 +488,27 @@ namespace SkyIsle.EditorTools
             BiomeKit.Fireflies(ctx, P(-3f, 1.2f, -1f), P(3f, 1.2f, 1f), P(-5f, 1.4f, hubZ), P(8f, 1.6f, hubZ + 2f),
                 P(-2f, 1.2f, cz + 4f), P(9f, 1.2f, cz - 3f), P(portalX + 3f, 1.2f, iz));
             BiomeKit.EdgeClusters(ctx, new[] { C + "Isle_EdgeCluster_A", C + "Isle_EdgeCluster_B", C + "Isle_EdgeCluster_C" });
+
+            // ================================================================ role cues: amber = Ember, blue = Tide, both colours = either/both
+            var E = RoleCue.Role.Ember; var Td = RoleCue.Role.Tide; var B = RoleCue.Role.Both;
+            var mirrorsDone = beamsGo.GetComponent<PuzzleLink>();
+            var gateDone = waygate.GetComponent<PuzzleLink>();
+            RoleCueKit.AtWaypoint(ctx, "WP_CauseStart", Td, 0.9f);
+            RoleCueKit.AtWaypoint(ctx, "WP_WindPlate", Td, 0.95f);
+            RoleCueKit.AtWaypoint(ctx, "WP_LedgeFront", E, 0.95f);
+            RoleCueKit.AtWaypoint(ctx, "WP_ShadeStart", Td, 0.85f);
+            RoleCueKit.AtWaypoint(ctx, "WP_CrescentPad", Td, 1.0f).doneLink = mirrorsDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_StarPad", E, 1.05f).doneLink = mirrorsDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_VentPlate", E, 0.95f).doneLink = mirrorsDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_Vent", Td, 0.9f).doneLink = mirrorsDone;
+            var perchCue = RoleCueKit.AtWaypoint(ctx, "WP_Perch", Td, 0.8f);
+            perchCue.doneLink = mirrorsDone;
+            perchCue.columnHeight = 1.1f;
+            RoleCueKit.AtWaypoint(ctx, "WP_ChartRead", B, 0.8f).doneLink = gateDone;
+            var tilesCue = RoleCueKit.AtWaypoint(ctx, "WP_TileWalk", B, 0.7f);
+            tilesCue.doneLink = gateDone;
+            tilesCue.showColumn = false;
+            PuzzleTidy.ClearPathsUnderPuzzle(ctx);
 
             var hud = UIBuilder.BuildStageHud(lib, 3, GameFlow.StageTitles[2], "Still the gale, cross in a Giant's shadow, aim the moonlight and read the stars together.", false);
             exitPortal.completePanel = hud.completePanel;

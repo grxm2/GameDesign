@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -173,6 +174,8 @@ namespace SkyIsle.EditorTools
         {
             const string materials = AssetIO.Root + "/Materials/";
             var root = Group(ctx, "Sunstone stair", Vector3.zero).gameObject;
+            // The link goes on first: SunstoneStair requires a PuzzleLink and would otherwise add an empty one of its own.
+            BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
             var stair = root.AddComponent<SunstoneStair>();
             stair.start = start;
             stair.crest = crest;
@@ -183,7 +186,6 @@ namespace SkyIsle.EditorTools
             stair.spectralGold = AssetDatabase.LoadAssetAtPath<Material>(materials + "M_Sunstone_Trace.mat");
             stair.chime = ctx.lib.pickup;
             stair.assembly = ctx.lib.vineGrow;
-            BiomeKit.Link(root, new PuzzleSensor[] { plate }, true, null, null, null, Vector3.zero);
             StageKit.KeepClear(ctx, (start + crest) * 0.5f, 1.35f, (crest.z - start.z) * 0.5f);
             return stair;
         }
@@ -267,6 +269,34 @@ namespace SkyIsle.EditorTools
             ctx.puzzle.Find("Sunrail waygate").GetComponent<SunsealWaygate>().passage = passage;
         }
 
+        /// <summary>Who-does-this highlights: amber = Ember, blue = Tide, both colours = either one / both together.</summary>
+        static void BuildRoleCues(StageContext ctx, CounterweightLift lift, SunstoneStair stair, GameObject glass, GameObject portal)
+        {
+            var E = RoleCue.Role.Ember; var Td = RoleCue.Role.Tide; var B = RoleCue.Role.Both;
+            var stairDone = stair.GetComponent<PuzzleLink>();
+            var barrierDone = ctx.puzzle.Find("Barrier").GetComponent<PuzzleLink>();
+            var gateOpen = portal.transform.Find("Swirl").gameObject;
+
+            // seesaw lift: one heavy, one light, either way round
+            RoleCueKit.OnDeck(ctx, lift.platformA.transform, "Lift deck cue (left)", B, 0.8f).doneLink = stairDone;
+            RoleCueKit.OnDeck(ctx, lift.platformB.transform, "Lift deck cue (right)", B, 0.8f).doneLink = stairDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_RampSwitch", B, 0.75f).doneLink = stairDone;
+
+            // lens vault: only Tiny Ember fits through the bent bars
+            var hole = RoleCueKit.AtWaypoint(ctx, "WP_VaultHole", E, 0.6f, new Vector3(0, 0, -0.45f));
+            hole.showColumn = false; hole.showGem = false; hole.doneWhenActive = glass;
+            RoleCueKit.AtWaypoint(ctx, "WP_VaultIn", E, 0.7f).doneWhenActive = glass;
+
+            // sky-glass for Feather Tide; the heavy plate is Tide's; the stone bridge is Ember's
+            RoleCueKit.AtWaypoint(ctx, "WP_GlassStart", Td, 0.85f);
+            RoleCueKit.AtWaypoint(ctx, "WP_Plate", Td, 1.0f).doneLink = barrierDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_StoneStart", E, 0.85f);
+
+            // sun seed relay
+            RoleCueKit.AtWaypoint(ctx, "WP_SeedRelease", Td, 1.0f).doneWhenActive = gateOpen;
+            RoleCueKit.AtWaypoint(ctx, "WP_RailLever", E, 1.4f).doneWhenActive = gateOpen;   // wider than the junction ring
+        }
+
         static void BuildSunrail(StageContext ctx, GameObject portal)
         {
             var root = Group(ctx, "Sunrail waygate", Vector3.zero);
@@ -328,9 +358,12 @@ namespace SkyIsle.EditorTools
             var gateAt = ctx.level.InverseTransformPoint(portal.transform.position);
             var receiver = gateAt + P(0, 0, -0.78f);
             Vector3 outgoing = (receiver - emberAt).normalized;
-            AddRails(ctx, root, railStart, emberAt - incoming * 0.92f + P(0, 0.19f, 0));
-            AddRails(ctx, root, emberAt + outgoing * 0.9f + P(0, 0.19f, 0),
-                receiver - outgoing * 0.43f + P(0, 0.06f, 0));
+            // rails stop at the junction's outer ring and at the receiver pedestal (0.53 m) instead of cutting into them
+            var forkBounds = BiomeKit.LocalBounds(fork, root);
+            float forkRadius = Mathf.Max(0.92f, Mathf.Max(forkBounds.extents.x, forkBounds.extents.z) + 0.03f);
+            AddRails(ctx, root, railStart, emberAt - incoming * forkRadius + P(0, 0.19f, 0));
+            AddRails(ctx, root, emberAt + outgoing * forkRadius + P(0, 0.19f, 0),
+                receiver - outgoing * 0.57f + P(0, 0.06f, 0));
 
             var brass = frame.GetComponentInChildren<MeshRenderer>().sharedMaterials[2];
             var sandstone = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Sunstone.mat");
@@ -377,6 +410,31 @@ namespace SkyIsle.EditorTools
                 tile.transform.localRotation = Quaternion.LookRotation(run, Vector3.up);
                 tile.transform.localScale = P(1f, 1f, distance / (pieces * 1.2f) * 0.98f);
                 StageKit.KeepClear(ctx, center, 0.68f, 0.68f);
+                Pier(tile);
+            }
+
+            // A raised rail piece gets a sandstone pier with a brass cap so it rests on something.
+            void Pier(GameObject tile)
+            {
+                Physics.SyncTransforms();
+                var b = BiomeKit.LocalBounds(tile, root);
+                var down = Physics.RaycastAll(root.TransformPoint(P(b.center.x, b.min.y + 0.05f, b.center.z)), Vector3.down, 3f,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                    .Where(h => !h.collider.transform.IsChildOf(root)).OrderBy(h => h.distance).ToArray();
+                if (down.Length == 0) return;
+                float ground = root.InverseTransformPoint(down[0].point).y;
+                float gap = b.min.y - ground;
+                if (gap < 0.1f) return;
+                var stone = AssetDatabase.LoadAssetAtPath<Material>(AssetIO.Root + "/Materials/M_Sunstone.mat");
+                var frame = ctx.environment.Find("CounterweightLift_Frame");
+                var brass = frame ? frame.GetComponentInChildren<MeshRenderer>().sharedMaterials[2] : stone;
+                float h = gap + 0.06f;
+                Detail(root, "Sunrail pier", PrimitiveType.Cube, P(b.center.x, ground + h * 0.5f - 0.04f, b.center.z),
+                    P(0.56f, h, 0.46f), tile.transform.localEulerAngles.y * Vector3.up, stone);
+                Detail(root, "Sunrail pier base", PrimitiveType.Cube, P(b.center.x, ground + 0.03f, b.center.z),
+                    P(0.72f, 0.1f, 0.6f), tile.transform.localEulerAngles.y * Vector3.up, stone);
+                Detail(root, "Sunrail pier cap", PrimitiveType.Cube, P(b.center.x, b.min.y - 0.02f, b.center.z),
+                    P(0.62f, 0.05f, 0.52f), tile.transform.localEulerAngles.y * Vector3.up, brass);
             }
         }
 
@@ -535,7 +593,7 @@ namespace SkyIsle.EditorTools
             var barrier = BiomeKit.Barrier(ctx, R + "Barrier_Gold", P(stoneX, Up, sNearS + 0.6f), 180f);
             var platePos = P((glassX + stoneX) * 0.5f + 1.2f, Up, sNearS + 2.6f);
             var plate = BiomeKit.Plate(ctx, R + "PressurePlate", R + "WeightTablet", platePos, 0f, 3f,
-                "Too light! Tide, turn Heavy (.) to hold the golden barrier down.");
+                "Too light! Tide, turn Heavy (.) to hold the golden barrier down.", RoleCue.TideColor);
             BiomeKit.Link(barrier.root, new PuzzleSensor[] { plate }, false, null, null, T(barrier.field), new Vector3(0, -3f, 0));
             StageKit.Hint(ctx, P(glassX, Up, tFarG - 1.4f), P(2.6f, 2, 2), "Sky-glass only holds a Feather. Tide, turn Feather (,) to cross!", 6f);
             StageKit.Hint(ctx, P(stoneX, Up, tFarS - 1.4f), P(2.6f, 2, 2), StormApproachHint, 7f);
@@ -630,6 +688,8 @@ namespace SkyIsle.EditorTools
             BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 6.0f), 90f, 0.8f, N);
             BuildSunrail(ctx, portal);
             BuildPassage(ctx);
+            BuildRoleCues(ctx, lift, sunstone, glass, portal);
+            PuzzleTidy.ClearPathsUnderPuzzle(ctx);
 
             BiomeKit.Islet(ctx, R + "RuinsIslet_01", P(-19f, -3f, 8f), 20f, 1.3f);
             BiomeKit.Islet(ctx, R + "RuinsIslet_02", P(19f, -2f, terraceZ), 140f, 1.3f);

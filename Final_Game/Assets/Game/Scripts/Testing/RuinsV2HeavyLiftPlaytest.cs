@@ -45,6 +45,15 @@ namespace SkyIsle.Testing
             yield return Route(ember, "WP_TerraceMid", "WP_RampSwitch");
             yield return Wait(2.7f);
             Check(stairLink.IsOn && stair.IsWalkable, "Ember's switch assembles a solid sunstone stair");
+            if (!stairLink.IsOn)
+            {
+                var plate = stairLink.sensors.Length > 0 ? stairLink.sensors[0] as WeightPlate : null;
+                var zone = plate ? plate.GetComponent<WeightZone>() : null;
+                var box = zone ? zone.GetComponent<Collider>().bounds : default;
+                Note($"Switch debug: Ember at {Local(ember.position)}, zone centre {Local(box.center)} size {box.size}, " +
+                     $"occupants {(zone ? zone.Occupants.Count : -1)}, plate active {(plate && plate.Active)}, " +
+                     $"zone enabled {(zone && zone.isActiveAndEnabled)}, WP {Local(W("WP_RampSwitch"))}");
+            }
 
             yield return Walk(tide, "WP_SunstoneMid", 6f, 0.16f);
             Check(lastReached && tide.position.y >= W("WP_SunstoneMid").y - 0.55f, "Normal Tide walks onto the sunstone");
