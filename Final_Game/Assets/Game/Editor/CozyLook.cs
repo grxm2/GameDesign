@@ -54,9 +54,9 @@ namespace SkyIsle.EditorTools
                 cloudTop = "#FFFAF2", cloudBottom = "#D9BFD3",
                 shadowTint = "#8A7298", highlightTint = "#AE8462", mote = "#FFE6B8"
             },
-            new Look // Crystal Sanctuary: dreamy lilac dusk
+            new Look // Crystal Sanctuary: dreamy lilac dusk, a stormier violet overhead for the lightning
             {
-                upper = "#E6BED8", horizon = "#E5DCF0", lower = "#9C9ED2", skyCloud = "#FFF4FA",
+                upper = "#B6A3D2", horizon = "#E5DCF0", lower = "#9C9ED2", skyCloud = "#FFF4FA",
                 sun = "#FFE3EC", sunIntensity = 1.08f,
                 ambSky = "#D2CCE6", ambEquator = "#CEC3D9", ambGround = "#8C88B4",
                 cloudTop = "#FFFBFE", cloudBottom = "#B8B3E6",
@@ -82,6 +82,20 @@ namespace SkyIsle.EditorTools
             AssetDatabase.SaveAssets();
             if (!Application.isBatchMode && !string.IsNullOrEmpty(initial)) EditorSceneManager.OpenScene(initial);
             Debug.Log("[CozyLook] Cozy lighting and atmosphere applied to " + names.Length + " scenes.");
+        }
+
+        /// <summary>Play mode only: fires a lightning bolt and saves the game view to Reports/Weather.</summary>
+        [MenuItem("Tools/Puzzle Game/Debug/Capture lightning strike", priority = 300)]
+        public static void CaptureLightning()
+        {
+            var storm = Object.FindFirstObjectByType<LightningStorm>();
+            if (!Application.isPlaying || !storm) { Debug.LogWarning("[CozyLook] Enter play mode in the Crystal Sanctuary first."); return; }
+            storm.Strike();
+            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "Reports", "Weather"));
+            System.IO.Directory.CreateDirectory(dir);
+            string path = System.IO.Path.Combine(dir, "Stage3_Lightning.png");
+            ScreenCapture.CaptureScreenshot(path);
+            Debug.Log("[CozyLook] Lightning capture: " + path);
         }
 
         /// <summary>Applies the look to the active scene for the given style (0 forest, 1 ruins, 2 crystal).</summary>
@@ -138,6 +152,13 @@ namespace SkyIsle.EditorTools
             RenderSettings.fogColor = Color.Lerp(H(look.horizon), H(look.lower), 0.5f);
             RenderSettings.fogStartDistance = depth + 10f;
             RenderSettings.fogEndDistance = depth + 75f;
+            if (style == 1)
+            {
+                // Ancient Ruins: a light sandy haze that starts a little closer behind the level.
+                RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, H("#EBCBA2"), 0.45f);
+                RenderSettings.fogStartDistance = depth + 6f;
+                RenderSettings.fogEndDistance = depth + 62f;
+            }
 
             // ---------------------------------------------------------------- clouds + motes
             var old = GameObject.Find(LayerName);
@@ -145,6 +166,7 @@ namespace SkyIsle.EditorTools
             var layer = new GameObject(LayerName);
             BuildClouds(layer.transform, land, ground, style, look, camera);
             BuildMotes(layer.transform, land, ground, look);
+            BuildWeather(layer.transform, land, ground, style, camera);
 
             // ---------------------------------------------------------------- camera grade
             camera.allowHDR = true;
@@ -156,7 +178,9 @@ namespace SkyIsle.EditorTools
             grade.bloomIntensity = 0.22f;
             grade.bloomThreshold = 0.9f;
             grade.fade = 0.4f;
+            TuneGrade(grade, style);
             EditorUtility.SetDirty(grade);
+            BuildWeatherLight(layer.transform, style, grade, sun);
         }
 
         static Bounds LandBounds(Camera camera)
@@ -442,6 +466,318 @@ namespace SkyIsle.EditorTools
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
             r.sortMode = ParticleSystemSortMode.None;
+        }
+
+        // ------------------------------------------------------------------------ stage weather
+        /// <summary>Per-stage ambience on top of the shared clouds and motes: forest leaves,
+        /// ruins sand dust and haze, sanctuary lightning storm. Purely visual.</summary>
+        static void BuildWeather(Transform layer, Bounds land, float ground, int style, Camera camera)
+        {
+            var root = new GameObject(style == 0 ? "Weather - Falling leaves" : style == 1 ? "Weather - Sand dust" : "Weather - Lightning storm").transform;
+            root.SetParent(layer, false);
+            if (style == 0) BuildLeaves(root, land, ground);
+            else if (style == 1) BuildSand(root, land, ground);
+            else BuildStorm(root, land, ground, camera);
+        }
+
+        /// <summary>Base colour mood per map on top of the shared cozy grade.</summary>
+        static void TuneGrade(CozyGrade grade, int style)
+        {
+            grade.whiteBalance = new Color(1.03f, 1f, 0.95f);
+            grade.saturation = 0.9f;
+            grade.vignetteColor = new Color(0.62f, 0.5f, 0.48f);
+            grade.vignette = 0.45f;
+            if (style == 1)
+            {
+                // warm desert afternoon, dusty amber edges
+                grade.whiteBalance = new Color(1.06f, 1f, 0.91f);
+                grade.vignetteColor = new Color(0.72f, 0.5f, 0.36f);
+                grade.vignette = 0.5f;
+            }
+            else if (style == 2)
+            {
+                // cool storm-lit lilac, deep violet edges
+                grade.whiteBalance = new Color(0.99f, 0.98f, 1.04f);
+                grade.saturation = 0.93f;
+                grade.vignetteColor = new Color(0.42f, 0.38f, 0.62f);
+                grade.vignette = 0.5f;
+            }
+        }
+
+        /// <summary>Slow map-wide light events: forest cloud shade, desert sand gusts; storm flashes tint the grade.</summary>
+        static void BuildWeatherLight(Transform layer, int style, CozyGrade grade, Light sun)
+        {
+            if (style == 2)
+            {
+                var storm = layer.GetComponentInChildren<LightningStorm>();
+                if (storm) storm.grade = grade;
+                return;
+            }
+            var go = new GameObject(style == 0 ? "Weather light - Passing clouds" : "Weather light - Sand gusts");
+            go.transform.SetParent(layer, false);
+            var light = go.AddComponent<WeatherLight>();
+            light.sun = sun;
+            light.grade = grade;
+            if (style == 0)
+            {
+                // a cloud drifts over the sun: softly dimmer, slightly cooler, then the warm light returns
+                light.interval = new Vector2(12f, 20f);
+                light.rise = 2.5f; light.hold = 2f; light.fall = 3.5f;
+                light.sunColor = H("#DCE4F4"); light.sunColorAmount = 0.5f;
+                light.sunIntensity = 0.82f;
+                light.whiteBalance = new Color(1f, 1f, 1f);
+                light.saturation = 0.96f;
+                light.fogAmount = 0f; light.fogPull = 0f;
+            }
+            else
+            {
+                // a sand gust: dusty amber light, thicker haze, more blowing sand, then it clears
+                var sand = layer.GetComponentsInChildren<ParticleSystem>().FirstOrDefault(p => p.name == "Blowing sand");
+                light.stirred = sand;
+                light.stirredBoost = 1.6f;
+                light.interval = new Vector2(9f, 15f);
+                light.rise = 2.5f; light.hold = 2.5f; light.fall = 4.5f;
+                light.sunColor = H("#FFB06A"); light.sunColorAmount = 0.6f;
+                light.sunIntensity = 0.86f;
+                light.whiteBalance = new Color(1.13f, 0.98f, 0.82f);
+                light.saturation = 0.9f;
+                light.fogColor = H("#E3B482"); light.fogAmount = 0.45f; light.fogPull = 7f;
+            }
+        }
+
+        static ParticleSystem Particles(Transform parent, string name, Vector3 at, Material material, int seed)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = at;
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            ps.useAutoRandomSeed = false;
+            ps.randomSeed = (uint)seed;
+            var main = ps.main;
+            main.loop = true;
+            main.prewarm = true;
+            main.playOnAwake = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var r = go.GetComponent<ParticleSystemRenderer>();
+            r.sharedMaterial = material;
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            r.sortMode = ParticleSystemSortMode.None;
+            return ps;
+        }
+
+        static Gradient FadeInOut(float peak)
+        {
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(peak, 0.2f), new GradientAlphaKey(peak, 0.75f), new GradientAlphaKey(0f, 1f) });
+            return g;
+        }
+
+        static void BuildLeaves(Transform root, Bounds land, float ground)
+        {
+            var ps = Particles(root, "Falling leaves", new Vector3(land.center.x - 3f, ground + 5.5f, land.center.z),
+                SoftMaterial("M_FallingLeaf", LeafTexture()), 811);
+            var main = ps.main;
+            main.duration = 12f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(9f, 13f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.3f, 0.46f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.startColor = new ParticleSystem.MinMaxGradient(H("#7FB552"), H("#E39A45"));
+            main.gravityModifier = 0.012f;
+            main.maxParticles = 70;
+            var emission = ps.emission; emission.rateOverTime = 5.5f;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(land.size.x + 10f, 1.5f, land.size.z + 6f);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f);
+            vel.y = new ParticleSystem.MinMaxCurve(-0.15f, -0.05f);
+            vel.z = new ParticleSystem.MinMaxCurve(-0.1f, 0.1f);
+            var rot = ps.rotationOverLifetime;
+            rot.enabled = true;
+            rot.z = new ParticleSystem.MinMaxCurve(-2.2f, 2.2f);
+            var col = ps.colorOverLifetime; col.enabled = true; col.color = FadeInOut(0.7f);
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.45f;
+            noise.frequency = 0.3f;
+            noise.scrollSpeed = 0.2f;
+            noise.quality = ParticleSystemNoiseQuality.Low;
+        }
+
+        static void BuildSand(Transform root, Bounds land, float ground)
+        {
+            var soft = SoftMaterial("M_SandDust", SoftDotTexture());
+            Vector3 c = land.center;
+
+            // Fine dust streaking along the wind across the whole level.
+            var dust = Particles(root, "Blowing sand", new Vector3(c.x - 6f, ground + 1.6f, c.z), soft, 1201);
+            var main = dust.main;
+            main.duration = 10f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(5f, 8f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.18f);
+            main.startColor = new ParticleSystem.MinMaxGradient(H("#C08A55"), H("#DDB07A"));
+            main.maxParticles = 320;
+            var emission = dust.emission; emission.rateOverTime = 22f;
+            var shape = dust.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(land.size.x + 16f, 5f, land.size.z + 8f);
+            var vel = dust.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(1.3f, 2.4f);
+            vel.y = new ParticleSystem.MinMaxCurve(-0.05f, 0.12f);
+            vel.z = new ParticleSystem.MinMaxCurve(-0.15f, 0.15f);
+            var col = dust.colorOverLifetime; col.enabled = true; col.color = FadeInOut(0.55f);
+            var noise = dust.noise;
+            noise.enabled = true;
+            noise.strength = 0.3f;
+            noise.frequency = 0.4f;
+            noise.scrollSpeed = 0.3f;
+            noise.quality = ParticleSystemNoiseQuality.Low;
+            var r = dust.GetComponent<ParticleSystemRenderer>();
+            r.renderMode = ParticleSystemRenderMode.Stretch;
+            r.velocityScale = 0.12f;
+            r.lengthScale = 2.2f;
+
+            // Soft sandy haze: big faint puffs below and behind the isles (never over the walkable tops).
+            void Haze(string name, Vector3 at, Vector3 size, int seed, int count)
+            {
+                var haze = Particles(root, name, at, soft, seed);
+                var m = haze.main;
+                m.duration = 16f;
+                m.startLifetime = new ParticleSystem.MinMaxCurve(14f, 20f);
+                m.startSpeed = 0f;
+                m.startSize = new ParticleSystem.MinMaxCurve(8f, 14f);
+                m.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+                m.startColor = new ParticleSystem.MinMaxGradient(H("#DDAF80"), H("#E8C49A"));
+                m.maxParticles = count;
+                var e = haze.emission; e.rateOverTime = count / 17f;
+                var s = haze.shape;
+                s.shapeType = ParticleSystemShapeType.Box;
+                s.scale = size;
+                var v = haze.velocityOverLifetime;
+                v.enabled = true;
+                v.space = ParticleSystemSimulationSpace.World;
+                v.x = new ParticleSystem.MinMaxCurve(0.25f, 0.5f);
+                v.y = new ParticleSystem.MinMaxCurve(0f, 0f);
+                v.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+                var hc = haze.colorOverLifetime; hc.enabled = true; hc.color = FadeInOut(0.4f);
+            }
+            Haze("Sand haze (below)", new Vector3(c.x, ground - 7f, c.z), new Vector3(land.size.x + 30f, 7f, land.size.z + 10f), 1301, 34);
+            Haze("Sand haze (behind)", new Vector3(c.x, ground - 1f, c.z + land.extents.z + 9f), new Vector3(land.size.x + 30f, 6f, 6f), 1302, 22);
+        }
+
+        static void BuildStorm(Transform root, Bounds land, float ground, Camera camera)
+        {
+            var storm = root.gameObject.AddComponent<LightningStorm>();
+
+            var lightGo = new GameObject("Lightning flash");
+            lightGo.transform.SetParent(root, false);
+            lightGo.transform.rotation = Quaternion.Euler(48f, 160f, 0f);
+            var flash = lightGo.AddComponent<Light>();
+            flash.type = LightType.Directional;
+            flash.color = H("#E2DEFF");
+            flash.intensity = 0f;
+            flash.shadows = LightShadows.None;
+            storm.flash = flash;
+
+            LineRenderer Line(string name, float startWidth, float endWidth, int order)
+            {
+                var go = new GameObject(name);
+                go.transform.SetParent(root, false);
+                var line = go.AddComponent<LineRenderer>();
+                line.useWorldSpace = true;
+                line.positionCount = 2;
+                line.widthCurve = new AnimationCurve(new Keyframe(0f, startWidth), new Keyframe(1f, endWidth));
+                line.numCapVertices = 3;
+                line.numCornerVertices = 2;
+                line.shadowCastingMode = ShadowCastingMode.Off;
+                line.receiveShadows = false;
+                line.sharedMaterial = BoltMaterial();
+                line.sortingOrder = order;
+                line.enabled = false;
+                return line;
+            }
+            storm.glow = Line("Lightning glow", 1.5f, 0.5f, 0);
+            storm.bolt = Line("Lightning bolt", 0.34f, 0.1f, 1);
+
+            // Bolts are placed by screen position at runtime, drawn well behind the isles so they pass behind them.
+            storm.view = camera;
+            float toLand = Vector3.Dot(land.center - camera.transform.position, camera.transform.forward);
+            storm.depth = Mathf.Min(toLand + Mathf.Max(land.extents.x, land.extents.z) + 12f, camera.farClipPlane - 2f);
+            storm.cloudCeiling = ground - 5f;
+            storm.flashIntensity = 0.5f;
+            storm.ambientFlash = 0.2f;
+            storm.bloomFlash = 0.45f;
+            storm.flashBalance = new Color(0.92f, 0.95f, 1.16f);
+            storm.flickerStrength = 0.3f;
+            storm.flashColor = H("#FFFFFF");
+            storm.glowColor = new Color(0.55f, 0.45f, 1f, 0.8f);
+        }
+
+        static Material BoltMaterial()
+        {
+            string path = Root + "/Materials/M_LightningBolt.mat";
+            var shader = Shader.Find("Sprites/Default");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!mat) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, path); }
+            mat.shader = shader;
+            mat.color = Color.white;
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        static Material SoftMaterial(string name, Texture2D tex)
+        {
+            string matPath = Root + "/Materials/" + name + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            var shader = Shader.Find("Legacy Shaders/Particles/Alpha Blended") ?? Shader.Find("Particles/Standard Unlit");
+            if (!mat) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, matPath); }
+            mat.shader = shader;
+            mat.mainTexture = tex;
+            if (mat.HasProperty("_TintColor")) mat.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        static Texture2D SoftDotTexture()
+        {
+            MoteMaterial(); // makes sure T_SoftDot exists
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/T_SoftDot.png");
+        }
+
+        static Texture2D LeafTexture()
+        {
+            string texPath = Root + "/Textures/T_Leaf.png";
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+            if (tex) return tex;
+            var t = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 64; y++)
+                for (int x = 0; x < 64; x++)
+                {
+                    // pointed leaf: an almond shape along the diagonal with a lighter midrib
+                    float u = (x - 31.5f) / 31.5f, v = (y - 31.5f) / 31.5f;
+                    float a = (u + v) * 0.7071f, b = (u - v) * 0.7071f;
+                    float half = 0.42f * (1f - a * a);
+                    float edge = half <= 0f ? 1f : Mathf.Abs(b) / half;
+                    float alpha = Mathf.Clamp01((1f - edge) * 6f) * (Mathf.Abs(a) < 0.95f ? 1f : 0f);
+                    float rib = Mathf.Abs(b) < 0.03f ? 1f : 0.82f;
+                    t.SetPixel(x, y, new Color(rib, rib, rib, alpha));
+                }
+            t.Apply();
+            return AssetIO.SavePng(t, texPath, imp =>
+            {
+                imp.alphaIsTransparency = true;
+                imp.wrapMode = TextureWrapMode.Clamp;
+                imp.mipmapEnabled = true;
+            });
         }
 
         static Material MoteMaterial()

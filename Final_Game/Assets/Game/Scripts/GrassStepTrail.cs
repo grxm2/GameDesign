@@ -116,6 +116,19 @@ namespace SkyIsle
             }
         }
 
+        static readonly System.Collections.Generic.Dictionary<Mesh, bool> uvCache = new System.Collections.Generic.Dictionary<Mesh, bool>();
+
+        static bool HasUVs(Mesh mesh)
+        {
+            if (!mesh) return false;
+            if (!uvCache.TryGetValue(mesh, out bool has))
+            {
+                has = mesh.HasVertexAttribute(VertexAttribute.TexCoord0);
+                uvCache[mesh] = has;
+            }
+            return has;
+        }
+
         bool TryFindTurf(Vector3 sole, out RaycastHit turf)
         {
             turf = default;
@@ -128,7 +141,10 @@ namespace SkyIsle
             {
                 RaycastHit hit = hits[i];
                 if (hit.rigidbody == player) continue;
-                if (hit.collider is MeshCollider && hit.normal.y > 0.7f && hit.triangleIndex >= 0)
+                // Meshes without UVs (e.g. the Ruins "Terrain" collider) can't be turf, and reading
+                // textureCoord on them logs an error at every footstep.
+                if (hit.collider is MeshCollider meshCollider && HasUVs(meshCollider.sharedMesh)
+                    && hit.normal.y > 0.7f && hit.triangleIndex >= 0)
                 {
                     Vector2 uv = hit.textureCoord;
                     int row = Mathf.FloorToInt(uv.y * 32f);

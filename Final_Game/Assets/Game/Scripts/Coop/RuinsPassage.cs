@@ -15,7 +15,11 @@ namespace SkyIsle
         public float terraceHeight, terraceStart;
         public float channelMid, glassLanding, stoneLanding;
 
+        /// <summary>Tide rode the seesaw lift up (the other player was the counterweight).</summary>
         public bool TideDocked { get; private set; }
+        /// <summary>Ember rode the seesaw lift up (e.g. Heavy Tide as the counterweight).</summary>
+        public bool EmberDocked { get; private set; }
+        bool AnyDocked => TideDocked || EmberDocked;
         public bool TideAcross { get; private set; }
         public bool EmberAcross { get; private set; }
 
@@ -36,26 +40,34 @@ namespace SkyIsle
                 tideBody = tide.GetComponent<Rigidbody>();
             }
 
-            if (!TideDocked && ember.IsGiant && tide.IsFeather)
-                TideDocked = AtLiftDock(lift.platformA, lift.zoneA, lift.zoneB)
-                    || AtLiftDock(lift.platformB, lift.zoneB, lift.zoneA);
+            // Either player may ride up: the lift's weight rule already stops both going up together.
+            // Giant Ember can send Feather Tide up, or Heavy Tide can send Ember up.
+            if (!AnyDocked)
+            {
+                TideDocked = AtLiftDock(lift.platformA, lift.zoneA, lift.zoneB, tide, ember)
+                    || AtLiftDock(lift.platformB, lift.zoneB, lift.zoneA, tide, ember);
+                EmberDocked = !TideDocked && (AtLiftDock(lift.platformA, lift.zoneA, lift.zoneB, ember, tide)
+                    || AtLiftDock(lift.platformB, lift.zoneB, lift.zoneA, ember, tide));
+            }
 
-            if (TideDocked && stair.IsWalkable && !glass.gameObject.activeSelf && ember.IsTiny && lensSwitch.Occupants.Contains(ember))
+            if (AnyDocked && stair.IsWalkable && !glass.gameObject.activeSelf && ember.IsTiny && lensSwitch.Occupants.Contains(ember))
                 glass.gameObject.SetActive(true);
 
             if (!TideAcross)
-                TideAcross = CheckRoute(tideBody, TideDocked, glass.Ready && tide.IsFeather, glassReturn, glassLanding,
-                    "Take the lift with Giant Ember and Feather Tide.", "Tide, cross the lit sky-glass bridge as Feather (,).");
+                TideAcross = CheckRoute(tideBody, TideDocked || (EmberDocked && stair.IsWalkable), glass.Ready && tide.IsFeather, glassReturn, glassLanding,
+                    EmberDocked ? "Use the sunstone stair after Ember calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
+                    "Tide, cross the lit sky-glass bridge as Feather (,).");
 
             if (!EmberAcross)
-                EmberAcross = CheckRoute(emberBody, stair.IsWalkable, stormLatch.IsOn, stoneReturn, stoneLanding,
-                    "Use the sunstone stair after Tide calls it.", "Ember, use the stone bridge once Tide clears the sandstorm.");
+                EmberAcross = CheckRoute(emberBody, EmberDocked || (TideDocked && stair.IsWalkable), stormLatch.IsOn, stoneReturn, stoneLanding,
+                    TideDocked ? "Use the sunstone stair after Tide calls it." : "Ride the seesaw lift: one of you must be MUCH heavier.",
+                    "Ember, use the stone bridge once Tide clears the sandstorm.");
         }
 
-        bool AtLiftDock(Rigidbody deck, WeightZone riders, WeightZone counterweight)
+        bool AtLiftDock(Rigidbody deck, WeightZone riders, WeightZone counterweight, PlayerAbility rider, PlayerAbility anchor)
         {
             return transform.InverseTransformPoint(deck.position).y >= terraceHeight - 0.85f
-                && riders.Occupants.Contains(tide) && counterweight.Occupants.Contains(ember);
+                && riders.Occupants.Contains(rider) && counterweight.Occupants.Contains(anchor);
         }
 
         bool CheckRoute(Rigidbody traveler, bool canEnterTerrace, bool canCross,

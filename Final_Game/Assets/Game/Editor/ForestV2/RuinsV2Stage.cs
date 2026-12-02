@@ -6,8 +6,8 @@ namespace SkyIsle.EditorTools
     /// <summary>
     /// Stage 2 ANCIENT RUINS, layout V2 (bigger sandstone islands from Waygate_Isles_Ruins_V2):
     ///   1. Seesaw lift up the 5.2 m cliff to the terrace. It only moves when one side is much heavier, so the
-    ///      pair can never both ride up: Giant Ember sends Feather Tide up, Tide steps on the switch by the cliff
-    ///      and reveals a sunstone stair for Ember to climb.
+    ///      pair can never both ride up: Giant Ember sends Feather Tide up (or Heavy Tide sends Ember up), and
+    ///      the rider steps on the switch by the cliff to reveal a sunstone stair for the partner to climb.
     ///   2. The lens vault: a small walled room on the terrace. Its front and side are iron grilles,
     ///      so the inside stays in view; bent bars leave a 1.0 x 1.1 m gap only Tiny Ember fits through. The
     ///      switch inside lights the sky-glass lens, whose beam shines through the grille and raises the glass
@@ -485,8 +485,8 @@ namespace SkyIsle.EditorTools
 
             StageKit.Hint(ctx, spawn, P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(liftX, 0, entryRimLift - 3.2f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
-            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Tide can awaken the sunstone stair from above.", 6f);
-            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for Ember.", 5f);
+            StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Whoever rode the lift up can awaken the sunstone stair from above.", 6f);
+            StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune calls the sunstone stair for your partner.", 5f);
 
             // ================================================================ 2. the lens vault
             var vault = P(glassX - 1.6f, Up, terraceZ + 4.6f);
