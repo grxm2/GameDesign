@@ -46,13 +46,13 @@ namespace SkyIsle.EditorTools
                 cloudTop = "#FFFCF6", cloudBottom = "#BFC7EA",
                 shadowTint = "#7E78A6", highlightTint = "#A8876A", mote = "#FFF1C9"
             },
-            new Look // Ancient Ruins: apricot afternoon, dusty rose depths
-            {
-                upper = "#F5C3A2", horizon = "#F7E3CA", lower = "#D3A9A3", skyCloud = "#FFF3E6",
-                sun = "#FFD5AA", sunIntensity = 1.12f,
-                ambSky = "#E0CEC4", ambEquator = "#D8C1B3", ambGround = "#A08DA4",
-                cloudTop = "#FFFAF2", cloudBottom = "#D9BFD3",
-                shadowTint = "#8A7298", highlightTint = "#AE8462", mote = "#FFE6B8"
+            new Look // Ancient Ruins: same fresh daylight as the forest (peach top, mint haze, teal depths)
+            {        // so the warm sandstone pops against a cool sky instead of drowning in orange
+                upper = "#F4D3B6", horizon = "#E8EEDC", lower = "#94C6C4", skyCloud = "#FFF8EE",
+                sun = "#FFE6C6", sunIntensity = 1.08f,
+                ambSky = "#C8DBD9", ambEquator = "#D6CEC6", ambGround = "#9A93AE",
+                cloudTop = "#FFFCF6", cloudBottom = "#C2C8E8",
+                shadowTint = "#7F79A6", highlightTint = "#A6876C", mote = "#FFF1C9"
             },
             new Look // Crystal Sanctuary: dreamy lilac dusk, a stormier violet overhead for the lightning
             {

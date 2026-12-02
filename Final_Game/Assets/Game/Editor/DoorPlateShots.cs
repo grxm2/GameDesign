@@ -226,6 +226,88 @@ namespace SkyIsle.EditorTools
             LoadingScreen.Load(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, "Stage 1", "Floating Forest", 8f);
         }
 
+        [MenuItem("Tools/Puzzle Game/Capture Reveal Cues", priority = 97)]
+        public static void CaptureRevealCues()
+        {
+            var main = Camera.main;
+            if (!main) return;
+            Directory.CreateDirectory("Reports/Stage2");
+            var go = new GameObject("CueCam");
+            try
+            {
+                var cam = go.AddComponent<Camera>();
+                cam.CopyFrom(main);
+                cam.orthographic = true;
+                foreach (var cue in Object.FindObjectsByType<RevealCue>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    var b = new Bounds(cue.marker.position, Vector3.one);
+                    foreach (var r in cue.GetComponentsInChildren<Renderer>(true)) b.Encapsulate(r.bounds);
+                    cam.orthographicSize = Mathf.Clamp(b.extents.magnitude * 0.75f, 4f, 9f);
+                    go.transform.rotation = main.transform.rotation;
+                    go.transform.position = b.center - go.transform.forward * 60f;
+                    Render(cam, "Reports/Stage2/" + cue.name + ".png");
+                }
+                // overview from the game camera
+                Render(main, "Reports/Stage2/Overview.png");
+            }
+            finally { Object.DestroyImmediate(go); }
+            Debug.Log("[Shots] Reveal cues captured to Reports/Stage2");
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Probe Stage 2 Switch Area", priority = 206)]
+        public static void ProbeSunstone()
+        {
+            var sw = GameObject.Find("Switch_Sunstone stair");
+            var sb = new System.Text.StringBuilder();
+            if (!sw) { Debug.LogWarning("no switch"); return; }
+            Physics.SyncTransforms();
+            var wps = new[] { "WP_TerraceMid", "WP_RampSwitch", "WP_TerraceA", "WP_TerraceB" };
+            foreach (var n in wps) { var w = GameObject.Find(n); if (w) sb.AppendLine(n + " " + w.transform.position); }
+            sb.AppendLine("switch " + sw.transform.position);
+            var mid = GameObject.Find("WP_TerraceMid");
+            Vector3 a = mid ? mid.transform.position : sw.transform.position, b = sw.transform.position;
+            for (int i = 0; i <= 20; i++)
+            {
+                Vector3 p = Vector3.Lerp(a, b, i / 20f) + Vector3.up * 0.9f;
+                foreach (var c in Physics.OverlapSphere(p, 0.6f, ~0, QueryTriggerInteraction.Collide))
+                    if (!c.transform.IsChildOf(GameObject.Find("Islands").transform))
+                        sb.AppendLine($"t={i / 20f:0.00} {c.name} trigger={c.isTrigger} path={TPath(c.transform)}");
+            }
+            File.WriteAllText("Reports/Stage2/Probe.txt", sb.ToString());
+            Debug.Log("[Probe] written");
+        }
+
+        [MenuItem("Tools/Puzzle Game/Debug/Put Tide On Sunstone Switch", priority = 207)]
+        public static void DebugTideOnSwitch()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Enter Play mode first."); return; }
+            var sw = GameObject.Find("Switch_Sunstone stair");
+            PlayerAbility tide = null;
+            foreach (var a in Object.FindObjectsByType<PlayerAbility>(FindObjectsSortMode.None)) if (a.kind == AbilityKind.Weight) tide = a;
+            var rb = tide.GetComponent<Rigidbody>();
+            rb.position = sw.transform.position + Vector3.up * 0.4f; tide.transform.position = rb.position;
+            double until = EditorApplication.timeSinceStartup + 4;
+            var plate = sw.GetComponentInChildren<WeightPlate>();
+            var stair = Object.FindFirstObjectByType<SunstoneStair>();
+            EditorApplication.CallbackFunction cb = null;
+            cb = () =>
+            {
+                if (EditorApplication.timeSinceStartup < until) return;
+                EditorApplication.update -= cb;
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine($"tide {tide.transform.position} level {tide.level} switch {sw.transform.position}");
+                sb.AppendLine($"plate active {plate.Active} weight {plate.CurrentWeight}");
+                var link = stair.GetComponent<PuzzleLink>();
+                sb.AppendLine($"link on {link.IsOn} sensors {link.sensors.Length} first {(link.sensors.Length > 0 && link.sensors[0] ? TPath(link.sensors[0].transform) : "null")} walkable {stair.IsWalkable}");
+                foreach (var cue in Object.FindObjectsByType<RevealCue>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    sb.AppendLine($"cue {cue.name} active {cue.gameObject.activeInHierarchy}");
+                File.WriteAllText("Reports/Stage2/Probe2.txt", sb.ToString());
+            };
+            EditorApplication.update += cb;
+        }
+
+        static string TPath(Transform t) { var s = t.name; while (t.parent) { t = t.parent; s = t.name + "/" + s; } return s; }
+
         static void Render(Camera cam, string path)
         {
             const int w = 1200, h = 900;
