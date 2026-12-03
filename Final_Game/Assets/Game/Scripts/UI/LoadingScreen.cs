@@ -87,9 +87,9 @@ namespace SkyIsle
         {
             Busy = true;
             blocker.raycastTarget = true;
-            tagLabel.text = tag;
-            titleLabel.text = title;
-            if (tips != null && tips.Length > 0) tipLabel.text = tips[Random.Range(0, tips.Length)];
+            tagLabel.text = CastNames.Apply(tag);
+            titleLabel.text = CastNames.Apply(title);
+            if (tips != null && tips.Length > 0) tipLabel.text = CastNames.Apply(tips[Random.Range(0, tips.Length)]);
             progress = 0f;
             SetCard(0f);
 

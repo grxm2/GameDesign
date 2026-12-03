@@ -22,23 +22,24 @@ namespace SkyIsle
         public GameObject settingsPanel;
         public Text fullscreenLabel;
         public Slider volumeSlider;
-
-        const string VolumeKey = "SkyIsle.Volume";
+        public Slider musicSlider, effectsSlider;
+        public Text qualityLabel, fpsLabel, vsyncLabel, hintsLabel, showFpsLabel, resetLabel;
+        float resetArmedUntil;
 
         void Awake()
         {
             Time.timeScale = 1f;
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 60;
+            GameSettings.Apply();
         }
 
         void Start()
         {
             DynamicGI.UpdateEnvironment();
             if (settingsPanel) settingsPanel.SetActive(false);
-            float volume = PlayerPrefs.GetFloat(VolumeKey, 1f);
-            AudioListener.volume = volume;
-            if (volumeSlider) volumeSlider.SetValueWithoutNotify(volume);
+            GameSettings.Apply();
+            if (volumeSlider) volumeSlider.SetValueWithoutNotify(GameSettings.Master);
+            if (musicSlider) musicSlider.SetValueWithoutNotify(GameSettings.Music);
+            if (effectsSlider) effectsSlider.SetValueWithoutNotify(GameSettings.Effects);
             RefreshLabels(Screen.fullScreen);
             if (progressLabel) progressLabel.text = "";
         }
@@ -47,6 +48,15 @@ namespace SkyIsle
         {
             if (orbitPivot) orbitPivot.Rotate(0f, orbitSpeed * Time.deltaTime, 0f, Space.World);
             if (settingsPanel && settingsPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape)) CloseSettings();
+            if (resetArmedUntil > 0f && Time.unscaledTime > resetArmedUntil) { resetArmedUntil = 0f; RefreshLabels(Screen.fullScreen); }
+        }
+
+        /// <summary>How to Play: the playable Training Isle.</summary>
+        public void PlayTutorial()
+        {
+            if (LoadingScreen.Busy || SkyDiveTransition.Busy) return;
+            Click();
+            GameFlow.LoadTutorial();
         }
 
         public void StartGame()
@@ -87,18 +97,47 @@ namespace SkyIsle
             RefreshLabels(next);
         }
 
-        public void SetVolume(float value)
+        public void SetVolume(float value) => GameSettings.Master = value;
+        public void SetMusic(float value) => GameSettings.Music = value;
+        public void SetEffects(float value) => GameSettings.Effects = value;
+
+        public void CycleQuality()
         {
-            AudioListener.volume = value;
-            PlayerPrefs.SetFloat(VolumeKey, value);
+            Click();
+            int n = Mathf.Max(1, QualitySettings.names.Length);
+            GameSettings.Quality = (GameSettings.Quality + 1) % n;
+            RefreshLabels(Screen.fullScreen);
+        }
+
+        public void CycleFps() { Click(); GameSettings.FpsIndex = (GameSettings.FpsIndex + 1) % GameSettings.FpsCaps.Length; RefreshLabels(Screen.fullScreen); }
+        public void ToggleVSync() { Click(); GameSettings.VSync = !GameSettings.VSync; RefreshLabels(Screen.fullScreen); }
+        public void ToggleHints() { Click(); GameSettings.ShowHints = !GameSettings.ShowHints; RefreshLabels(Screen.fullScreen); }
+        public void ToggleShowFps() { Click(); GameSettings.ShowFps = !GameSettings.ShowFps; RefreshLabels(Screen.fullScreen); }
+
+        /// <summary>Two taps: the first arms it, the second wipes stage progress.</summary>
+        public void ResetProgress()
+        {
+            Click();
+            if (resetArmedUntil <= 0f) { resetArmedUntil = Time.unscaledTime + 3f; RefreshLabels(Screen.fullScreen); return; }
+            resetArmedUntil = 0f;
+            GameFlow.ResetProgress();
+            RefreshLabels(Screen.fullScreen);
+            if (resetLabel) resetLabel.text = "Progress reset!";
+            resetArmedUntil = Time.unscaledTime + 2f;
         }
 
         void RefreshLabels(bool fullscreen)
         {
             if (startLabel) startLabel.text = "Start Game";
             if (fullscreenLabel) fullscreenLabel.text = fullscreen ? "On" : "Off";
+            if (qualityLabel) qualityLabel.text = GameSettings.QualityName;
+            if (fpsLabel) fpsLabel.text = GameSettings.FpsName;
+            if (vsyncLabel) vsyncLabel.text = GameSettings.VSync ? "On" : "Off";
+            if (hintsLabel) hintsLabel.text = GameSettings.ShowHints ? "On" : "Off";
+            if (showFpsLabel) showFpsLabel.text = GameSettings.ShowFps ? "On" : "Off";
+            if (resetLabel) resetLabel.text = resetArmedUntil > 0f ? "Tap again to confirm" : "Reset";
             if (controlsLabel)
-                controlsLabel.text = "<color=#B8743F>Two players · one keyboard</color>\n<color=#D9663A>Ember</color>   WASD · Space jump · Q / E height\n<color=#2F8C9C>Tide</color>   Arrows · Right Ctrl jump · , / . weight";
+                controlsLabel.text = "<color=#9661BF>Two players · one keyboard</color>\n<color=#D9663A>Soar</color>   WASD · Space jump · Q / E height\n<color=#2F8C9C>Sink</color>   Arrows · Right Ctrl jump · , / . weight";
         }
 
         public void Quit()

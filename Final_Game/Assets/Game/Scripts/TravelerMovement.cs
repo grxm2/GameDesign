@@ -56,7 +56,7 @@ namespace SkyIsle
                 return;
             }
             var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
-            if (GameFlow.CurrentStage == 0 || coop == null)
+            if (coop == null || !GameFlow.IsPlayScene(gameObject.scene.name))
             {
                 SetMoveInput(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
                 return;

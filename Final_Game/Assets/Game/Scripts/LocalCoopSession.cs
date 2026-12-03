@@ -65,8 +65,8 @@ namespace SkyIsle
 
             if (original.TryGetComponent<GuardianAppearance>(out var ember)) ember.Dress(false);
             if (clone.TryGetComponent<GuardianAppearance>(out var tide)) tide.Dress(true);
-            firstLabel = Mark(original, "EMBER", new Color(1f, 0.84f, 0.51f));
-            secondLabel = Mark(clone.transform, "TIDE", new Color(0.59f, 0.91f, 1f));
+            firstLabel = Mark(original, "SOAR", new Color(1f, 0.84f, 0.51f));
+            secondLabel = Mark(clone.transform, "SINK", new Color(0.59f, 0.91f, 1f));
 
             // The two co-op powers: Ember changes height (Q / E), Tide changes weight (, / .).
             Height = Ability(original.gameObject);

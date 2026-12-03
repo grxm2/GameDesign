@@ -175,7 +175,7 @@ namespace SkyIsle.EditorTools
             Panel(cbox, lib.uiPanel, PanelColor);
             Label(cbox, "Title", isFinal ? "SANCTUARY RESTORED!" : "STAGE CLEAR!", lib.font, 52, Gold, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(720, 80));
             Label(cbox, "Subtitle", isFinal
-                    ? "The rune seals are broken and the sky isles shine again.\nYou completed all three stages of Waygate Isles!"
+                    ? "The rune seals are broken and the sky isles shine again.\nYou completed all three stages of Sink & Soar!"
                     : $"Stage {stage} · {title} complete.\nThe portal hums, ready to carry you onward.",
                 lib.font, 24, Cream, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(700, 90));
             if (isFinal)
@@ -209,7 +209,7 @@ namespace SkyIsle.EditorTools
             menu.clickClip = lib.click;
 
             var col = Rect(root, "MenuColumn", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(90, 0), new Vector2(720, 820));
-            var title = Label(col, "Title", "WAYGATE ISLES", lib.font, 96, Gold, TextAnchor.MiddleLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -20), new Vector2(900, 120));
+            var title = Label(col, "Title", "SINK & SOAR", lib.font, 96, Gold, TextAnchor.MiddleLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -20), new Vector2(900, 120));
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             Label(col, "Subtitle", "A floating-isle puzzle adventure", lib.font, 30, Cream, TextAnchor.MiddleLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(6, -140), new Vector2(800, 44));
 

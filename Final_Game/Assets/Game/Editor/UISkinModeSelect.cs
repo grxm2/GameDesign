@@ -68,7 +68,7 @@ namespace SkyIsle.EditorTools
             if (settings) panel.SetSiblingIndex(settings.GetSiblingIndex());
             else panel.SetAsLastSibling();
             var dim = panel.gameObject.AddComponent<Image>();
-            dim.color = H("#1F3A44", 0.34f);
+            dim.color = H("#2A1D3A", 0.34f);
             dim.raycastTarget = true;
             panel.gameObject.AddComponent<CanvasGroup>();
             var screen = panel.gameObject.AddComponent<ModeSelectScreen>();
@@ -110,7 +110,7 @@ namespace SkyIsle.EditorTools
             foreach (var t in panel.GetComponentsInChildren<Text>(true)) if (!t.font) t.font = fSemi;
 
             var hide = new System.Collections.Generic.List<GameObject>();
-            foreach (var n in new[] { "MenuColumn", "HowToPlay" })
+            foreach (var n in new[] { "MenuColumn", Fx + "Kids" })
             {
                 var t = ui.Find(n);
                 if (t) hide.Add(t.gameObject);
@@ -163,7 +163,7 @@ namespace SkyIsle.EditorTools
             var backing = Host(frame, Fx + "Backing", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             Stretch(backing, new Vector2(5, 5), new Vector2(-5, -5));
             backing.SetSiblingIndex(0);
-            Round(backing, H("#8DC4BF"), 14);
+            Round(backing, H("#D9C2EC"), 14);
 
             if (index == 1)
             {
@@ -175,13 +175,13 @@ namespace SkyIsle.EditorTools
                 cream.anchorMin = new Vector2(0.5f, 0); cream.anchorMax = new Vector2(0.5f, 1);
                 cream.sizeDelta = new Vector2(3, 0);
                 Img(cream, null, Parchment, Image.Type.Simple);
-                NameChip(view, "EMBER", sEmber, H("#E58A52"), new Vector2(0.25f, 0));
-                NameChip(view, "TIDE", sTide, H("#4C9DA6"), new Vector2(0.75f, 0));
+                NameChip(view, "SOAR", sEmber, H("#E58A52"), new Vector2(0.25f, 0));
+                NameChip(view, "SINK", sTide, H("#4C9DA6"), new Vector2(0.75f, 0));
             }
             else
             {
                 var duo = Host(view, "Duo", new Vector2(0, 0), new Vector2(0, 0), new Vector2(14, 12), new Vector2(150, 40));
-                Round(duo, H("#4B3328", 0.55f), 14);
+                Round(duo, H("#3B2A4A", 0.55f), 14);
                 foreach (var (sprite, x) in new[] { (sEmber, 10f), (sTide, 44f) })
                 {
                     var icon = Host(duo, "Icon", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, 2), new Vector2(30, 34));
@@ -207,7 +207,7 @@ namespace SkyIsle.EditorTools
 
             var tag = Host(bodyRt, "Tagline", new Vector2(0, 1), new Vector2(0, 1), new Vector2(58, -446), new Vector2(560, 34)).gameObject.AddComponent<Text>();
             tag.text = tagline.ToUpperInvariant();
-            StyleText(tag, 19, H("#C07A45"), TextAnchor.MiddleLeft, fBold);
+            StyleText(tag, 19, H("#9661BF"), TextAnchor.MiddleLeft, fBold);
 
             var desc = Host(bodyRt, "Description", new Vector2(0, 1), new Vector2(0, 1), new Vector2(58, -484), new Vector2(560, 90)).gameObject.AddComponent<Text>();
             desc.text = body;

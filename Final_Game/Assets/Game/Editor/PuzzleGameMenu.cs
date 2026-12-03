@@ -75,7 +75,7 @@ namespace SkyIsle.EditorTools
         [MenuItem("Tools/Puzzle Game/Configure Project Settings", priority = 60)]
         public static void ConfigureProject()
         {
-            PlayerSettings.productName = "Waygate Isles";
+            PlayerSettings.productName = GameFlow.GameTitle;
             PlayerSettings.companyName = "SkyIsle Student Project";
             if (PlayerSettings.colorSpace != ColorSpace.Linear) PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.runInBackground = true;
@@ -115,6 +115,8 @@ namespace SkyIsle.EditorTools
         {
             var scenes = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath(GameFlow.MainMenuScene), true) };
             foreach (var s in GameFlow.StageScenes) scenes.Add(new EditorBuildSettingsScene(ScenePath(s), true));
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath(GameFlow.TutorialScene)) != null || System.IO.File.Exists(ScenePath(GameFlow.TutorialScene)))
+                scenes.Add(new EditorBuildSettingsScene(ScenePath(GameFlow.TutorialScene), true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 

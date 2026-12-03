@@ -14,8 +14,8 @@ namespace SkyIsle.EditorTools
             "Press E to use switches and pick things up.",
             "Pressure plates need something heavy resting on them.",
             "Press Esc at any time to pause.",
-            "Ember changes height (Q / E). Tide changes weight (, / .).",
-            "Only a Feather-light Tide can ride the wind vents.",
+            "Soar changes size (Q / E). Sink changes weight (, / .).",
+            "Only a Feather-light Sink can ride the wind vents.",
             "Glowing seed trails show you where a puzzle leads.",
             "Some doors only open when two players work together.",
             "Take your time. The isles aren't going anywhere."
@@ -56,9 +56,9 @@ namespace SkyIsle.EditorTools
                 // middle so the two sides interlock and merge instead of meeting on a seam.
                 var layers = new[]
                 {
-                    (fill: H("#BCDDE6"), shade: H("#AED0DA"), reach: 260f, lead: 1.3f, seed: 11),
-                    (fill: H("#E4F1F0"), shade: H("#BFD9DB"), reach: -170f, lead: 1.14f, seed: 29),
-                    (fill: H("#FFF8EC"), shade: H("#E6D3B8"), reach: -470f, lead: 1f, seed: 47),
+                    (fill: H("#DCCBF1"), shade: H("#C9B5E6"), reach: 260f, lead: 1.3f, seed: 11),
+                    (fill: H("#F1E8FA"), shade: H("#D9CAEC"), reach: -170f, lead: 1.14f, seed: 29),
+                    (fill: H("#FFFDF7"), shade: H("#E9DDF3"), reach: -470f, lead: 1f, seed: 47),
                 };
                 var banks = new System.Collections.Generic.List<RectTransform>();
                 var sides = new System.Collections.Generic.List<float>();
@@ -92,7 +92,7 @@ namespace SkyIsle.EditorTools
 
         static Sprite SkySprite()
         {
-            Color top = H("#BFE3E6"), mid = H("#E9F1E8"), bottom = H("#FBE6CC");
+            Color top = H("#D8C6F0"), mid = H("#F3ECFA"), bottom = H("#FFE9C2");
             return Save(Make(4, 256, (x, y) =>
             {
                 float t = y / 256f;
