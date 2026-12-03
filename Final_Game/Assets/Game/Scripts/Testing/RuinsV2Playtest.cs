@@ -110,6 +110,75 @@ namespace SkyIsle.Testing
                 }
             Check(supported, "All four corners of the vault footing sit on the terrace");
 
+            // ---- 0. sunken courtyard: quicksand cistern, sand piston, sand pump + geyser
+            var cistern = level.GetComponentInChildren<SandCistern>();
+            Check(cistern != null, "The quicksand cistern stands in the sunken courtyard");
+            float entryY = W("WP_EntryStart").y, sandY = W("WP_Cistern").y;
+            Check(ember.position.y < entryY - 2f && tide.position.y < entryY - 2f, "Both players start in the sunken courtyard below the entry");
+
+            // walking along the pit's flagstone rim (the terrain collider is cut there) must feel like solid ground
+            float rimLow = float.MaxValue, rimHigh = float.MinValue;
+            foreach (var wp in new[] { "WP_CisternEdge", "WP_PitRimA", "WP_PitRimB" })
+            {
+                yield return Walk(ember, wp);
+                rimLow = Mathf.Min(rimLow, ember.position.y); rimHigh = Mathf.Max(rimHigh, ember.position.y);
+            }
+            Check(rimHigh - rimLow < 0.35f && rimLow > W("WP_PitRimA").y + 0.2f,
+                $"Walking along the pit's rim neither sinks nor floats (height {rimLow:0.00}..{rimHigh:0.00})");
+
+            yield return Route(ember, "WP_PistonFront", "WP_Piston");
+            Check(lastReached, "Ember walks onto the resting Sun Pillar");
+            yield return Route(tide, "WP_CisternEdge", "WP_Cistern");
+            yield return Wait(1f);
+            Check(lastReached && Mathf.Abs(tide.position.y - 0.5f - sandY) < 0.3f && !cistern.PlatePressed,
+                "Normal Tide walks straight onto the quicksand and stands on the crust");
+            yield return SetPower(weight, 2);
+            yield return Wait(2.5f);
+            Check(cistern.PlatePressed, $"Heavy Tide sinks through the quicksand to the buried floor (at {Local(tide.position)})");
+            Check((tide.position.y - 0.5f) + 1.55f > cistern.crust.bounds.max.y, "Sunk to the chest, Tide's head still pokes out of the sand");
+
+            // a sunk Heavy can't walk away under the rim
+            yield return Walk(tide, "WP_PitRimA", 2.0f);
+            {
+                Vector3 p = cistern.crust.transform.InverseTransformPoint(tide.position) - cistern.crust.center;
+                float half = cistern.crust.size.x * 0.5f + 0.2f;
+                Check(Mathf.Abs(p.x) < half && Mathf.Abs(p.z) < half && cistern.PlatePressed,
+                    $"Buried Heavy Tide stays inside the pit (can't wander under the rim) (local {p.x:0.0}, {p.z:0.0})");
+            }
+            yield return Wait(2.6f);
+            Check(cistern.PistonUp && ember.position.y > entryY + 0.2f, "The Sun Pillar lifts Ember up to the balcony on the entry island");
+            yield return Route(ember, "WP_Ledge", "WP_LedgeIn");
+            Check(lastReached && ember.position.y > entryY + 0.3f, "Ember steps off the piston onto the entry island");
+
+            yield return Walk(ember, "WP_Pump");
+            yield return Wait(1.2f);
+            Check(cistern.Geysers == 0, "Normal Ember (1) is too light to work the sand pump");
+            yield return SetPower(height, 2);   // growing on the pump stomps it
+            yield return Wait(1.6f);
+            Check(cistern.Geysers == 1 && cistern.Rides == 0 && tide.position.y < entryY - 2f, "A geyser while Tide is buried under the sand carries nobody");
+
+            yield return SetPower(weight, 1);
+            yield return Wait(2.5f);
+            Check(tide.position.y - 0.5f > sandY - 0.2f && !cistern.PlatePressed, "No longer Heavy, Tide floats back up to the sand surface");
+            yield return Walk(ember, "WP_PumpFront");
+            Check(lastReached, "Ember steps off the sand pump");
+            yield return Wait(1.0f);
+            yield return Walk(ember, "WP_Pump");
+            yield return Wait(1.8f);
+            Check(cistern.Burbles > 0 && tide.position.y < entryY - 1f,
+                $"The geyser only bobs Normal Tide (too heavy to ride it) [geysers {cistern.Geysers}, pump weight {cistern.pump.TotalWeight:0.0}, Ember at {Local(ember.position)}, Tide at {Local(tide.position)}]");
+
+            yield return Walk(ember, "WP_PumpFront");
+            yield return SetPower(weight, 0);
+            yield return Wait(1.6f);
+            yield return Walk(ember, "WP_Pump");
+            yield return Wait(3.4f);
+            Check(Near(tide, "WP_GeyserLanding", 1.8f) && tide.position.y > entryY - 0.4f,
+                $"Giant Ember stomps the pump and the geyser flings Feather Tide onto the entry island (rides {cistern.Rides}, geysers {cistern.Geysers}, Tide at {Local(tide.position)})");
+            yield return SetPower(weight, 1);
+            yield return SetPower(height, 1);
+            yield return Walk(ember, "WP_PumpFront");
+
             // ---- 1. the seesaw lift
             yield return SetPower(weight, 0);
             PlaceInGlide(tide, level.InverseTransformPoint(W("WP_TerraceB")) + Vector3.up * 1.25f, 5f);

@@ -38,6 +38,7 @@ namespace SkyIsle.EditorTools
                 ("Puzzle/ShadeBridge", 5f), ("Puzzle/MoonCrystal", 5.5f), ("Puzzle/Mirrors/Mirror_Crescent", 3.4f),
                 ("Puzzle/Mirrors/Mirror_Star", 3.4f), ("Puzzle/Mirrors/SunPerch", 4f), ("Puzzle/VentPlate", 3f),
                 ("Puzzle/StarChart", 3.4f), ("Puzzle/BeamReceiver", 2.6f), ("Puzzle/GlyphTiles", 4f), ("Puzzle/StarWaygate", 3.8f),
+                ("Bridges/StarBridge", 5f), ("Puzzle/EclipseOrrery", 7f), ("Puzzle/SunDial", 2.2f),
             };
             foreach (var (path, size) in shots)
             {

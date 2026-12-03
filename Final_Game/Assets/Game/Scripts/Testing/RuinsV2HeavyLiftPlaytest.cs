@@ -18,6 +18,10 @@ namespace SkyIsle.Testing
             var passage = Find<RuinsPassage>("Puzzle/Ruins passage");
             float up = W("WP_TerraceA").y;
 
+            // this test is about the lift: skip the sunken courtyard and start on the entry island
+            yield return Teleport(ember, "WP_EntryStart", new Vector3(-0.8f, 0f, 0f));
+            yield return Teleport(tide, "WP_EntryStart", new Vector3(0.8f, 0f, 0f));
+
             // ---- Heavy Tide sends Normal Ember up
             yield return Route(ember, "WP_LiftFront", "WP_LiftA");
             yield return Route(tide, "WP_LiftFront", "WP_LiftB");

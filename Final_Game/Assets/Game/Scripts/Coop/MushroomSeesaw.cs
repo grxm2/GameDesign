@@ -70,7 +70,7 @@ namespace SkyIsle
         float SideWeight(WeightZone z)
         {
             float w = 0f;
-            foreach (var a in z.Occupants) if (!flying.Contains(a)) w += a.Weight;
+            foreach (var a in z.ExactOccupants(0.1f)) if (!flying.Contains(a)) w += a.Weight;
             return w;
         }
 
@@ -91,7 +91,7 @@ namespace SkyIsle
 
             // a hard landing on the high end is a slam
             onSlamEnd.Clear();
-            onSlamEnd.AddRange(slamZone.Occupants);
+            onSlamEnd.AddRange(slamZone.ExactOccupants(0.1f));
             falling.RemoveWhere(a => !a || !onSlamEnd.Contains(a));
             foreach (var a in onSlamEnd)
             {
@@ -146,7 +146,7 @@ namespace SkyIsle
             bool any = false, weak = false;
             int index = 0;
             scratch.Clear();
-            scratch.AddRange(launchZone.Occupants);
+            scratch.AddRange(launchZone.ExactOccupants(0.1f));
             foreach (var a in scratch)
             {
                 if (flying.Contains(a)) continue;
@@ -193,73 +193,13 @@ namespace SkyIsle
             flying.Remove(who);
         }
 
-        /// <summary>Carries a character along a parabola: kinematic body, somersaults, then hands back to physics.</summary>
-        IEnumerator Arc(PlayerAbility who, Vector3 from, Vector3 to, float height, float seconds, int flips, bool flutter)
-        {
-            var body = who.GetComponent<Rigidbody>();
-            var move = who.GetComponent<TravelerMovement>();
-            var jump = who.GetComponent<CanJump>();
-            var keeper = who.GetComponentInChildren<TrailKeeper>();
-            move.enabled = false;
-            jump.ClearGround();
-            body.linearVelocity = Vector3.zero;
-            body.isKinematic = true;
+        // shared with the sand geyser (Stage 2): see CoopFlight
+        static IEnumerator Arc(PlayerAbility who, Vector3 from, Vector3 to, float height, float seconds, int flips, bool flutter)
+            => CoopFlight.Arc(who, from, to, height, seconds, flips, flutter);
 
-            float top = Mathf.Max(from.y, to.y) + height;
-            float t = 0f;
-            Vector3 last = from;
-            while (t < 1f)
-            {
-                yield return new WaitForFixedUpdate();
-                if (!who) yield break;
-                t = Mathf.Min(1f, t + Time.fixedDeltaTime / seconds);
-                // a feather drifts down the last third slowly
-                float u = flutter ? (t < 0.6f ? t / 0.6f * 0.55f : 0.55f + 0.45f * Mathf.SmoothStep(0f, 1f, (t - 0.6f) / 0.4f)) : t;
-                Vector3 flat = Vector3.Lerp(new Vector3(from.x, 0f, from.z), new Vector3(to.x, 0f, to.z), u);
-                // vertical: up from 'from' to 'top', down to 'to' (two half parabolas meeting at the apex)
-                float up = top - from.y, down = top - to.y;
-                float peakAt = Mathf.Sqrt(up) / (Mathf.Sqrt(up) + Mathf.Sqrt(down));
-                float y = u < peakAt
-                    ? from.y + up * (1f - Mathf.Pow(1f - u / peakAt, 2f))
-                    : top - down * Mathf.Pow((u - peakAt) / (1f - peakAt), 2f);
-                Vector3 p = new Vector3(flat.x, y, flat.z);
-                body.MovePosition(p);
-                last = p;
-                if (keeper) keeper.AirFlip = flips * 360f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 0.8f, u))
-                                              + (flips == 0 ? Mathf.Sin(u * Mathf.PI) * 25f : 0f);
-            }
+        static IEnumerator HitStop() => CoopFlight.HitStop();
 
-            if (keeper) keeper.AirFlip = 0f;
-            body.isKinematic = false;
-            body.position = last;
-            body.linearVelocity = Vector3.down * 3f;   // land with a little weight: the rig squashes
-            move.enabled = true;
-        }
-
-        /// <summary>A tiny freeze on a big launch, like a punchy impact frame.</summary>
-        static IEnumerator HitStop()
-        {
-            if (Time.timeScale < 0.99f) yield break;
-            Time.timeScale = 0.06f;
-            float end = Time.unscaledTime + 0.07f;
-            while (Time.unscaledTime < end) yield return null;
-            if (Mathf.Approximately(Time.timeScale, 0.06f)) Time.timeScale = 1f;
-        }
-
-        void Puffs(Vector3 at, int count, float size, float speed)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                var puff = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                Destroy(puff.GetComponent<Collider>());
-                puff.name = "SporePuff";
-                puff.transform.position = at + Vector3.up * 0.25f;
-                puff.transform.localScale = Vector3.one * size * Random.Range(0.8f, 1.25f);
-                puff.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                float a = (i + Random.value * 0.5f) * Mathf.PI * 2f / count;
-                puff.AddComponent<PoofPuff>().velocity = new Vector3(Mathf.Cos(a), 0.9f, Mathf.Sin(a)) * speed;
-            }
-        }
+        static void Puffs(Vector3 at, int count, float size, float speed) => CoopFlight.Puffs(at, count, size, speed);
 
         // ------------------------------------------------------------------ visuals every frame
         void Update()

@@ -1,10 +1,10 @@
 # Sanctuary V2 co-op playtest
 
-Unity 6000.6.7f1, 2026-12-03 02:42. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
+Unity 6000.6.7f1, 2569-12-03 15:17. Two players (Ember + Tide) steered with the movement input the keyboard uses; powers changed with PlayerAbility.SetLevel, jumps through CanJump; real physics.
 
 - INFO Co-op: Ember Normal, Tide Normal; fixed step 0.0167s
 - PASS The gale blows across the causeway at the start
-- PASS Updraft asleep, no light bridge, waygate closed at the start
+- PASS Updraft asleep, no light or star bridge, waygate closed at the start
 - PASS Even a Giant angling into the gale cannot cross the causeway
 - PASS Heavy Tide walks straight through the gale
 - PASS Heavy Tide on the harp plate calms the wind
@@ -43,9 +43,23 @@ Unity 6000.6.7f1, 2026-12-03 02:42. Two players (Ember + Tide) steered with the 
 - PASS Tide crosses the light bridge to the glyph tiles
 - PASS A wrong glyph lights no star
 - PASS Tide steps the four glyphs in the order Ember reads out
-- PASS Four stars light and the star waygate opens
+- PASS Four stars light and a star bridge reaches the Eclipse Isle (the waygate still sleeps)
+- PASS Tide crosses the star bridge to the Eclipse Isle
+- PASS Ember crosses the star bridge too
+- INFO Orrery starts at azimuth 150, lean 14.0
+- PASS Heavy Tide on the balance pan levels the ring, but out of line there is no eclipse (lean 0.0)
+- PASS The ring leans again once the pan is empty
+- INFO EMBER could not change to level 1 here
+- PASS Ember reaches the moon wheel
+- PASS Normal Ember does not fit into the moon wheel
+- PASS Tiny Ember climbs into the moon wheel
+- PASS Running in the wheel turns the moon ring while Ember stays put (turned 46 degrees)
+- PASS Ember stops near the mark and the ring clicks into line (off by 1.2 degrees)
+- PASS Moon in line but the ring leans: the shadow misses the dial, no eclipse
+- PASS Normal Tide is too light to level the orrery
+- PASS Heavy Tide levels the aligned ring: eclipse! The star waygate wakes
 - PASS Ember crosses to the star waygate
 - PASS One player alone does not finish the stage
 - PASS Both players in the star waygate complete the stage
 
-**Result: 41 passed, 0 failed.**
+**Result: 53 passed, 0 failed.**

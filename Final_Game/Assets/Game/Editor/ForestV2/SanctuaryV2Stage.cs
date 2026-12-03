@@ -107,6 +107,28 @@ namespace SkyIsle.EditorTools
             m.targetIndex = targetIndex;
         }
 
+        /// <summary>A six-segment bridge of light (hidden; SegmentReveal unfurls it from 'origin' when shown).</summary>
+        static GameObject LightBridge(StageContext ctx, string name, Vector3 at, Transform origin)
+        {
+            var bridge = BiomeKit.Model(ctx, C + "LightBridge", ctx.bridges, at, 0f, 1f, name, false);
+            var reveal = bridge.AddComponent<SegmentReveal>();
+            reveal.origin = origin;
+            reveal.lightShader = UnityEditor.AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/SunsealLight.shader");
+            reveal.chime = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_Pickup.wav");
+            reveal.segments = new GameObject[6];
+            for (int i = 0; i < 6; i++)
+            {
+                var seg = BiomeKit.Part(bridge, $"Segment_{i + 1:00}");
+                BiomeKit.Box(seg.gameObject, new Vector3(0, -0.16f, -2.5f + i), new Vector3(2.0f, 0.32f, 1.02f));
+                reveal.segments[i] = seg.gameObject;
+            }
+            var rails = Empty(bridge.transform, "Rails (invisible)", Vector3.zero);
+            foreach (var sx in new[] { -1.08f, 1.08f }) BiomeKit.Box(rails, new Vector3(sx, 0.7f, 0), new Vector3(0.16f, 1.4f, 5.6f));
+            bridge.SetActive(false);
+            StageKit.KeepClear(ctx, at, 1.3f, 3.4f);
+            return bridge;
+        }
+
         public static void BuildBatch()
         {
             PuzzleGameMenu.ConfigureProject();
@@ -143,15 +165,20 @@ namespace SkyIsle.EditorTools
             var hub = BiomeKit.Island(ctx, C + "Isle_Hub_L", P(0, 0, 30));
             var court = BiomeKit.Island(ctx, C + "Isle_Court_M_A", P(0, 0, 60));
             var islet = BiomeKit.Island(ctx, C + "Isle_Terrace_S_B", P(0, 0, 80));
+            var eclipse = BiomeKit.Island(ctx, C + "Isle_Court_M_A", P(0, 0, 110), 200f);
             float causeMid = Beyond(start, hub, causeX, 0f, 9.0f, 0.4f);
             float shadeMid = Beyond(hub, court, shadeX, shadeX, shadeTiles, 0.45f);
             float lightMid = Beyond(court, islet, portalX, portalX, 6.0f, 0.45f);
+            float starMid = Beyond(islet, eclipse, portalX, portalX, 6.0f, 0.45f);
+            float iFar = Rim(islet, portalX, +1), eNear = Rim(eclipse, portalX, -1), eFar = Rim(eclipse, portalX, +1);
+            float ez = eclipse.center.z;
             float sRim = Rim(start, causeX, +1), hNear = Rim(hub, causeX, -1);
             float hFarShade = Rim(hub, shadeX, +1), cNearShade = Rim(court, shadeX, -1);
             float hFarLedge = Rim(hub, ledgeX, +1), cNearLedge = Rim(court, ledgeX, -1);
             float cFarPortal = Rim(court, portalX, +1), iNear = Rim(islet, portalX, -1);
             float hubZ = hub.center.z, cz = court.center.z, iz = islet.center.z;
             BiomeKit.Log($"Starlight: hub z {hubZ:0.00}, court z {cz:0.00}, islet z {iz:0.00}; ledge x {ledgeX:0.00}, shadow gap {cNearShade - hFarShade:0.00}, ledge gap {cNearLedge - hFarLedge:0.00}");
+            BiomeKit.Log($"Eclipse isle: z {ez:0.00}, near rim {eNear:0.00}, far rim {eFar:0.00}; islet far rim {iFar:0.00}");
 
             var spawn = P(0f, 0.55f, -2.0f);
             StageKit.SpawnPlayer(ctx, spawn);
@@ -332,22 +359,7 @@ namespace SkyIsle.EditorTools
             }
 
             // the light bridge to the islet forms once the receiver is lit
-            var lightBridge = BiomeKit.Model(ctx, C + "LightBridge", ctx.bridges, P(portalX, 0, lightMid), 0f, 1f, "LightBridge", false);
-            var reveal = lightBridge.AddComponent<SegmentReveal>();
-            reveal.origin = receiverPoint;
-            reveal.lightShader = UnityEditor.AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/SunsealLight.shader");
-            reveal.chime = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_Pickup.wav");
-            reveal.segments = new GameObject[6];
-            for (int i = 0; i < 6; i++)
-            {
-                var seg = BiomeKit.Part(lightBridge, $"Segment_{i + 1:00}");
-                BiomeKit.Box(seg.gameObject, new Vector3(0, -0.16f, -2.5f + i), new Vector3(2.0f, 0.32f, 1.02f));
-                reveal.segments[i] = seg.gameObject;
-            }
-            var rails = Empty(lightBridge.transform, "Rails (invisible)", Vector3.zero);
-            foreach (var sx in new[] { -1.08f, 1.08f }) BiomeKit.Box(rails, new Vector3(sx, 0.7f, 0), new Vector3(0.16f, 1.4f, 5.6f));
-            lightBridge.SetActive(false);
-            StageKit.KeepClear(ctx, P(portalX, 0, lightMid), 1.3f, 3.4f);
+            var lightBridge = LightBridge(ctx, "LightBridge", P(portalX, 0, lightMid), receiverPoint);
             BiomeKit.Link(beamsGo, new PuzzleSensor[] { path }, true, G(lightBridge), null, null, Vector3.zero,
                 "The moonlight reaches the receiver! A bridge of light forms.", "Read the star chart together: one reads, the other steps the glyphs.");
 
@@ -400,9 +412,18 @@ namespace SkyIsle.EditorTools
             glyphs.readHint = "The chart shows the order only while you stand here. Call it out to your partner!";
             glyphs.rightHint = "A star lights on the waygate. Next glyph!";
             glyphs.wrongHint = "Wrong glyph: the stars go out. Start again from the first.";
-            glyphs.doneHint = "All four stars are lit. The star waygate opens: step in together!";
+            glyphs.doneHint = "All four stars are lit! A bridge of starlight reaches out to the Eclipse Isle.";
 
-            var waygateAt = P(portalX, 0, iz + 1.7f);
+            // the star bridge from the islet to the Eclipse Isle forms when the four glyphs are stepped
+            var starBridge = LightBridge(ctx, "StarBridge", P(portalX, 0, starMid), tilesRoot.transform);
+            BiomeKit.Link(tilesRoot, new PuzzleSensor[] { glyphs }, true, G(starBridge), null, null, Vector3.zero,
+                null, "Cross the star bridge and make an eclipse on the orrery.");
+
+            // ================================================================ 5. the Eclipse Isle: the orrery and the star waygate
+            float orreryZ = eNear + 4.6f;
+            float waygateZ = Mathf.Min(orreryZ + 5.2f, eFar - 2.0f);
+            var waygateAt = P(portalX, 0, waygateZ);
+            var orreryAt = P(portalX, 0, orreryZ);
             var waygate = BiomeKit.Model(ctx, C + "StarWaygate", ctx.puzzle, waygateAt, 180f, 1f, "StarWaygate", false);
             foreach (var sx in new[] { -1.4f, 1.4f }) BiomeKit.Box(waygate, new Vector3(sx, BiomeKit.CapTop * 0.5f, 0), new Vector3(0.55f, BiomeKit.CapTop, 0.75f));
             glyphs.starsLit = new GameObject[4];
@@ -419,12 +440,19 @@ namespace SkyIsle.EditorTools
             BiomeKit.Glow(exit, new Vector3(0, 1.6f, 0.8f), new Color(0.85f, 0.75f, 1f), 5f, 1.6f);
             exit.SetActive(false);
             if (surface) surface.gameObject.SetActive(false);
-            BiomeKit.Link(waygate, new PuzzleSensor[] { glyphs }, true, G(exit, surface ? surface.gameObject : null), null, null, Vector3.zero,
+            float gateTop = BiomeKit.LocalBounds(waygate, ctx.puzzle).max.y;
+            var orrery = EclipseKit.Build(ctx, orreryAt, waygate.transform, gateTop + 1.0f);
+            BiomeKit.Link(waygate, new PuzzleSensor[] { orrery }, true, G(exit, surface ? surface.gameObject : null), null, null, Vector3.zero,
                 null, "Step into the star waygate together.");
             StageKit.KeepClear(ctx, waygateAt, 2.0f, 1.6f);
+            StageKit.KeepClear(ctx, orreryAt, 4.0f, 2.6f);
+            Vector3 wheelAt = orreryAt + EclipseKit.WheelOffset, panAt = orreryAt + EclipseKit.PanOffset;
 
             StageKit.Hint(ctx, chartAt + P(0, 0, -1.7f), P(2.2f, 2, 2f), "Stand on the chart's plate to read the star order.", 5f);
             StageKit.Hint(ctx, P(portalX, 0, iNear + 1.4f), P(4, 2, 1.8f), "Step the glyph tiles in the order your partner reads from the star chart.", 6f);
+            StageKit.Hint(ctx, P(portalX, 0, eNear + 1.4f), P(4, 2, 1.8f), "The orrery's moon must cast its shadow on the sun dial above the waygate.", 7f);
+            StageKit.Hint(ctx, wheelAt + P(1.5f, 0, 0), P(1.4f, 2, 1.8f), "The moon wheel: only someone Tiny (Q) fits inside.", 5f);
+            StageKit.Hint(ctx, panAt + P(0, 0, -1.8f), P(2.2f, 2, 1.4f), "The orrery leans. Something very Heavy on its balance pan would level it.", 5f);
 
             // ================================================================ rails + checkpoints
             BiomeKit.Guard(ctx, start, new BiomeKit.Opening(P(causeX, 0, sRim), 1.6f));
@@ -432,11 +460,13 @@ namespace SkyIsle.EditorTools
                 new BiomeKit.Opening(P(ledgeX, 0, hFarLedge), 1.7f));
             BiomeKit.Guard(ctx, court, new BiomeKit.Opening(P(shadeX, 0, cNearShade), 1.3f), new BiomeKit.Opening(P(ledgeX, 0, cNearLedge), 1.7f),
                 new BiomeKit.Opening(P(portalX, 0, cFarPortal), 1.4f));
-            BiomeKit.Guard(ctx, islet, new BiomeKit.Opening(P(portalX, 0, iNear), 1.4f));
+            BiomeKit.Guard(ctx, islet, new BiomeKit.Opening(P(portalX, 0, iNear), 1.4f), new BiomeKit.Opening(P(portalX, 0, iFar), 2.1f));
+            BiomeKit.Guard(ctx, eclipse, new BiomeKit.Opening(P(portalX, 0, eNear), 1.8f));
 
             CoopKit.Checkpoint(ctx, P(causeX, 0, hNear + 1.6f), P(4, 2, 1.6f));
             CoopKit.Checkpoint(ctx, P((shadeX + ledgeX) * 0.5f, 0, cNearShade + 2.2f), P(9, 2, 1.6f));
             CoopKit.Checkpoint(ctx, P(portalX, 0, iNear + 1.0f), P(4, 2, 1.4f));
+            CoopKit.Checkpoint(ctx, P(portalX, 0, eNear + 1.0f), P(4, 2, 1.4f));
 
             // ================================================================ trails + lanterns
             ForestV2Stage.Trail(ctx, C, P(0, 0, -1.2f), P(-0.4f, 0, 1.0f), P(causeX, 0, sRim - 0.5f));
@@ -447,8 +477,13 @@ namespace SkyIsle.EditorTools
             ForestV2Stage.Trail(ctx, C, P(shadeX + 0.6f, 0, cNearShade + 1.4f), P(5.4f, 0, cz - 3.0f), P(starAt.x - 1.6f, 0, starAt.z - 2.6f));
             ForestV2Stage.Trail(ctx, C, P(1.6f, 0, cz - 1.6f), P(1.4f, 0, cz + 2.4f), P(portalX, 0, cFarPortal - 1.2f));
             ForestV2Stage.Trail(ctx, C, P(portalX, 0, iNear + 0.5f), P(portalX, 0, iz - 2.6f));
+            ForestV2Stage.Trail(ctx, C, P(portalX, 0, iz + 0.2f), P(portalX, 0, iFar - 0.5f));
+            ForestV2Stage.Trail(ctx, C, P(portalX, 0, eNear + 0.5f), P(portalX, 0, orreryZ - 2.6f));
+            ForestV2Stage.Trail(ctx, C, P(portalX + 0.6f, 0, orreryZ - 2.4f), wheelAt + P(1.5f, 0, -1.8f), wheelAt + P(1.5f, 0, 0));
+            ForestV2Stage.Trail(ctx, C, P(portalX - 0.6f, 0, orreryZ - 2.4f), panAt + P(0, 0, -1.6f));
             foreach (var l in new[] { P(1.6f, 0, sRim - 1.4f), P(causeX - 1.6f, 0, hNear + 1.2f), P(shadeX + 1.9f, 0, hFarShade - 1.6f),
-                                      P(shadeX + 1.9f, 0, cNearShade + 1.4f), P(portalX + 1.9f, 0, cFarPortal - 1.0f), P(portalX - 1.9f, 0, iNear + 1.2f) })
+                                      P(shadeX + 1.9f, 0, cNearShade + 1.4f), P(portalX + 1.9f, 0, cFarPortal - 1.0f), P(portalX - 1.9f, 0, iNear + 1.2f),
+                                      P(portalX + 1.9f, 0, eNear + 1.2f), P(portalX - 1.9f, 0, eNear + 1.2f) })
                 Lantern(ctx, l);
 
             // ================================================================ solution waypoints (editor-only; SanctuaryV2Playtest)
@@ -478,6 +513,16 @@ namespace SkyIsle.EditorTools
             WP(ctx, "WP_IsletLanding", P(portalX, 0, iNear + 1.0f));
             WP(ctx, "WP_TileWalk", P(portalX, 0, iz - 1.4f));
             for (int i = 0; i < 4; i++) WP(ctx, "WP_Tile_" + kinds[tileKinds[i]], P(portalX, 0, iz - 1.4f) + tileOffsets[i]);
+            WP(ctx, "WP_IsletFar", P(portalX, 0, iFar - 1.2f));
+            WP(ctx, "WP_StarBridgeEnd", P(portalX, 0, eNear + 1.2f));
+            WP(ctx, "WP_EclipseMid", orreryAt + P(0, 0, -2.6f));
+            WP(ctx, "WP_WheelSide", wheelAt + P(1.5f, 0, -1.8f));
+            WP(ctx, "WP_WheelFront", wheelAt + P(1.5f, 0, 0));
+            WP(ctx, "WP_WheelIn", wheelAt);
+            WP(ctx, "WP_PanFront", panAt + P(0, 0, -2.0f));
+            WP(ctx, "WP_Pan", panAt);
+            WP(ctx, "WP_GateLeft", panAt + P(0, 0, 2.8f));
+            WP(ctx, "WP_GateRight", wheelAt + P(1.5f, 0, 2.8f));
             WP(ctx, "WP_Portal", waygateAt);
 
             // ================================================================ dressing
@@ -493,6 +538,10 @@ namespace SkyIsle.EditorTools
             BiomeKit.Decor(ctx, C + "Tree_Twisted_Variation", P(11.4f, 0, cz + 2.6f), 140f, 0.8f, Tr);
             BiomeKit.Decor(ctx, C + "CrystalCluster_Purple", P(-6.4f, 0, cz - 4.4f), 200f, 0.75f);
             BiomeKit.Decor(ctx, C + "CrystalShards", P(portalX + 3.6f, 0, iz + 1.4f), 0f, 1f, N);
+            BiomeKit.Decor(ctx, C + "Tree_Twisted", P(portalX - 5.6f, 0, orreryZ + 2.4f), 80f, 0.85f, Tr);
+            BiomeKit.Decor(ctx, C + "CrystalCluster_Blue", P(portalX + 5.4f, 0, waygateZ - 0.6f), 120f, 0.8f);
+            BiomeKit.Decor(ctx, C + "CrystalCluster_Purple", P(portalX - 4.2f, 0, waygateZ + 0.4f), 300f, 0.75f);
+            BiomeKit.Islet(ctx, C + "SanctuaryIslet_02", P(-16f, -5f, ez + 2f), 200f, 1.2f);
 
             BiomeKit.Islet(ctx, C + "SanctuaryIslet_01", P(-18f, -3f, 6f), 20f, 1.3f);
             BiomeKit.Islet(ctx, C + "SanctuaryIslet_02", P(19f, -4f, hubZ - 4f), 140f, 1.3f);
@@ -501,13 +550,14 @@ namespace SkyIsle.EditorTools
 
             BiomeKit.Scatter(ctx, new[] { C + "GlowingMushrooms", C + "CrystalShards", C + "Crystal_Accent", C + "Fireflies" }, 8, 0.8f, 1.1f, 1.6f);
             BiomeKit.Fireflies(ctx, P(-3f, 1.2f, -1f), P(3f, 1.2f, 1f), P(-5f, 1.4f, hubZ), P(8f, 1.6f, hubZ + 2f),
-                P(-2f, 1.2f, cz + 4f), P(9f, 1.2f, cz - 3f), P(portalX + 3f, 1.2f, iz));
+                P(-2f, 1.2f, cz + 4f), P(9f, 1.2f, cz - 3f), P(portalX + 3f, 1.2f, iz), P(portalX - 3.5f, 1.4f, orreryZ + 2f), P(portalX + 4f, 1.4f, waygateZ));
             BiomeKit.EdgeClusters(ctx, new[] { C + "Isle_EdgeCluster_A", C + "Isle_EdgeCluster_B", C + "Isle_EdgeCluster_C" });
 
             // ================================================================ role cues: amber = Ember, blue = Tide, both colours = either/both
             var E = RoleCue.Role.Ember; var Td = RoleCue.Role.Tide; var B = RoleCue.Role.Both;
             var mirrorsDone = beamsGo.GetComponent<PuzzleLink>();
-            var gateDone = waygate.GetComponent<PuzzleLink>();
+            var gateDone = tilesRoot.GetComponent<PuzzleLink>();
+            var eclipseDone = waygate.GetComponent<PuzzleLink>();
             RoleCueKit.AtWaypoint(ctx, "WP_CauseStart", Td, 0.9f);
             RoleCueKit.AtWaypoint(ctx, "WP_WindPlate", Td, 0.95f);
             RoleCueKit.AtWaypoint(ctx, "WP_LedgeFront", E, 0.95f);
@@ -523,9 +573,11 @@ namespace SkyIsle.EditorTools
             var tilesCue = RoleCueKit.AtWaypoint(ctx, "WP_TileWalk", B, 0.7f);
             tilesCue.doneLink = gateDone;
             tilesCue.showColumn = false;
+            RoleCueKit.AtWaypoint(ctx, "WP_WheelIn", E, 0.7f).doneLink = eclipseDone;
+            RoleCueKit.AtWaypoint(ctx, "WP_Pan", Td, 0.95f).doneLink = eclipseDone;
             PuzzleTidy.ClearPathsUnderPuzzle(ctx);
 
-            var hud = UIBuilder.BuildStageHud(lib, 3, GameFlow.StageTitles[2], "Still the gale, cross in a Giant's shadow, aim the moonlight and read the stars together.", false);
+            var hud = UIBuilder.BuildStageHud(lib, 3, GameFlow.StageTitles[2], "Still the gale, cross in a Giant's shadow, aim the moonlight, read the stars and make an eclipse together.", false);
             exitPortal.completePanel = hud.completePanel;
             StageKit.Finish(ctx, false);
             BiomeKit.ReportUnused();

@@ -143,6 +143,16 @@ namespace SkyIsle.Testing
 
         protected IEnumerator Wait(float s) { yield return new WaitForSeconds(s); }
 
+        /// <summary>Puts a character on a waypoint (for tests that start partway through a stage).</summary>
+        protected IEnumerator Teleport(Rigidbody who, string wp, Vector3 offset)
+        {
+            Vector3 p = W(wp) + offset + Vector3.up * (0.5f * who.transform.localScale.y + 0.05f);
+            who.position = who.transform.position = p;
+            who.linearVelocity = Vector3.zero;
+            who.GetComponent<CanJump>().ClearGround();
+            yield return Wait(0.4f);
+        }
+
         protected IEnumerator SetPower(PlayerAbility who, int lvl)
         {
             bool ok = who.SetLevel(lvl);

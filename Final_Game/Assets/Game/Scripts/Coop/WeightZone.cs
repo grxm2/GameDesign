@@ -54,6 +54,26 @@ namespace SkyIsle
             }
         }
 
+        readonly List<PlayerAbility> exact = new List<PlayerAbility>();
+
+        /// <summary>
+        /// Occupants inside the box collider's own (rotated) box. <see cref="Occupants"/> tests world-axis
+        /// bounds, which on a level turned 45 degrees reach ~40% further out at the corners.
+        /// </summary>
+        public List<PlayerAbility> ExactOccupants(float margin = 0f)
+        {
+            exact.Clear();
+            var box = zone as BoxCollider;
+            foreach (var a in Occupants)
+            {
+                if (!box) { exact.Add(a); continue; }
+                Vector3 p = box.transform.InverseTransformPoint(a.transform.position) - box.center;
+                Vector3 h = box.size * 0.5f + Vector3.one * margin;
+                if (Mathf.Abs(p.x) <= h.x && Mathf.Abs(p.y) <= h.y && Mathf.Abs(p.z) <= h.z) exact.Add(a);
+            }
+            return exact;
+        }
+
         public float TotalWeight
         {
             get

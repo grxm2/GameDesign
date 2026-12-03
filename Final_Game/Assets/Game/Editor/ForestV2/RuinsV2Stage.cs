@@ -6,6 +6,9 @@ namespace SkyIsle.EditorTools
 {
     /// <summary>
     /// Stage 2 ANCIENT RUINS, layout V2 (bigger sandstone islands from Waygate_Isles_Ruins_V2):
+    ///   0. Sunken courtyard (start island, 3.6 m below the entry): Heavy Tide sinks into the quicksand pit
+    ///      (cut into the courtyard floor) onto its buried floor, which pushes the Sun Pillar up so Ember rides to
+    ///      the balcony; then Giant Ember stomps the sun pump and the geyser flings Feather Tide (floating on the sand) up too.
     ///   1. Seesaw lift up the 5.2 m cliff to the terrace. It only moves when one side is much heavier, so the
     ///      pair can never both ride up: Giant Ember sends Feather Tide up (or Heavy Tide sends Ember up), and
     ///      the rider steps on the switch by the cliff to reveal a sunstone stair for the partner to climb.
@@ -257,7 +260,7 @@ namespace SkyIsle.EditorTools
             passage.stoneLanding = farRim + 0.85f;
             passage.glassLanding = glassEnd.z - 0.85f;
 
-            passage.entryReturn = Recovery("Entry return", At("WP_Spawn"));
+            passage.entryReturn = Recovery("Entry return", At("WP_EntryStart"));
             passage.glassReturn = Recovery("Sky-glass bank return", At("WP_GlassStart"));
             passage.stoneReturn = Recovery("Stone bank return", stoneStart);
             Transform Recovery(string name, Vector3 at)
@@ -288,6 +291,11 @@ namespace SkyIsle.EditorTools
             var stairDone = stair.GetComponent<PuzzleLink>();
             var barrierDone = ctx.puzzle.Find("Barrier").GetComponent<PuzzleLink>();
             var gateOpen = portal.transform.Find("Swirl").gameObject;
+
+            // sunken courtyard: Tide sinks in the cistern, Ember rides the piston and works the pump
+            RoleCueKit.AtWaypoint(ctx, "WP_Cistern", Td, 1.1f);
+            RoleCueKit.AtWaypoint(ctx, "WP_Piston", E, 0.95f);
+            RoleCueKit.AtWaypoint(ctx, "WP_Pump", E, 0.9f);
 
             RoleCueKit.AtWaypoint(ctx, "WP_RampSwitch", B, 0.75f).doneLink = stairDone;
 
@@ -595,12 +603,43 @@ namespace SkyIsle.EditorTools
             BiomeKit.Log($"Ruins V2: lift x {liftX:0.00} (edge spread {flattest:0.00}), terrace z {terraceZ:0.00}, ramp x {rampX:0.00} (terrace lip {bestGap:0.00} from entry rim), " +
                          $"glass x {glassX:0.00} gap {sNearG - tFarG:0.00}, stone x {stoneX:0.00} gap {sNearS - tFarS:0.00}");
 
+            // ================================================================ 0. sunken courtyard: a new start island 3.6 m below the entry
+            // (quicksand pit + Sun Pillar + sun pump; see SandCistern). Its far rim stops 1.55 m short of the
+            // entry island's near rim; the pillar stands on that rim and rises to a balcony on the entry island.
+            const float Low = -3.6f, pistonX = 0.5f;
+            var sunken = BiomeKit.Island(ctx, R + "Isle_Court_M_A", P(pistonX - 1f, Low, 0), 180f);
+            float entryNear = Rim(entry, pistonX, -1);
+            float sunkenZ = entryNear - 1.55f - Rim(sunken, pistonX, +1);
+            ForestV2Stage.MoveIsland(sunken, P(pistonX - 1f, Low, sunkenZ));
+            float sunkenFar = Rim(sunken, pistonX, +1);
+            var sunkenC = sunken.center;
+            const float pitHalf = SandCisternKit.Inner * 0.5f;
+            var basinAt = P(sunkenC.x, Low, sunkenFar - 6.8f);
+            var pistonAt = P(pistonX, Low, sunkenFar - 1.05f);
+            var ledgeAt = P(pistonX, 0, sunkenFar + 0.92f);
+            var pumpAt = P(pistonX + 2.4f, 0, entryNear + 1.6f);
+            var geyserLanding = P(pistonX - 2.6f, 0, entryNear + 2.0f);
+            BiomeKit.Log($"Ruins V2: sunken courtyard z {sunkenZ:0.00}, far rim {sunkenFar:0.00}, entry near rim {entryNear:0.00}, basin {basinAt}, piston {pistonAt}");
+
             // ================================================================ players
-            var spawn = P(-3.0f, 0.55f, -3.6f);
+            var spawn = P(sunkenC.x + 4.5f, Low + 0.55f, sunkenC.z - 3.5f);
             StageKit.SpawnPlayer(ctx, spawn);
             StageKit.CreateCamera(ctx);
             StageKit.CreateKillZone(ctx);
-            BiomeKit.PortalParts(ctx, R + "Portal_Gold_Frame", R + "Portal_Gold_Surface", P(-6.4f, 0, -4.0f), 20f);
+            BiomeKit.PortalParts(ctx, R + "Portal_Gold_Frame", R + "Portal_Gold_Surface", P(sunkenC.x + 6.8f, Low, sunkenC.z - 4.6f), 20f);
+
+            // the rune channel from the pump runs to the cliff edge, down the cliff, across a little stone trough
+            // over the gap and along the courtyard floor to the pit's corner
+            var pumpRoute = new[] {
+                pumpAt + P(0, 0, -0.95f), P(pumpAt.x, 0, entryNear - 0.15f), P(pumpAt.x, Low, entryNear - 0.15f),
+                P(pumpAt.x, Low, sunkenFar - 0.5f), P(basinAt.x + pitHalf + 1.0f, Low, basinAt.z + pitHalf - 0.6f) };
+            var pit = SandCisternKit.Build(ctx, sunken, basinAt, pistonAt, ledgeAt, pumpAt, geyserLanding, pumpRoute);
+            float sandY = pit.sandY;
+            pistonAt.y = pit.pistonGround;
+            var pitEdge = basinAt + P(0, 0, -pitHalf - 1.4f);
+            StageKit.Hint(ctx, pitEdge, P(3f, 2, 2.4f), "Quicksand! Anything heavy sinks right in... and anything lighter floats.", 7f);
+            StageKit.Hint(ctx, pistonAt + P(0, 0, -2.4f), P(3f, 2, 2.4f), "The Sun Pillar is wired to the bottom of the quicksand. Press the bottom hard enough and it rises.", 7f);
+            StageKit.Hint(ctx, P(pistonX, 0, entryNear + 1.3f), P(3f, 2, 2f), "A sun pump! Stomp it hard to blast a geyser out of the quicksand below.", 7f);
 
             // ================================================================ 1. seesaw lift + sunstone stair
             var lift = BiomeKit.Lift(ctx, R + "CounterweightLift", P(liftX, -0.3f, entryRimLift - 0.9f), 0f, Up, 1.8f);
@@ -620,7 +659,7 @@ namespace SkyIsle.EditorTools
             var stairApproach = stairStart + P(0, 0.1f, -0.6f);
             var sunstone = BuildSunstoneStair(ctx, rampSwitch, stairStart, stairCrest, stairLanding);
 
-            StageKit.Hint(ctx, spawn, P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
+            StageKit.Hint(ctx, P(spawn.x, Low, spawn.z), P(6, 2, 3), "Ember: HEIGHT (Q / E). Tide: WEIGHT (, / .).", 6f);
             StageKit.Hint(ctx, P(liftX, 0, entryRimLift - 3.2f), P(7, 2, 2.2f), "A seesaw lift! A platform only rises when the other side is MUCH heavier. Who is heavy, and who is light?", 8f);
             StageKit.Hint(ctx, stairApproach, P(3.4f, 2, 2f), "Follow the golden sparks. Whoever rode the lift up can wake the sunwood stair from above.", 6f);
             StageKit.Hint(ctx, switchAt, P(3, 2, 2.4f), "This rune builds the sunwood stair for your partner.", 5f);
@@ -709,7 +748,9 @@ namespace SkyIsle.EditorTools
 
             // ================================================================ rails
             BiomeKit.Guard(ctx, entry, new BiomeKit.Opening(new Vector3(pa.x, 0, Rim(entry, pa.x, +1)), 1.9f),
-                new BiomeKit.Opening(new Vector3(pb.x, 0, Rim(entry, pb.x, +1)), 1.9f), rampGap);
+                new BiomeKit.Opening(new Vector3(pb.x, 0, Rim(entry, pb.x, +1)), 1.9f), rampGap,
+                new BiomeKit.Opening(P(pistonX, 0, entryNear), 1.3f));   // the piston ledge
+            BiomeKit.Guard(ctx, sunken, new BiomeKit.Opening(P(pistonX, Low, sunkenFar), 1.4f));   // the piston stands on the rim
             // Raise the entry rail tops out of Giant jump range so they cannot serve as stepping stones.
             foreach (var rail in entry.go.transform.Find("EdgeGuard (invisible)").GetComponentsInChildren<BoxCollider>())
             {
@@ -728,11 +769,16 @@ namespace SkyIsle.EditorTools
             woodGrow.gapBlockers = G(woodGapT.blocker, woodGapS.blocker);
             glassReveal.edgeBlockers = G(glassGapT.blocker, glassGapS.blocker);
 
+            CoopKit.Checkpoint(ctx, P(pistonX - 1.0f, 0, entryNear + 2.2f), P(7, 2, 2.4f));   // up from the sunken courtyard
             CoopKit.Checkpoint(ctx, P(liftX + 0.5f, Up, tNearLift + 2.0f), P(9, 2, 1.8f));
             CoopKit.Checkpoint(ctx, P(glassX, Up, sNearG + 1.6f), P(3, 2, 1.6f));
             CoopKit.Checkpoint(ctx, P(stoneX, Up, sNearS + 2.4f), P(4, 2, 1.6f));
 
             // ================================================================ trails
+            // sunken courtyard: spawn -> pit edge, spawn -> Sun Pillar (round the pit's right side); entry: balcony / geyser pad -> the old start
+            ForestV2Stage.Trail(ctx, R, P(spawn.x - 0.8f, Low, spawn.z + 0.2f), P((spawn.x + pitEdge.x) * 0.5f, Low, pitEdge.z - 0.5f), pitEdge + P(0.3f, 0, -0.3f));
+            ForestV2Stage.Trail(ctx, R, P(spawn.x - 0.2f, Low, spawn.z + 0.9f), P(basinAt.x + pitHalf + 2.0f, Low, basinAt.z), pistonAt + P(0.6f, 0, -2.2f));
+            ForestV2Stage.Trail(ctx, R, P(pistonX, 0, entryNear + 1.0f), P(-1.0f, 0, entryNear + 3.2f), P(-2.2f, 0, -2.8f));
             ForestV2Stage.Trail(ctx, R, P(-2.2f, 0, -2.8f), P(-1.0f, 0, -0.6f), P(liftX + 0.4f, 0, entryRimLift - 3.0f));
             ForestV2Stage.Trail(ctx, R, P(-0.6f, 0, -1.6f), P(2.6f, 0, -0.8f), P(rampX - 0.4f, 0, rampZ - 2.6f));
             ForestV2Stage.Trail(ctx, R, P(liftX + 0.6f, Up, tNearLift + 1.6f), P(1.0f, Up, tNearLift + 3.4f), P(rampX - 1.6f, Up, terraceNearRamp + 3.2f));
@@ -743,7 +789,19 @@ namespace SkyIsle.EditorTools
             ForestV2Stage.Trail(ctx, R, P(stoneX, Up, sNearS + 1.6f), P(stoneX - 1.8f, Up, sanctZ + 1.0f), P(0.6f, Up, sanctZ + 2.0f));
 
             // ================================================================ solution waypoints (editor-only; RuinsV2Playtest)
-            WP(ctx, "WP_Spawn", P(spawn.x, 0, spawn.z));
+            WP(ctx, "WP_Spawn", P(spawn.x, Low, spawn.z));
+            WP(ctx, "WP_EntryStart", P(-3.0f, 0, -3.6f));   // the old start: where the passage returns shortcut-takers
+            WP(ctx, "WP_CisternEdge", pitEdge);
+            WP(ctx, "WP_PitRimA", basinAt + P(-1.4f, 0, -pitHalf - 0.6f));   // on the flagstone rim, outside the sand
+            WP(ctx, "WP_PitRimB", basinAt + P(1.4f, 0, -pitHalf - 0.6f));
+            WP(ctx, "WP_Cistern", P(basinAt.x, sandY, basinAt.z));
+            WP(ctx, "WP_PistonFront", pistonAt + P(0, 0, -2.4f));
+            WP(ctx, "WP_Piston", pistonAt);
+            WP(ctx, "WP_Ledge", ledgeAt);
+            WP(ctx, "WP_LedgeIn", P(pistonX, 0, entryNear + 1.4f));
+            WP(ctx, "WP_PumpFront", pumpAt + P(0, 0, 2.8f));
+            WP(ctx, "WP_Pump", pumpAt);
+            WP(ctx, "WP_GeyserLanding", geyserLanding);
             WP(ctx, "WP_LiftFront", P(liftX, 0, entryRimLift - 3.0f));
             WP(ctx, "WP_LiftA", new Vector3(pa.x, 0, pa.z));
             WP(ctx, "WP_LiftB", new Vector3(pb.x, 0, pb.z));

@@ -71,10 +71,12 @@ namespace SkyIsle.Testing
             var lightBridge = level.Find("Bridges/LightBridge").gameObject;
             var glyphs = Find<GlyphSequence>("Puzzle/StarChart");
             var exit = level.Find("Puzzle/StarWaygate/ExitPortal").gameObject;
+            var starBridge = level.Find("Bridges/StarBridge").gameObject;
+            var orrery = Find<EclipseOrrery>("Puzzle/EclipseOrrery");
             string[] kinds = { "Crescent", "Star", "Sun", "Wave" };
 
             Check(wind.activeSelf && !calm.activeSelf, "The gale blows across the causeway at the start");
-            Check(!updraft.activeSelf && !lightBridge.activeSelf && !exit.activeSelf, "Updraft asleep, no light bridge, waygate closed at the start");
+            Check(!updraft.activeSelf && !lightBridge.activeSelf && !starBridge.activeSelf && !exit.activeSelf, "Updraft asleep, no light or star bridge, waygate closed at the start");
 
             // ---- 1. the wind causeway
             yield return SetPower(height, 2);
@@ -253,10 +255,69 @@ namespace SkyIsle.Testing
             yield return Wait(0.6f);
             bool allLit = true;
             foreach (var s in glyphs.starsLit) allLit &= s && s.activeSelf;
-            Check(allLit && exit.activeSelf, "Four stars light and the star waygate opens");
+            yield return Wait(1.6f);
+            Check(allLit && starBridge.activeSelf && !exit.activeSelf, "Four stars light and a star bridge reaches the Eclipse Isle (the waygate still sleeps)");
+
+            // ---- 5. the Eclipse Isle orrery
+            yield return Route(tide, "WP_TileWalk", "WP_IsletFar", "WP_StarBridgeEnd", "WP_EclipseMid");
+            Check(lastReached, "Tide crosses the star bridge to the Eclipse Isle");
+            yield return Route(ember, "WP_CourtMid", "WP_BridgeFront", "WP_IsletLanding", "WP_TileWalk", "WP_IsletFar", "WP_StarBridgeEnd", "WP_EclipseMid");
+            if (!lastReached) Blockers(ember);
+            Check(lastReached, "Ember crosses the star bridge too");
+            Note($"Orrery starts at azimuth {orrery.Azimuth:0}, lean {orrery.Tilt:0.0}");
+
+            // Heavy on the pan levels the ring, but the moon is out of line
+            yield return Route(tide, "WP_PanFront");
+            yield return SetPower(weight, 2);
+            yield return Walk(tide, "WP_Pan", 8f, 0.35f);
+            yield return Wait(2.0f);
+            Check(orrery.Level && !orrery.Active, $"Heavy Tide on the balance pan levels the ring, but out of line there is no eclipse (lean {orrery.Tilt:0.0})");
+            yield return Walk(tide, "WP_PanFront", 8f);
+            yield return Wait(2.0f);
+            Check(orrery.Tilt > 8f, "The ring leans again once the pan is empty");
+            yield return SetPower(weight, 1);
+
+            // the moon wheel: only Tiny fits
+            yield return SetPower(height, 1);
+            yield return Route(ember, "WP_WheelSide", "WP_WheelFront");
+            Check(lastReached, "Ember reaches the moon wheel");
+            yield return Walk(ember, "WP_WheelIn", 3f, 0.3f);
+            Check(orrery.Driver == null && Flat(ember.position, W("WP_WheelIn")) > 0.6f, "Normal Ember does not fit into the moon wheel");
+            yield return Walk(ember, "WP_WheelFront", 3f);
+            yield return SetPower(height, 0);
+            yield return Walk(ember, "WP_WheelIn", 5f, 0.25f);
+            Check(orrery.Driver == height, "Tiny Ember climbs into the moon wheel");
+
+            Vector3 fwd = orrery.wheelZone.transform.forward; fwd.y = 0f; fwd.Normalize();
+            Vector3 wheel = W("WP_WheelIn");
+            float az0 = orrery.Azimuth;
+            for (float t = 0; t < 1.5f; t += Time.fixedDeltaTime) { Steer(ember, wheel + fwd * 6f); yield return new WaitForFixedUpdate(); }
+            Check(Mathf.Abs(Mathf.DeltaAngle(az0, orrery.Azimuth)) > 15f && Flat(ember.position, wheel) < 0.5f,
+                $"Running in the wheel turns the moon ring while Ember stays put (turned {Mathf.DeltaAngle(az0, orrery.Azimuth):0} degrees)");
+            for (float t = 0; t < 30f && Mathf.Abs(orrery.Offset) > 4f; t += Time.fixedDeltaTime)
+            {
+                float off = orrery.Offset;
+                Steer(ember, wheel + fwd * Mathf.Sign(off) * 6f, Mathf.Abs(off) < 25f ? 0.45f : 1f);
+                yield return new WaitForFixedUpdate();
+            }
+            Stop(ember);
+            yield return Wait(2.0f);
+            Check(Mathf.Abs(orrery.Offset) < 3f, $"Ember stops near the mark and the ring clicks into line (off by {orrery.Offset:0.0} degrees)");
+            Check(!orrery.Active && orrery.Tilt > 8f, "Moon in line but the ring leans: the shadow misses the dial, no eclipse");
+
+            yield return Route(tide, "WP_Pan");
+            yield return Wait(1.5f);
+            Check(!orrery.Active && orrery.Tilt > 8f, "Normal Tide is too light to level the orrery");
+            yield return SetPower(weight, 2);
+            yield return Wait(2.5f);
+            Check(orrery.Active && exit.activeSelf, "Heavy Tide levels the aligned ring: eclipse! The star waygate wakes");
+            yield return Wait(1.0f);
 
             // ---- the waygate (the complete panel pauses time, so walk in real time)
-            yield return Route(ember, "WP_CourtMid", "WP_BridgeFront", "WP_IsletLanding", "WP_TileWalk", "WP_Portal");
+            yield return SetPower(weight, 1);
+            yield return Route(tide, "WP_GateLeft");
+            yield return Walk(ember, "WP_WheelFront", 4f);
+            yield return Route(ember, "WP_GateRight", "WP_Portal");
             if (!lastReached) Blockers(ember);
             Check(lastReached, "Ember crosses to the star waygate");
             Check(!GameHUD.Instance.IsCompleted, "One player alone does not finish the stage");
