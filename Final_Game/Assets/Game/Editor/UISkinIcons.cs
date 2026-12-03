@@ -21,7 +21,7 @@ namespace SkyIsle.EditorTools
             sTide = Save(Buddy(H("#5FB3BA"), H("#3E8890"), H("#A6DDE0"), H("#BFEFF5"), H("#7ACFE0"), 0f), "Cozy_Tide.png", 0);
 
             // Stone waygate ring (transparent middle so the swirl can spin underneath).
-            Color stone = H("#C9BBA4"), stoneDark = H("#A8977E"), stoneHi = H("#E3D8C4"), rune = H("#7FE3C9");
+            Color stone = H("#EACB80"), stoneDark = H("#C29C55"), stoneHi = H("#FFF0C8"), rune = H("#C48FE6");
             sPortalFrame = Save(Make(128, 128, (x, y) =>
             {
                 float dx = x - 64f, dy = y - 64f, r = Mathf.Sqrt(dx * dx + dy * dy);
@@ -48,7 +48,7 @@ namespace SkyIsle.EditorTools
             }), "Cozy_PortalFrame.png", 0);
 
             // Swirling portal disc (spins under the frame).
-            Color deep = H("#2E8C86"), mint = H("#9EEBCB"), core = H("#F2FFF6");
+            Color deep = H("#7A4BA8"), mint = H("#E2B8F2"), core = H("#FFFFFF");
             sPortalSwirl = Save(Make(128, 128, (x, y) =>
             {
                 float dx = x - 64f, dy = y - 64f, r = Mathf.Sqrt(dx * dx + dy * dy);

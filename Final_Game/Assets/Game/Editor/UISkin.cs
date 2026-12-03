@@ -26,16 +26,21 @@ namespace SkyIsle.EditorTools
             return c;
         }
 
-        static readonly Color Ink = H("#4B3328");
-        static readonly Color TextBrown = H("#5B3D2B");
-        static readonly Color TextSoft = H("#8A6A4E");
-        static readonly Color Parchment = H("#FFF4DF");
-        static readonly Color ParchLip = H("#E9D2AC");
-        static readonly Color Stitch = H("#E2C59A");
-        static readonly Color Wood = H("#CC9363");
-        static readonly Color WoodLip = H("#9C6841");
-        static readonly Color WoodHi = H("#DFAD7C");
-        static readonly Color CreamText = H("#FFF7E8");
+        // Sink & Soar: bubbly white letters, sunny Sink yellow, sandy Soar gold, lilac "&", deep plum ink.
+        static readonly Color Ink = H("#3B2A4A");
+        static readonly Color TextBrown = H("#4A3560");
+        static readonly Color TextSoft = H("#8C76A6");
+        static readonly Color Parchment = H("#FFFDF7");
+        static readonly Color ParchLip = H("#E9DDF3");
+        static readonly Color Stitch = H("#E7D6F2");
+        static readonly Color Wood = H("#F9DE74");
+        static readonly Color WoodLip = H("#DDB443");
+        static readonly Color WoodHi = H("#FFF1B8");
+        static readonly Color CreamText = H("#FFFFFF");
+
+        // the kids' level colours, straight from the concept sheets
+        static readonly Color[] SoarLevels = { H("#9ED96E"), H("#F2A65A"), H("#A13D98") };   // tiny, med, huge
+        static readonly Color[] SinkLevels = { H("#6FA9EE"), H("#F2D43C"), H("#E8492F") };   // light, med, heavy
 
         struct Pal
         {
@@ -43,12 +48,13 @@ namespace SkyIsle.EditorTools
             public Pal(string f, string l, string h, string hv) { face = H(f); lip = H(l); hi = H(h); hover = H(hv); }
         }
 
-        static readonly Pal Leaf = new Pal("#8DC26F", "#5E9147", "#B4DC95", "#9CD17E");
-        static readonly Pal Cream = new Pal("#FFF4DF", "#DCC29A", "#FFFFFF", "#FFFAF0");
-        static readonly Pal Rose = new Pal("#EF9B7F", "#C46A54", "#F8C2AC", "#F5AA90");
-        static readonly Pal Teal = new Pal("#7FC6C1", "#4E918D", "#AADDD9", "#8FD2CD");
-        static readonly Pal Sun = new Pal("#F4B860", "#C9823A", "#FBD9A0", "#F7C578");
-        static readonly Pal Slot = new Pal("#F3E1C0", "#E2C9A0", "#F9EBD3", "#F3E1C0");
+        // (names kept from the cozy skin so every screen picks the new colours up)
+        static readonly Pal Leaf = new Pal("#C48FE6", "#9661BF", "#F1E2FB", "#D2A3F0");    // primary: lilac
+        static readonly Pal Cream = new Pal("#FFFDF7", "#DCCBEA", "#EEE2F8", "#FFF6D2");   // secondary: bubble white
+        static readonly Pal Rose = new Pal("#F48B74", "#C75946", "#FFD2C6", "#F79C87");    // danger: heavy red
+        static readonly Pal Teal = new Pal("#EACB80", "#C29C55", "#FFF0C8", "#EFD593");    // tags/ribbons: Soar gold
+        static readonly Pal Sun = new Pal("#F9DE74", "#D9AE3C", "#FFF5C9", "#FBE68E");     // celebration: Sink yellow
+        static readonly Pal Slot = new Pal("#F2EAF9", "#E3D3EF", "#FAF5FD", "#F2EAF9");
 
         public enum Style { Primary, Secondary, Danger }
 
@@ -115,7 +121,8 @@ namespace SkyIsle.EditorTools
             fSemi = AssetDatabase.LoadAssetAtPath<Font>(FontDir + "/Fredoka-SemiBold.ttf");
             if (!fBold) fBold = AssetDatabase.LoadAssetAtPath<Font>(LibraryBuilder.InstructorFontPath);
             if (!fSemi) fSemi = fBold;
-            if (sSolid && sRing && sGem && sTailFull && sTailFill && sCircle && IconsReady) return;
+            LoadArt();
+            if (sSolid && sRing && sGem && sTailFull && sTailFill && sCircle && IconsReady) { UseArtIcons(); return; }
 
             // Rounded rect, radius 32 (display radius is set per-image with pixelsPerUnitMultiplier).
             sSolid = Save(Make(128, 128, (x, y) =>
@@ -153,19 +160,29 @@ namespace SkyIsle.EditorTools
             sTailFull = Save(Make(84, 68, (x, y) => new Color(1, 1, 1, Mathf.Clamp01(0.5f - PolySdf(new Vector2(x, y), tail)))), "Cozy_TailFull.png", 0);
             sTailFill = Save(Make(84, 68, (x, y) => new Color(1, 1, 1, Mathf.Clamp01(-3.5f - PolySdf(new Vector2(x, y), tail)))), "Cozy_TailFill.png", 0);
             BuildIcons();
+            UseArtIcons();
+        }
+
+        /// <summary>The kids' portraits stand in for the old round buddy icons everywhere.</summary>
+        static void UseArtIcons()
+        {
+            if (aSoarBust[1]) sEmber = aSoarBust[1];
+            if (aSinkBust[1]) sTide = aSinkBust[1];
         }
 
         // ------------------------------------------------------------------ menu entry
-        [MenuItem("Tools/Puzzle Game/Apply cozy UI skin", priority = 45)]
+        [MenuItem("Tools/Puzzle Game/Apply Sink and Soar UI skin", priority = 45)]
         public static void ApplyAll()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             string previous = EditorSceneManager.GetActiveScene().path;
+            PlayerSettings.productName = GameFlow.GameTitle;
             EnsureAssets();
             BuildLoadingScreen();
 
             var scenes = new List<string> { GameFlow.MainMenuScene };
             scenes.AddRange(GameFlow.StageScenes);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(PuzzleGameMenu.ScenePath(GameFlow.TutorialScene))) scenes.Add(GameFlow.TutorialScene);
             foreach (var name in scenes)
             {
                 var scene = EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(name), OpenSceneMode.Single);
@@ -177,10 +194,10 @@ namespace SkyIsle.EditorTools
                 EditorSceneManager.SaveScene(scene);
             }
             if (!string.IsNullOrEmpty(previous) && !Application.isBatchMode) EditorSceneManager.OpenScene(previous);
-            Debug.Log("[UISkin] Cozy UI skin applied to " + scenes.Count + " scenes.");
+            Debug.Log("[UISkin] Sink & Soar UI skin applied to " + scenes.Count + " scenes.");
         }
 
-        [MenuItem("Tools/Puzzle Game/Apply cozy UI skin (skip Stage 2)", priority = 47)]
+        [MenuItem("Tools/Puzzle Game/Apply Sink and Soar UI skin (skip Stage 2)", priority = 47)]
         public static void ApplySkipStage2()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -235,24 +252,35 @@ namespace SkyIsle.EditorTools
             col.anchoredPosition = new Vector2(110, 24);
             col.sizeDelta = new Vector2(760, 820);
 
-            // Title: chunky cream lettering with a thick brown outline, slightly tilted.
+            // Title: the Sink & Soar logo (the team's own artwork), bobbing gently.
             var title = col.Find("Title").GetComponent<Text>();
             Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(-4, 6), new Vector2(1000, 140));
-            title.text = "Waygate Isles";
-            StyleText(title, 118, Parchment, TextAnchor.MiddleLeft, fBold);
-            title.horizontalOverflow = HorizontalWrapMode.Overflow;
-            title.rectTransform.localEulerAngles = new Vector3(0, 0, 2f);
-            InkText(title, 7f, new Vector2(0, -9), 0.55f);
-            Intro(title, 0.05f, new Vector2(0, 30), 0.85f, 1.8f);
+            title.text = "Sink & Soar";
+            StyleText(title, 96, Parchment, TextAnchor.MiddleLeft, fBold);
+            title.enabled = !aLogo;
+            if (aLogo)
+            {
+                var logoHost = Host(col, Fx + "Logo", new Vector2(0, 1), new Vector2(0, 1), new Vector2(-34, 52), new Vector2(640, 408));
+                logoHost.SetSiblingIndex(title.transform.GetSiblingIndex());
+                var logo = Host(logoHost, "Art", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+                Stretch(logo, Vector2.zero, Vector2.zero);
+                Img(logo, aLogo, Color.white, Image.Type.Simple);
+                var bob = Get<UIOrnament>(logo.gameObject);
+                bob.bobHeight = 6f; bob.bobSpeed = 1.3f;
+                Sparkle(logoHost, new Vector2(1, 1), new Vector2(-40, -26), 46, 90f, 1.7f);
+                Sparkle(logoHost, new Vector2(0, 0), new Vector2(64, 34), 32, -70f, 2.3f);
+                Intro(logoHost, 0.05f, new Vector2(0, 40), 0.55f, 2.2f, 0.6f);
+            }
+            else Intro(title, 0.05f, new Vector2(0, 30), 0.85f, 1.8f);
 
-            // Subtitle on a teal tag.
+            // Subtitle on a sandy Soar-gold tag.
             var sub = col.Find("Subtitle").GetComponent<Text>();
-            var tag = Host(col, Fx + "SubtitleTag", new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -142), new Vector2(440, 50));
+            var tag = Host(col, Fx + "SubtitleTag", new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -366), new Vector2(470, 52));
             tag.SetSiblingIndex(sub.transform.GetSiblingIndex());
-            Block(tag, Teal, 16, 5, 3.5f, true);
-            Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -142), new Vector2(440, 45));
-            sub.text = "a floating-isle puzzle adventure";
-            StyleText(sub, 23, CreamText, TextAnchor.MiddleCenter, fBold);
+            Block(tag, Teal, 18, 5, 3.5f, true);
+            Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -366), new Vector2(470, 47));
+            sub.text = "a size & weight co-op puzzle adventure";
+            StyleText(sub, 22, CreamText, TextAnchor.MiddleCenter, fBold);
             InkText(sub, 2.5f, Vector2.zero, 0f);
             Intro(tag, 0.2f, new Vector2(-30, 0));
             Intro(sub, 0.2f, new Vector2(-30, 0));
@@ -266,24 +294,33 @@ namespace SkyIsle.EditorTools
             }
 
             // Wooden board with the three main buttons.
-            var board = Host(col, Fx + "Board", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -210), new Vector2(460, 386));
+            var board = Host(col, Fx + "Board", new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -440), new Vector2(460, 446));
             board.SetSiblingIndex(sub.transform.GetSiblingIndex() + 1);
             Board(board);
             Intro(board, 0.15f, new Vector2(0, -30), 0.94f, 1.4f);
 
             var start = col.Find("StartButton").GetComponent<Button>();
-            SkinButton(start, Style.Primary, new Vector2(36, -248), new Vector2(388, 102), 40, "Start Game");
+            SkinButton(start, Style.Primary, new Vector2(36, -476), new Vector2(388, 100), 40, "Start Game");
             start.GetComponent<UIButtonFX>().idlePulse = true;
             Intro(start, 0.28f, new Vector2(0, -20));
 
+            // How to Play: opens the illustrated tutorial (replaces the old controls card)
+            // How to Play: loads the playable Training Isle
+            var oldTut = ui.Find("TutorialPanel");
+            if (oldTut) Object.DestroyImmediate(oldTut.gameObject);
+            var howTo = HowToPlayButton(col, menu);
+            howTo.transform.SetSiblingIndex(start.transform.GetSiblingIndex() + 1);
+            SkinButton(howTo, Style.Secondary, new Vector2(36, -588), new Vector2(388, 80), 30, "How to Play");
+            Intro(howTo, 0.31f, new Vector2(0, -20));
+
             var settings = col.Find("SettingsButton");
             var settingsButton = settings ? settings.GetComponent<Button>() : NewButton(col, "SettingsButton", menu ? (UnityEngine.Events.UnityAction)menu.OpenSettings : null);
-            settingsButton.transform.SetSiblingIndex(start.transform.GetSiblingIndex() + 1);
-            SkinButton(settingsButton, Style.Secondary, new Vector2(36, -368), new Vector2(388, 86), 32, "Settings");
+            settingsButton.transform.SetSiblingIndex(howTo.transform.GetSiblingIndex() + 1);
+            SkinButton(settingsButton, Style.Secondary, new Vector2(36, -680), new Vector2(388, 80), 30, "Settings");
             Intro(settingsButton, 0.34f, new Vector2(0, -20));
 
             var quit = col.Find("QuitButton").GetComponent<Button>();
-            SkinButton(quit, Style.Danger, new Vector2(36, -472), new Vector2(388, 86), 32, "Quit");
+            SkinButton(quit, Style.Danger, new Vector2(36, -772), new Vector2(388, 80), 30, "Quit");
             Intro(quit, 0.4f, new Vector2(0, -20));
 
             // Controls note card, bottom right.
@@ -297,8 +334,23 @@ namespace SkyIsle.EditorTools
             StyleText(helpText, 20, TextBrown, TextAnchor.MiddleLeft, fSemi, 1.15f);
             Intro(help, 0.55f, new Vector2(0, -30));
 
+            MenuKids(ui, help);
+            help.gameObject.SetActive(false);   // the controls now live in How to Play
+
             BuildSettings(ui, menu);
             if (menu) BuildModeSelect(ui, menu);
+
+        }
+
+        /// <summary>Main-menu "How to Play" button: loads the Training Isle (listener rewired every pass).</summary>
+        static Button HowToPlayButton(Transform col, MainMenuController menu)
+        {
+            var t = col.Find("HowToPlayButton");
+            if (!t) return NewButton(col, "HowToPlayButton", menu ? (UnityEngine.Events.UnityAction)menu.PlayTutorial : null);
+            var b = t.GetComponent<Button>();
+            for (int i = b.onClick.GetPersistentEventCount() - 1; i >= 0; i--) UnityEditor.Events.UnityEventTools.RemovePersistentListener(b.onClick, i);
+            if (menu) UnityEditor.Events.UnityEventTools.AddPersistentListener(b.onClick, menu.PlayTutorial);
+            return b;
         }
 
         /// <summary>Plain uGUI button with a Label child and a persistent click listener.</summary>
@@ -330,36 +382,85 @@ namespace SkyIsle.EditorTools
             dim.raycastTarget = true;
             Overlay(panel);
 
-            var box = Host(panel, "Box", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(700, 540));
+            var box = Host(panel, "Box", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(1240, 800));
             box.gameObject.AddComponent<Image>();
             Board(box);
             Intro(box, 0f, new Vector2(0, -30), 0.85f, 1.8f, 0.4f);
             var title = Host(box, "Title", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(320, 64)).gameObject.AddComponent<Text>();
             Ribbon(box, title, "Settings", Teal, 330);
 
-            float y = -112f;
-            RowLabel(box, "Volume", y);
-            menu.volumeSlider = CozySlider(box, new Vector2(300, y - 10), new Vector2(340, 54), menu.SetVolume);
+            // two columns: sound + game on the left, display on the right
+            const float left = 56f, right = 650f, top = -122f, step = 94f;
+            SectionTag(box, "SOUND & GAME", left, top + 36f);
+            SectionTag(box, "DISPLAY", right, top + 36f);
 
-            y -= 96f;
-            RowLabel(box, "Fullscreen", y);
-            var full = NewButton(box, "FullscreenButton", menu.ToggleFullscreen);
-            SkinButton(full, Style.Secondary, new Vector2(300, y + 4), new Vector2(340, 74), 26, "On");
-            menu.fullscreenLabel = full.GetComponentInChildren<Text>();
+            float y = top;
+            RowLabel(box, "Volume", y, left);
+            menu.volumeSlider = CozySlider(box, new Vector2(left + 232f, y - 10), new Vector2(300, 54), menu.SetVolume, "VolumeSlider");
+            y -= step;
+            RowLabel(box, "Music", y, left);
+            menu.musicSlider = CozySlider(box, new Vector2(left + 232f, y - 10), new Vector2(300, 54), menu.SetMusic, "MusicSlider");
+            y -= step;
+            RowLabel(box, "Effects", y, left);
+            menu.effectsSlider = CozySlider(box, new Vector2(left + 232f, y - 10), new Vector2(300, 54), menu.SetEffects, "EffectsSlider");
+            y -= step;
+            RowLabel(box, "Hints", y, left);
+            menu.hintsLabel = ToggleButton(box, "HintsButton", menu.ToggleHints, left + 232f, y, "On");
+            y -= step;
+            RowLabel(box, "Progress", y, left);
+            menu.resetLabel = ToggleButton(box, "ResetButton", menu.ResetProgress, left + 232f, y, "Reset", Style.Danger);
 
-            var note = Host(box, "Note", new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, y - 82), new Vector2(580, 36)).gameObject.AddComponent<Text>();
-            note.text = "Co-op: two players share one keyboard.";
+            y = top;
+            RowLabel(box, "Quality", y, right);
+            menu.qualityLabel = ToggleButton(box, "QualityButton", menu.CycleQuality, right + 232f, y, "High");
+            y -= step;
+            RowLabel(box, "Frame rate", y, right);
+            menu.fpsLabel = ToggleButton(box, "FpsButton", menu.CycleFps, right + 232f, y, "60 FPS");
+            y -= step;
+            RowLabel(box, "V-Sync", y, right);
+            menu.vsyncLabel = ToggleButton(box, "VSyncButton", menu.ToggleVSync, right + 232f, y, "Off");
+            y -= step;
+            RowLabel(box, "Fullscreen", y, right);
+            menu.fullscreenLabel = ToggleButton(box, "FullscreenButton", menu.ToggleFullscreen, right + 232f, y, "On");
+            y -= step;
+            RowLabel(box, "FPS counter", y, right);
+            menu.showFpsLabel = ToggleButton(box, "ShowFpsButton", menu.ToggleShowFps, right + 232f, y, "Off");
+
+            var note = Host(box, "Note", new Vector2(0, 1), new Vector2(0, 1), new Vector2(left + 8f, top - step * 5 + 4f), new Vector2(1100, 34)).gameObject.AddComponent<Text>();
+            note.text = "Co-op: two players share one keyboard.  Settings are saved automatically.";
             StyleText(note, 19, TextSoft, TextAnchor.MiddleLeft, fSemi);
 
             var back = NewButton(box, "BackButton", menu.CloseSettings);
             var brt = (RectTransform)back.transform;
             brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0); brt.pivot = new Vector2(0.5f, 0);
-            SkinButton(back, Style.Primary, new Vector2(0, 52), new Vector2(300, 86), 32, "Back");
+            SkinButton(back, Style.Primary, new Vector2(0, 40), new Vector2(300, 86), 32, "Back");
 
             foreach (var t in panel.GetComponentsInChildren<Text>(true)) if (!t.font) t.font = fSemi;
             menu.settingsPanel = panel.gameObject;
             EditorUtility.SetDirty(menu);
             panel.gameObject.SetActive(false);
+        }
+
+        static void SectionTag(RectTransform box, string text, float x, float y)
+        {
+            var t = Host(box, text + "Tag", new Vector2(0, 1), new Vector2(0, 1), new Vector2(x + 8f, y), new Vector2(400, 30)).gameObject.AddComponent<Text>();
+            t.text = text;
+            StyleText(t, 20, H("#9661BF"), TextAnchor.MiddleLeft, fBold);
+        }
+
+        /// <summary>A pill button that shows its current value (tap to change); returns the label so the menu can update it.</summary>
+        static Text ToggleButton(RectTransform box, string name, UnityEngine.Events.UnityAction action, float x, float y, string text, Style style = Style.Secondary)
+        {
+            var b = NewButton(box, name, action);
+            SkinButton(b, style, new Vector2(x, y + 4), new Vector2(300, 72), 25, text);
+            return b.GetComponentInChildren<Text>();
+        }
+
+        static void RowLabel(RectTransform box, string text, float y, float x)
+        {
+            var t = Host(box, text + "Label", new Vector2(0, 1), new Vector2(0, 1), new Vector2(x + 8f, y), new Vector2(226, 70)).gameObject.AddComponent<Text>();
+            t.text = text;
+            StyleText(t, 27, TextBrown, TextAnchor.MiddleLeft, fBold);
         }
 
         static void RowLabel(RectTransform box, string text, float y)
@@ -370,9 +471,9 @@ namespace SkyIsle.EditorTools
         }
 
         /// <summary>Chunky slider: inset parchment track, leaf-green fill, round cream knob.</summary>
-        static Slider CozySlider(RectTransform parent, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction<float> onChange)
+        static Slider CozySlider(RectTransform parent, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction<float> onChange, string name = "VolumeSlider")
         {
-            var rt = Host(parent, "VolumeSlider", new Vector2(0, 1), new Vector2(0, 1), pos, size);
+            var rt = Host(parent, name, new Vector2(0, 1), new Vector2(0, 1), pos, size);
             var slider = rt.gameObject.AddComponent<Slider>();
 
             float th = 30f;
@@ -436,7 +537,7 @@ namespace SkyIsle.EditorTools
             var label = face.Find("Label").GetComponent<Text>();
             var lr = label.rectTransform;
             Place(lr, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(size.x - 28, 78));
-            StyleText(label, 52, H("#C07A45"), TextAnchor.MiddleCenter, fBold);
+            StyleText(label, 52, H("#9661BF"), TextAnchor.MiddleCenter, fBold);
             InkText(label, 0f, new Vector2(0, -3), 0.25f);
 
             var name = face.Find("StageName").GetComponent<Text>();
@@ -508,17 +609,15 @@ namespace SkyIsle.EditorTools
 
             // Hint toast.
             var hint = (RectTransform)ui.Find("Hint");
-            Place(hint, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 98), new Vector2(1000, 80));
+            Place(hint, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(1000, 80));
             Card(hint, false);
-            var badge = Host(hint, Fx + "LeafBadge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(48, 4), new Vector2(54, 54));
-            Img(badge, sCircle, Ink, Image.Type.Simple);
-            var badgeFill = Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(46, 46));
-            Img(badgeFill, sCircle, Teal.face, Image.Type.Simple);
-            var leaf = Host(badge, "Leaf", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(1, 1), new Vector2(30, 38));
-            leaf.localEulerAngles = new Vector3(0, 0, -28f);
-            Img(leaf, sLeaf, Color.white, Image.Type.Simple);
-            var leafOrn = Get<UIOrnament>(leaf.gameObject);
-            leafOrn.bobHeight = 2f; leafOrn.bobSpeed = 2.4f;
+            var badge = Host(hint, Fx + "AmpBadge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 8), new Vector2(60, 66));
+            var amp = Host(badge, "Amp", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+            Stretch(amp, Vector2.zero, Vector2.zero);
+            amp.localEulerAngles = new Vector3(0, 0, -8f);
+            Img(amp, aAmp ? aAmp : sLeaf, Color.white, Image.Type.Simple);
+            var ampOrn = Get<UIOrnament>(amp.gameObject);
+            ampOrn.bobHeight = 2.5f; ampOrn.bobSpeed = 2.4f;
             var hintLabel = hint.Find("HintLabel").GetComponent<Text>();
             var hlr = hintLabel.rectTransform;
             hlr.anchorMin = Vector2.zero; hlr.anchorMax = Vector2.one; hlr.pivot = new Vector2(0.5f, 0.5f);
@@ -526,16 +625,9 @@ namespace SkyIsle.EditorTools
             StyleText(hintLabel, 23, TextBrown, TextAnchor.MiddleCenter, fBold);
             hintLabel.transform.SetAsLastSibling();
 
-            // Controls strip.
-            var controls = ui.Find("ControlsHint").GetComponent<Text>();
-            var crt = controls.rectTransform;
-            var bar = Host(ui, Fx + "ControlsBar", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(1320, 50));
-            bar.SetSiblingIndex(crt.GetSiblingIndex());
-            Block(bar, Cream, 18, 5, 3.5f, true, false);
-            Place(crt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1300, 42));
-            StyleText(controls, 18, TextBrown, TextAnchor.MiddleCenter, fBold);
-            controls.horizontalOverflow = HorizontalWrapMode.Overflow;
-            controls.text = "WASD / Arrows walk   ·   Space jump   ·   E interact   ·   Q puzzle reset   ·   R restart   ·   Esc pause";
+            // No controls strip while playing (the controls are in the main menu's How to Play).
+            var controls = ui.Find("ControlsHint");
+            if (controls) controls.gameObject.SetActive(false);
 
             AbilityCards(ui);
 
@@ -557,63 +649,78 @@ namespace SkyIsle.EditorTools
 
             var comp = ui.Find("StageCompletePanel") ?? ui.Find("FinalCompletePanel");
             if (comp) SkinComplete((RectTransform)comp, comp.name == "FinalCompletePanel");
+
+            // Training Isle: the lesson card replaces the objective card
+            var director = Object.FindAnyObjectByType<TutorialDirector>();
+            if (director) BuildLessonCard(ui, director);
         }
 
-        /// <summary>Ember (height) and Tide (weight) cards, bottom left, driven by AbilityHUD.</summary>
+        /// <summary>Soar (size) and Sink (weight) cards, bottom left, driven by AbilityHUD.
+        /// The portrait, ring and pips change colour with each level, like the concept sheets.</summary>
         static void AbilityCards(Transform ui)
         {
-            var root = Host(ui, Fx + "AbilityCards", new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 80), new Vector2(320, 200));
+            var root = Host(ui, Fx + "AbilityCards", new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 36), new Vector2(340, 214));
             root.SetSiblingIndex(ui.Find("Hint").GetSiblingIndex());
             var hud = root.gameObject.AddComponent<AbilityHUD>();
-            hud.emberOn = H("#E58A52");
-            hud.tideOn = H("#4C9DA6");
-            hud.pipOff = H("#E9D6B4");
-            BuildCard(root, "Ember", "EMBER · HEIGHT", new[] { "Tiny", "Normal", "Giant" }, H("#E58A52"), new Vector2(0, 104),
-                out hud.emberCard, out hud.emberState, out hud.emberKeys, out hud.emberPips, out hud.emberPop);
-            BuildCard(root, "Tide", "TIDE · WEIGHT", new[] { "Feather", "Normal", "Heavy" }, H("#4C9DA6"), new Vector2(0, 0),
-                out hud.tideCard, out hud.tideState, out hud.tideKeys, out hud.tidePips, out hud.tidePop);
+            hud.emberColors = SoarLevels;
+            hud.tideColors = SinkLevels;
+            hud.emberOn = SoarLevels[1];
+            hud.tideOn = SinkLevels[1];
+            hud.pipOff = H("#EDE3F5");
+            hud.emberLevels = aSoarBust;
+            hud.tideLevels = aSinkBust;
+            hud.emberLevelScale = new[] { 0.78f, 0.94f, 1.1f };
+            hud.tideLevelScale = new[] { 0.94f, 0.94f, 0.94f };
+            BuildCard(root, "Ember", "SOAR · SIZE", SoarLevels, new Vector2(0, 112),
+                out hud.emberCard, out hud.emberState, out hud.emberKeys, out hud.emberPips, out hud.emberPop, out hud.emberArt, out hud.emberRing);
+            BuildCard(root, "Tide", "SINK · WEIGHT", SinkLevels, new Vector2(0, 0),
+                out hud.tideCard, out hud.tideState, out hud.tideKeys, out hud.tidePips, out hud.tidePop, out hud.tideArt, out hud.tideRing);
             Intro(root, 0.3f, new Vector2(-30, 0));
         }
 
-        static void BuildCard(RectTransform root, string id, string title, string[] levels, Color accent, Vector2 pos,
-            out CanvasGroup group, out Text state, out Text keys, out Image[] pips, out RectTransform pop)
+        static void BuildCard(RectTransform root, string id, string title, Color[] levels, Vector2 pos,
+            out CanvasGroup group, out Text state, out Text keys, out Image[] pips, out RectTransform pop, out Image art, out Image ring)
         {
-            var card = Host(root, id, new Vector2(0, 0), new Vector2(0, 0), pos, new Vector2(320, 92));
+            var card = Host(root, id, new Vector2(0, 0), new Vector2(0, 0), pos, new Vector2(340, 100));
             group = card.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             var bg = Host(card, Fx + "Bg", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
-            Stretch(bg, Vector2.zero, Vector2.zero);
+            Stretch(bg, new Vector2(30, 0), Vector2.zero);
             Card(bg, false);
 
-            // coloured badge with the level icon
-            var badge = Host(card, "Badge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 2), new Vector2(60, 60));
-            Img(badge, sCircle, Ink, Image.Type.Simple);
-            var badgeRing = Host(badge, "Ring", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52, 52));
-            Img(badgeRing, sCircle, accent, Image.Type.Simple);
-            var badgeFill = Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(42, 42));
-            Img(badgeFill, sCircle, Parchment, Image.Type.Simple);
-            var buddy = Host(badge, "Buddy", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(46, 51));
-            Img(buddy, id == "Ember" ? sEmber : sTide, Color.white, Image.Type.Simple);
+            // round portrait of the kid, ringed in the current level colour, popping out of the card's left edge
+            var badge = Host(card, "Badge", new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 4), new Vector2(88, 88));
+            var shadow = Host(badge, "Shadow", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -6), new Vector2(88, 88));
+            Img(shadow, sCircle, H("#3B2A4A", 0.25f), Image.Type.Simple);
+            Img(Host(badge, "Outline", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(88, 88)), sCircle, Ink, Image.Type.Simple);
+            ring = Img(Host(badge, "Ring", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(80, 80)), sCircle, levels[1], Image.Type.Simple);
+            Img(Host(badge, "Fill", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66)), sCircle, Parchment, Image.Type.Simple);
+            var artRt = Host(badge, "Art", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66));
+            art = Img(artRt, id == "Ember" ? sEmber : sTide, Color.white, Image.Type.Simple);
+            var shine = Host(badge, "Shine", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-22, 26), new Vector2(14, 7));
+            shine.localEulerAngles = new Vector3(0, 0, 40f);
+            Round(shine, Color.white, 3.5f);
             pop = badge;
 
-            var t = Host(card, "Title", new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -12), new Vector2(160, 22)).gameObject.AddComponent<Text>();
+            var t = Host(card, "Title", new Vector2(0, 1), new Vector2(0, 1), new Vector2(104, -14), new Vector2(170, 22)).gameObject.AddComponent<Text>();
             t.text = title;
             StyleText(t, 15, TextSoft, TextAnchor.MiddleLeft, fBold);
-            state = Host(card, "State", new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -32), new Vector2(150, 34)).gameObject.AddComponent<Text>();
+            state = Host(card, "State", new Vector2(0, 1), new Vector2(0, 1), new Vector2(104, -36), new Vector2(150, 36)).gameObject.AddComponent<Text>();
             state.text = "Normal";
-            StyleText(state, 27, TextBrown, TextAnchor.MiddleLeft, fBold);
-            keys = Host(card, "Keys", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -12), new Vector2(110, 22)).gameObject.AddComponent<Text>();
+            StyleText(state, 29, TextBrown, TextAnchor.MiddleLeft, fBold);
+            keys = Host(card, "Keys", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -14), new Vector2(110, 22)).gameObject.AddComponent<Text>();
             keys.text = "Q / E";
             StyleText(keys, 15, TextSoft, TextAnchor.MiddleRight, fBold);
 
+            // three pips in the three level colours; the current one fills and grows
             pips = new Image[3];
             for (int i = 0; i < 3; i++)
             {
-                var pip = Host(card, "Pip" + i, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-16 - (2 - i) * 34, 22), new Vector2(28, 14 + i * 7));
+                var pip = Host(card, "Pip" + i, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-16 - (2 - i) * 34, 18), new Vector2(28, 14 + i * 7));
                 Round(pip, Ink, 5);
                 var fill = Host(pip, "Fill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
                 Stretch(fill, new Vector2(3, 3), new Vector2(-3, -3));
-                pips[i] = Img(fill, sSolid, H("#E9D6B4"), Image.Type.Sliced);
+                pips[i] = Img(fill, sSolid, H("#EDE3F5"), Image.Type.Sliced);
                 pips[i].pixelsPerUnitMultiplier = 32f / 3f;
             }
         }
@@ -627,12 +734,14 @@ namespace SkyIsle.EditorTools
             Intro(box, 0.05f, new Vector2(0, -40), 0.8f, 1.9f, 0.45f);
 
             var title = box.Find("Title").GetComponent<Text>();
-            Ribbon(box, title, isFinal ? "Sanctuary Restored!" : "Stage Clear!", Sun, isFinal ? 600 : 440);
+            var ownerHud = comp.GetComponentInParent<GameHUD>(true);
+            bool training = ownerHud && ownerHud.stageNumber == 0;
+            Ribbon(box, title, isFinal ? "Sanctuary Restored!" : training ? "Training Complete!" : "Stage Clear!", Sun, isFinal ? 600 : training ? 520 : 440);
 
             // Waygate medallion: a spinning portal in a stone ring, Ember and Tide cheering on each side.
-            var row = Host(box, Fx + "Waygate", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -136), new Vector2(420, 130));
+            var row = Host(box, Fx + "Waygate", new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -140), new Vector2(460, 140));
             var glow = Host(row, "Glow", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(176, 176));
-            var glowImg = Img(glow, sCircle, H("#9EEBCB", 0.5f), Image.Type.Simple);
+            var glowImg = Img(glow, sCircle, H("#E2B8F2", 0.5f), Image.Type.Simple);
             var glowOrn = Get<UIOrnament>(glow.gameObject);
             glowOrn.breathe = glowImg; glowOrn.breatheAlpha = new Vector2(0.18f, 0.5f); glowOrn.breatheSpeed = 2.2f;
             var portal = Host(row, "Portal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(128, 128));
@@ -647,14 +756,12 @@ namespace SkyIsle.EditorTools
             foreach (var side in new[] { -1, 1 })
             {
                 // leaf sprig under each buddy
-                var sprig = Host(row, side < 0 ? "SprigL" : "SprigR", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(side * 88, -40), new Vector2(30, 38));
-                sprig.localEulerAngles = new Vector3(0, 0, side * -62f);
-                Img(sprig, sLeaf, Color.white, Image.Type.Simple);
-                var holder = Host(row, side < 0 ? "Tide" : "Ember", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(side * 128, -8), new Vector2(84, 92));
+                Sparkle(row, new Vector2(0.5f, 0.5f), new Vector2(side * 86, 52), 30, side * 80f, side < 0 ? 2.1f : 2.6f);
+                var holder = Host(row, side < 0 ? "Sink" : "Soar", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(side * 150, -4), new Vector2(120, 150));
                 var art = Host(holder, "Art", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
                 Stretch(art, Vector2.zero, Vector2.zero);
-                art.localEulerAngles = new Vector3(0, 0, side * -8f);
-                Img(art, side < 0 ? sTide : sEmber, Color.white, Image.Type.Simple);
+                art.localEulerAngles = new Vector3(0, 0, side * -6f);
+                Img(art, side < 0 ? (aSinkBody ? aSinkBody : sTide) : (aSoarBody ? aSoarBody : sEmber), Color.white, Image.Type.Simple);
                 var orn = Get<UIOrnament>(art.gameObject);
                 orn.bobHeight = 7f;
                 orn.bobSpeed = side < 0 ? 3.1f : 3.6f;
@@ -667,7 +774,7 @@ namespace SkyIsle.EditorTools
             Intro(sub, 0.4f, new Vector2(0, 12));
 
             var next = box.Find(isFinal ? "PlayAgainButton" : "NextButton").GetComponent<Button>();
-            SkinButton(next, Style.Primary, new Vector2(-172, 44), new Vector2(312, 92), 32);
+            SkinButton(next, Style.Primary, new Vector2(-172, 44), new Vector2(312, 92), 32, training ? "Start Stage 1" : null);
             next.GetComponent<UIButtonFX>().idlePulse = true;
             var menu = box.Find("MenuButton").GetComponent<Button>();
             SkinButton(menu, Style.Secondary, new Vector2(172, 44), new Vector2(312, 92), 30);
@@ -732,7 +839,7 @@ namespace SkyIsle.EditorTools
                     Round(key, Ink, 9);
                     var keyFill = Host(key, "Fill", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
                     Stretch(keyFill, new Vector2(3, 5), new Vector2(-3, -3));
-                    Round(keyFill, H("#F1DDB8"), 7);
+                    Round(keyFill, H("#F3EAFB"), 7);
                     var kt = Object.Instantiate(label.gameObject, key, false).GetComponent<Text>();
                     kt.name = "KeyLabel";
                     foreach (var e in kt.GetComponents<CozyTextOutline>()) Object.DestroyImmediate(e);
@@ -763,7 +870,7 @@ namespace SkyIsle.EditorTools
             {
                 var sh = Layer(host, Fx + "Shadow");
                 Stretch(sh, new Vector2(0, -6), new Vector2(0, -6));
-                Round(sh, H("#4B3328", 0.28f), radius);
+                Round(sh, H("#3B2A4A", 0.28f), radius);
             }
             var ol = Layer(host, Fx + "Outline");
             Stretch(ol, Vector2.zero, Vector2.zero);
@@ -784,7 +891,8 @@ namespace SkyIsle.EditorTools
                 var hi = Layer(face, Fx + "Hi");
                 hi.anchorMin = new Vector2(0, 1); hi.anchorMax = new Vector2(1, 1); hi.pivot = new Vector2(0.5f, 1);
                 hi.offsetMin = new Vector2(8, -4 - hh); hi.offsetMax = new Vector2(-8, -4);
-                Round(hi, new Color(p.hi.r, p.hi.g, p.hi.b, 0.85f), Mathf.Min(hh * 0.5f, radius - outline - 3f));
+                Round(hi, new Color(p.hi.r, p.hi.g, p.hi.b, 0.45f), Mathf.Min(hh * 0.5f, radius - outline - 3f));
+                Shine(face, p.hi, Mathf.Clamp(faceH * 0.15f, 4f, 9f), host.rect.width, radius - outline);
             }
             return face;
         }
@@ -797,7 +905,7 @@ namespace SkyIsle.EditorTools
             var bg = host.name.StartsWith(Fx) ? host : Container(host);
             var sh = Layer(bg, Fx + "Shadow");
             Stretch(sh, new Vector2(0, -7), new Vector2(0, -7));
-            Round(sh, H("#4B3328", 0.25f), 22);
+            Round(sh, H("#3B2A4A", 0.25f), 22);
             var ol = Layer(bg, Fx + "Outline");
             Stretch(ol, Vector2.zero, Vector2.zero);
             Round(ol, Ink, 22);
@@ -823,7 +931,7 @@ namespace SkyIsle.EditorTools
             var bg = host.name.StartsWith(Fx) ? host : Container(host);
             var sh = Layer(bg, Fx + "Shadow");
             Stretch(sh, new Vector2(0, -10), new Vector2(0, -10));
-            Round(sh, H("#4B3328", 0.3f), 30);
+            Round(sh, H("#3B2A4A", 0.3f), 30);
             var ol = Layer(bg, Fx + "Outline");
             Stretch(ol, Vector2.zero, Vector2.zero);
             Round(ol, Ink, 30);
@@ -846,30 +954,7 @@ namespace SkyIsle.EditorTools
             var st = Layer(bg, Fx + "Stitch");
             Stretch(st, new Vector2(29, 36), new Vector2(-29, -29));
             RoundRing(st, Stitch, 10);
-            // little nails in the bottom corners
-            foreach (var c in new[] { new Vector2(0, 0), new Vector2(1, 0) })
-            {
-                var nail = Layer(bg, Fx + "Nail");
-                nail.anchorMin = c; nail.anchorMax = c; nail.pivot = new Vector2(0.5f, 0.5f);
-                nail.anchoredPosition = new Vector2(c.x < 0.5f ? 11 : -11, c.y < 0.5f ? 16 : -11);
-                nail.sizeDelta = new Vector2(8, 8);
-                Round(nail, WoodLip, 4);
-            }
-            // leafy sprigs growing over the top corners
-            foreach (var side in new[] { -1f, 1f })
-            {
-                var corner = new Vector2(side < 0 ? 0 : 1, 1);
-                var leaves = new[] { (new Vector2(20, -16), 86f, 0.8f), (new Vector2(20, -16), 48f, 1f), (new Vector2(20, -16), 12f, 0.85f) };
-                foreach (var (pos, angle, scale) in leaves)
-                {
-                    var leaf = Layer(bg, Fx + "Leaf");
-                    leaf.anchorMin = corner; leaf.anchorMax = corner; leaf.pivot = new Vector2(0.5f, 0.15f);
-                    leaf.anchoredPosition = new Vector2(-side * pos.x, pos.y);
-                    leaf.sizeDelta = new Vector2(44, 56) * scale;
-                    leaf.localEulerAngles = new Vector3(0, 0, -side * angle);
-                    Img(leaf, sLeaf, Color.white, Image.Type.Simple);
-                }
-            }
+            BoardCharms(bg);
         }
 
         /// <summary>Ribbon banner straddling the top edge of a board; positions the given title on it.</summary>
@@ -907,7 +992,7 @@ namespace SkyIsle.EditorTools
         {
             var img = Get<Image>(rt.gameObject);
             img.sprite = null;
-            img.color = H("#1F3A44", 0.48f);
+            img.color = H("#2A1D3A", 0.48f);
             Intro(rt, 0f, Vector2.zero, 1f, 0f, 0.2f);
         }
 

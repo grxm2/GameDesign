@@ -56,13 +56,13 @@ namespace SkyIsle
             if (stageCompletePanel) stageCompletePanel.SetActive(false);
             if (finalCompletePanel) finalCompletePanel.SetActive(false);
             if (hintGroup) hintGroup.alpha = 0f;
-            if (System.Array.IndexOf(GameFlow.StageScenes, gameObject.scene.name) >= 0)
+            if (GameFlow.IsPlayScene(gameObject.scene.name))
             {
                 // Both characters are always in a stage and share one keyboard.
                 Coop = gameObject.AddComponent<LocalCoopSession>();
                 Coop.StartSession();
                 var controls = transform.Find("ControlsHint").GetComponent<Text>();
-                controls.text = "<color=#D9663A>Ember</color>  WASD · Space jump · Q/E height      <color=#2F8C9C>Tide</color>  Arrows · Right Ctrl/Option jump · , / . weight      R restart · Esc pause";
+                controls.text = "<color=#D9663A>Soar</color>  WASD · Space jump · Q/E height      <color=#2F8C9C>Sink</color>  Arrows · Right Ctrl/Option jump · , / . weight      R restart · Esc pause";
             }
         }
 
@@ -107,14 +107,14 @@ namespace SkyIsle
 
         public void SetObjective(string text)
         {
-            objective = text;
-            if (objectiveLabel) objectiveLabel.text = text;
+            objective = CastNames.Apply(text);
+            if (objectiveLabel) objectiveLabel.text = objective;
         }
 
         public void ShowHint(string text, float duration)
         {
-            if (!hintLabel) return;
-            hintLabel.text = text;
+            if (!hintLabel || !GameSettings.ShowHints) return;
+            hintLabel.text = CastNames.Apply(text);
             hintTimer = Mathf.Max(0.5f, duration);
         }
 

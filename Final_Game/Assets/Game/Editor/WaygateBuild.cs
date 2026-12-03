@@ -9,21 +9,21 @@ namespace SkyIsle.EditorTools
 {
     public static class WaygateBuild
     {
-        [MenuItem("Tools/Puzzle Game/Build Waygate Isles for Mac")]
+        [MenuItem("Tools/Puzzle Game/Build Sink and Soar for Mac")]
         public static void BuildMac()
         {
             PuzzleGameMenu.ConfigureBuildSettings();
-            Directory.CreateDirectory("CarryBuild/Waygate_Isles_Carry_Mac");
+            Directory.CreateDirectory("CarryBuild/Sink_and_Soar_Mac");
             var options = new BuildPlayerOptions {
                 scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
                 target = BuildTarget.StandaloneOSX,
-                locationPathName = "CarryBuild/Waygate_Isles_Carry_Mac/Waygate Isles Carry.app",
+                locationPathName = "CarryBuild/Sink_and_Soar_Mac/Sink & Soar.app",
                 options = BuildOptions.None
             };
             var report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("macOS build ended with " + report.summary.result);
-            Debug.Log("Built Waygate Isles in CarryBuild/Waygate_Isles_Carry_Mac");
+            Debug.Log("Built Sink & Soar in CarryBuild/Sink_and_Soar_Mac");
         }
     }
 }

@@ -33,7 +33,7 @@ namespace SkyIsle
         public KeyCode lowerKey = KeyCode.Q, raiseKey = KeyCode.E;
 
         public string LevelName => kind == AbilityKind.Height ? HeightNames[level] : WeightNames[level];
-        public string Caption => kind == AbilityKind.Height ? "EMBER" : "TIDE";
+        public string Caption => kind == AbilityKind.Height ? "SOAR" : "SINK";
         /// <summary>Weight points used by plates, lifts and glass (Tide Heavy = 3, Ember Giant = 2...).</summary>
         public float Weight => kind == AbilityKind.Height ? HeightWeight[level] : WeightValue[level];
         public bool IsTiny => kind == AbilityKind.Height && level == 0;

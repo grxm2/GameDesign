@@ -17,6 +17,8 @@ namespace SkyIsle
     /// </summary>
     public static class GameFlow
     {
+        public const string GameTitle = "Sink & Soar";
+
         const string ModeKey = "SkyIsle.ViewMode";
         const string IntroOnPlayKey = "SkyIsle.IntroOnPlay";
 
@@ -45,6 +47,20 @@ namespace SkyIsle
         }
 
         public const string MainMenuScene = "MainMenu";
+
+        /// <summary>The playable How to Play island.</summary>
+        public const string TutorialScene = "TrainingIsle";
+        public const string TutorialTitle = "Training Isle";
+
+        /// <summary>Scenes where the two kids play (stages and the Training Isle).</summary>
+        public static bool IsPlayScene(string scene) => scene == TutorialScene || System.Array.IndexOf(StageScenes, scene) >= 0;
+
+        public static void LoadTutorial()
+        {
+            Time.timeScale = 1f;
+            if (LoadingScreen.Load(TutorialScene, "How to Play", TutorialTitle)) return;
+            SceneManager.LoadScene(TutorialScene);
+        }
 
         public static readonly string[] StageScenes =
         {
@@ -85,7 +101,7 @@ namespace SkyIsle
         public static void LoadMainMenu()
         {
             Time.timeScale = 1f;
-            if (LoadingScreen.Load(MainMenuScene, "Back to", "Waygate Isles", 1.1f)) return;
+            if (LoadingScreen.Load(MainMenuScene, "Back to", GameTitle, 1.1f)) return;
             SceneManager.LoadScene(MainMenuScene);
         }
 
@@ -103,7 +119,7 @@ namespace SkyIsle
             }
 #endif
             int stage = CurrentStage;
-            if (LoadingScreen.Load(scene.name, "Restarting", stage > 0 ? StageTitles[stage - 1] : "Waygate Isles", 0.8f)) return;
+            if (LoadingScreen.Load(scene.name, "Restarting", stage > 0 ? StageTitles[stage - 1] : scene.name == TutorialScene ? TutorialTitle : GameTitle, 0.8f)) return;
             SceneManager.LoadScene(scene.name);
         }
 
@@ -118,5 +134,8 @@ namespace SkyIsle
         }
 
         public static int HighestUnlocked => PlayerPrefs.GetInt(UnlockKey, 1);
+
+        /// <summary>Settings > Reset progress: back to stage 1 unlocked.</summary>
+        public static void ResetProgress() { PlayerPrefs.SetInt(UnlockKey, 1); PlayerPrefs.Save(); }
     }
 }

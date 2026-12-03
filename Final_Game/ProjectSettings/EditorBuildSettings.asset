@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/Stage3_CrystalSanctuary.unity
     guid: 18679ce4d3301af45836678a9d8ba070
+  - enabled: 1
+    path: Assets/Game/Scenes/TrainingIsle.unity
+    guid: d488372b326354af896114843e224513
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
