@@ -130,8 +130,12 @@ namespace SkyIsle
         void Begin(Phase p, AudioClip clip, float volume = 0.8f)
         {
             phase = p; t = 0f; startAngle = angle; slammedOpen = false;
-            if (audioSource && clip) audioSource.PlayOneShot(clip, volume);
+            Sfx(clip, volume);
         }
+
+        // Through GameAudio: mixer bus + heard by whichever player is nearer (split screen).
+        void Sfx(AudioClip clip, float volume) =>
+            GameAudio.PlayAt(clip, audioSource ? audioSource.transform.position : transform.position, volume, AudioBus.SFX, GameAudio.Vary(0.05f));
 
         void SpringTo(float target, float dt, float stiffMul)
         {
@@ -157,7 +161,7 @@ namespace SkyIsle
                     if (!slammedOpen && impact > 20f)
                     {
                         slammedOpen = true;
-                        if (audioSource && thudClip) audioSource.PlayOneShot(thudClip, 0.45f);
+                        Sfx(thudClip, 0.45f);
                         Puff(LeafTip(leftLeaf, leftTip), 4, 1.1f);
                         Puff(LeafTip(rightLeaf, rightTip), 4, 1.1f);
                     }
@@ -170,7 +174,7 @@ namespace SkyIsle
             if (phase == Phase.Closing) { phase = Phase.Closed; t = 0f; }
             if (impact < 25f) return;
             float loud = Mathf.Clamp01(impact / 220f);
-            if (audioSource && thudClip) audioSource.PlayOneShot(thudClip, 0.5f + 0.5f * loud);
+            Sfx(thudClip, 0.5f + 0.5f * loud);
             frameShake = 0.6f + 0.4f * loud;
             Puff(SeamBottom(), 10, 2.2f);
         }

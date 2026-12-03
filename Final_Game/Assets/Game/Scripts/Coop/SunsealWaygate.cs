@@ -119,6 +119,8 @@ namespace SkyIsle
             knockAudio = gameObject.AddComponent<AudioSource>();
             knockAudio.playOnAwake = false;
             knockAudio.spatialBlend = 0f;
+            GameAudio.Route(rollAudio, AudioBus.SFX);
+            GameAudio.Route(knockAudio, AudioBus.SFX);
 
             DrawGuides();
         }
@@ -199,7 +201,7 @@ namespace SkyIsle
 
         IEnumerator SendSeed()
         {
-            if (pull) AudioSource.PlayClipAtPoint(pull, deck.position, 0.6f);
+            GameAudio.PlayAt(pull, deck.position, 0.6f);
 
             // 1. the winch lets the cradle down
             for (float t = 0f; t < LowerTime; t += Time.deltaTime)
@@ -626,7 +628,7 @@ namespace SkyIsle
             portalSurface.localScale = Vector3.Scale(surfaceScale, new Vector3(0.15f, 0.48f, 1f));
             portalSurface.gameObject.SetActive(true);
             portalLight.enabled = true;
-            if (ignition) AudioSource.PlayClipAtPoint(ignition, atGate, 0.85f);
+            GameAudio.PlayAt(ignition, atGate, 0.85f);
             if (hud) hud.PlayPickup();
 
             const float bloomTime = 0.65f;

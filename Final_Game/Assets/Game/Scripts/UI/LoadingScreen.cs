@@ -44,12 +44,10 @@ namespace SkyIsle
         float progress;   // 0..1 displayed
         float cloudCover; // 0 open .. 1 closed
 
-        const string VolumeKey = "SkyIsle.Volume";
-
+        // Saved volumes are applied by GameAudio (mixer buses).
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void ApplySavedVolume()
+        static void ResetFlags()
         {
-            AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 1f);
             Busy = false;
             HoldIntros = false;
         }

@@ -83,7 +83,7 @@ namespace SkyIsle
 
         void Click()
         {
-            if (menu && menu.sfx && menu.clickClip) menu.sfx.PlayOneShot(menu.clickClip, 0.6f);
+            if (menu) menu.Click();
         }
 
         void Update()

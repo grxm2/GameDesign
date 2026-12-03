@@ -48,6 +48,7 @@ namespace SkyIsle
             tick = gameObject.AddComponent<AudioSource>();
             tick.playOnAwake = false;
             tick.spatialBlend = 0f;
+            GameAudio.Route(tick, AudioBus.SFX);
         }
 
         void Update()

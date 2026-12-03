@@ -51,6 +51,7 @@ namespace SkyIsle
             voice = gameObject.AddComponent<AudioSource>();
             voice.playOnAwake = false;
             voice.spatialBlend = 0f;
+            GameAudio.Route(voice, AudioBus.SFX);
 
             segmentCentres = new Vector3[segments.Length];
             float minZ = float.MaxValue, maxZ = float.MinValue;
