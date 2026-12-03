@@ -174,12 +174,12 @@ namespace SkyIsle
 
         public void PlayClick()
         {
-            GameAudio.Play(clickClip, 0.6f, AudioBus.UI, GameAudio.Vary(0.04f));
+            GameAudio.Play("ui.click");
         }
 
         public void PlayPickup()
         {
-            GameAudio.Play(pickupClip, 1f, AudioBus.SFX, GameAudio.Vary(0.06f));
+            GameAudio.Play("pickup");
         }
     }
 }

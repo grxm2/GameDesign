@@ -28,6 +28,11 @@ namespace SkyIsle.EditorTools
             // phase 3 ambience
             "amb.bird", "amb.leaves", "amb.knock", "amb.whistle", "amb.trickle", "amb.chime", "amb.thunder",
             "amb.bed.forest", "amb.bed.ruins", "amb.bed.sanctuary", "amb.bed.sky", "amb.loop.wind", "amb.loop.sandstorm",
+            // every puzzle moment's own sound
+            "ui.click", "pickup", "door.unlock", "door.rumble", "door.thud", "vine.launch", "vine.grow", "vine.pop",
+            "wake.launch", "wake.rumble", "wake.whoosh", "glyph.reader", "glyph.right", "glyph.wrong", "mirror.turn",
+            "mushroom.slam", "sand.pump", "glass.shatter", "glass.assemble", "glass.ready", "bridge.harden", "segment.form",
+            "stone.roll", "sunseal.winch", "sunseal.knock", "sunseal.ignite", "sunseal.turn", "stair.beacon", "stair.assemble", "stair.settle",
             // phase 4 music
             "music.menu", "music.training", "music.stage1", "music.stage2", "music.stage3",
         };
@@ -52,6 +57,7 @@ namespace SkyIsle.EditorTools
             string task = System.IO.File.ReadAllText(TaskFile).Trim();
             System.IO.File.Delete(TaskFile);
             Debug.Log("[AudioSmokeTest] Requested task: " + task);
+            if (task.Contains("sfx")) AudioSetup.RegenerateSfx();
             if (task.Contains("music")) AudioSetup.RegenerateMusic();
             if (task.Contains("build")) AudioSetup.BuildAll();
             if (task.Contains("level")) AudioLoudness.Run(true);
@@ -227,8 +233,8 @@ namespace SkyIsle.EditorTools
 
             var click = menu ? GameAudio.Play(menu.clickClip, 0.6f, AudioBus.UI) : null;
             Check(click && click.outputAudioMixerGroup && click.outputAudioMixerGroup.name == "UI", "menu click plays through the UI group");
-            var thud = GameAudio.Play("door.thud");
-            Check(thud && thud.clip && thud.clip.name == "SFX_DoorThud" && thud.outputAudioMixerGroup.name == "SFX", "SoundBank id 'door.thud' plays through SFX");
+            var thud = GameAudio.Play("stage.clear", 0.01f);
+            Check(thud && thud.clip && thud.clip.name == "SFX_StageClear" && thud.outputAudioMixerGroup.name == "SFX", "SoundBank id 'stage.clear' plays through SFX");
 
             // phase 2 sounds: every id is in the bank and plays
             var missing = new List<string>();

@@ -92,7 +92,7 @@ namespace SkyIsle
                 if (Reading && !hintedRead && GameHUD.Instance && !string.IsNullOrEmpty(readHint)) { hintedRead = true; GameHUD.Instance.ShowHint(readHint, 5f); }
                 Show(Reading);
                 wasReading = Reading;
-                if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+                GameAudio.PlayAt("glyph.reader", reader ? reader.transform.position : transform.position);
             }
 
             for (int i = 0; i < tiles.Length; i++)
@@ -122,14 +122,14 @@ namespace SkyIsle
                     GameAudio.Play("puzzle.solve");
                     if (hud) { if (!string.IsNullOrEmpty(doneHint)) hud.ShowHint(doneHint, 5f); }
                 }
-                else if (hud) { hud.PlayClick(); if (progress == 1 && !string.IsNullOrEmpty(rightHint)) hud.ShowHint(rightHint, 3f); }
+                else if (hud) { GameAudio.Play("glyph.right", 1f, 1f + 0.06f * (progress - 1)); if (progress == 1 && !string.IsNullOrEmpty(rightHint)) hud.ShowHint(rightHint, 3f); }
             }
             else
             {
                 bool hadProgress = progress > 0;
                 progress = 0;
                 if (hud && !string.IsNullOrEmpty(wrongHint)) hud.ShowHint(wrongHint, 3f);
-                if (hud && hadProgress) hud.PlayClick();
+                if (hadProgress) GameAudio.Play("glyph.wrong");
             }
             Stars();
         }

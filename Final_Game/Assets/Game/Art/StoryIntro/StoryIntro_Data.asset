@@ -1,0 +1,925 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31aba1ca95c292744b9b5e25976da2cd, type: 3}
+  m_Name: StoryIntro_Data
+  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.StoryIntroData
+  panels:
+  - title: The isles
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: 0fd729d19a3b9b142b120de2a9254a81, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 136.0505
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.2930381
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: mid
+      image: {fileID: 2800000, guid: 9e8a10e1b653b514f93198dae66829e9, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 48.82672
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.0992339
+      offset: {x: -0.013626865, y: -0.096902154}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: gate glow
+      image: {fileID: 2800000, guid: b4c56b5308baaa1469efaf62929790ef, type: 3}
+      tint: {r: 1, g: 0.85, b: 0.55, a: 0.7}
+      additive: 1
+      depth: 79.03896
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.35
+      offset: {x: 0.28242403, y: 0.30560854}
+      pivot: {x: 0.28242403, y: 0.30560854}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 6
+        at: 0.05
+        seconds: 2
+        amount: 0.6
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: near
+      image: {fileID: 2800000, guid: 07674b11b3360c94d93790ced55054c0, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 21.591974
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.26042455
+      offset: {x: -0.58974046, y: -0.51630676}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    card:
+      show: 1
+      title: Waygate Isles
+      subtitle: "\u0E2B\u0E21\u0E39\u0E48\u0E40\u0E01\u0E32\u0E30\u0E25\u0E2D\u0E22\u0E1F\u0E49\u0E32\u0E40\u0E2B\u0E19\u0E37\u0E2D\u0E17\u0E30\u0E40\u0E25\u0E40\u0E21\u0E06"
+      portrait: {fileID: 0}
+      icon: {fileID: 0}
+      accent: {r: 0.95, g: 0.78, b: 0.45, a: 1}
+      centred: 1
+      rightSide: 0
+      at: 0.08
+      until: 0.55
+    subtitle: "\u0E40\u0E2B\u0E19\u0E37\u0E2D\u0E17\u0E30\u0E40\u0E25\u0E40\u0E21\u0E06\u2026 \u0E21\u0E35\u0E2B\u0E21\u0E39\u0E48\u0E40\u0E01\u0E32\u0E30\u0E25\u0E2D\u0E22\u0E1F\u0E49\u0E32|\u0E17\u0E35\u0E48\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E21\u0E16\u0E36\u0E07\u0E01\u0E31\u0E19\u0E14\u0E49\u0E27\u0E22\u0E1B\u0E23\u0E30\u0E15\u0E39\u0E21\u0E34\u0E15\u0E34\u0E42\u0E1A\u0E23\u0E32\u0E13 \u201CWaygate\u201D"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 8.5
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: 2.8343856, y: 0.7085964, z: 5.6687713}
+    fovFrom: 38
+    fovTo: 35
+    rollFrom: -0.6
+    rollTo: 0.6
+    background: {r: 0.8943976, g: 0.8451026, b: 0.84651154, a: 1}
+    inkWipe: 0
+    motes: 0.8
+    moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
+  - title: The storm
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: 88865e4454a26ff4997a66d3d10f737f, type: 3}
+      tint: {r: 0.78, g: 0.8, b: 0.95, a: 1}
+      additive: 0
+      depth: 36.864002
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.2930381
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 8
+        at: 0.2
+        seconds: 0.9
+        amount: 0.9
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+      - type: 8
+        at: 0.62
+        seconds: 1.1
+        amount: 1.2
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: mid
+      image: {fileID: 2800000, guid: 25c5755ffb028ae4f94f62161d744014, type: 3}
+      tint: {r: 0.82, g: 0.84, b: 0.96, a: 1}
+      additive: 0
+      depth: 11.894
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.03867
+      offset: {x: -0.08933167, y: -0.12718408}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 8
+        at: 0.2
+        seconds: 0.9
+        amount: 0.6
+        vector: {x: 0, y: 0}
+        sound: amb.thunder
+        shake: 0.35
+        burst: 0
+        screenFlash: 0.55
+      - type: 8
+        at: 0.62
+        seconds: 1.1
+        amount: 0.8
+        vector: {x: 0, y: 0}
+        sound: amb.thunder
+        shake: 0.55
+        burst: 0
+        screenFlash: 0.8
+    card:
+      show: 0
+      title: 
+      subtitle: 
+      portrait: {fileID: 0}
+      icon: {fileID: 0}
+      accent: {r: 0.91, g: 0.74, b: 0.41, a: 1}
+      centred: 0
+      rightSide: 0
+      at: 0.15
+      until: 0.92
+    subtitle: "\u0E41\u0E15\u0E48\u0E41\u0E25\u0E49\u0E27\u0E04\u0E37\u0E19\u0E2B\u0E19\u0E36\u0E48\u0E07 \u0E1E\u0E32\u0E22\u0E38\u0E42\u0E2B\u0E21\u0E01\u0E23\u0E30\u0E2B\u0E19\u0E48\u0E33\u2026 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E17\u0E38\u0E01\u0E1A\u0E32\u0E19\u0E14\u0E31\u0E1A\u0E25\u0E07|\u0E40\u0E01\u0E32\u0E30\u0E15\u0E48\u0E32\u0E07\u0E46 \u0E16\u0E39\u0E01\u0E15\u0E31\u0E14\u0E02\u0E32\u0E14\u0E08\u0E32\u0E01\u0E01\u0E31\u0E19"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 8.5
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: -0.512, y: -0.128, z: 2.048}
+    fovFrom: 38
+    fovTo: 34
+    rollFrom: 1
+    rollTo: -1
+    background: {r: 0.808948, g: 0.7642532, b: 0.8985275, a: 1}
+    inkWipe: 1
+    motes: 0.4
+    moteColor: {r: 0.75, g: 0.8, b: 1, a: 0.45}
+  - title: Soar
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: ebe0ded28f983884ea40ee6a942b7253, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 15.84
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3215103
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: mid
+      image: {fileID: 2800000, guid: f69e519d18117ec469f1ca3a778d7ea0, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 5.088712
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3215103
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: soar
+      image: {fileID: 2800000, guid: 3abb20c10b2a7264aa21506b110f1079, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 5.5767326
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.6700398
+      offset: {x: 0, y: -0.16944423}
+      pivot: {x: 0.00071478245, y: -0.32198265}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 1
+        at: 0.42
+        seconds: 0.7
+        amount: 1.3
+        vector: {x: 0, y: 0}
+        sound: ability.grow
+        shake: 0.12
+        burst: 1
+        screenFlash: 0
+      - type: 1
+        at: 0.8
+        seconds: 0.5
+        amount: 0.7692308
+        vector: {x: 0, y: 0}
+        sound: ability.shrink
+        shake: 0
+        burst: 1
+        screenFlash: 0
+    - name: near
+      image: {fileID: 2800000, guid: 41a35e899e77c134f9efac75ad1aa3a8, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 1.3833504
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.13462692
+      offset: {x: -0.8812648, y: -0.5934417}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    card:
+      show: 1
+      title: SOAR
+      subtitle: "\u0E22\u0E37\u0E14\u0E15\u0E31\u0E27\u0E2A\u0E39\u0E07 \xB7 \u0E22\u0E48\u0E2D\u0E15\u0E31\u0E27\u0E40\u0E25\u0E47\u0E01"
+      portrait: {fileID: 2800000, guid: 8217bd4c78dbe465dafdd5f435a425e4, type: 3}
+      icon: {fileID: 2800000, guid: 082fd4a6edf1a429f8db09477051e73d, type: 3}
+      accent: {r: 0.85, g: 0.4, b: 0.23, a: 1}
+      centred: 0
+      rightSide: 0
+      at: 0.12
+      until: 0.9
+    subtitle: "\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E40\u0E1E\u0E35\u0E22\u0E07\u0E40\u0E14\u0E47\u0E01\u0E2A\u0E2D\u0E07\u0E04\u0E19\u2026 \u0E04\u0E19\u0E41\u0E23\u0E01\u0E04\u0E37\u0E2D Soar|\u0E22\u0E37\u0E14\u0E15\u0E31\u0E27\u0E44\u0E14\u0E49\u0E2A\u0E39\u0E07\u0E40\u0E2A\u0E35\u0E22\u0E14\u0E1F\u0E49\u0E32 \u0E2B\u0E23\u0E37\u0E2D\u0E22\u0E48\u0E2D\u0E08\u0E19\u0E08\u0E34\u0E4B\u0E27\u0E19\u0E34\u0E14\u0E40\u0E14\u0E35\u0E22\u0E27"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 8.5
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: 0.275, y: 0.16499999, z: 0.55}
+    fovFrom: 34
+    fovTo: 32
+    rollFrom: -0
+    rollTo: 0
+    background: {r: 0.89433366, g: 0.84504825, b: 0.8465062, a: 1}
+    inkWipe: 1
+    motes: 1.1
+    moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
+  - title: Sink
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: 267951d0207a16c4b8dab1ab693d7db7, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 22.307474
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3215103
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: mid
+      image: {fileID: 2800000, guid: 04474bb8a9b8be24bb02a7480d5d1952, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 5.9182124
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3215103
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: plate
+      image: {fileID: 2800000, guid: c75dc1b6b2300f34eaeca50421396793, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 5.9243073
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.11915257
+      offset: {x: -0.00077371794, y: -0.26538527}
+      pivot: {x: 0.0007149713, y: -0.27968243}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 5
+        at: 0.45
+        seconds: 0.35
+        amount: 1
+        vector: {x: 0, y: -0.018}
+        sound: plate.down
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: sink
+      image: {fileID: 2800000, guid: 033850fd5e78d45449dfb77f32ee0b3a, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 5.9218698
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.628259
+      offset: {x: -0.010832051, y: -0.12998462}
+      pivot: {x: 0.00071478245, y: -0.27431813}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 2
+        at: 0.44
+        seconds: 0.7
+        amount: 1.3
+        vector: {x: 0, y: 0}
+        sound: ability.heavy
+        shake: 0.6
+        burst: 2
+        screenFlash: 0
+      - type: 5
+        at: 0.45
+        seconds: 0.35
+        amount: 1
+        vector: {x: 0, y: -0.018}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    card:
+      show: 1
+      title: SINK
+      subtitle: "\u0E15\u0E31\u0E27\u0E40\u0E1A\u0E32 \xB7 \u0E15\u0E31\u0E27\u0E2B\u0E19\u0E31\u0E01"
+      portrait: {fileID: 2800000, guid: f56090fd0b04b4d639685a360b9e5d4f, type: 3}
+      icon: {fileID: 2800000, guid: 1495f6d4e9d7a4fc19ee9f7e81d77f59, type: 3}
+      accent: {r: 0.27, g: 0.62, b: 0.68, a: 1}
+      centred: 0
+      rightSide: 1
+      at: 0.12
+      until: 0.9
+    subtitle: "\u0E04\u0E19\u0E17\u0E35\u0E48\u0E2A\u0E2D\u0E07\u0E04\u0E37\u0E2D Sink|\u0E15\u0E31\u0E27\u0E40\u0E1A\u0E32\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E02\u0E19\u0E19\u0E01 \u0E2B\u0E23\u0E37\u0E2D\u0E2B\u0E19\u0E31\u0E01\u0E41\u0E19\u0E48\u0E19\u0E14\u0E31\u0E48\u0E07\u0E2B\u0E34\u0E19\u0E1C\u0E32"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 8.5
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: -0.29000002, y: 0.116000004, z: 0.58000004}
+    fovFrom: 34
+    fovTo: 32
+    rollFrom: -0
+    rollTo: 0
+    background: {r: 0.9112094, g: 0.8598407, b: 0.8511757, a: 1}
+    inkWipe: 1
+    motes: 0.9
+    moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
+  - title: Together
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: 187fe02f468bef041bf3d3fefd554498, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 25.442532
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3063991
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: mid
+      image: {fileID: 2800000, guid: 1adc3749e682b6a4fa764a09c296222a, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 8.599509
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.3063991
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: plank
+      image: {fileID: 2800000, guid: 2fd5c07073236244f870ef06149cb4b6, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 9.029056
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.23252068
+      offset: {x: -0.0015297413, y: -0.24628836}
+      pivot: {x: 0.00070660905, y: -0.23650894}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 4
+        at: 0.34
+        seconds: 1.2
+        amount: 13
+        vector: {x: 0, y: 0}
+        sound: mushroom.slam
+        shake: 0.7
+        burst: 0
+        screenFlash: 0
+    - name: sink
+      image: {fileID: 2800000, guid: a163af7aa1c56d9419aed2c120625fd1, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 8.987442
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.396203
+      offset: {x: -0.21492866, y: -0.09560883}
+      pivot: {x: -0.213174, y: -0.18693244}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 2
+        at: 0.33
+        seconds: 0.7
+        amount: 1.4
+        vector: {x: 0, y: 0}
+        sound: ability.heavy
+        shake: 0
+        burst: 2
+        screenFlash: 0
+      - type: 5
+        at: 0.34
+        seconds: 0.25
+        amount: 1
+        vector: {x: 0, y: -0.04803737}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: soar
+      image: {fileID: 2800000, guid: f34c5ea09f4ab144485c9d8cfd0d6f1f, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 9.042486
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.39314353
+      offset: {x: 0.21492866, y: -0.16291745}
+      pivot: {x: 0.21328445, y: -0.2524134}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 3
+        at: 0.36
+        seconds: 1.5
+        amount: 1
+        vector: {x: 0.68671554, y: 0.002413392}
+        sound: wake.whoosh
+        shake: 0
+        burst: 1
+        screenFlash: 0
+    - name: near
+      image: {fileID: 2800000, guid: ede2ad10e90ec734ba2994bca651927d, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 1.8782133
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.24628836
+      offset: {x: -0.84135777, y: -0.53005534}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: landing glow
+      image: {fileID: 2800000, guid: b4c56b5308baaa1469efaf62929790ef, type: 3}
+      tint: {r: 1, g: 0.85, b: 0.5, a: 0.8}
+      additive: 1
+      depth: 8.665238
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.25
+      offset: {x: 1.9452428, y: -0.27924874}
+      pivot: {x: 1.9452428, y: -0.27924874}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 7
+        at: 0.5
+        seconds: 0.5
+        amount: 1
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+      - type: 8
+        at: 0.5
+        seconds: 1
+        amount: 1
+        vector: {x: 0, y: 0}
+        sound: puzzle.solve
+        shake: 0
+        burst: 1
+        screenFlash: 0
+    card:
+      show: 0
+      title: 
+      subtitle: 
+      portrait: {fileID: 0}
+      icon: {fileID: 0}
+      accent: {r: 0.91, g: 0.74, b: 0.41, a: 1}
+      centred: 0
+      rightSide: 0
+      at: 0.15
+      until: 0.92
+    subtitle: "\u0E04\u0E19\u0E40\u0E14\u0E35\u0E22\u0E27\u2026 \u0E02\u0E49\u0E32\u0E21\u0E44\u0E1B\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49|\u0E41\u0E15\u0E48\u0E16\u0E49\u0E32\u0E0A\u0E48\u0E27\u0E22\u0E01\u0E31\u0E19 \u0E44\u0E21\u0E48\u0E21\u0E35\u0E40\u0E01\u0E32\u0E30\u0E44\u0E2B\u0E19\u0E44\u0E01\u0E25\u0E40\u0E01\u0E34\u0E19\u0E44\u0E1B"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 10
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: 0.3533685, y: 0.22085531, z: 0.706737}
+    fovFrom: 36
+    fovTo: 34
+    rollFrom: -0
+    rollTo: 0
+    background: {r: 0.8943424, g: 0.845059, b: 0.84650546, a: 1}
+    inkWipe: 1
+    motes: 1
+    moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
+  - title: Waygate
+    layers:
+    - name: far
+      image: {fileID: 2800000, guid: 050fbf54bdd6c9247840ca41370c8090, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 25.92
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.2930381
+      offset: {x: 0, y: 0}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: mid
+      image: {fileID: 2800000, guid: a8fda1164b7cc334c81227152c2a9455, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 8.675492
+      fillFrame: 0
+      spanWidth: 0
+      size: 1.1582836
+      offset: {x: -0.18093449, y: -0.067377284}
+      pivot: {x: 0, y: 0}
+      hasPivot: 0
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: gate
+      image: {fileID: 2800000, guid: 0f66c3c9c1be97e448c7165e9701fe31, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 11.528114
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.5178209
+      offset: {x: 0.011355721, y: -0.036338307}
+      pivot: {x: 0.00069938233, y: -0.01753363}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 8
+        at: 0.28
+        seconds: 1.4
+        amount: 0.5
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+      - type: 6
+        at: 0.35
+        seconds: 2
+        amount: 0.25
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: gate rays
+      image: {fileID: 2800000, guid: 6471bc1a77d4248499a19d7b8ca5f99d, type: 3}
+      tint: {r: 1, g: 0.88, b: 0.62, a: 0.45}
+      additive: 1
+      depth: 11.128114
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.75
+      offset: {x: 0.00069938233, y: -0.01753363}
+      pivot: {x: 0.00069938233, y: -0.01753363}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 7
+        at: 0.29
+        seconds: 1.2
+        amount: 1
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+      - type: 6
+        at: 0.4
+        seconds: 2
+        amount: 0.3
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: gate glow
+      image: {fileID: 2800000, guid: b4c56b5308baaa1469efaf62929790ef, type: 3}
+      tint: {r: 0.7, g: 1, b: 0.8, a: 0.55}
+      additive: 1
+      depth: 11.128114
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.38
+      offset: {x: 0.00069938233, y: -0.01753363}
+      pivot: {x: 0.00069938233, y: -0.01753363}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 7
+        at: 0.28
+        seconds: 0.6
+        amount: 1
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+      - type: 8
+        at: 0.28
+        seconds: 1.5
+        amount: 0.6
+        vector: {x: 0, y: 0}
+        sound: sunseal.ignite
+        shake: 0.3
+        burst: 3
+        screenFlash: 0.3
+      - type: 6
+        at: 0.4
+        seconds: 2
+        amount: 0.5
+        vector: {x: 0, y: 0}
+        sound: 
+        shake: 0
+        burst: 0
+        screenFlash: 0
+    - name: soar
+      image: {fileID: 2800000, guid: 3048d8def73132a4cb7bc148c9cc9ab7, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 8.528057
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.38912272
+      offset: {x: -0.15443781, y: -0.28692123}
+      pivot: {x: -0.15261708, y: -0.37586746}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: sink
+      image: {fileID: 2800000, guid: aed3550b59c56b545ae3b280a261f17e, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 8.524669
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.38912272
+      offset: {x: 0.15519486, y: -0.28086483}
+      pivot: {x: 0.15407665, y: -0.37052768}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions: []
+    - name: Title
+      image: {fileID: 2800000, guid: e72b45d9e77c449fa89d0d3a9e1dc5c2, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      additive: 0
+      depth: 4.0499997
+      fillFrame: 0
+      spanWidth: 0
+      size: 0.32
+      offset: {x: 0, y: 0.27}
+      pivot: {x: 0, y: 0.27}
+      hasPivot: 1
+      drift: {x: 0, y: 0}
+      bob: 0
+      sway: 0
+      appearAt: 0
+      fadeSeconds: 1.2
+      flipX: 0
+      actions:
+      - type: 7
+        at: 0.58
+        seconds: 0.9
+        amount: 1
+        vector: {x: 0, y: 0}
+        sound: music.final_clear
+        shake: 0
+        burst: 1
+        screenFlash: 0
+    card:
+      show: 0
+      title: 
+      subtitle: 
+      portrait: {fileID: 0}
+      icon: {fileID: 0}
+      accent: {r: 0.91, g: 0.74, b: 0.41, a: 1}
+      centred: 0
+      rightSide: 0
+      at: 0.15
+      until: 0.92
+    subtitle: "\u0E44\u0E1B\u0E14\u0E49\u0E27\u0E22\u0E01\u0E31\u0E19\u0E19\u0E30\u2026|\u0E40\u0E1B\u0E34\u0E14\u0E1B\u0E23\u0E30\u0E15\u0E39\u0E17\u0E38\u0E01\u0E1A\u0E32\u0E19 \u0E41\u0E25\u0E49\u0E27\u0E1E\u0E32\u0E40\u0E01\u0E32\u0E30\u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E21\u0E01\u0E31\u0E19\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07!"
+    voice: {fileID: 0}
+    voiceDelay: 0.6
+    duration: 10.5
+    cameraFrom: {x: 0, y: 0, z: 0}
+    cameraTo: {x: 0, y: 0.315, z: 1.26}
+    fovFrom: 38
+    fovTo: 34
+    rollFrom: -0
+    rollTo: 0
+    background: {r: 0.8942525, g: 0.84499234, b: 0.84650314, a: 1}
+    inkWipe: 1
+    motes: 1.4
+    moteColor: {r: 1, g: 0.88, b: 0.6, a: 0.65}
+  dissolve: 1.3
+  fadeInFromBlack: 1.6
+  fadeOutToBlack: 1.8
+  letterbox: 0.1
+  moteTexture: {fileID: 2800000, guid: 8c81e1e7c47e84069b77ceff2c146624, type: 3}
+  wipeMaterial: {fileID: 2100000, guid: bedf6051e958893489c6fcea4662fb82, type: 2}
+  additiveMaterial: {fileID: 2100000, guid: cbcfbb579e451f34a9ea9e67b434cc49, type: 2}
+  titleFont: {fileID: 12800000, guid: 35028cfe92004474f82c810fb23f51ae, type: 3}
+  mouseParallax: 0.06
+  nextScene: MainMenu

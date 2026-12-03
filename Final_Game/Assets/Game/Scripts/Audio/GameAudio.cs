@@ -249,12 +249,12 @@ namespace SkyIsle
         }
 
         /// <summary>Plays a named sound from the SoundBank with its own volume and random variation.</summary>
-        public static AudioSource Play(string id, float volumeScale = 1f) => PlayBank(id, volumeScale, null);
+        public static AudioSource Play(string id, float volumeScale = 1f, float pitchScale = 1f) => PlayBank(id, volumeScale, null, pitchScale);
 
         /// <summary>Named SoundBank sound from a place in the world (see <see cref="PlayAt(AudioClip, Vector3, float, AudioBus, float)"/>).</summary>
-        public static AudioSource PlayAt(string id, Vector3 position, float volumeScale = 1f) => PlayBank(id, volumeScale, position);
+        public static AudioSource PlayAt(string id, Vector3 position, float volumeScale = 1f, float pitchScale = 1f) => PlayBank(id, volumeScale, position, pitchScale);
 
-        static AudioSource PlayBank(string id, float volumeScale, Vector3? position)
+        static AudioSource PlayBank(string id, float volumeScale, Vector3? position, float pitchScale = 1f)
         {
             var a = Instance;
             if (!a) return null;
@@ -267,7 +267,7 @@ namespace SkyIsle
             }
             var clip = s.PickClip();
             float vol = s.volume * volumeScale * (1f + Random.Range(-s.volumeJitter, s.volumeJitter));
-            float pitch = s.pitch * (1f + Random.Range(-s.pitchJitter, s.pitchJitter));
+            float pitch = s.pitch * pitchScale * (1f + Random.Range(-s.pitchJitter, s.pitchJitter));
             var src = position.HasValue ? PlayAt(clip, position.Value, vol, s.bus, pitch) : Play(clip, vol, s.bus, pitch);
             if (src && s.duckMusic > 0f) Duck(AudioBus.Music, 1f - s.duckMusic * Mathf.Clamp01(volumeScale), clip.length / Mathf.Max(0.1f, pitch));
             return src;

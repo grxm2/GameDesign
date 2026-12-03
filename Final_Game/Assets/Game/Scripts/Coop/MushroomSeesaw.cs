@@ -141,7 +141,7 @@ namespace SkyIsle
                 foreach (var j in jigglers)
                     if (j) j.Poke(Mathf.Lerp(0.6f, 0.15f, Mathf.Clamp01(Vector3.Distance(j.transform.position, transform.position) / 9f)));
             Puffs(remote ? remoteZone.transform.position : slamZone.transform.position, 7, 0.24f, 2.2f);
-            if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+            GameAudio.PlayAt("mushroom.slam", at, Mathf.Lerp(0.7f, 1f, Mathf.Clamp01(weight / 3f)), Mathf.Lerp(1.1f, 0.9f, Mathf.Clamp01(weight / 3f)));
 
             bool any = false, weak = false;
             int index = 0;

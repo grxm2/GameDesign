@@ -111,7 +111,7 @@ namespace SkyIsle
             trail.emitting = false;
 
             rollAudio = seed.gameObject.AddComponent<AudioSource>();
-            rollAudio.clip = pull;
+            var roll = GameAudio.Find("stone.roll"); rollAudio.clip = roll != null ? roll.PickClip() : null;
             rollAudio.loop = true;
             rollAudio.playOnAwake = false;
             rollAudio.spatialBlend = 0f;
@@ -168,7 +168,7 @@ namespace SkyIsle
             var hud = GameHUD.Instance;
             if (hud)
             {
-                hud.PlayClick();
+                GameAudio.PlayAt("sunseal.turn", guide ? guide.position : transform.position);
                 if (!Released) hud.ShowHint("The rail now points at the waygate. Tide, step on the blue ring.", 5f);
             }
             Quaternion from = guide.localRotation;
@@ -201,7 +201,7 @@ namespace SkyIsle
 
         IEnumerator SendSeed()
         {
-            GameAudio.PlayAt(pull, deck.position, 0.6f);
+            GameAudio.PlayAt("sunseal.winch", deck.position);
 
             // 1. the winch lets the cradle down
             for (float t = 0f; t < LowerTime; t += Time.deltaTime)
@@ -395,8 +395,8 @@ namespace SkyIsle
             if (trail) trail.emitting = speed > 0.7f;
             if (rollAudio && rollAudio.clip)
             {
-                rollAudio.volume = Mathf.Clamp01(speed / 3f) * 0.3f;
-                rollAudio.pitch = Mathf.Lerp(1.4f, 2.3f, Mathf.Clamp01(speed / 3.5f));
+                var roll = GameAudio.Find("stone.roll"); rollAudio.volume = Mathf.Clamp01(speed / 3f) * (roll != null ? roll.volume : 0.3f);
+                rollAudio.pitch = Mathf.Lerp(0.8f, 1.3f, Mathf.Clamp01(speed / 3.5f));
                 if (speed > 0.15f && !rollAudio.isPlaying) rollAudio.Play();
                 else if (speed <= 0.15f && rollAudio.isPlaying) rollAudio.Stop();
             }
@@ -584,9 +584,8 @@ namespace SkyIsle
 
         void Knock(float strength)
         {
-            if (!thud || !knockAudio || strength < 0.05f) return;
-            knockAudio.pitch = Random.Range(0.9f, 1.15f) + (1f - Mathf.Clamp01(strength)) * 0.3f;
-            knockAudio.PlayOneShot(thud, Mathf.Lerp(0.15f, 0.7f, Mathf.Clamp01(strength)));
+            if (strength < 0.05f) return;
+            GameAudio.PlayAt("sunseal.knock", seed ? seed.position : transform.position, Mathf.Lerp(0.25f, 1f, Mathf.Clamp01(strength)), Random.Range(0.9f, 1.15f) + (1f - Mathf.Clamp01(strength)) * 0.3f);
         }
 
         void Ripple(Vector3 at, float size, Color color)
@@ -628,7 +627,7 @@ namespace SkyIsle
             portalSurface.localScale = Vector3.Scale(surfaceScale, new Vector3(0.15f, 0.48f, 1f));
             portalSurface.gameObject.SetActive(true);
             portalLight.enabled = true;
-            GameAudio.PlayAt(ignition, atGate, 0.85f);
+            GameAudio.PlayAt("sunseal.ignite", atGate);
             GameAudio.Play("puzzle.solve");
 
             const float bloomTime = 0.65f;

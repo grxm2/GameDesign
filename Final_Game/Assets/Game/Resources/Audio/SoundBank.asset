@@ -15,9 +15,9 @@ MonoBehaviour:
   sounds:
   - id: ui.click
     clips:
-    - {fileID: 8300000, guid: 72e6b35f98c812f449f06793c6efc703, type: 3}
+    - {fileID: 8300000, guid: 8c86f20d3f363d54c92dcc1ca066d59d, type: 3}
     bus: 4
-    volume: 0.49041072
+    volume: 0.4842775
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.04
@@ -35,9 +35,9 @@ MonoBehaviour:
     duckMusic: 0
   - id: pickup
     clips:
-    - {fileID: 8300000, guid: 88010efb89116c945902d24375ab101d, type: 3}
+    - {fileID: 8300000, guid: c3a996e159b9eb142a0cf2aae8e6a514, type: 3}
     bus: 3
-    volume: 0.62640053
+    volume: 0.69383305
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.06
@@ -45,9 +45,9 @@ MonoBehaviour:
     duckMusic: 0
   - id: door.unlock
     clips:
-    - {fileID: 8300000, guid: 221daa0f4fea64c9180941d0e7c87718, type: 3}
+    - {fileID: 8300000, guid: bd80509b9c9c8b847bafef61392d5ee1, type: 3}
     bus: 3
-    volume: 0.7411294
+    volume: 0.6389846
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.03
@@ -55,9 +55,9 @@ MonoBehaviour:
     duckMusic: 0.3
   - id: door.rumble
     clips:
-    - {fileID: 8300000, guid: 64f905c821db4486a90c409aca7acf28, type: 3}
+    - {fileID: 8300000, guid: 4547a5962189e1e48a95c49a80b9ccf5, type: 3}
     bus: 3
-    volume: 0.38589177
+    volume: 0.5883282
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.05
@@ -65,9 +65,9 @@ MonoBehaviour:
     duckMusic: 0
   - id: door.thud
     clips:
-    - {fileID: 8300000, guid: 0b0e981d7df0a431396d348d4ddca69f, type: 3}
+    - {fileID: 8300000, guid: f312280dc19048143b89403f9a6c79d7, type: 3}
     bus: 3
-    volume: 0.44549644
+    volume: 0.8455392
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.08
@@ -75,9 +75,9 @@ MonoBehaviour:
     duckMusic: 0
   - id: vine.grow
     clips:
-    - {fileID: 8300000, guid: 2d9d634aab77b448a9017f3257402b5d, type: 3}
+    - {fileID: 8300000, guid: 628cbbb86d9d6e64d85e840a6c39e3ab, type: 3}
     bus: 3
-    volume: 0.7504937
+    volume: 0.7072388
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.05
@@ -90,7 +90,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: cbaaad5071593924dbe4dc361f000d83, type: 3}
     - {fileID: 8300000, guid: b49ad2073f1859a43ae97e7fb1dd8685, type: 3}
     bus: 3
-    volume: 0.27272415
+    volume: 0.32598785
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.08
@@ -103,7 +103,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7cf76db8d659bef4baae84a96f967cfe, type: 3}
     - {fileID: 8300000, guid: 1055ab26fd59dea478960f7a82ea080f, type: 3}
     bus: 3
-    volume: 0.31747591
+    volume: 0.5349463
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.08
@@ -116,7 +116,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ecf22324df193f142b8b94d913c4bbe4, type: 3}
     - {fileID: 8300000, guid: 2914c6ff42d2ce94c925eb5828607596, type: 3}
     bus: 3
-    volume: 0.3165473
+    volume: 0.48079696
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.07
@@ -129,7 +129,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: efb66e98b7d73dd498ba6ff62d2faa30, type: 3}
     - {fileID: 8300000, guid: 3acfe5a4ee55b864da02c4b8e5fee21f, type: 3}
     bus: 3
-    volume: 0.35143524
+    volume: 0.32547072
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.08
@@ -142,7 +142,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 6c70e2a5fc55d424a8c8b06905918807, type: 3}
     - {fileID: 8300000, guid: 727d5ef16ec23f340b7634d71461a4b0, type: 3}
     bus: 3
-    volume: 0.5274842
+    volume: 0.52144545
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.05
@@ -154,7 +154,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 09a6d7858950ab94495c4b8ce4d4a908, type: 3}
     - {fileID: 8300000, guid: c1bf70fddd79ede4b971a6187dd381f8, type: 3}
     bus: 3
-    volume: 0.41999102
+    volume: 0.7087518
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.06
@@ -166,7 +166,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 894ea00a700692f40ab7fdd3dbb015fa, type: 3}
     - {fileID: 8300000, guid: af335f3a8c4696f40961aec67e5d3521, type: 3}
     bus: 3
-    volume: 0.45595753
+    volume: 0.42609718
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.06
@@ -176,7 +176,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: e9f0d321cdefe2e459db5337556cb830, type: 3}
     bus: 3
-    volume: 0.6451146
+    volume: 0.7712135
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.02
@@ -186,7 +186,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 4b5fcf1af87f11d41b2e0c3c8932e887, type: 3}
     bus: 3
-    volume: 0.56039006
+    volume: 0.4889695
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.02
@@ -196,7 +196,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 6aec2373fa205114ea5441333ef5fa22, type: 3}
     bus: 3
-    volume: 0.4394905
+    volume: 0.69226784
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.02
@@ -206,7 +206,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: fffcac028df721d419fd40ddc5494e70, type: 3}
     bus: 3
-    volume: 0.47722778
+    volume: 0.4646966
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.02
@@ -216,7 +216,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 4b6757f91d4e5ad4b9e671f3be0636d1, type: 3}
     bus: 3
-    volume: 0.51328224
+    volume: 0.9300489
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.04
@@ -226,7 +226,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 3fa71552f75d8874ab714574f9858fd1, type: 3}
     bus: 3
-    volume: 0.6218184
+    volume: 0.5826958
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.03
@@ -236,7 +236,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 2bbb3eddbb055614ab04cd979d1169ea, type: 3}
     bus: 3
-    volume: 0.58417004
+    volume: 0.80406183
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.05
@@ -246,7 +246,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: c9b553930926f70409d5752b7dbaee73, type: 3}
     bus: 3
-    volume: 0.8235883
+    volume: 0.5206239
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.05
@@ -256,7 +256,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: f617ae00f039cca4dac3f7d3c195d80e, type: 3}
     bus: 3
-    volume: 0.6020255
+    volume: 0.6503667
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0
@@ -365,7 +365,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 067f1c9b8e2bf514886cb7b1bf0c1ec5, type: 3}
     bus: 2
-    volume: 0.32053503
+    volume: 0.20224392
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -375,7 +375,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 90083f47f7b7eb74d8c0f87393bc3ce6, type: 3}
     bus: 2
-    volume: 0.25242049
+    volume: 0.15926656
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -385,7 +385,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 2a034d043be54844fa4eecda5736512e, type: 3}
     bus: 2
-    volume: 0.26879385
+    volume: 0.16959746
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -395,7 +395,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: aa1b39ff65fa8e04ab0d154881711b9b, type: 3}
     bus: 2
-    volume: 0.26514357
+    volume: 0.16729426
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -405,7 +405,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: fee6c2e08442cd54787455fb534a2366, type: 3}
     bus: 2
-    volume: 0.287766
+    volume: 0.10210324
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -415,7 +415,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 57a183644fe9b6741af4540c46a011c2, type: 3}
     bus: 2
-    volume: 0.314027
+    volume: 0.17659037
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
@@ -490,4 +490,244 @@ MonoBehaviour:
     pitch: 1
     pitchJitter: 0
     cooldown: 1
+    duckMusic: 0
+  - id: vine.launch
+    clips:
+    - {fileID: 8300000, guid: d74219bef87c2294c9b0890fac225a98, type: 3}
+    bus: 3
+    volume: 0.5295134
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.2
+    duckMusic: 0
+  - id: vine.pop
+    clips:
+    - {fileID: 8300000, guid: e8c4e28407bdc2e4fad04863e0275388, type: 3}
+    bus: 3
+    volume: 0.7037582
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.12
+    cooldown: 0.04
+    duckMusic: 0
+  - id: wake.launch
+    clips:
+    - {fileID: 8300000, guid: 036d4e7ffed05d24189baf00cde002a6, type: 3}
+    bus: 3
+    volume: 0.8827804
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.2
+    duckMusic: 0
+  - id: wake.rumble
+    clips:
+    - {fileID: 8300000, guid: 50c1f1d15236aae4a8debb974ce03ef1, type: 3}
+    bus: 3
+    volume: 0.67236066
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.2
+    duckMusic: 0
+  - id: wake.whoosh
+    clips:
+    - {fileID: 8300000, guid: a6c314043be45234fb73c564bc3505ec, type: 3}
+    bus: 3
+    volume: 0.62760884
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.2
+    duckMusic: 0
+  - id: glyph.reader
+    clips:
+    - {fileID: 8300000, guid: e4a2af7919554e14abb87a158d42f1b4, type: 3}
+    bus: 3
+    volume: 0.4646578
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.1
+    duckMusic: 0
+  - id: glyph.right
+    clips:
+    - {fileID: 8300000, guid: 2904edb42f50c9f46af7b80de84a7f70, type: 3}
+    bus: 3
+    volume: 0.6747388
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.1
+    duckMusic: 0
+  - id: glyph.wrong
+    clips:
+    - {fileID: 8300000, guid: 47cb083706614504db3ae42492041f47, type: 3}
+    bus: 3
+    volume: 0.48039353
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.2
+    duckMusic: 0
+  - id: mirror.turn
+    clips:
+    - {fileID: 8300000, guid: 91516ac6b0b3cc44cb58b4ca902e6686, type: 3}
+    bus: 3
+    volume: 0.89000046
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.15
+    duckMusic: 0
+  - id: mushroom.slam
+    clips:
+    - {fileID: 8300000, guid: 3dba0d8fe161acc4bb4deb7ecba12ab5, type: 3}
+    bus: 3
+    volume: 0.77701926
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.07
+    cooldown: 0.2
+    duckMusic: 0
+  - id: sand.pump
+    clips:
+    - {fileID: 8300000, guid: 6aa8e9c7848e10f45ac10b7e6781c08e, type: 3}
+    bus: 3
+    volume: 0.69194514
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.5
+    duckMusic: 0
+  - id: glass.shatter
+    clips:
+    - {fileID: 8300000, guid: 91b319f636adcc841ab3a08eab5dfd2d, type: 3}
+    bus: 3
+    volume: 0.58243585
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.15
+    duckMusic: 0
+  - id: glass.assemble
+    clips:
+    - {fileID: 8300000, guid: 33b60878e71b2e2478e7ec348535d136, type: 3}
+    bus: 3
+    volume: 0.5474677
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+    duckMusic: 0
+  - id: glass.ready
+    clips:
+    - {fileID: 8300000, guid: e6806b1d5f6241e45b2bba6266799fc2, type: 3}
+    bus: 3
+    volume: 0.7536886
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+    duckMusic: 0
+  - id: bridge.harden
+    clips:
+    - {fileID: 8300000, guid: b6374e87e744659428ce6cb61f83abf7, type: 3}
+    bus: 3
+    volume: 0.5808424
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.05
+    duckMusic: 0
+  - id: segment.form
+    clips:
+    - {fileID: 8300000, guid: b2e2d30ece9d9674281acc9b21fa8508, type: 3}
+    bus: 3
+    volume: 0.5454219
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.05
+    duckMusic: 0
+  - id: stone.roll
+    clips:
+    - {fileID: 8300000, guid: a4ff8d6f3fb122b46b65ca7769a29c12, type: 3}
+    bus: 3
+    volume: 0.5831185
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: sunseal.winch
+    clips:
+    - {fileID: 8300000, guid: bead6e3ede9fcb4419b7f2d43099a092, type: 3}
+    bus: 3
+    volume: 0.484066
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.3
+    duckMusic: 0
+  - id: sunseal.knock
+    clips:
+    - {fileID: 8300000, guid: 055db1b76cf02744b967f30aabc1ec9c, type: 3}
+    bus: 3
+    volume: 0.5676082
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.06
+    duckMusic: 0
+  - id: sunseal.ignite
+    clips:
+    - {fileID: 8300000, guid: e103aaf8fcc723540944d2c4410c1147, type: 3}
+    bus: 3
+    volume: 0.7010012
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+    duckMusic: 0
+  - id: sunseal.turn
+    clips:
+    - {fileID: 8300000, guid: 8fc983bafd1a6224490fdcafa61f722c, type: 3}
+    bus: 3
+    volume: 0.555876
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.3
+    duckMusic: 0
+  - id: stair.beacon
+    clips:
+    - {fileID: 8300000, guid: c2932cd050a10084299b81074acc93b6, type: 3}
+    bus: 3
+    volume: 0.4455428
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.3
+    duckMusic: 0
+  - id: stair.assemble
+    clips:
+    - {fileID: 8300000, guid: 3a62bbad1ba821a43aab2b163847f9a7, type: 3}
+    bus: 3
+    volume: 0.63989407
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+    duckMusic: 0
+  - id: stair.settle
+    clips:
+    - {fileID: 8300000, guid: 181d9b7aa244b8d4985e5a9e39c29af2, type: 3}
+    bus: 3
+    volume: 0.78518975
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.05
     duckMusic: 0

@@ -46,6 +46,8 @@ namespace SkyIsle
         public void Open()
         {
             if (IsOpen || choosing) return;
+            // Start Game first tells the story (once per launch); it comes back here when it's over.
+            if (StoryIntroPlayer.PlayBeforeModeSelect()) return;
             selected = (int)GameFlow.Mode;
             openedFrame = Time.frameCount; // the key that opened the screen must not also pick a card
             gameObject.SetActive(true);

@@ -168,7 +168,7 @@ namespace SkyIsle.EditorTools
             switch (step)
             {
                 case 1: Shot("01_Menu"); if (menu) menu.OpenSettings(); break;
-                case 2: Shot("02_Settings"); if (menu) menu.CloseSettings(); if (menu && menu.modeSelect) menu.modeSelect.Open(); next = 2.2f; break;
+                case 2: Shot("02_Settings"); if (menu) menu.CloseSettings(); StoryIntroPlayer.PlayOnStartGame = false; if (menu && menu.modeSelect) menu.modeSelect.Open(); next = 2.2f; break;
                 case 3:
                     Shot("03_ViewSelect");
                     if (menu && menu.modeSelect) menu.modeSelect.Close();

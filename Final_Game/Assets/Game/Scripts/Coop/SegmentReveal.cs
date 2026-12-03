@@ -157,7 +157,7 @@ namespace SkyIsle
             var t0 = seg.transform;
             Vector3 rest = t0.localScale;
             seg.SetActive(true);                 // solid from the first frame, as before
-            if (chime) { voice.pitch = 0.9f + 0.09f * i; voice.PlayOneShot(chime, 0.22f); }
+            GameAudio.PlayAt("segment.form", t0.position, 1f, 0.9f + 0.09f * i);
             var flash = flashes[i];
             Vector3 c = transform.TransformPoint(segmentCentres[i] + Vector3.up * 0.04f);
             for (float t = 0f; t < UnfurlTime; t += Time.deltaTime)

@@ -105,13 +105,13 @@ namespace SkyIsle
         }
 
         // Through GameAudio: mixer bus + heard by whichever player is nearer (split screen).
-        static void Sfx(AudioClip clip, float volume, Vector3 at) =>
-            GameAudio.PlayAt(clip, at, volume, AudioBus.SFX, GameAudio.Vary(0.05f));
+        static void Sfx(string sound, float volume, Vector3 at) =>
+            GameAudio.PlayAt(sound, at, volume);
 
         IEnumerator Wake()
         {
             Shrink();
-            Sfx(launchClip, 0.9f, transform.position);
+            Sfx("wake.launch", 1f, transform.position);
 
             // 1. a gust orb leaves the switch and races down the wisps to the vent
             var orb = MakeOrb();
@@ -136,7 +136,7 @@ namespace SkyIsle
             if (marker) marker.gameObject.SetActive(false);
 
             // 2. the vent shudders and bursts
-            Sfx(rumbleClip, 0.8f, vent ? vent.position : transform.position);
+            Sfx("wake.rumble", 1f, vent ? vent.position : transform.position);
             for (float t = 0; t < 0.45f; t += Time.deltaTime)
             {
                 if (vent) vent.localPosition = ventBase + new Vector3(Random.Range(-1f, 1f), Random.Range(0f, 1f), Random.Range(-1f, 1f)) * 0.03f * (1f - t / 0.45f);
@@ -154,7 +154,7 @@ namespace SkyIsle
             }
 
             // 3. the wind tubes spiral up out of the vent one by one, leaves flying up with them
-            Sfx(whooshClip, 0.9f, c);
+            Sfx("wake.whoosh", 1f, c);
             float total = growTime + 0.15f * tubes.Length;
             for (float t = 0; t <= total; t += Time.deltaTime)
             {

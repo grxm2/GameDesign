@@ -523,7 +523,7 @@ namespace SkyIsle
             MakeBeacon();
             Vector3 from = switchPoint ? switchPoint.position + Vector3.up * 0.35f : transform.TransformPoint(landing);
             Vector3 top = transform.TransformPoint(landing + Vector3.up * 0.3f);
-            GameAudio.PlayAt(chime, from, 0.8f);
+            GameAudio.PlayAt("stair.beacon", from);
             for (float t = 0f; t < LightFlight; t += Time.deltaTime)
             {
                 float k = t / LightFlight;
@@ -531,7 +531,7 @@ namespace SkyIsle
                 yield return null;
             }
 
-            GameAudio.PlayAt(assembly, top, 0.75f);
+            GameAudio.PlayAt("stair.assemble", top);
             int landedCount = 0;
             for (float clock = 0f; clock < BuildTime + PopTime; clock += Time.deltaTime)
             {
@@ -551,7 +551,7 @@ namespace SkyIsle
                     {
                         p.landed = true;
                         Sparks(p.t.localPosition, 3);
-                        if (chime && ++landedCount % 9 == 0) GameAudio.PlayAt(chime, p.t.position, 0.22f, AudioBus.SFX, GameAudio.Vary(0.08f));
+                        if (++landedCount % 3 == 0) GameAudio.PlayAt("stair.settle", p.t.position);
                     }
                 }
                 yield return null;

@@ -45,9 +45,9 @@ namespace SkyIsle
             if (now && !was && !locked)
             {
                 index = Mod(index + 1);
+                GameAudio.PlayAt("mirror.turn", pivot.position);
                 if (GameHUD.Instance)
                 {
-                    GameHUD.Instance.PlayClick();
                     if (!hinted && !string.IsNullOrEmpty(firstTurnHint)) { hinted = true; GameHUD.Instance.ShowHint(firstTurnHint, 4f); }
                 }
             }

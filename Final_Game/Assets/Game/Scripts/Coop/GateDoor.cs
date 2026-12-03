@@ -64,9 +64,9 @@ namespace SkyIsle
             bool want = link && link.IsOn;
             float dt = Time.deltaTime;
 
-            if (want && (phase == Phase.Closed)) Begin(Phase.Unlocking, unlockClip);
-            else if (want && phase == Phase.Closing) Begin(Phase.Opening, rumbleClip);
-            else if (!want && (phase == Phase.Open || phase == Phase.Opening || phase == Phase.Unlocking)) Begin(Phase.Closing, rumbleClip, 0.55f);
+            if (want && (phase == Phase.Closed)) Begin(Phase.Unlocking, "door.unlock");
+            else if (want && phase == Phase.Closing) Begin(Phase.Opening, "door.rumble");
+            else if (!want && (phase == Phase.Open || phase == Phase.Opening || phase == Phase.Unlocking)) Begin(Phase.Closing, "door.rumble", 0.7f);
 
             t += dt;
             jitter = 0f;
@@ -82,7 +82,7 @@ namespace SkyIsle
                     if (t >= unlockTime)
                     {
                         Puff(SeamBottom(), 6, 1.6f);
-                        Begin(Phase.Opening, rumbleClip);
+                        Begin(Phase.Opening, "door.rumble");
                     }
                     break;
                 }
@@ -127,15 +127,15 @@ namespace SkyIsle
             ApplyColliders();
         }
 
-        void Begin(Phase p, AudioClip clip, float volume = 0.8f)
+        void Begin(Phase p, string sound, float volume = 1f)
         {
             phase = p; t = 0f; startAngle = angle; slammedOpen = false;
-            Sfx(clip, volume);
+            Sfx(sound, volume);
         }
 
         // Through GameAudio: mixer bus + heard by whichever player is nearer (split screen).
-        void Sfx(AudioClip clip, float volume) =>
-            GameAudio.PlayAt(clip, audioSource ? audioSource.transform.position : transform.position, volume, AudioBus.SFX, GameAudio.Vary(0.05f));
+        void Sfx(string sound, float volume) =>
+            GameAudio.PlayAt(sound, audioSource ? audioSource.transform.position : transform.position, volume);
 
         void SpringTo(float target, float dt, float stiffMul)
         {
@@ -161,7 +161,7 @@ namespace SkyIsle
                     if (!slammedOpen && impact > 20f)
                     {
                         slammedOpen = true;
-                        Sfx(thudClip, 0.45f);
+                        Sfx("door.thud", 0.55f);
                         Puff(LeafTip(leftLeaf, leftTip), 4, 1.1f);
                         Puff(LeafTip(rightLeaf, rightTip), 4, 1.1f);
                     }
@@ -174,7 +174,7 @@ namespace SkyIsle
             if (phase == Phase.Closing) { phase = Phase.Closed; t = 0f; }
             if (impact < 25f) return;
             float loud = Mathf.Clamp01(impact / 220f);
-            Sfx(thudClip, 0.5f + 0.5f * loud);
+            Sfx("door.thud", 0.6f + 0.4f * loud);
             frameShake = 0.6f + 0.4f * loud;
             Puff(SeamBottom(), 10, 2.2f);
         }

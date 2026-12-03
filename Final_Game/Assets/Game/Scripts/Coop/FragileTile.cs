@@ -53,9 +53,9 @@ namespace SkyIsle
             stress = 0f;
             downTimer = regrowTime;
             if (solid) solid.enabled = false;
+            GameAudio.PlayAt("glass.shatter", transform.position);
             if (GameHUD.Instance)
             {
-                GameHUD.Instance.PlayClick();
                 if (!hinted) { hinted = true; GameHUD.Instance.ShowHint("Sky-glass only holds someone as light as a feather.", 4f); }
             }
         }

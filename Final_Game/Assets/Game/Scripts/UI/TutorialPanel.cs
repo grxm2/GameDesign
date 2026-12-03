@@ -61,7 +61,7 @@ namespace SkyIsle
 
         void Click()
         {
-            GameAudio.Play(clickClip, 1f, AudioBus.UI, GameAudio.Vary(0.04f));
+            GameAudio.Play("ui.click");
         }
 
         void Show()

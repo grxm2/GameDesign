@@ -41,6 +41,8 @@ namespace SkyIsle
             switch (scene)
             {
                 case GameFlow.MainMenuScene: sessions = false; return "music.menu";
+                // the story intro shares the menu theme, so it carries on unbroken into the menu
+                case StoryIntroPlayer.SceneName: sessions = false; return "music.menu";
                 case GameFlow.TutorialScene: return "music.training";
                 case "Stage1_FloatingForest": return "music.stage1";
                 case "Stage2_AncientRuins": return "music.stage2";

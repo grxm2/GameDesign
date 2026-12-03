@@ -113,10 +113,9 @@ namespace SkyIsle
         /// <summary>A quiet crystal tick, rate-limited so a moving shadow does not rattle.</summary>
         public void Tick(float pitch)
         {
-            if (!hardenSound || Time.time - lastTick < 0.07f) return;
+            if (Time.time - lastTick < 0.07f) return;
             lastTick = Time.time;
-            tick.pitch = pitch;
-            tick.PlayOneShot(hardenSound, 0.16f);
+            GameAudio.Play("bridge.harden", 1f, pitch);
         }
 
         bool NearDeck(Vector3 p)

@@ -188,7 +188,7 @@ namespace SkyIsle
             Geysers++;
             pumpVel -= 2.4f;
             CoopFlight.Puffs(pump.transform.position, 7, 0.25f, 2f, sand);
-            if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+            GameAudio.PlayAt("sand.pump", pump.transform.position);
             // the pulse runs down the pipe first, then the sand blows
             pulseB = 0f;
             yield return new WaitForSeconds(0.55f);

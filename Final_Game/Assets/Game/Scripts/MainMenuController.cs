@@ -152,7 +152,7 @@ namespace SkyIsle
 
         internal void Click()
         {
-            GameAudio.Play(clickClip, 0.6f, AudioBus.UI, GameAudio.Vary(0.04f));
+            GameAudio.Play("ui.click");
         }
     }
 }

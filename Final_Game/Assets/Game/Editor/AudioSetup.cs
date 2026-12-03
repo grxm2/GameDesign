@@ -182,13 +182,7 @@ namespace SkyIsle.EditorTools
         /// <summary>Default named sounds. Entries already in the bank keep their tuned values.</summary>
         static readonly (string id, string file, AudioBus bus, float vol, float pitchJitter, float cooldown)[] Defaults =
         {
-            ("ui.click",     "SFX_Click",      AudioBus.UI,  0.6f,  0.04f, 0.03f),
             ("stage.clear",  "SFX_StageClear", AudioBus.SFX, 0.9f,  0f,    0.5f),
-            ("pickup",       "SFX_Pickup",     AudioBus.SFX, 0.8f,  0.06f, 0.05f),
-            ("door.unlock",  "SFX_DoorUnlock", AudioBus.SFX, 0.85f, 0.03f, 0.2f),
-            ("door.rumble",  "SFX_DoorRumble", AudioBus.SFX, 0.8f,  0.05f, 0.2f),
-            ("door.thud",    "SFX_DoorThud",   AudioBus.SFX, 0.6f,  0.08f, 0.06f),
-            ("vine.grow",    "SFX_VineGrow",   AudioBus.SFX, 0.85f, 0.05f, 0.2f),
         };
 
         /// <summary>
@@ -214,6 +208,37 @@ namespace SkyIsle.EditorTools
             ("plate.up",       "SFX_Plate_Up",     AudioBus.SFX, 0.5f, 0.05f, 0.08f, 1, _ => SfxSynth.Plate(false)),
             ("puzzle.solve",   "SFX_PuzzleSolve",  AudioBus.SFX, 0.7f, 0f,    0.5f,  1, _ => SfxSynth.PuzzleSolve()),
             ("ui.hover",       "SFX_UI_Hover",     AudioBus.UI,  0.35f, 0.05f, 0.05f, 1, _ => SfxSynth.Hover()),
+            // every puzzle moment has its own sound (they used to share the first seven clips)
+            ("ui.click",       "SFX_UI_Click",        AudioBus.UI,  0.5f, 0.04f, 0.03f, 1, _ => SfxSynth.UiClick()),
+            ("pickup",         "SFX_Pickup_Crystal",  AudioBus.SFX, 0.6f, 0.03f, 0.05f, 1, _ => SfxSynth.Pickup()),
+            ("door.unlock",    "SFX_Gate_Unlock",     AudioBus.SFX, 0.8f, 0.03f, 0.2f,  1, _ => SfxSynth.DoorUnlock()),
+            ("door.rumble",    "SFX_Gate_Grind",      AudioBus.SFX, 0.8f, 0.04f, 0.2f,  1, _ => SfxSynth.DoorRumble()),
+            ("door.thud",      "SFX_Gate_Slam",       AudioBus.SFX, 0.7f, 0.06f, 0.06f, 1, _ => SfxSynth.DoorThud()),
+            ("vine.launch",    "SFX_Vine_Launch",     AudioBus.SFX, 0.7f, 0.04f, 0.2f,  1, _ => SfxSynth.VineLaunch()),
+            ("vine.grow",      "SFX_Vine_Grow",       AudioBus.SFX, 0.8f, 0.03f, 0.2f,  1, _ => SfxSynth.VineGrow()),
+            ("vine.pop",       "SFX_Vine_Pop",        AudioBus.SFX, 0.5f, 0.12f, 0.04f, 1, _ => SfxSynth.VinePop()),
+            ("wake.launch",    "SFX_Wake_Launch",     AudioBus.SFX, 0.7f, 0.04f, 0.2f,  1, _ => SfxSynth.WakeLaunch()),
+            ("wake.rumble",    "SFX_Wake_Rumble",     AudioBus.SFX, 0.8f, 0.04f, 0.2f,  1, _ => SfxSynth.WakeRumble()),
+            ("wake.whoosh",    "SFX_Wake_Whoosh",     AudioBus.SFX, 0.8f, 0.04f, 0.2f,  1, _ => SfxSynth.WakeWhoosh()),
+            ("glyph.reader",   "SFX_Glyph_Reader",    AudioBus.SFX, 0.6f, 0.06f, 0.1f,  1, _ => SfxSynth.GlyphReader()),
+            ("glyph.right",    "SFX_Glyph_Right",     AudioBus.SFX, 0.6f, 0f,    0.1f,  1, _ => SfxSynth.GlyphRight()),
+            ("glyph.wrong",    "SFX_Glyph_Wrong",     AudioBus.SFX, 0.6f, 0.03f, 0.2f,  1, _ => SfxSynth.GlyphWrong()),
+            ("mirror.turn",    "SFX_Mirror_Turn",     AudioBus.SFX, 0.7f, 0.05f, 0.15f, 1, _ => SfxSynth.MirrorTurn()),
+            ("mushroom.slam",  "SFX_Mushroom_Slam",   AudioBus.SFX, 0.8f, 0.07f, 0.2f,  1, _ => SfxSynth.MushroomSlam()),
+            ("sand.pump",      "SFX_Sand_Pump",       AudioBus.SFX, 0.8f, 0.04f, 0.5f,  1, _ => SfxSynth.SandPump()),
+            ("glass.shatter",  "SFX_Glass_Shatter",   AudioBus.SFX, 0.8f, 0.05f, 0.15f, 1, _ => SfxSynth.GlassShatter()),
+            ("glass.assemble", "SFX_Glass_Assemble",  AudioBus.SFX, 0.7f, 0f,    0.5f,  1, _ => SfxSynth.GlassAssemble()),
+            ("glass.ready",    "SFX_Glass_Ready",     AudioBus.SFX, 0.6f, 0f,    0.5f,  1, _ => SfxSynth.GlassReady()),
+            ("bridge.harden",  "SFX_Bridge_Harden",   AudioBus.SFX, 0.4f, 0f,    0.05f, 1, _ => SfxSynth.BridgeHarden()),
+            ("segment.form",   "SFX_Segment_Form",    AudioBus.SFX, 0.5f, 0f,    0.05f, 1, _ => SfxSynth.SegmentForm()),
+            ("stone.roll",     "SFX_Stone_Roll_Loop", AudioBus.SFX, 0.6f, 0f,    0f,    1, _ => SfxSynth.StoneRoll()),
+            ("sunseal.winch",  "SFX_Sunseal_Winch",   AudioBus.SFX, 0.7f, 0.03f, 0.3f,  1, _ => SfxSynth.SunsealWinch()),
+            ("sunseal.knock",  "SFX_Sunseal_Knock",   AudioBus.SFX, 0.6f, 0f,    0.06f, 1, _ => SfxSynth.SunsealKnock()),
+            ("sunseal.ignite", "SFX_Sunseal_Ignite",  AudioBus.SFX, 0.8f, 0f,    0.5f,  1, _ => SfxSynth.SunsealIgnite()),
+            ("sunseal.turn",   "SFX_Sunseal_Turn",    AudioBus.SFX, 0.8f, 0.03f, 0.3f,  1, _ => SfxSynth.SunsealTurn()),
+            ("stair.beacon",   "SFX_Stair_Beacon",    AudioBus.SFX, 0.6f, 0f,    0.3f,  1, _ => SfxSynth.StairBeacon()),
+            ("stair.assemble", "SFX_Stair_Assemble",  AudioBus.SFX, 0.8f, 0f,    0.5f,  1, _ => SfxSynth.StairAssemble()),
+            ("stair.settle",   "SFX_Stair_Settle",    AudioBus.SFX, 0.5f, 0.08f, 0.05f, 1, _ => SfxSynth.StairSettle()),
         };
 
         /// <summary>Phase 3 ambience spots (mono one-shots the AmbiencePlayer scatters around).</summary>
@@ -258,7 +283,7 @@ namespace SkyIsle.EditorTools
         };
 
         /// <summary>Writes the phase 2-4 WAVs (only missing ones unless forced) and returns clips per id.</summary>
-        static Dictionary<string, AudioClip[]> GenerateClips(bool force, bool forceMusic = false)
+        static Dictionary<string, AudioClip[]> GenerateClips(bool force, bool forceMusic = false, bool forceSfx = false)
         {
             var result = new Dictionary<string, AudioClip[]>();
             foreach (var g in Music)
@@ -300,7 +325,7 @@ namespace SkyIsle.EditorTools
                 for (int v = 0; v < g.variants; v++)
                 {
                     string path = ClipDir + "/Generated/" + g.file + (g.variants > 1 ? "_" + (v + 1) : "") + ".wav";
-                    var clip = force ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                    var clip = force || forceSfx ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
                     clips[v] = clip ? clip : AssetIO.SaveWav(path, g.make(v), SfxSynth.Rate);
                 }
                 result[g.id] = clips;
@@ -347,11 +372,19 @@ namespace SkyIsle.EditorTools
             AudioLoudness.Run(true);
         }
 
+        [MenuItem("Tools/Puzzle Game/Audio/Regenerate sound effects", priority = 62)]
+        public static void RegenerateSfx()
+        {
+            BuildBank(false, true);
+            AudioImportPolicy.ApplyAll();
+            AudioLoudness.Run(true);
+        }
+
         public static SoundBank BuildBank() => BuildBank(false);
 
-        static SoundBank BuildBank(bool forceMusic)
+        static SoundBank BuildBank(bool forceMusic, bool forceSfx = false)
         {
-            var generated = GenerateClips(false, forceMusic);
+            var generated = GenerateClips(false, forceMusic, forceSfx);
             EnsureFolder(Dir);
             var bank = AssetDatabase.LoadAssetAtPath<SoundBank>(BankAsset);
             if (!bank)
