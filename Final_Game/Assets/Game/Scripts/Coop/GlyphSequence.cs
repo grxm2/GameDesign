@@ -119,7 +119,8 @@ namespace SkyIsle
                 {
                     complete = true;
                     Show(true);
-                    if (hud) { hud.PlayPickup(); if (!string.IsNullOrEmpty(doneHint)) hud.ShowHint(doneHint, 5f); }
+                    GameAudio.Play("puzzle.solve");
+                    if (hud) { if (!string.IsNullOrEmpty(doneHint)) hud.ShowHint(doneHint, 5f); }
                 }
                 else if (hud) { hud.PlayClick(); if (progress == 1 && !string.IsNullOrEmpty(rightHint)) hud.ShowHint(rightHint, 3f); }
             }

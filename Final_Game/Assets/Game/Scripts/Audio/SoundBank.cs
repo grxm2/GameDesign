@@ -27,6 +27,8 @@ namespace SkyIsle
             [Range(0f, 0.5f)] public float pitchJitter = 0.05f;
             [Tooltip("Ignore new plays of this sound for this many seconds after one starts.")]
             [Range(0f, 1f)] public float cooldown = 0f;
+            [Tooltip("How much the music dips while this plays (0 = not at all, 0.5 = to half). For stingers and big moments.")]
+            [Range(0f, 1f)] public float duckMusic = 0f;
 
             public AudioClip PickClip()
             {

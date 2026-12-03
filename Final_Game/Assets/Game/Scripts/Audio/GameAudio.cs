@@ -36,7 +36,16 @@ namespace SkyIsle
         readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
         readonly List<Transform> players = new List<Transform>();
         float playersFoundAt = -10f;
-        bool splitScreen;
+        bool splitScreen, playScene;
+        AmbiencePlayer ambience;
+        MusicPlayer music;
+        Scene handledScene;
+        // ducking: per bus, the lowest gain asked for that is still held, smoothed
+        readonly float[] duckHeldGain = new float[5], duckHeldUntil = new float[5], duckGain = { 1f, 1f, 1f, 1f, 1f };
+        // pause muffle: low-pass filters on music / ambience sources, closed while the pause menu is open
+        readonly List<AudioLowPassFilter> muffled = new List<AudioLowPassFilter>();
+        float pauseAmount;
+        float attachCheck;
         int nextVoice;
         AnimationCurve flatRolloff;
 
@@ -105,7 +114,23 @@ namespace SkyIsle
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-        void Start() => ApplyAllVolumes(); // mixer.SetFloat is ignored during Awake
+        void Start()
+        {
+            ApplyAllVolumes(); // mixer.SetFloat is ignored during Awake
+            // Pressing Play in the editor with a scene already open sends no sceneLoaded for it.
+            var active = SceneManager.GetActiveScene();
+            if (active != handledScene) OnSceneLoaded(active, LoadSceneMode.Single);
+        }
+
+        void Update()
+        {
+            UpdateDucking();
+            UpdateMuffle();
+            // players spawned after the scene loaded (respawns, late co-op join) get their sounds too
+            if (!playScene || Time.unscaledTime < attachCheck) return;
+            attachCheck = Time.unscaledTime + 1f;
+            CharacterAudio.AttachToPlayers();
+        }
 
         void OnDestroy()
         {
@@ -116,8 +141,18 @@ namespace SkyIsle
 
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (mode == LoadSceneMode.Single) handledScene = scene;
             splitScreen = GameFlow.Mode == ViewMode.SplitThirdPerson && GameFlow.CurrentStage != 0;
             playersFoundAt = -10f;
+            playScene = GameFlow.IsPlayScene(scene.name);
+            if (playScene) CharacterAudio.AttachToPlayers();
+            if (mode == LoadSceneMode.Single)
+            {
+                if (!ambience) ambience = gameObject.AddComponent<AmbiencePlayer>();
+                ambience.EnterScene(scene, splitScreen);
+                if (!music) music = gameObject.AddComponent<MusicPlayer>();
+                music.EnterScene(scene);
+            }
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var s in root.GetComponentsInChildren<AudioSource>(true))
                     RouteIfUnassigned(s, AudioBus.SFX);
@@ -233,7 +268,16 @@ namespace SkyIsle
             var clip = s.PickClip();
             float vol = s.volume * volumeScale * (1f + Random.Range(-s.volumeJitter, s.volumeJitter));
             float pitch = s.pitch * (1f + Random.Range(-s.pitchJitter, s.pitchJitter));
-            return position.HasValue ? PlayAt(clip, position.Value, vol, s.bus, pitch) : Play(clip, vol, s.bus, pitch);
+            var src = position.HasValue ? PlayAt(clip, position.Value, vol, s.bus, pitch) : Play(clip, vol, s.bus, pitch);
+            if (src && s.duckMusic > 0f) Duck(AudioBus.Music, 1f - s.duckMusic * Mathf.Clamp01(volumeScale), clip.length / Mathf.Max(0.1f, pitch));
+            return src;
+        }
+
+        /// <summary>A SoundBank entry (clips + mix), e.g. for loops that need their own AudioSource.</summary>
+        public static SoundBank.Sound Find(string id)
+        {
+            var a = Instance;
+            return a && a.bank ? a.bank.Find(id) : null;
         }
 
         /// <summary>Small random pitch around 1, for scripts that play plain clips.</summary>
@@ -262,6 +306,7 @@ namespace SkyIsle
             v.clip = clip;
             v.volume = Mathf.Clamp01(volume);
             v.pitch = pitch;
+            v.panStereo = 0f;
             v.loop = false;
             v.outputAudioMixerGroup = Group(bus);
             if (position.HasValue && !splitScreen)
@@ -276,6 +321,97 @@ namespace SkyIsle
             }
             v.Play();
             return v;
+        }
+
+        // ------------------------------------------------------------------ ducking & pause muffle
+
+        /// <summary>
+        /// Dips a bus to <paramref name="gain"/> (0..1) for <paramref name="hold"/> seconds: quick down, slow back up.
+        /// Music and ambience players multiply their level by <see cref="DuckGain"/>.
+        /// </summary>
+        public static void Duck(AudioBus bus, float gain, float hold)
+        {
+            var a = Instance;
+            if (!a) return;
+            int i = (int)bus;
+            float until = Time.unscaledTime + Mathf.Max(0f, hold);
+            if (Time.unscaledTime >= a.duckHeldUntil[i]) { a.duckHeldGain[i] = gain; a.duckHeldUntil[i] = until; }
+            else { a.duckHeldGain[i] = Mathf.Min(a.duckHeldGain[i], gain); a.duckHeldUntil[i] = Mathf.Max(a.duckHeldUntil[i], until); }
+        }
+
+        /// <summary>Current (smoothed) duck level of a bus, 1 = not ducked.</summary>
+        public static float DuckGain(AudioBus bus) => instance ? instance.duckGain[(int)bus] : 1f;
+
+        void UpdateDucking()
+        {
+            float dt = Time.unscaledDeltaTime;
+            for (int i = 0; i < duckGain.Length; i++)
+            {
+                float target = Time.unscaledTime < duckHeldUntil[i] ? duckHeldGain[i] : 1f;
+                // ~0.12 s down, ~0.9 s back up
+                duckGain[i] = Mathf.MoveTowards(duckGain[i], target, dt * (target < duckGain[i] ? 8f : 1.1f));
+            }
+        }
+
+        /// <summary>0 while playing, 1 while the pause menu is open (eased).</summary>
+        public static float PauseAmount => instance ? instance.pauseAmount : 0f;
+
+        /// <summary>Level multiplier for music / ambience while paused (they stay, a little quieter and muffled).</summary>
+        public static float PauseGain => 1f - 0.4f * PauseAmount;
+
+        /// <summary>Gives a music / ambience source the pause-menu muffle.</summary>
+        public static void Muffle(AudioSource source)
+        {
+            var a = Instance;
+            if (!a || !source) return;
+            var f = source.GetComponent<AudioLowPassFilter>();
+            if (!f) f = source.gameObject.AddComponent<AudioLowPassFilter>();
+            f.cutoffFrequency = 22000f;
+            f.lowpassResonanceQ = 1f;
+            a.muffled.Add(f);
+        }
+
+        void UpdateMuffle()
+        {
+            bool paused = GameHUD.Instance && GameHUD.Instance.IsPaused;
+            pauseAmount = Mathf.MoveTowards(pauseAmount, paused ? 1f : 0f, Time.unscaledDeltaTime * 4f);
+            float cutoff = 22000f * Mathf.Pow(650f / 22000f, Mathf.SmoothStep(0f, 1f, pauseAmount));
+            for (int i = muffled.Count - 1; i >= 0; i--)
+            {
+                if (!muffled[i]) { muffled.RemoveAt(i); continue; }
+                muffled[i].cutoffFrequency = cutoff;
+            }
+        }
+
+        /// <summary>True in the split-screen view (positional sound is then not panned).</summary>
+        public static bool SplitScreen => Instance && Instance.splitScreen;
+
+        /// <summary>
+        /// Distance from the nearest player to a point, or to the closest point of an area (long winds,
+        /// rivers). 0 when there are no players (menus).
+        /// </summary>
+        public static float DistanceToNearestPlayer(Vector3 point, Collider area = null)
+        {
+            var a = Instance;
+            if (!a) return 0f;
+            a.NearestPlayerDistance(point); // refreshes the player list
+            if (a.players.Count == 0) return 0f;
+            float best = float.MaxValue;
+            foreach (var t in a.players)
+            {
+                if (!t) continue;
+                Vector3 target = area && area.enabled ? area.ClosestPoint(t.position) : point;
+                best = Mathf.Min(best, Vector3.Distance(t.position, target));
+            }
+            return best;
+        }
+
+        /// <summary>Falloff 0..1 used by PlayAt (full inside <see cref="FullVolumeDistance"/>).</summary>
+        public static float Falloff(float distance, float full = -1f, float silent = -1f)
+        {
+            if (full < 0f) full = FullVolumeDistance;
+            if (silent < 0f) silent = SilentDistance;
+            return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(full, silent, distance));
         }
 
         float NearestPlayerDistance(Vector3 p)

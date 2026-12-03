@@ -13,3 +13,6 @@ SFX_DoorUnlock.wav      | generated in-project (Editor/Synth.cs)   | team       
 SFX_DoorRumble.wav      | generated in-project (Editor/Synth.cs)   | team        | own work
 SFX_DoorThud.wav        | generated in-project (Editor/Synth.cs)   | team        | own work
 SFX_VineGrow.wav        | generated in-project (Editor/Synth.cs)   | team        | own work
+Generated/*.wav (36)    | generated in-project (Editor/SfxSynth.cs)| team        | own work
+Ambience/*.wav (32)     | generated in-project (Editor/AmbienceSynth.cs) | team   | own work
+Music/*.wav (7)         | composed + generated in-project (Editor/MusicSynth.cs) | team | own work

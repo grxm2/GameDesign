@@ -177,7 +177,7 @@ namespace SkyIsle
             Finish();
             if (GameHUD.Instance)
             {
-                GameHUD.Instance.PlayPickup();
+                GameAudio.Play("puzzle.solve");
                 if (!string.IsNullOrEmpty(wokenHint)) GameHUD.Instance.ShowHint(wokenHint, 5f);
             }
             for (float t = 0; t < 1.2f; t += Time.deltaTime)

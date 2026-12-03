@@ -153,7 +153,7 @@ namespace SkyIsle
             if (bridge) Sparkle(bridge.transform.position + Vector3.up * 0.5f, 18, 3.2f, leafColor);
             if (GameHUD.Instance)
             {
-                GameHUD.Instance.PlayPickup();
+                GameAudio.Play("puzzle.solve");
                 if (!string.IsNullOrEmpty(grownHint)) GameHUD.Instance.ShowHint(grownHint, 4.5f);
             }
             for (float t = 0; t < 1.2f; t += Time.deltaTime)

@@ -48,7 +48,7 @@ namespace SkyIsle
                 // the light has arrived: lock the mirrors so the path stays lit
                 complete = true;
                 foreach (var m in mirrors) if (m) m.locked = true;
-                if (GameHUD.Instance) GameHUD.Instance.PlayPickup();
+                GameAudio.Play("puzzle.solve");
             }
             if (receiverGlow) receiverGlow.intensity = Mathf.MoveTowards(receiverGlow.intensity, complete ? receiverGlowOn : 0.3f, Time.deltaTime * 4f);
         }

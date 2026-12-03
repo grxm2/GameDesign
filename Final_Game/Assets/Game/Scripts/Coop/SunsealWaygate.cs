@@ -629,7 +629,7 @@ namespace SkyIsle
             portalSurface.gameObject.SetActive(true);
             portalLight.enabled = true;
             GameAudio.PlayAt(ignition, atGate, 0.85f);
-            if (hud) hud.PlayPickup();
+            GameAudio.Play("puzzle.solve");
 
             const float bloomTime = 0.65f;
             Transform gate = exitTrigger.transform;

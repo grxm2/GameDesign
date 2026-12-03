@@ -38,6 +38,11 @@ namespace SkyIsle
         /// <summary>Extra forward somersault in degrees (set while flying off the mushroom seesaw).</summary>
         public float AirFlip { get; set; }
 
+        /// <summary>Sound hooks (CharacterAudio): a foot touches down (foot, stride strength 0..1).</summary>
+        public event System.Action<Transform, float> Footstep;
+        /// <summary>Sound hook: landed after being airborne (seconds in the air).</summary>
+        public event System.Action<float> Landed;
+
         GrassStepTrail grassTrail;
         Rigidbody motor;
         CanJump footing;
@@ -94,6 +99,7 @@ namespace SkyIsle
                 float impact = Mathf.Clamp01(air / 0.5f);
                 landVel -= 6f + 10f * impact;
                 if (grassTrail && grassTrail.isActiveAndEnabled) grassTrail.Burst(transform.position, Mathf.RoundToInt(6 + 8 * impact));
+                Landed?.Invoke(air);
             }
             wasGrounded = grounded;
             air = grounded ? 0f : air + dt;
@@ -161,6 +167,11 @@ namespace SkyIsle
                 rightLeg.localPosition = rightHip + Vector3.up * 0.02f;
             }
 
+            if (walking && Footstep != null)
+            {
+                if (phase < previousPhase) Footstep(leftLeg, strength);
+                else if (previousPhase < 0.5f && phase >= 0.5f) Footstep(rightLeg, strength);
+            }
             if (walking && grassTrail && grassTrail.isActiveAndEnabled)
             {
                 if (phase < previousPhase) grassTrail.Plant(leftLeg, strength);

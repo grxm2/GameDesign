@@ -166,7 +166,7 @@ namespace SkyIsle
             if (pausePanel) pausePanel.SetActive(false);
             if (hintGroup) hintGroup.alpha = 0f;
             if (GameFlow.CurrentStage != 0) GameFlow.MarkStageCleared(stageNumber);
-            GameAudio.Play(chimeClip, 1f, AudioBus.SFX);
+            MusicPlayer.StageClear(panel != null && panel.isFinal);
             Time.timeScale = 0f;
         }
 

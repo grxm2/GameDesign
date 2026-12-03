@@ -17,62 +17,477 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 72e6b35f98c812f449f06793c6efc703, type: 3}
     bus: 4
-    volume: 0.6
+    volume: 0.49041072
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.04
     cooldown: 0.03
+    duckMusic: 0
   - id: stage.clear
     clips:
     - {fileID: 8300000, guid: 27007e89617b08e48a4f71ce287fc2d4, type: 3}
     bus: 3
-    volume: 0.9
+    volume: 0.65274286
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0
     cooldown: 0.5
+    duckMusic: 0
   - id: pickup
     clips:
     - {fileID: 8300000, guid: 88010efb89116c945902d24375ab101d, type: 3}
     bus: 3
-    volume: 0.8
+    volume: 0.62640053
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.06
     cooldown: 0.05
+    duckMusic: 0
   - id: door.unlock
     clips:
     - {fileID: 8300000, guid: 221daa0f4fea64c9180941d0e7c87718, type: 3}
     bus: 3
-    volume: 0.85
+    volume: 0.7411294
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.03
     cooldown: 0.2
+    duckMusic: 0.3
   - id: door.rumble
     clips:
     - {fileID: 8300000, guid: 64f905c821db4486a90c409aca7acf28, type: 3}
     bus: 3
-    volume: 0.8
+    volume: 0.38589177
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.05
     cooldown: 0.2
+    duckMusic: 0
   - id: door.thud
     clips:
     - {fileID: 8300000, guid: 0b0e981d7df0a431396d348d4ddca69f, type: 3}
     bus: 3
-    volume: 0.6
+    volume: 0.44549644
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.08
     cooldown: 0.06
+    duckMusic: 0
   - id: vine.grow
     clips:
     - {fileID: 8300000, guid: 2d9d634aab77b448a9017f3257402b5d, type: 3}
     bus: 3
-    volume: 0.85
+    volume: 0.7504937
     volumeJitter: 0.05
     pitch: 1
     pitchJitter: 0.05
     cooldown: 0.2
+    duckMusic: 0.25
+  - id: step.grass
+    clips:
+    - {fileID: 8300000, guid: 1cf3d6fb93483694da0b6d31892221b6, type: 3}
+    - {fileID: 8300000, guid: 36ad9a8d1823d5c45a8f8dd82cf7cd6b, type: 3}
+    - {fileID: 8300000, guid: cbaaad5071593924dbe4dc361f000d83, type: 3}
+    - {fileID: 8300000, guid: b49ad2073f1859a43ae97e7fb1dd8685, type: 3}
+    bus: 3
+    volume: 0.27272415
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.06
+    duckMusic: 0
+  - id: step.stone
+    clips:
+    - {fileID: 8300000, guid: 135a97b56caedc648abf7792ae83a03b, type: 3}
+    - {fileID: 8300000, guid: 53da5aac698f6c446a4267c23a7939e9, type: 3}
+    - {fileID: 8300000, guid: 7cf76db8d659bef4baae84a96f967cfe, type: 3}
+    - {fileID: 8300000, guid: 1055ab26fd59dea478960f7a82ea080f, type: 3}
+    bus: 3
+    volume: 0.31747591
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.06
+    duckMusic: 0
+  - id: step.wood
+    clips:
+    - {fileID: 8300000, guid: d9f8b53be50180848bc7e8f26e09802d, type: 3}
+    - {fileID: 8300000, guid: e646109f9507c8d4891e33c629c76278, type: 3}
+    - {fileID: 8300000, guid: ecf22324df193f142b8b94d913c4bbe4, type: 3}
+    - {fileID: 8300000, guid: 2914c6ff42d2ce94c925eb5828607596, type: 3}
+    bus: 3
+    volume: 0.3165473
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.07
+    cooldown: 0.06
+    duckMusic: 0
+  - id: step.sand
+    clips:
+    - {fileID: 8300000, guid: b6ca7c0d3676300429939c51d7f998cc, type: 3}
+    - {fileID: 8300000, guid: c9fd5707fc8fc8949a5aeb46dbca68e6, type: 3}
+    - {fileID: 8300000, guid: efb66e98b7d73dd498ba6ff62d2faa30, type: 3}
+    - {fileID: 8300000, guid: 3acfe5a4ee55b864da02c4b8e5fee21f, type: 3}
+    bus: 3
+    volume: 0.35143524
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.06
+    duckMusic: 0
+  - id: step.crystal
+    clips:
+    - {fileID: 8300000, guid: fb7582e80d16c3146a692366f2b3649b, type: 3}
+    - {fileID: 8300000, guid: 895a56877b137d94b849dd0face1a0ac, type: 3}
+    - {fileID: 8300000, guid: 6c70e2a5fc55d424a8c8b06905918807, type: 3}
+    - {fileID: 8300000, guid: 727d5ef16ec23f340b7634d71461a4b0, type: 3}
+    bus: 3
+    volume: 0.5274842
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.06
+    duckMusic: 0
+  - id: jump
+    clips:
+    - {fileID: 8300000, guid: e9544b0cdf71e0d41a0ee96a9eb341c2, type: 3}
+    - {fileID: 8300000, guid: 09a6d7858950ab94495c4b8ce4d4a908, type: 3}
+    - {fileID: 8300000, guid: c1bf70fddd79ede4b971a6187dd381f8, type: 3}
+    bus: 3
+    volume: 0.41999102
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.1
+    duckMusic: 0
+  - id: land
+    clips:
+    - {fileID: 8300000, guid: 46dce03a109edca4cb87d717a87b94a6, type: 3}
+    - {fileID: 8300000, guid: 894ea00a700692f40ab7fdd3dbb015fa, type: 3}
+    - {fileID: 8300000, guid: af335f3a8c4696f40961aec67e5d3521, type: 3}
+    bus: 3
+    volume: 0.45595753
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.grow
+    clips:
+    - {fileID: 8300000, guid: e9f0d321cdefe2e459db5337556cb830, type: 3}
+    bus: 3
+    volume: 0.6451146
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.02
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.shrink
+    clips:
+    - {fileID: 8300000, guid: 4b5fcf1af87f11d41b2e0c3c8932e887, type: 3}
+    bus: 3
+    volume: 0.56039006
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.02
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.heavy
+    clips:
+    - {fileID: 8300000, guid: 6aec2373fa205114ea5441333ef5fa22, type: 3}
+    bus: 3
+    volume: 0.4394905
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.02
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.light
+    clips:
+    - {fileID: 8300000, guid: fffcac028df721d419fd40ddc5494e70, type: 3}
+    bus: 3
+    volume: 0.47722778
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.02
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.normal
+    clips:
+    - {fileID: 8300000, guid: 4b6757f91d4e5ad4b9e671f3be0636d1, type: 3}
+    bus: 3
+    volume: 0.51328224
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: ability.blocked
+    clips:
+    - {fileID: 8300000, guid: 3fa71552f75d8874ab714574f9858fd1, type: 3}
+    bus: 3
+    volume: 0.6218184
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.4
+    duckMusic: 0
+  - id: plate.down
+    clips:
+    - {fileID: 8300000, guid: 2bbb3eddbb055614ab04cd979d1169ea, type: 3}
+    bus: 3
+    volume: 0.58417004
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.08
+    duckMusic: 0
+  - id: plate.up
+    clips:
+    - {fileID: 8300000, guid: c9b553930926f70409d5752b7dbaee73, type: 3}
+    bus: 3
+    volume: 0.8235883
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.08
+    duckMusic: 0
+  - id: puzzle.solve
+    clips:
+    - {fileID: 8300000, guid: f617ae00f039cca4dac3f7d3c195d80e, type: 3}
+    bus: 3
+    volume: 0.6020255
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+    duckMusic: 0.5
+  - id: ui.hover
+    clips:
+    - {fileID: 8300000, guid: b3545f3d39075d34f8281b088bc20d89, type: 3}
+    bus: 4
+    volume: 0.7384358
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.05
+    duckMusic: 0
+  - id: amb.bird
+    clips:
+    - {fileID: 8300000, guid: b45f848fb1dfcb542b26ac90eb046754, type: 3}
+    - {fileID: 8300000, guid: dd918944efccaea48b8896857af6c424, type: 3}
+    - {fileID: 8300000, guid: a098c18da4950c648a88b839876fa25b, type: 3}
+    - {fileID: 8300000, guid: 1a4c6b10527c79e4e8760d54de34a0de, type: 3}
+    - {fileID: 8300000, guid: 3ad9d8dd5825bb5408cff6916cf171b4, type: 3}
+    - {fileID: 8300000, guid: fa5d9961ab01e324593d6012bb55085c, type: 3}
+    bus: 2
+    volume: 0.16700046
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.leaves
+    clips:
+    - {fileID: 8300000, guid: ed87cca40f720df45a17bd68c63e821c, type: 3}
+    - {fileID: 8300000, guid: e9f172aaa16a66c47b26bd740a3c0e47, type: 3}
+    - {fileID: 8300000, guid: e1c970c8a04f1d24bb39d22609cd5623, type: 3}
+    bus: 2
+    volume: 0.21636005
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.knock
+    clips:
+    - {fileID: 8300000, guid: fd9deab3c3d6b284d99f4ec9f4e28237, type: 3}
+    - {fileID: 8300000, guid: 2936abc0546f6234798ebc87dc1a6d42, type: 3}
+    - {fileID: 8300000, guid: a6c19c35c970b4345a46aea992fe2cc0, type: 3}
+    bus: 2
+    volume: 0.5016074
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.whistle
+    clips:
+    - {fileID: 8300000, guid: 4e8d9931dad60dd44ac67fd937681e91, type: 3}
+    - {fileID: 8300000, guid: 29cc14836571b0742bc51397b48dcac4, type: 3}
+    - {fileID: 8300000, guid: 7e3a53c6e8488b84d9fba97c28aba2f5, type: 3}
+    bus: 2
+    volume: 0.24928243
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.trickle
+    clips:
+    - {fileID: 8300000, guid: afad43e652a88d64b9ea864d781c740d, type: 3}
+    - {fileID: 8300000, guid: aa26f41f5a78ea94bae27ee9900af85b, type: 3}
+    bus: 2
+    volume: 0.48122317
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.chime
+    clips:
+    - {fileID: 8300000, guid: d5415ada40925764580e989e0c326246, type: 3}
+    - {fileID: 8300000, guid: bc4318716f67bdd4e973587bad095f9b, type: 3}
+    - {fileID: 8300000, guid: 1fc4bd29d85eac1488c5dc189cba3f7c, type: 3}
+    - {fileID: 8300000, guid: f9cc11fa553e9ff4caf5bf30772862c1, type: 3}
+    - {fileID: 8300000, guid: 140ef73eb3927a642ad39c45498ca781, type: 3}
+    - {fileID: 8300000, guid: dc57fda2208d8de40a26d834feaf3668, type: 3}
+    bus: 2
+    volume: 0.19441487
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.3
+    duckMusic: 0
+  - id: amb.thunder
+    clips:
+    - {fileID: 8300000, guid: d947df88958d539419d342a5a3a2f356, type: 3}
+    - {fileID: 8300000, guid: d8b21fb28cc7a5b49a6827679b7ce250, type: 3}
+    - {fileID: 8300000, guid: da3d5a273a52a494ebf4f3f3364726b2, type: 3}
+    bus: 2
+    volume: 0.5598014
+    volumeJitter: 0.1
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.3
+    duckMusic: 0.3
+  - id: amb.bed.forest
+    clips:
+    - {fileID: 8300000, guid: 067f1c9b8e2bf514886cb7b1bf0c1ec5, type: 3}
+    bus: 2
+    volume: 0.32053503
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: amb.bed.ruins
+    clips:
+    - {fileID: 8300000, guid: 90083f47f7b7eb74d8c0f87393bc3ce6, type: 3}
+    bus: 2
+    volume: 0.25242049
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: amb.bed.sanctuary
+    clips:
+    - {fileID: 8300000, guid: 2a034d043be54844fa4eecda5736512e, type: 3}
+    bus: 2
+    volume: 0.26879385
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: amb.bed.sky
+    clips:
+    - {fileID: 8300000, guid: aa1b39ff65fa8e04ab0d154881711b9b, type: 3}
+    bus: 2
+    volume: 0.26514357
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: amb.loop.wind
+    clips:
+    - {fileID: 8300000, guid: fee6c2e08442cd54787455fb534a2366, type: 3}
+    bus: 2
+    volume: 0.287766
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: amb.loop.sandstorm
+    clips:
+    - {fileID: 8300000, guid: 57a183644fe9b6741af4540c46a011c2, type: 3}
+    bus: 2
+    volume: 0.314027
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.menu
+    clips:
+    - {fileID: 8300000, guid: 7549cddf1ba184a43b35d095d763049b, type: 3}
+    bus: 1
+    volume: 0.26908398
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.training
+    clips:
+    - {fileID: 8300000, guid: 5f45fde5c63d7024b91375871200e460, type: 3}
+    bus: 1
+    volume: 0.28141612
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.stage1
+    clips:
+    - {fileID: 8300000, guid: dcb7ba5672ce36340a018a917166c2c2, type: 3}
+    bus: 1
+    volume: 0.28591165
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.stage2
+    clips:
+    - {fileID: 8300000, guid: 3232dd64fd1de3146a57db61543e4175, type: 3}
+    bus: 1
+    volume: 0.55274695
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.stage3
+    clips:
+    - {fileID: 8300000, guid: 09ca92dc277b8e64aad4a0d1128a0ea9, type: 3}
+    bus: 1
+    volume: 0.3147711
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0
+    duckMusic: 0
+  - id: music.stage_clear
+    clips:
+    - {fileID: 8300000, guid: 07a7d2b6b1190cf43925f1978760dc69, type: 3}
+    bus: 1
+    volume: 0.7075764
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 1
+    duckMusic: 0
+  - id: music.final_clear
+    clips:
+    - {fileID: 8300000, guid: 4d9bf616a26d3ac44993b23db4d6b369, type: 3}
+    bus: 1
+    volume: 0.6344124
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 1
+    duckMusic: 0

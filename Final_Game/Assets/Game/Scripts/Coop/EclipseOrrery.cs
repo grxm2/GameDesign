@@ -176,7 +176,8 @@ namespace SkyIsle
         IEnumerator Eclipse()
         {
             eclipsed = true;
-            if (GameHUD.Instance) { GameHUD.Instance.PlayClick(); GameHUD.Instance.ShowHint(eclipseHint, 5f); }
+            GameAudio.Play("puzzle.solve");
+            if (GameHUD.Instance) GameHUD.Instance.ShowHint(eclipseHint, 5f);
             yield return CoopFlight.HitStop();
             for (float t = 0f; t < 1.4f; t += Time.deltaTime)
             {

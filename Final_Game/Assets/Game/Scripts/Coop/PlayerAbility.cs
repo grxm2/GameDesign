@@ -100,14 +100,27 @@ namespace SkyIsle
                     GameHUD.Instance.ShowHint("No room to grow here.", 2f);
                 blockedHintTimer = 2f;
                 squash = -0.12f;
+                GameAudio.PlayAt("ability.blocked", transform.position);
                 return false;
             }
+            int previous = level;
             level = next;
             Apply(false);
-            if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+            PlayChangeSound(previous, next);
             Poof();
             Changed?.Invoke(this);
             return true;
+        }
+
+        void PlayChangeSound(int from, int to)
+        {
+            string id;
+            if (to == 1) id = "ability.normal";
+            else if (kind == AbilityKind.Height) id = to > from ? "ability.grow" : "ability.shrink";
+            else id = to > from ? "ability.heavy" : "ability.light";
+            // Back to normal: a touch deeper when coming down from Giant / Heavy than up from Tiny / Feather.
+            var src = GameAudio.PlayAt(id, transform.position);
+            if (src && to == 1 && from == 2) src.pitch *= 0.85f;
         }
 
         bool RoomToGrow(float target)

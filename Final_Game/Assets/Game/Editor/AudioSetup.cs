@@ -38,6 +38,7 @@ namespace SkyIsle.EditorTools
         {
             BuildMixer(false);
             BuildBank();
+            AudioImportPolicy.ApplyAll();
             Debug.Log("[AudioSetup] Audio system built: " + MixerAsset + ", " + BankAsset + ".");
         }
 
@@ -190,8 +191,167 @@ namespace SkyIsle.EditorTools
             ("vine.grow",    "SFX_VineGrow",   AudioBus.SFX, 0.85f, 0.05f, 0.2f),
         };
 
-        public static SoundBank BuildBank()
+        /// <summary>
+        /// Phase 2 sounds made by <see cref="SfxSynth"/>: id, file stem, bus, volume, pitch spread,
+        /// cooldown, number of variations (picked at random) and the generator.
+        /// </summary>
+        static readonly (string id, string file, AudioBus bus, float vol, float pitchJitter, float cooldown, int variants, Func<int, float[]> make)[] Generated =
         {
+            ("step.grass",     "SFX_Step_Grass",   AudioBus.SFX, 0.32f, 0.08f, 0.06f, 4, SfxSynth.StepGrass),
+            ("step.stone",     "SFX_Step_Stone",   AudioBus.SFX, 0.30f, 0.08f, 0.06f, 4, SfxSynth.StepStone),
+            ("step.wood",      "SFX_Step_Wood",    AudioBus.SFX, 0.34f, 0.07f, 0.06f, 4, SfxSynth.StepWood),
+            ("step.sand",      "SFX_Step_Sand",    AudioBus.SFX, 0.34f, 0.08f, 0.06f, 4, SfxSynth.StepSand),
+            ("step.crystal",   "SFX_Step_Crystal", AudioBus.SFX, 0.26f, 0.05f, 0.06f, 4, SfxSynth.StepCrystal),
+            ("jump",           "SFX_Jump",         AudioBus.SFX, 0.45f, 0.06f, 0.10f, 3, SfxSynth.Jump),
+            ("land",           "SFX_Land",         AudioBus.SFX, 0.55f, 0.06f, 0.10f, 3, SfxSynth.Land),
+            ("ability.grow",   "SFX_Ability_Grow",   AudioBus.SFX, 0.6f, 0.02f, 0.1f, 1, _ => SfxSynth.Size(true)),
+            ("ability.shrink", "SFX_Ability_Shrink", AudioBus.SFX, 0.6f, 0.02f, 0.1f, 1, _ => SfxSynth.Size(false)),
+            ("ability.heavy",  "SFX_Ability_Heavy",  AudioBus.SFX, 0.7f, 0.02f, 0.1f, 1, _ => SfxSynth.Heavy()),
+            ("ability.light",  "SFX_Ability_Light",  AudioBus.SFX, 0.6f, 0.02f, 0.1f, 1, _ => SfxSynth.Light()),
+            ("ability.normal", "SFX_Ability_Normal", AudioBus.SFX, 0.5f, 0.04f, 0.1f, 1, _ => SfxSynth.Normal()),
+            ("ability.blocked","SFX_Ability_Blocked",AudioBus.SFX, 0.5f, 0.03f, 0.4f, 1, _ => SfxSynth.Blocked()),
+            ("plate.down",     "SFX_Plate_Down",   AudioBus.SFX, 0.7f, 0.05f, 0.08f, 1, _ => SfxSynth.Plate(true)),
+            ("plate.up",       "SFX_Plate_Up",     AudioBus.SFX, 0.5f, 0.05f, 0.08f, 1, _ => SfxSynth.Plate(false)),
+            ("puzzle.solve",   "SFX_PuzzleSolve",  AudioBus.SFX, 0.7f, 0f,    0.5f,  1, _ => SfxSynth.PuzzleSolve()),
+            ("ui.hover",       "SFX_UI_Hover",     AudioBus.UI,  0.35f, 0.05f, 0.05f, 1, _ => SfxSynth.Hover()),
+        };
+
+        /// <summary>Phase 3 ambience spots (mono one-shots the AmbiencePlayer scatters around).</summary>
+        static readonly (string id, string file, float vol, float pitchJitter, int variants, Func<int, float[]> make)[] AmbienceSpots =
+        {
+            ("amb.bird",    "AMB_Bird",    0.30f, 0.08f, 6, AmbienceSynth.Bird),
+            ("amb.leaves",  "AMB_Leaves",  0.35f, 0.06f, 3, AmbienceSynth.Leaves),
+            ("amb.knock",   "AMB_Knock",   0.35f, 0.08f, 3, AmbienceSynth.StoneKnock),
+            ("amb.whistle", "AMB_Whistle", 0.30f, 0.05f, 3, AmbienceSynth.Whistle),
+            ("amb.trickle", "AMB_Trickle", 0.30f, 0.06f, 2, AmbienceSynth.Trickle),
+            ("amb.chime",   "AMB_Chime",   0.28f, 0f,    6, AmbienceSynth.Chime),
+            ("amb.thunder", "AMB_Thunder", 0.75f, 0.06f, 3, AmbienceSynth.Thunder),
+        };
+
+        /// <summary>Phase 3 loops: stereo beds per place, mono loops for world emitters.</summary>
+        static readonly (string id, string file, float vol, Func<float[][]> make)[] AmbienceLoops =
+        {
+            ("amb.bed.forest",     "AMB_Bed_Forest",     0.55f, AmbienceSynth.ForestBed),
+            ("amb.bed.ruins",      "AMB_Bed_Ruins",      0.55f, AmbienceSynth.RuinsBed),
+            ("amb.bed.sanctuary",  "AMB_Bed_Sanctuary",  0.5f,  AmbienceSynth.SanctuaryBed),
+            ("amb.bed.sky",        "AMB_Bed_Sky",        0.45f, AmbienceSynth.SkyBed),
+            ("amb.loop.wind",      "AMB_Loop_Wind",      0.6f,  () => new[] { AmbienceSynth.WindLoop() }),
+            ("amb.loop.sandstorm", "AMB_Loop_Sandstorm", 0.65f, () => new[] { AmbienceSynth.SandstormLoop() }),
+        };
+
+        /// <summary>Phase 4 music (stereo, made by <see cref="MusicSynth"/>): loops per place and two stingers.</summary>
+        static readonly (string id, string file, float vol, Func<float[][]> make)[] Music =
+        {
+            ("music.menu",        "MUS_Menu",        0.6f,  MusicSynth.Menu),
+            ("music.training",    "MUS_Training",    0.5f,  MusicSynth.Training),
+            ("music.stage1",      "MUS_Stage1_Forest",    0.5f, MusicSynth.Forest),
+            ("music.stage2",      "MUS_Stage2_Ruins",     0.5f, MusicSynth.Ruins),
+            ("music.stage3",      "MUS_Stage3_Sanctuary", 0.5f, MusicSynth.Sanctuary),
+            ("music.stage_clear", "MUS_Stinger_StageClear", 0.8f, MusicSynth.StageClear),
+            ("music.final_clear", "MUS_Stinger_FinalClear", 0.8f, MusicSynth.FinalClear),
+        };
+
+        /// <summary>How far each sound dips the music while it plays (phase 5 ducking).</summary>
+        static readonly (string id, float duck)[] MusicDucks =
+        {
+            ("puzzle.solve", 0.5f), ("door.unlock", 0.3f), ("vine.grow", 0.25f), ("amb.thunder", 0.3f),
+        };
+
+        /// <summary>Writes the phase 2-4 WAVs (only missing ones unless forced) and returns clips per id.</summary>
+        static Dictionary<string, AudioClip[]> GenerateClips(bool force, bool forceMusic = false)
+        {
+            var result = new Dictionary<string, AudioClip[]>();
+            foreach (var g in Music)
+            {
+                string path = ClipDir + "/Music/" + g.file + ".wav";
+                var clip = force || forceMusic ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (!clip)
+                {
+                    var ch = g.make();
+                    clip = SaveLoopWav(path, ch[0], ch[1], MusicSynth.Rate);
+                }
+                result[g.id] = new[] { clip };
+            }
+            foreach (var g in AmbienceSpots)
+            {
+                var clips = new AudioClip[g.variants];
+                for (int v = 0; v < g.variants; v++)
+                {
+                    string path = ClipDir + "/Ambience/" + g.file + "_" + (v + 1) + ".wav";
+                    var clip = force ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                    clips[v] = clip ? clip : AssetIO.SaveWav(path, g.make(v), AmbienceSynth.Rate);
+                }
+                result[g.id] = clips;
+            }
+            foreach (var g in AmbienceLoops)
+            {
+                string path = ClipDir + "/Ambience/" + g.file + ".wav";
+                var clip = force ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (!clip)
+                {
+                    var ch = g.make();
+                    clip = SaveLoopWav(path, ch[0], ch.Length > 1 ? ch[1] : null, AmbienceSynth.BedRate);
+                }
+                result[g.id] = new[] { clip };
+            }
+            foreach (var g in Generated)
+            {
+                var clips = new AudioClip[g.variants];
+                for (int v = 0; v < g.variants; v++)
+                {
+                    string path = ClipDir + "/Generated/" + g.file + (g.variants > 1 ? "_" + (v + 1) : "") + ".wav";
+                    var clip = force ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                    clips[v] = clip ? clip : AssetIO.SaveWav(path, g.make(v), SfxSynth.Rate);
+                }
+                result[g.id] = clips;
+            }
+            return result;
+        }
+
+        /// <summary>16-bit WAV (mono, or stereo when <paramref name="right"/> is given). Import settings come from <see cref="AudioImportPolicy"/>.</summary>
+        static AudioClip SaveLoopWav(string path, float[] left, float[] right, int rate)
+        {
+            EnsureFolder(path.Substring(0, path.LastIndexOf('/')));
+            int ch = right != null ? 2 : 1;
+            using (var ms = new System.IO.MemoryStream())
+            using (var w = new System.IO.BinaryWriter(ms))
+            {
+                int dataLen = left.Length * 2 * ch;
+                w.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); w.Write(36 + dataLen);
+                w.Write(System.Text.Encoding.ASCII.GetBytes("WAVE")); w.Write(System.Text.Encoding.ASCII.GetBytes("fmt "));
+                w.Write(16); w.Write((short)1); w.Write((short)ch);
+                w.Write(rate); w.Write(rate * 2 * ch); w.Write((short)(2 * ch)); w.Write((short)16);
+                w.Write(System.Text.Encoding.ASCII.GetBytes("data")); w.Write(dataLen);
+                for (int i = 0; i < left.Length; i++)
+                {
+                    w.Write((short)(Mathf.Clamp(left[i], -1f, 1f) * 32000f));
+                    if (ch == 2) w.Write((short)(Mathf.Clamp(right[i], -1f, 1f) * 32000f));
+                }
+                System.IO.File.WriteAllBytes(System.IO.Path.GetFullPath(path), ms.ToArray());
+            }
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+        }
+
+        [MenuItem("Tools/Puzzle Game/Audio/Regenerate synthesized sounds", priority = 62)]
+        public static void RegenerateSounds()
+        {
+            GenerateClips(true);
+            BuildBank();
+        }
+
+        [MenuItem("Tools/Puzzle Game/Audio/Regenerate music", priority = 62)]
+        public static void RegenerateMusic()
+        {
+            BuildBank(true);
+            AudioLoudness.Run(true);
+        }
+
+        public static SoundBank BuildBank() => BuildBank(false);
+
+        static SoundBank BuildBank(bool forceMusic)
+        {
+            var generated = GenerateClips(false, forceMusic);
             EnsureFolder(Dir);
             var bank = AssetDatabase.LoadAssetAtPath<SoundBank>(BankAsset);
             if (!bank)
@@ -212,10 +372,45 @@ namespace SkyIsle.EditorTools
                 });
                 added++;
             }
+            foreach (var g in Generated)
+            {
+                var existing = bank.sounds.Find(s => s.id == g.id);
+                if (existing != null) { existing.clips = generated[g.id]; continue; } // keep tuned levels, refresh clips
+                bank.sounds.Add(new SoundBank.Sound
+                {
+                    id = g.id, clips = generated[g.id], bus = g.bus, volume = g.vol,
+                    pitchJitter = g.pitchJitter, volumeJitter = 0.08f, cooldown = g.cooldown,
+                });
+                added++;
+            }
+            foreach (var g in AmbienceSpots)
+                added += Upsert(bank, g.id, generated[g.id], AudioBus.Ambience, g.vol, g.pitchJitter, 0.3f);
+            foreach (var g in AmbienceLoops)
+                added += Upsert(bank, g.id, generated[g.id], AudioBus.Ambience, g.vol, 0f, 0f);
+            foreach (var g in Music)
+                added += Upsert(bank, g.id, generated[g.id], AudioBus.Music, g.vol, 0f, g.id.EndsWith("_clear") ? 1f : 0f);
+            foreach (var (id, duck) in MusicDucks)
+            {
+                var s = bank.sounds.Find(x => x.id == id);
+                if (s != null) s.duckMusic = duck;
+            }
             EditorUtility.SetDirty(bank);
             AssetDatabase.SaveAssets();
             Debug.Log($"[AudioSetup] Sound bank: {bank.sounds.Count} sounds ({added} new).");
             return bank;
+        }
+
+        /// <summary>Adds a sound, or refreshes only the clips of one already tuned in the bank. Returns 1 when added.</summary>
+        static int Upsert(SoundBank bank, string id, AudioClip[] clips, AudioBus bus, float vol, float pitchJitter, float cooldown)
+        {
+            var existing = bank.sounds.Find(s => s.id == id);
+            if (existing != null) { existing.clips = clips; return 0; }
+            bank.sounds.Add(new SoundBank.Sound
+            {
+                id = id, clips = clips, bus = bus, volume = vol,
+                pitchJitter = pitchJitter, volumeJitter = pitchJitter > 0f ? 0.1f : 0f, cooldown = cooldown,
+            });
+            return 1;
         }
 
         static void EnsureFolder(string path)

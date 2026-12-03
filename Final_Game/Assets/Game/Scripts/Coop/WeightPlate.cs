@@ -42,7 +42,7 @@ namespace SkyIsle
             {
                 active = now;
                 if (plateAnimation && !string.IsNullOrEmpty(active ? downClip : upClip)) plateAnimation.Play(active ? downClip : upClip);
-                if (GameHUD.Instance) GameHUD.Instance.PlayClick();
+                GameAudio.PlayAt(active ? "plate.down" : "plate.up", transform.position);
             }
             if (pressTop)
             {

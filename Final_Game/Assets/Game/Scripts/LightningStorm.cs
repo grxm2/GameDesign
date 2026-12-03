@@ -5,7 +5,8 @@ namespace SkyIsle
     /// <summary>
     /// Distant thunderstorm for the Crystal Sanctuary: every few seconds a jagged bolt flickers in the
     /// sky behind the isles while a soft cool light and the ambient colours flash over the scene.
-    /// Built by CozyLook (editor); purely visual, nothing here touches gameplay.
+    /// Built by CozyLook (editor); purely visual, nothing here touches gameplay. Each strike asks the
+    /// AmbiencePlayer for thunder, which rolls in after a short distance delay.
     /// </summary>
     public sealed class LightningStorm : MonoBehaviour
     {
@@ -72,10 +73,12 @@ namespace SkyIsle
                 doubleStrike = Random.value < 0.55f;
                 nextStrike = now + Random.Range(interval.x, interval.y);
                 ShapeBolt();
+                AmbiencePlayer.Thunder(doubleStrike ? 1f : 0.7f);
             }
             if (now >= nextFlicker)
             {
                 flickerAt = now;
+                if (Random.value < 0.3f) AmbiencePlayer.Thunder(0.3f); // sheet lightning: a faint far rumble
                 nextFlicker = now + Random.Range(flickerInterval.x, flickerInterval.y);
             }
             float ft = now - flickerAt;
@@ -92,6 +95,7 @@ namespace SkyIsle
             nextStrike = Time.time + Random.Range(interval.x, interval.y);
             ShapeBolt();
             Show(1f, 0f);
+            if (Application.isPlaying) AmbiencePlayer.Thunder(1f);
         }
 
         void Show(float k, float sheet)

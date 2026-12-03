@@ -53,7 +53,12 @@ namespace SkyIsle
 
         bool Interactable => button == null || button.IsInteractable();
 
-        public void OnPointerEnter(PointerEventData e) { hovered = true; Wobble(); }
+        public void OnPointerEnter(PointerEventData e)
+        {
+            hovered = true;
+            Wobble();
+            if (Interactable) GameAudio.Play("ui.hover");
+        }
         public void OnPointerExit(PointerEventData e) { hovered = false; pressed = false; }
         public void OnPointerDown(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left && Interactable) pressed = true; }
         public void OnPointerUp(PointerEventData e)

@@ -84,7 +84,7 @@ namespace SkyIsle
             }
             if (!silent && on && started && GameHUD.Instance)
             {
-                GameHUD.Instance.PlayPickup();
+                GameAudio.Play("puzzle.solve"); // non-positional: both players should hear progress
                 if (!string.IsNullOrEmpty(onHint)) GameHUD.Instance.ShowHint(onHint, 4f);
                 if (!string.IsNullOrEmpty(onObjective)) GameHUD.Instance.SetObjective(onObjective);
             }
