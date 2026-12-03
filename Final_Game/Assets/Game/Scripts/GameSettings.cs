@@ -4,18 +4,19 @@ using UnityEngine;
 namespace SkyIsle
 {
     /// <summary>
-    /// Player settings, saved in PlayerPrefs and applied on every start-up: master / music / effects volume,
-    /// graphics quality, frame-rate cap, V-Sync, in-world hints and an FPS counter.
-    /// A hidden driver rescales every AudioSource (long loops count as music, everything else as effects).
+    /// Player settings, saved in PlayerPrefs and applied on every start-up: master / music / effects volume
+    /// (stored and applied by GameAudio's mixer), graphics quality, frame-rate cap, V-Sync, in-world hints and an FPS counter.
     /// </summary>
     public static class GameSettings
     {
         const string K = "SkyIsle.";
         public static readonly int[] FpsCaps = { 30, 60, 120, -1 };
 
-        public static float Master { get => PlayerPrefs.GetFloat(K + "Volume", 1f); set { PlayerPrefs.SetFloat(K + "Volume", Mathf.Clamp01(value)); Apply(); } }
-        public static float Music { get => PlayerPrefs.GetFloat(K + "Music", 1f); set { PlayerPrefs.SetFloat(K + "Music", Mathf.Clamp01(value)); } }
-        public static float Effects { get => PlayerPrefs.GetFloat(K + "Effects", 1f); set { PlayerPrefs.SetFloat(K + "Effects", Mathf.Clamp01(value)); } }
+        // Volumes live in GameAudio (mixer buses); these keep the settings UI's API.
+        public static float Master { get => GameAudio.GetVolume(AudioBus.Master); set => GameAudio.SetVolume(AudioBus.Master, value); }
+        public static float Music { get => GameAudio.GetVolume(AudioBus.Music); set => GameAudio.SetVolume(AudioBus.Music, value); }
+        /// <summary>Sound effects bus (UI clicks ride on it too).</summary>
+        public static float Effects { get => GameAudio.GetVolume(AudioBus.SFX); set => GameAudio.SetVolume(AudioBus.SFX, value); }
 
         public static int Quality
         {
@@ -33,7 +34,6 @@ namespace SkyIsle
 
         public static void Apply()
         {
-            AudioListener.volume = Master;
             if (QualitySettings.names.Length > 0 && QualitySettings.GetQualityLevel() != Quality) QualitySettings.SetQualityLevel(Quality, true);
             QualitySettings.vSyncCount = VSync ? 1 : 0;
             Application.targetFrameRate = FpsCaps[FpsIndex];
@@ -51,27 +51,13 @@ namespace SkyIsle
 
         class Driver : MonoBehaviour
         {
-            readonly Dictionary<AudioSource, float[]> seen = new Dictionary<AudioSource, float[]>();   // source -> { base volume, volume we set }
-            float next, dtAvg = 1f / 60f;
+            // Volume is handled by the GameAudio mixer; this driver only draws the FPS counter.
+            float dtAvg = 1f / 60f;
             GUIStyle style;
 
             void Update()
             {
                 dtAvg = Mathf.Lerp(dtAvg, Time.unscaledDeltaTime, 0.05f);
-                if (Time.unscaledTime < next) return;
-                next = Time.unscaledTime + 0.1f;
-                float music = Music, fx = Effects;
-                int liveCount = 0;
-                foreach (var s in Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
-                {
-                    liveCount++;
-                    if (!seen.TryGetValue(s, out var v)) { v = new[] { s.volume, -1f }; seen[s] = v; }
-                    else if (!Mathf.Approximately(s.volume, v[1])) v[0] = s.volume;   // somebody else changed it: new base
-                    bool isMusic = s.loop && s.clip && s.clip.length > 15f;
-                    float applied = v[0] * (isMusic ? music : fx);
-                    s.volume = applied; v[1] = applied;
-                }
-                if (seen.Count > liveCount + 64) { var drop = new List<AudioSource>(); foreach (var k in seen.Keys) if (!k) drop.Add(k); foreach (var k in drop) seen.Remove(k); }
             }
 
             void OnGUI()

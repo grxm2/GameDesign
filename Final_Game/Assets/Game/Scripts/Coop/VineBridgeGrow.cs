@@ -79,11 +79,15 @@ namespace SkyIsle
             SetGhost(0.16f + 0.08f * Mathf.Sin(Time.time * 2.4f) + 0.22f * arrive);
         }
 
+        // Through GameAudio: mixer bus + heard by whichever player is nearer (split screen).
+        static void Sfx(AudioClip clip, float volume, Vector3 at, float pitchSpread = 0.05f) =>
+            GameAudio.PlayAt(clip, at, volume, AudioBus.SFX, GameAudio.Vary(pitchSpread));
+
         IEnumerator Grow()
         {
             // keep everything shrunk for the first frame the bridge is active
             ShrinkAll();
-            if (audioSource && launchClip) audioSource.PlayOneShot(launchClip, 0.9f);
+            Sfx(launchClip, 0.9f, switchPoint ? switchPoint.position : transform.position);
 
             // 1. seed of light leaps out of the hollow and over the hedge
             var seed = MakeSeed();
@@ -118,7 +122,7 @@ namespace SkyIsle
             Destroy(seed.gameObject);
 
             // 3. the bridge grows from the grove end: posts sprout, vines unroll, planks drop in
-            if (audioSource && growClip) audioSource.PlayOneShot(growClip, 0.9f);
+            Sfx(growClip, 0.9f, posts ? posts.position : transform.position);
             int pc = planks.Length;
             var popped = new bool[pc];
             for (float t = 0; t <= growTime + 0.45f; t += Time.deltaTime)
@@ -137,7 +141,7 @@ namespace SkyIsle
                     {
                         popped[i] = true;
                         Sparkle(p.position + Vector3.up * 0.1f, 2, 1.4f, leafColor);
-                        if (audioSource && popClip && i % 2 == 0) audioSource.PlayOneShot(popClip, 0.25f);
+                        if (i % 2 == 0) Sfx(popClip, 0.25f, p.position, 0.1f);
                     }
                 }
                 SetGhost(Mathf.Lerp(0.5f, 0f, k));

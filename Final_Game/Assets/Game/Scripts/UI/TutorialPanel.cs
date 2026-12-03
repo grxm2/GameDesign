@@ -61,7 +61,7 @@ namespace SkyIsle
 
         void Click()
         {
-            if (sfx && clickClip) sfx.PlayOneShot(clickClip);
+            GameAudio.Play(clickClip, 1f, AudioBus.UI, GameAudio.Vary(0.04f));
         }
 
         void Show()

@@ -268,7 +268,7 @@ namespace SkyIsle
             beam.transform.localScale = new Vector3(beamScale.x, beamScale.y, beamScale.z * 0.02f);
             beam.SetActive(true);
             MakeSpark();
-            if (assembly) AudioSource.PlayClipAtPoint(assembly, mouth, 0.85f);
+            GameAudio.PlayAt(assembly, mouth, 0.85f);
 
             for (float t = 0f; t < BeamTime; t += Time.deltaTime)
             {
@@ -299,7 +299,7 @@ namespace SkyIsle
             readyAt = Time.time;
             foreach (var m in motes) m.t.gameObject.SetActive(true);
             foreach (var b in beads) b.gameObject.SetActive(true);
-            if (chime) AudioSource.PlayClipAtPoint(chime, spark.position, 0.5f);
+            GameAudio.PlayAt(chime, spark.position, 0.5f);
             if (GameHUD.Instance)
                 GameHUD.Instance.ShowHint("The sky-glass is ready. Tide, turn Feather before crossing.", 4f);
 

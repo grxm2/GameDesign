@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6726a0bd1bf0c1478cdb89df53b9cc6, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.SoundBank
+  sounds:
+  - id: ui.click
+    clips:
+    - {fileID: 8300000, guid: 72e6b35f98c812f449f06793c6efc703, type: 3}
+    bus: 4
+    volume: 0.6
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.03
+  - id: stage.clear
+    clips:
+    - {fileID: 8300000, guid: 27007e89617b08e48a4f71ce287fc2d4, type: 3}
+    bus: 3
+    volume: 0.9
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0
+    cooldown: 0.5
+  - id: pickup
+    clips:
+    - {fileID: 8300000, guid: 88010efb89116c945902d24375ab101d, type: 3}
+    bus: 3
+    volume: 0.8
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.05
+  - id: door.unlock
+    clips:
+    - {fileID: 8300000, guid: 221daa0f4fea64c9180941d0e7c87718, type: 3}
+    bus: 3
+    volume: 0.85
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.2
+  - id: door.rumble
+    clips:
+    - {fileID: 8300000, guid: 64f905c821db4486a90c409aca7acf28, type: 3}
+    bus: 3
+    volume: 0.8
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.2
+  - id: door.thud
+    clips:
+    - {fileID: 8300000, guid: 0b0e981d7df0a431396d348d4ddca69f, type: 3}
+    bus: 3
+    volume: 0.6
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.06
+  - id: vine.grow
+    clips:
+    - {fileID: 8300000, guid: 2d9d634aab77b448a9017f3257402b5d, type: 3}
+    bus: 3
+    volume: 0.85
+    volumeJitter: 0.05
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.2

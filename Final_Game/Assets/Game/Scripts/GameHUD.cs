@@ -166,7 +166,7 @@ namespace SkyIsle
             if (pausePanel) pausePanel.SetActive(false);
             if (hintGroup) hintGroup.alpha = 0f;
             if (GameFlow.CurrentStage != 0) GameFlow.MarkStageCleared(stageNumber);
-            if (sfx && chimeClip) sfx.PlayOneShot(chimeClip);
+            GameAudio.Play(chimeClip, 1f, AudioBus.SFX);
             Time.timeScale = 0f;
         }
 
@@ -174,12 +174,12 @@ namespace SkyIsle
 
         public void PlayClick()
         {
-            if (sfx && clickClip) sfx.PlayOneShot(clickClip, 0.6f);
+            GameAudio.Play(clickClip, 0.6f, AudioBus.UI, GameAudio.Vary(0.04f));
         }
 
         public void PlayPickup()
         {
-            if (sfx && pickupClip) sfx.PlayOneShot(pickupClip);
+            GameAudio.Play(pickupClip, 1f, AudioBus.SFX, GameAudio.Vary(0.06f));
         }
     }
 }

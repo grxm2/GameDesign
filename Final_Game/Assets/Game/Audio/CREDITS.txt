@@ -1,0 +1,15 @@
+Waygate Isles - audio credits / licences
+=========================================
+Record every sound or music file added to the game here: file, source (URL), author, licence.
+CC0 / Pixabay / Kenney need no credit; CC-BY needs the author's name in the game credits.
+Avoid NonCommercial (NC) and NoDerivatives (ND) licences.
+
+file                    | source                                   | author      | licence
+------------------------|------------------------------------------|-------------|---------
+SFX_Click.wav           | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_StageClear.wav      | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_Pickup.wav          | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_DoorUnlock.wav      | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_DoorRumble.wav      | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_DoorThud.wav        | generated in-project (Editor/Synth.cs)   | team        | own work
+SFX_VineGrow.wav        | generated in-project (Editor/Synth.cs)   | team        | own work
