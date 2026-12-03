@@ -165,6 +165,16 @@ namespace SkyIsle.EditorTools
             StageKit.KeepClear(ctx, P(causeX, 0, causeMid), 1.4f, 4.8f);
             var wind = BiomeKit.Wind(ctx, C + "WindStream", C + "WindStream_Calm", P(causeX, 0, causeMid), 0f, new Vector3(3.4f, 4.5f, hNear - sRim + 0.6f), Vector3.right);
             wind.wind.GetComponent<WindStream>().strength = 14f;   // a Giant (weight 2) is pushed at 7 m/s: faster than it walks
+            // the old streak meshes are replaced by animated gust ribbons and flakes (visual only)
+            foreach (var mr in wind.wind.GetComponentsInChildren<MeshRenderer>(true)) mr.enabled = false;
+            foreach (var mr in wind.calm.GetComponentsInChildren<MeshRenderer>(true)) mr.enabled = false;
+            var gustFx = new GameObject("WindGusts");
+            gustFx.transform.SetParent(ctx.puzzle, false);
+            var gusts = gustFx.AddComponent<WindGusts>();
+            gusts.windStream = wind.wind;
+            gusts.size = new Vector3(3.4f, 4.5f, hNear - sRim + 0.6f);
+            gusts.localDirection = Vector3.right;
+            gusts.lineShader = Shader.Find("Sprites/Default");
             var windPlatePos = P(causeX + 3.6f, 0, hNear + 2.6f);
             var windPlate = BiomeKit.Plate(ctx, C + "MoonPlate", null, windPlatePos, 0f, 3f,
                 "Too light to still the harp. Tide, turn Heavy (.) and hold the plate.", RoleCue.TideColor);
@@ -186,6 +196,8 @@ namespace SkyIsle.EditorTools
             var sb = shade.AddComponent<ShadeBridge>();
             sb.lightDirection = ctx.level.TransformDirection(moonLevel);
             sb.length = shadeTiles;
+            sb.lightShader = UnityEditor.AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/SunsealLight.shader");
+            sb.hardenSound = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_Click.wav");
             for (int i = 0; i < shadeTiles; i++)
             {
                 var tile = BiomeKit.Model(ctx, C + "ShadeTile", shade.transform, P(0, -0.22f, -shadeTiles * 0.5f + 0.5f + i), 0f, 1f, "Tile_" + i, false);
@@ -322,6 +334,9 @@ namespace SkyIsle.EditorTools
             // the light bridge to the islet forms once the receiver is lit
             var lightBridge = BiomeKit.Model(ctx, C + "LightBridge", ctx.bridges, P(portalX, 0, lightMid), 0f, 1f, "LightBridge", false);
             var reveal = lightBridge.AddComponent<SegmentReveal>();
+            reveal.origin = receiverPoint;
+            reveal.lightShader = UnityEditor.AssetDatabase.LoadAssetAtPath<Shader>(AssetIO.Root + "/Materials/SunsealLight.shader");
+            reveal.chime = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(AssetIO.Root + "/Audio/SFX_Pickup.wav");
             reveal.segments = new GameObject[6];
             for (int i = 0; i < 6; i++)
             {

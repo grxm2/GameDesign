@@ -1,0 +1,5 @@
+tide (-4.67, 0.50, -0.42) level 1 switch (9.29, 5.20, 6.32)
+plate active False weight 0
+link on False sensors 1 first Level/Puzzle/Switch_Sunstone stair/Zone walkable False
+cue RevealCue_SkyGlass active True
+cue RevealCue_Sunstone active True
