@@ -80,7 +80,8 @@ namespace SkyIsle
 
         void Update()
         {
-            if (!completed)
+            // The opening camera shot owns Esc / Space / Enter (they speed it up).
+            if (!completed && !GameFlow.CinematicPlaying)
             {
                 if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
                 {

@@ -17,9 +17,20 @@ namespace SkyIsle
         Vector3 center;
         float restingSize;
         float zoomVelocity;
+        float isoSize;
         Collider exit;
         GameObject completePanel;
         bool waitingAtExit;
+
+        /// <summary>Split-screen third-person rig, or null in the isometric view.</summary>
+        public SplitScreenRig Split { get; private set; }
+        /// <summary>While true the isometric camera is posed by a cinematic, not by the session.</summary>
+        internal bool CameraHeld { get; set; }
+        public Camera View => view;
+        public TextMesh FirstLabel => firstLabel;
+        public TextMesh SecondLabel => secondLabel;
+        public Quaternion IsoRotation => viewRotation;
+        public float IsoDistance => viewOffset.magnitude;
 
         /// <summary>Two players share one keyboard: Ember (first) and Tide (a clone of the player).</summary>
         internal void StartSession()
@@ -64,6 +75,18 @@ namespace SkyIsle
             Weight.Configure(AbilityKind.Weight, KeyCode.Comma, KeyCode.Period);
             if (!original.GetComponent<PlayerRespawn>()) original.gameObject.AddComponent<PlayerRespawn>();
             if (!clone.GetComponent<PlayerRespawn>()) clone.AddComponent<PlayerRespawn>();
+
+            isoSize = restingSize;
+            if (GameFlow.Mode == ViewMode.SplitThirdPerson)
+            {
+                Split = gameObject.AddComponent<SplitScreenRig>();
+                Split.Begin(this, view, viewRotation.eulerAngles.y);
+            }
+            if (GameFlow.IntroPending)
+            {
+                GameFlow.IntroPending = false;
+                gameObject.AddComponent<StageIntroShot>();
+            }
         }
 
         static PlayerAbility Ability(GameObject go)
@@ -138,9 +161,17 @@ namespace SkyIsle
             return (exit.ClosestPoint(sample) - sample).sqrMagnitude < 0.09f;
         }
 
+        /// <summary>Where the shared isometric camera wants to be this frame.</summary>
+        public void IsoPose(out Vector3 position, out Quaternion rotation, out float size)
+        {
+            position = center + viewOffset;
+            rotation = viewRotation;
+            size = isoSize;
+        }
+
         void LateUpdate()
         {
-            if (Time.timeScale == 0f) return;
+            if (Time.timeScale == 0f || Split) return;
             Vector3 a = First.transform.position;
             Vector3 b = Second.transform.position;
             Vector3 wanted = (a + b) * 0.5f;
@@ -150,11 +181,14 @@ namespace SkyIsle
                 centerVelocity = Vector3.zero;
             }
             center = Vector3.SmoothDamp(center, wanted, ref centerVelocity, 0.14f);
-            view.transform.SetPositionAndRotation(center + viewOffset, viewRotation);
             Vector3 projected = Quaternion.Inverse(viewRotation) * (a - b) * 0.5f;
-            float framing = Mathf.Max(Mathf.Abs(projected.y) + 3.2f, (Mathf.Abs(projected.x) + 3.2f) / view.aspect);
+            float aspect = view.rect.width > 0f ? view.aspect : 16f / 9f;
+            float framing = Mathf.Max(Mathf.Abs(projected.y) + 3.2f, (Mathf.Abs(projected.x) + 3.2f) / aspect);
             float size = Mathf.Max(restingSize, framing);
-            view.orthographicSize = Mathf.Max(size, Mathf.SmoothDamp(view.orthographicSize, size, ref zoomVelocity, 0.2f));
+            isoSize = Mathf.Max(size, Mathf.SmoothDamp(isoSize, size, ref zoomVelocity, 0.2f));
+            if (CameraHeld) return;
+            view.transform.SetPositionAndRotation(center + viewOffset, viewRotation);
+            view.orthographicSize = isoSize;
         }
     }
 }

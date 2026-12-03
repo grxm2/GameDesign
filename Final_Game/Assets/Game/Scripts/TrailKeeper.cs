@@ -35,9 +35,13 @@ namespace SkyIsle
 
         public bool IsCarrying { get; set; }
 
+        /// <summary>Extra forward somersault in degrees (set while flying off the mushroom seesaw).</summary>
+        public float AirFlip { get; set; }
+
         GrassStepTrail grassTrail;
         Rigidbody motor;
         CanJump footing;
+        TravelerMovement mover;
         Transform body;
         Vector3 previousPosition, restPosition, leftHip, rightHip, leftShoulder, rightShoulder, bodyScale;
         float phase, strength, heading, air, idleTime;
@@ -49,6 +53,7 @@ namespace SkyIsle
             grassTrail = GetComponent<GrassStepTrail>();
             motor = GetComponentInParent<Rigidbody>();
             footing = motor.GetComponent<CanJump>();
+            mover = motor.GetComponent<TravelerMovement>();
             body = transform.Find("Traveler_Coat_Head");
             bodyScale = body ? body.localScale : Vector3.one;
             previousPosition = motor.transform.position;
@@ -78,7 +83,9 @@ namespace SkyIsle
             float speed = velocity.magnitude;
             bool grounded = footing.TryGetGroundNormal(out _);
             bool walking = grounded && speed > 0.12f;
-            if (speed > 0.12f)
+            if (mover && mover.TankControls)
+                heading = Mathf.MoveTowardsAngle(heading, mover.Facing, 900f * dt); // backing up keeps facing forward
+            else if (speed > 0.12f)
                 heading = Mathf.MoveTowardsAngle(heading, Mathf.Atan2(velocity.x, velocity.z) * Mathf.Rad2Deg, 900f * dt);
 
             // Landing: squash spring + a burst of grass.
@@ -123,7 +130,14 @@ namespace SkyIsle
             transform.localPosition = restPosition + facing * new Vector3(0.03f * swing * strength, bob, 0f);
             float twist = -twistDegrees * swing * strength;
             float sway = -swayDegrees * swing * strength;
-            transform.rotation = facing * Quaternion.Euler(lean, twist, sway);
+            if (AirFlip != 0f)
+            {
+                // somersault around the body's middle, not the feet
+                Vector3 mid = Vector3.up * 0.9f;
+                transform.rotation = facing * Quaternion.Euler(lean + AirFlip, twist, sway);
+                transform.localPosition += mid - transform.localRotation * mid;
+            }
+            else transform.rotation = facing * Quaternion.Euler(lean, twist, sway);
 
             // Body squash & stretch (pivot is at the feet).
             float squash = stepSquash * contact + landSquash * Mathf.Clamp(-land * 0.08f, -0.6f, 1f) - 0.012f * breathe;

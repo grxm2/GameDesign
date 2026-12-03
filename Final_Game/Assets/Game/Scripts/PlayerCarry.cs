@@ -108,7 +108,7 @@ namespace SkyIsle
         void Update()
         {
             if (Held && !Held.IsCarried) { Held = null; pose.IsCarrying = false; }
-            if (Time.timeScale == 0f || GameHUD.Instance.IsCompleted) return;
+            if (Time.timeScale == 0f || GameHUD.Instance.IsCompleted || GameFlow.CinematicPlaying) return;
             if (Input.GetKeyDown(Movement.InteractKey)) TryInteract();
             var nearby = Held ? Held : Nearest();
             string key = Movement.InteractLabel;

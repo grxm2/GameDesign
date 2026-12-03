@@ -298,6 +298,7 @@ namespace SkyIsle.EditorTools
             Intro(help, 0.55f, new Vector2(0, -30));
 
             BuildSettings(ui, menu);
+            if (menu) BuildModeSelect(ui, menu);
         }
 
         /// <summary>Plain uGUI button with a Label child and a persistent click listener.</summary>

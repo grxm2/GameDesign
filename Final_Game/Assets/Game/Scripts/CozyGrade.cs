@@ -47,7 +47,8 @@ namespace SkyIsle
 
         void OnRenderImage(RenderTexture src, RenderTexture dst)
         {
-            if (!shader || !shader.isSupported) { Graphics.Blit(src, dst); return; }
+            // Tiny viewports (a split-screen half sliding open or shut) have no room for the bloom chain.
+            if (!shader || !shader.isSupported || src.width < 8 || src.height < 8) { Graphics.Blit(src, dst); return; }
             if (!material) material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
 
             float knee = Mathf.Max(bloomThreshold * bloomKnee, 1e-4f);
