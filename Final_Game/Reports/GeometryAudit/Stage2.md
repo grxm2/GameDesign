@@ -1,0 +1,841 @@
+# Stage 2 geometry audit
+
+## Floating (lowest point above the ground under it)
+
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  gap 0.79/0.80  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  gap 0.86/0.86  misses 0/5  size 0.05
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  gap 0.68/0.68  misses 0/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  gap 0.65/0.66  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  gap 0.68/0.68  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  gap 0.46/0.47  misses 0/5  size 0.18
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.45/0.45  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.45/0.45  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.46/0.47  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.45/0.46  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Base_ghost  gap 0.43/0.44  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  gap 0.79/0.80  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  gap 0.85/0.86  misses 0/5  size 0.05
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  gap 0.68/0.68  misses 0/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  gap 0.64/0.66  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  gap 0.68/0.69  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  gap 0.46/0.47  misses 0/5  size 0.18
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.45/0.45  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.45/0.45  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.46/0.46  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.46/0.47  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Base_ghost  gap 0.42/0.44  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  gap 0.78/0.79  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  gap 0.84/0.85  misses 0/5  size 0.05
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  gap 0.67/0.67  misses 0/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  gap 0.64/0.64  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  gap 0.67/0.67  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  gap 0.45/0.45  misses 0/5  size 0.18
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.44/0.45  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.44/0.44  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.44/0.44  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.44/0.44  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Base_ghost  gap 0.42/0.42  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  gap 0.75/0.79  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  gap 0.83/0.85  misses 0/5  size 0.05
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  gap 0.65/0.65  misses 0/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  gap 0.60/0.63  misses 0/5  size 0.04
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  gap 0.64/0.66  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  gap 0.41/0.44  misses 0/5  size 0.18
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.44/0.44  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.43/0.43  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.41/0.41  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  gap 0.40/0.40  misses 0/5  size 0.20
+- Level/Bridges/VineBridge_Ghost/Base_ghost  gap 0.38/0.41  misses 0/5  size 0.03
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.69/0.74  misses 0/5  size 0.12
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.97/0.97  misses 4/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.67/0.71  misses 0/5  size 0.12
+- Level/Bridges/VineBridge_Ghost/Pennant_00_ghost  gap 0.47/0.53  misses 0/5  size 0.30
+- Level/Bridges/VineBridge_Ghost/Pennant_09_ghost  gap 0.42/0.47  misses 0/5  size 0.30
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.69/0.74  misses 0/5  size 0.12
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.89/0.89  misses 4/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.65/0.91  misses 2/5  size 0.11
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  gap 0.68/0.68  misses 0/5  size 0.12
+- Level/Bridges/VineBridge_Ghost/Pennant_10_ghost  gap 0.47/0.53  misses 0/5  size 0.30
+- Level/Bridges/VineBridge_Ghost/Pennant_19_ghost  gap 0.43/0.43  misses 0/5  size 0.30
+- Level/Environment/Foliage/Ruin_Grass_Patch  gap 0.05/0.12  misses 0/5  size 0.35
+- Level/Environment/Ruins/Balcony/Slab  gap 3.26/3.26  misses 4/5  size 0.31
+- Level/Environment/Ruins/Balcony/Trim  gap 1.86/1.86  misses 4/5  size 2.38
+- Level/Environment/Ruins/Wall/Running_Bond  gap 0.11/0.21  misses 0/5  size 2.79
+- Level/Environment/Ruins/Wall/Running_Bond  gap 0.16/0.20  misses 0/5  size 2.79
+- Level/Environment/Ruins/Wall/Running_Bond  gap 0.20/0.21  misses 0/5  size 2.79
+- Level/Environment/Ruins/Wall/Running_Bond  gap 0.11/0.20  misses 0/5  size 2.79
+- Level/Environment/Ruins/Wall/Running_Bond  gap 0.07/0.13  misses 0/5  size 2.79
+- Level/Environment/Props/LensPedestal/Brass_Ring  gap 1.06/1.11  misses 0/5  size 1.11
+- Level/Environment/Props/LensPedestal/Lens_Glass  gap 1.21/1.25  misses 0/5  size 0.84
+- Level/Environment/Tree_Round_Autumn/Canopy  gap 1.71/1.76  misses 0/5  size 1.81
+- Level/Environment/Tree_Round_Autumn/Visible_Roots  gap 0.06/0.08  misses 0/5  size 0.23
+- Level/Environment/Tree_Broadleaf_Olive/Canopy  gap 1.30/1.46  misses 0/5  size 1.76
+- Level/Environment/Tree_Round_Autumn_Variation/Canopy  gap 1.04/1.16  misses 0/5  size 1.66
+- Level/Environment/Tree_Broadleaf_Olive/Canopy  gap 1.22/1.27  misses 1/5  size 1.66
+- Level/Environment/EdgeCluster/Dry_Grass  gap 0.05/0.13  misses 0/5  size 0.30
+- Level/Environment/RuneCrystal_Gem  gap 0.20/0.20  misses 0/5  size 0.72
+- Level/Environment/RuneCrystal_Gem  gap 0.20/0.20  misses 0/5  size 0.72
+- Level/Environment/RuneCrystal_Gem  gap 0.75/0.75  misses 0/5  size 0.72
+- Level/Puzzle/SandCistern/RimArt/ColumnStumps  gap 0.87/0.87  misses 4/5  size 1.53
+- Level/Puzzle/SandCistern/RimArt/SunInlay  gap 0.07/0.10  misses 0/5  size 0.03
+- Level/Puzzle/SunPump/Lever  gap 0.71/0.81  misses 0/5  size 0.18
+- Level/Puzzle/CounterweightLift/PlatformLeft  gap 0.45/0.45  misses 1/5  size 0.40
+- Level/Puzzle/CounterweightLift/PlatformRight  gap 0.45/0.45  misses 1/5  size 0.40
+- Level/Puzzle/CounterweightLift/Brass footing collar  gap 0.14/0.15  misses 0/5  size 0.11
+- Level/Puzzle/CounterweightLift/Brass footing collar  gap 0.13/0.13  misses 0/5  size 0.11
+- Level/Puzzle/RevealCue_SkyGlass/Marker  gap 2.24/2.24  misses 0/5  size 1.06
+- Level/Puzzle/RevealCue_SkyGlass/Ghost  gap 0.12/0.16  misses 0/5  size 1.66
+- Level/Puzzle/RevealCue_Sunstone/Marker  gap 2.25/2.25  misses 0/5  size 1.06
+- Level/Puzzle/RevealCue_Sunstone/Ring  gap 0.06/0.06  misses 0/5  size 0.00
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_08  gap 0.77/5.16  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_09  gap 4.77/4.78  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_10  gap 4.39/4.41  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_11  gap 4.03/4.03  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_12  gap 3.65/3.66  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_13  gap 3.28/3.28  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_14  gap 2.89/2.90  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_15  gap 2.51/2.51  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_16  gap 2.12/2.13  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_17  gap 1.74/1.74  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_18  gap 1.35/1.35  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_19  gap 0.96/0.97  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_20  gap 0.58/0.59  misses 0/5  size 0.16
+- Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_21  gap 0.20/0.21  misses 0/5  size 0.16
+- Level/Puzzle/Plate/Beacon  gap 0.12/0.12  misses 0/5  size 0.01
+- Level/Puzzle/Sunrail waygate/CounterweightLift_Platform  gap 2.02/2.06  misses 3/5  size 0.32
+- Level/Puzzle/Sunrail waygate/Sandstone sunrail  gap 0.73/0.82  misses 0/5  size 0.40
+- Level/Puzzle/Sunrail waygate/Sunrail pier cap  gap 0.71/0.75  misses 0/5  size 0.05
+- Level/Puzzle/Sunrail waygate/Sandstone sunrail  gap 0.52/0.55  misses 0/5  size 0.40
+- Level/Puzzle/Sunrail waygate/Sunrail pier cap  gap 0.48/0.50  misses 0/5  size 0.05
+- Level/Puzzle/Sunrail waygate/Sandstone sunrail  gap 0.35/0.36  misses 0/5  size 0.40
+- Level/Puzzle/Sunrail waygate/Sunrail pier cap  gap 0.31/0.31  misses 0/5  size 0.05
+- Level/Puzzle/Sunrail waygate/Sandstone sunrail  gap 0.19/0.19  misses 0/5  size 0.40
+- Level/Puzzle/Sunrail waygate/Sunrail pier cap  gap 0.15/0.15  misses 0/5  size 0.05
+- Level/Puzzle/Sunrail waygate/Sandstone sunrail  gap 0.06/0.06  misses 0/5  size 0.37
+- Level/Puzzle/Sunrail waygate/Seed receiver inlay  gap 0.14/0.14  misses 0/5  size 0.06
+
+## Overlaps between separate models (>25% of the smaller)
+
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Posts_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  75 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cap_ghost  37 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  36 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cap_ghost  37 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  36 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cord_ghost  68 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cap_ghost  54 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  57 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  36 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cord_ghost  68 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Cap_ghost  54 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  57 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  36 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  74 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  74 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_00_ghost  52 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_09_ghost  52 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  74 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  74 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_10_ghost  52 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_19_ghost  52 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Posts_ghost  45 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  67 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_02_ghost  39 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_03_ghost  65 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_04_ghost  79 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_05_ghost  79 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_06_ghost  65 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_07_ghost  39 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_12_ghost  39 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_13_ghost  65 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_14_ghost  79 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_15_ghost  79 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_16_ghost  65 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_17_ghost  39 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  86 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/LanternArm_ghost  45 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  47 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/LanternArm_ghost  60 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/LanternArm_ghost  45 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  47 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/LanternArm_ghost  60 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_00_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_01_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_02_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_03_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_04_ghost  83 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_05_ghost  83 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_06_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_07_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_08_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_09_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_10_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_11_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_12_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_13_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_14_ghost  83 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_15_ghost  83 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_16_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_17_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_18_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_19_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  43 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  43 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_00_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_01_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_02_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_03_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_04_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_05_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_06_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_07_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_08_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_09_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  50 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/BuntingString_ghost  50 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_10_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_11_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_12_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_13_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_14_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_15_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_16_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_17_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_18_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_19_ghost  100 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  29 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  29 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  29 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Base_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/LanternArm_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/LanternFinial_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Bridges/VineBridge_Ghost/CapTop_ghost  29 %
+- Level/Bridges/VineBridge_Ghost/Cord_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Cap_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/CapTop_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  27 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Bridges/VineBridge_Ghost/Bar_ghost  28 %
+- Level/Bridges/VineBridge_Ghost/Glass_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Bar_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Base_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_01_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_08_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Pennant_08_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Pennant_09_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_11_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Bridges/VineBridge_Ghost/Pennant_18_ghost  30 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/BuntingString_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Pennant_18_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Bridges/VineBridge_Ghost/Pennant_19_ghost  x  Level/Puzzle/Barrier  100 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/Foliage/Flowers  28 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/FallenColumn  29 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/CounterweightLift/Sandstone boarding ramp  91 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/Foliage/Ruin_Grass_Patch  69 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/FallenColumn  37 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Dry_Grass  49 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Sand_And_Pavers  37 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Stone_Rubble  75 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/Foliage/Ruin_Grass_Patch  35 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/Foliage/Flowers  25 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/Foliage/GrassTuft  27 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/Foliage/Flowers  39 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Dry_Grass  57 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Sand_And_Pavers  39 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Stone_Rubble  54 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Dry_Grass  86 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Sand_And_Pavers  58 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Stone_Rubble  75 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Foliage/Sand_Buried_Tiles  37 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Foliage/MeadowClover  46 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Puzzle/Sunrail waygate/Tide release  34 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/EdgeCluster/Dry_Grass  56 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/EdgeCluster/Sand_And_Pavers  56 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  56 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Foliage/Flowers  36 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Props/Path  26 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/Foliage/MeadowClover  86 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Puzzle/Sunrail waygate/Tide release  37 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/Foliage/MeadowClover  30 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/Channel_PumpToPit/Bed  97 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/Channel_PumpToPit/Lips  100 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/Channel_PumpToPit/Runes  100 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  51 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Foliage/Courtyard_Pavers  33 %
+- Level/Environment/Foliage/Courtyard_Pavers  x  Level/Environment/Foliage/GrassTuft  35 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/Foliage/GrassTuft  88 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  37 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Puzzle/SandCistern/RimArt/Flagstones  84 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Puzzle/SandCistern/RimArt/SandSpill  28 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  100 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/EdgeCluster/Sand_And_Pavers  27 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Environment/EdgeCluster/Stone_Rubble  27 %
+- Level/Environment/Foliage/Sand_Buried_Tiles  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  27 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Dry_Grass  83 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Sand_And_Pavers  69 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Stone_Rubble  100 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/FallenColumn  26 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Puzzle/CounterweightLift/Sandstone boarding ramp  37 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/FallenColumn  52 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Dry_Grass  69 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Sand_And_Pavers  57 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Stone_Rubble  85 %
+- Level/Environment/Foliage/Flowers  x  Level/Puzzle/CounterweightLift/Frame  29 %
+- Level/Environment/Foliage/Flowers  x  Level/Puzzle/CounterweightLift/PlatformLeft boarding hinge  44 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/CounterweightLift/Frame  66 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/CounterweightLift/Sandstone post footing  60 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Dry_Grass  100 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Sand_And_Pavers  60 %
+- Level/Environment/Foliage/Ruin_Grass_Patch  x  Level/Environment/EdgeCluster/Stone_Rubble  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/Foliage/Bush_A  36 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/BrokenArch  30 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Dry_Grass  33 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Sand_And_Pavers  43 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_Rubble  28 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Bush_A  39 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Rock_Boulder_Warm  32 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/Sunrail waygate/Tide release  36 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Tree_Broadleaf_Olive/Trunk_And_Branches  30 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Dry_Grass  39 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Sand_And_Pavers  25 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Stone_Rubble  83 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Dry_Grass  64 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Sand_And_Pavers  60 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Stone_Rubble  83 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Dry_Grass  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Sand_And_Pavers  59 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Stone_Rubble  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Dry_Grass  83 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Sand_And_Pavers  66 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Stone_Rubble  96 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Bush_A  85 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/Foliage/Bush_A  100 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Dry_Grass  37 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Sand_And_Pavers  30 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_Rubble  44 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/SandCistern/RimArt/Flagstones  60 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  68 %
+- Level/Environment/Foliage/Flowers  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  54 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  56 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Puzzle/SunPillar  26 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  63 %
+- Level/Environment/Foliage/Bush_A  x  Level/Environment/EdgeCluster/Stone_Rubble  38 %
+- Level/Environment/Foliage/Bush_A  x  Level/Puzzle/CounterweightLift/Frame  37 %
+- Level/Environment/Foliage/Bush_A  x  Level/Puzzle/CounterweightLift/PlatformRight boarding hinge  55 %
+- Level/Environment/Foliage/Bush_A  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  55 %
+- Level/Environment/Ruins/Balcony/Slab  x  Level/Environment/Ruins/Balcony/Trim  100 %
+- Level/Environment/Ruins/Balcony/Slab  x  Level/Environment/Props/Path  39 %
+- Level/Environment/Ruins/Balcony/Slab  x  Level/Puzzle/Channel_PumpToPit/Bed  33 %
+- Level/Environment/Ruins/Balcony/Slab  x  Level/Puzzle/Channel_PumpToPit/Lips  36 %
+- Level/Environment/Ruins/Balcony/Trim  x  Level/Environment/Ruins/Balcony/SunGlyph  100 %
+- Level/Environment/Ruins/Balcony/Trim  x  Level/Environment/Props/Path  77 %
+- Level/Environment/Ruins/Balcony/Trim  x  Level/Puzzle/Channel_PumpToPit/Bed  26 %
+- Level/Environment/Ruins/Balcony/Trim  x  Level/Puzzle/Channel_PumpToPit/Lips  28 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Environment/Ruins/Wall/Stone_And_Moss  30 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Environment/Ruins/Wall/Stone_And_Moss  30 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Environment/Ruins/Wall/Stone_And_Moss  30 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Environment/Ruins/Wall/Stone_And_Moss  30 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Environment/Ruins/Wall/Stone_And_Moss  30 %
+- Level/Environment/Ruins/Lens vault sandstone footing  x  Level/Puzzle/Switch_SkyGlass  53 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  80 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Plinth_And_Coping  27 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  27 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  28 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Pillar_Intact_Warm  42 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/TreasureChest  76 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/Ruins/Wall/Plinth_And_Coping  27 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/Ruins/Pillar_Intact_Warm  32 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/TreasureChest  48 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  80 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Puzzle/RevealCue_SkyGlass/Ghost  38 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Puzzle/RevealCue_SkyGlass/Ghost  35 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  80 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/IronGrille_2m  27 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Pillar_Intact_Warm  45 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/CrystalCluster_Gold  86 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/RuneCrystal_Gem  100 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/Ruins/Pillar_Intact_Warm  35 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/CrystalCluster_Gold  58 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/RuneCrystal_Gem  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  80 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Pillar_Intact_Warm  48 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/Ruins/Pillar_Intact_Warm  38 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Running_Bond  100 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Wall/Stone_And_Moss  80 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/Ruins/Pillar_Intact_Warm  56 %
+- Level/Environment/Ruins/Wall/Plinth_And_Coping  x  Level/Environment/TreasureChest  48 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/Ruins/Pillar_Intact_Warm  44 %
+- Level/Environment/Ruins/Wall/Running_Bond  x  Level/Environment/TreasureChest  30 %
+- Level/Environment/Ruins/IronGrille_2m  x  Level/Environment/Ruins/Pillar_Intact_Warm  25 %
+- Level/Environment/Ruins/IronGrille_2m  x  Level/Environment/Ruins/Pillar_Intact_Warm  28 %
+- Level/Environment/Ruins/IronGrille_2m  x  Level/Environment/Ruins/Pillar_Intact_Warm  33 %
+- Level/Environment/Ruins/IronGrille_2m  x  Level/Environment/CrystalCluster_Gold  27 %
+- Level/Environment/Ruins/IronGrille_2m  x  Level/Environment/RuneCrystal_Gem  25 %
+- Level/Environment/Props/LensPedestal/Brass_Ring  x  Level/Environment/Props/LensPedestal/Lens_Glass  100 %
+- Level/Environment/Props/LensPedestal/Pedestal  x  Level/Environment/TreasureChest  38 %
+- Level/Environment/Props/LensPedestal/Pedestal  x  Level/Puzzle/RevealCue_SkyGlass/Seeds/Seed_03  100 %
+- Level/Environment/Props/LensPedestal/Pedestal  x  Level/Puzzle/RevealCue_SkyGlass/Seeds/Seed_04  100 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  59 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  63 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  35 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  49 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  39 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  48 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  30 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  31 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  28 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  36 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  26 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  39 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  48 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  52 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  48 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Sand_Drift  56 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Sand_Drift  89 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Sand_Drift  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  54 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  52 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Tree_Round_Autumn/Canopy  x  Level/Environment/Tree_Round_Autumn/Trunk_And_Branches  40 %
+- Level/Environment/Tree_Round_Autumn/Trunk_And_Branches  x  Level/Environment/Tree_Round_Autumn/Visible_Roots  100 %
+- Level/Environment/Tree_Broadleaf_Olive/Canopy  x  Level/Environment/Tree_Broadleaf_Olive/Trunk_And_Branches  46 %
+- Level/Environment/Tree_Broadleaf_Olive/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf_Olive/Visible_Roots  100 %
+- Level/Environment/Tree_Round_Autumn_Variation/Canopy  x  Level/Environment/Tree_Round_Autumn_Variation/Trunk_And_Branches  47 %
+- Level/Environment/Tree_Round_Autumn_Variation/Trunk_And_Branches  x  Level/Environment/Tree_Round_Autumn_Variation/Visible_Roots  93 %
+- Level/Environment/TreasureChest  x  Level/Puzzle/RevealCue_SkyGlass/Ghost  29 %
+- Level/Environment/Tree_Broadleaf_Olive/Canopy  x  Level/Environment/Tree_Broadleaf_Olive/Trunk_And_Branches  46 %
+- Level/Environment/Tree_Broadleaf_Olive/Canopy  x  Level/Environment/CounterweightLift_Frame  26 %
+- Level/Environment/Tree_Broadleaf_Olive/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf_Olive/Visible_Roots  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Tide release  32 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/CounterweightLift_Platform  68 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Winch rope 1  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Winch rope 2  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Sandstone sunrail  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Sunrail pier  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Sunrail pier cap  100 %
+- Level/Environment/CounterweightLift_Frame  x  Level/Puzzle/Sunrail waygate/Sun seed  100 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  89 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  90 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  87 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  91 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  92 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  89 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  88 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  87 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  91 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  88 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  86 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  90 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  89 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  91 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  95 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  90 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  97 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  88 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  91 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  92 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  89 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  88 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  87 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  91 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  37 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  41 %
+- Level/Environment/EdgeCluster/Stone_Rubble  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  44 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  90 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  95 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  97 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Sand_And_Pavers  89 %
+- Level/Environment/EdgeCluster/Dry_Grass  x  Level/Environment/EdgeCluster/Stone_Rubble  90 %
+- Level/Environment/EdgeCluster/Sand_And_Pavers  x  Level/Environment/EdgeCluster/Stone_Rubble  94 %
+- Level/Puzzle/SandCistern/Sand  x  Level/Puzzle/SandCistern/RimArt/Flagstones  100 %
+- Level/Puzzle/SandCistern/Sand  x  Level/Puzzle/SandCistern/RimArt/SandSpill  80 %
+- Level/Puzzle/SandCistern/Sand  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  100 %
+- Level/Puzzle/SandCistern/Swirl  x  Level/Puzzle/SandCistern/RimArt/Flagstones  100 %
+- Level/Puzzle/SandCistern/Swirl  x  Level/Puzzle/SandCistern/RimArt/SandSpill  100 %
+- Level/Puzzle/SandCistern/Swirl  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  100 %
+- Level/Puzzle/SandCistern/RimArt/Flagstones  x  Level/Puzzle/SandCistern/RimArt/SandSpill  100 %
+- Level/Puzzle/SandCistern/RimArt/Flagstones  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  100 %
+- Level/Puzzle/SandCistern/RimArt/Flagstones  x  Level/Puzzle/SandCistern/RimArt/SunInlay  100 %
+- Level/Puzzle/SandCistern/RimArt/Flagstones  x  Level/Puzzle/Channel_PitToPillar/Bed  100 %
+- Level/Puzzle/SandCistern/RimArt/Flagstones  x  Level/Puzzle/Channel_PitToPillar/Lips  100 %
+- Level/Puzzle/SandCistern/RimArt/SandSpill  x  Level/Puzzle/SandCistern/RimArt/ColumnStumps  100 %
+- Level/Puzzle/SandCistern/RimArt/SandSpill  x  Level/Puzzle/SandCistern/RimArt/SunInlay  100 %
+- Level/Puzzle/SandCistern/RimArt/SandSpill  x  Level/Puzzle/Channel_PitToPillar/Bed  99 %
+- Level/Puzzle/SandCistern/RimArt/SandSpill  x  Level/Puzzle/Channel_PitToPillar/Lips  91 %
+- Level/Puzzle/SandCistern/RimArt/ColumnStumps  x  Level/Puzzle/SandCistern/RimArt/SunInlay  100 %
+- Level/Puzzle/SandCistern/RimArt/ColumnStumps  x  Level/Puzzle/Channel_PitToPillar/Bed  100 %
+- Level/Puzzle/SandCistern/RimArt/ColumnStumps  x  Level/Puzzle/Channel_PitToPillar/Lips  100 %
+- Level/Puzzle/SandCistern/RimArt/SunInlay  x  Level/Puzzle/Channel_PitToPillar/Lips  34 %
+- Level/Puzzle/SunPillar  x  Level/Puzzle/Channel_PitToPillar/Bed  97 %
+- Level/Puzzle/SunPillar  x  Level/Puzzle/Channel_PitToPillar/Lips  62 %
+- Level/Puzzle/SunPump/Base  x  Level/Puzzle/SunPump/Plate  39 %
+- Level/Puzzle/Channel_PitToPillar/Bed  x  Level/Puzzle/Channel_PitToPillar/Lips  100 %
+- Level/Puzzle/Channel_PitToPillar/Bed  x  Level/Puzzle/Channel_PumpToPit/Bed  36 %
+- Level/Puzzle/Channel_PitToPillar/Bed  x  Level/Puzzle/Channel_PumpToPit/Lips  44 %
+- Level/Puzzle/Channel_PitToPillar/Bed  x  Level/Puzzle/Channel_PumpToPit/Runes  38 %
+- Level/Puzzle/Channel_PitToPillar/Lips  x  Level/Puzzle/Channel_PumpToPit/Bed  38 %
+- Level/Puzzle/Channel_PitToPillar/Lips  x  Level/Puzzle/Channel_PumpToPit/Lips  45 %
+- Level/Puzzle/Channel_PitToPillar/Lips  x  Level/Puzzle/Channel_PumpToPit/Runes  40 %
+- Level/Puzzle/Channel_PumpToPit/Bed  x  Level/Puzzle/Channel_PumpToPit/Lips  100 %
+- Level/Puzzle/Channel_PumpToPit/Bed  x  Level/Puzzle/Channel_PumpToPit/Runes  96 %
+- Level/Puzzle/Channel_PumpToPit/Lips  x  Level/Puzzle/Channel_PumpToPit/Runes  98 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/PlatformLeft  89 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/PlatformRight  89 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/RopesLeft_Hang  100 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/RopesRight_Hang  100 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Sandstone boarding ramp  32 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Brass dock threshold  45 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Sandstone post footing  77 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Brass footing collar  97 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Sandstone post footing  77 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Brass footing collar  97 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Recessed pulley housing  88 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Brass sheave  96 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Recessed pulley housing  88 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Brass sheave  96 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/PlatformLeft boarding hinge  58 %
+- Level/Puzzle/CounterweightLift/Frame  x  Level/Puzzle/CounterweightLift/PlatformRight boarding hinge  58 %
+- Level/Puzzle/CounterweightLift/PlatformLeft  x  Level/Puzzle/CounterweightLift/PlatformRight  29 %
+- Level/Puzzle/CounterweightLift/PlatformLeft  x  Level/Puzzle/CounterweightLift/PlatformLeft boarding hinge  25 %
+- Level/Puzzle/CounterweightLift/PlatformRight  x  Level/Puzzle/CounterweightLift/PlatformRight boarding hinge  25 %
+- Level/Puzzle/CounterweightLift/RopesLeft_Hang  x  Level/Puzzle/CounterweightLift/Recessed pulley housing  50 %
+- Level/Puzzle/CounterweightLift/RopesLeft_Hang  x  Level/Puzzle/CounterweightLift/Brass sheave  50 %
+- Level/Puzzle/CounterweightLift/RopesLeft_Hang  x  Level/Puzzle/CounterweightLift/Pulley axle cap  50 %
+- Level/Puzzle/CounterweightLift/RopesRight_Hang  x  Level/Puzzle/CounterweightLift/Recessed pulley housing  50 %
+- Level/Puzzle/CounterweightLift/RopesRight_Hang  x  Level/Puzzle/CounterweightLift/Brass sheave  50 %
+- Level/Puzzle/CounterweightLift/RopesRight_Hang  x  Level/Puzzle/CounterweightLift/Pulley axle cap  50 %
+- Level/Puzzle/CounterweightLift/Sandstone boarding ramp  x  Level/Puzzle/CounterweightLift/Brass dock threshold  29 %
+- Level/Puzzle/CounterweightLift/Brass dock threshold  x  Level/Puzzle/CounterweightLift/PlatformLeft boarding hinge  33 %
+- Level/Puzzle/CounterweightLift/Brass dock threshold  x  Level/Puzzle/CounterweightLift/PlatformRight boarding hinge  33 %
+- Level/Puzzle/CounterweightLift/Sandstone post footing  x  Level/Puzzle/CounterweightLift/Brass footing collar  50 %
+- Level/Puzzle/CounterweightLift/Sandstone post footing  x  Level/Puzzle/CounterweightLift/Brass footing collar  50 %
+- Level/Puzzle/CounterweightLift/Recessed pulley housing  x  Level/Puzzle/CounterweightLift/Brass sheave  99 %
+- Level/Puzzle/CounterweightLift/Recessed pulley housing  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/CounterweightLift/Brass sheave  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/CounterweightLift/Recessed pulley housing  x  Level/Puzzle/CounterweightLift/Brass sheave  99 %
+- Level/Puzzle/CounterweightLift/Recessed pulley housing  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/CounterweightLift/Brass sheave  x  Level/Puzzle/CounterweightLift/Pulley axle cap  100 %
+- Level/Puzzle/Switch_Sunstone stair  x  Level/Puzzle/RevealCue_Sunstone/Seeds/Seed_00  68 %
+- Level/Puzzle/Switch_SkyGlass  x  Level/Puzzle/RevealCue_SkyGlass/Seeds/Seed_00  64 %
+- Level/Puzzle/RevealCue_SkyGlass/Seeds/Seed_03  x  Level/Puzzle/RevealCue_SkyGlass/Seeds/Seed_04  99 %
+- Level/Puzzle/Barrier  x  Level/Puzzle/VineBridgeLink  50 %
+- Level/Puzzle/Plate/Model  x  Level/Puzzle/Plate/WeightTablet  31 %
+- Level/Puzzle/Plate/Model  x  Level/Puzzle/Plate/Beacon  76 %
+- Level/Puzzle/Plate/Model  x  Level/Puzzle/VineBridgeLink  33 %
+- Level/Puzzle/ExitPortal  x  Level/Puzzle/Sunrail waygate/Seed receiver pedestal  79 %
+- Level/Puzzle/ExitPortal  x  Level/Puzzle/Sunrail waygate/Seed receiver inlay  100 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier  37 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  100 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier  39 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  100 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier  53 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  100 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier  28 %
+- Level/Puzzle/Sunrail waygate/Tide release  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  36 %
+- Level/Puzzle/Sunrail waygate/Winch rope 1  x  Level/Puzzle/Sunrail waygate/Sun seed  47 %
+- Level/Puzzle/Sunrail waygate/Winch rope 2  x  Level/Puzzle/Sunrail waygate/Sun seed  47 %
+- Level/Puzzle/Sunrail waygate/Sandstone junction  x  Level/Puzzle/Sunrail waygate/Sandstone sunrail  31 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  60 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier cap  80 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  60 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier cap  80 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  60 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier cap  80 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier base  60 %
+- Level/Puzzle/Sunrail waygate/Sunrail pier  x  Level/Puzzle/Sunrail waygate/Sunrail pier cap  80 %
+- Level/Puzzle/Sunrail waygate/Seed receiver pedestal  x  Level/Puzzle/Sunrail waygate/Seed receiver inlay  43 %
+- Level/DistantIslets/RuinsIslet_01/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_01/Falling_Sand  98 %
+- Level/DistantIslets/RuinsIslet_01/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_01/Terrain  96 %
+- Level/DistantIslets/RuinsIslet_01/Falling_Sand  x  Level/DistantIslets/RuinsIslet_01/Terrain  95 %
+- Level/DistantIslets/RuinsIslet_02/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_02/Falling_Sand  83 %
+- Level/DistantIslets/RuinsIslet_02/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_02/Terrain  92 %
+- Level/DistantIslets/RuinsIslet_02/Falling_Sand  x  Level/DistantIslets/RuinsIslet_02/Terrain  93 %
+- Level/DistantIslets/RuinsIslet_03/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_03/Falling_Sand  99 %
+- Level/DistantIslets/RuinsIslet_03/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_03/Terrain  99 %
+- Level/DistantIslets/RuinsIslet_03/Falling_Sand  x  Level/DistantIslets/RuinsIslet_03/Terrain  100 %
+- Level/DistantIslets/RuinsIslet_04/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_04/Falling_Sand  88 %
+- Level/DistantIslets/RuinsIslet_04/Bedrock_Clusters  x  Level/DistantIslets/RuinsIslet_04/Terrain  97 %
+- Level/DistantIslets/RuinsIslet_04/Falling_Sand  x  Level/DistantIslets/RuinsIslet_04/Terrain  98 %
+
+## Clouds/props cutting into island rock
+
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (9/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (9/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (6/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Hub_L  (5/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_B  (8/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_B  (9/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_B  (7/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (9/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (6/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (6/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Courtyard_Pavers  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Sand_Buried_Tiles  inside Isle_Court_M_A  (7/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Court_M_B  (3/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Court_M_B  (3/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Foliage/Ruin_Grass_Patch  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Foliage/Flowers  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Ruins/Balcony/Slab  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Ruins/Lens vault sandstone footing  inside Isle_Hub_L  (9/9 probe points)
+- Level/Environment/Ruins/Wall/Stone_And_Moss  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Ruins/Wall/Stone_And_Moss  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Ruins/Wall/Stone_And_Moss  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Ruins/Wall/Stone_And_Moss  inside Isle_Hub_L  (5/9 probe points)
+- Level/Environment/Ruins/Wall/Stone_And_Moss  inside Isle_Hub_L  (5/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (5/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (5/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Sand_Drift  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Sand_Drift  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Tree_Round_Autumn_Variation/Visible_Roots  inside Isle_Hub_L  (5/9 probe points)
+- Level/Environment/EdgeCluster/Dry_Grass  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/EdgeCluster/Sand_And_Pavers  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/EdgeCluster/Stone_Rubble  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/EdgeCluster/Dry_Grass  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/EdgeCluster/Sand_And_Pavers  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/EdgeCluster/Dry_Grass  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Environment/EdgeCluster/Sand_And_Pavers  inside Isle_Court_M_B  (7/9 probe points)
+- Level/Environment/EdgeCluster/Sand_And_Pavers  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Puzzle/SandCistern/RimArt/Flagstones  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Puzzle/SandCistern/RimArt/SandSpill  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Puzzle/SunPillar  inside Isle_Court_M_A  (7/9 probe points)
+- Level/Puzzle/Channel_PitToPillar/Runes  inside Isle_Court_M_A  (9/9 probe points)
+- Level/Puzzle/CounterweightLift/Sandstone boarding ramp  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Puzzle/CounterweightLift/Sandstone post footing  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Puzzle/CounterweightLift/Sandstone post footing  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Puzzle/Switch_Sunstone stair  inside Isle_Hub_L  (5/9 probe points)
+- Level/Puzzle/Switch_SkyGlass  inside Isle_Hub_L  (4/9 probe points)
+- Level/Puzzle/Plate/Model  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Puzzle/Sunrail waygate/Tide release  inside Isle_Court_M_B  (6/9 probe points)
+- Level/Puzzle/Sunrail waygate/Sunrail pier base  inside Isle_Court_M_B  (3/9 probe points)
+- Level/Puzzle/Sunrail waygate/Sunrail pier base  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Puzzle/Sunrail waygate/Sunrail pier base  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Puzzle/Sunrail waygate/Sunrail pier base  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Puzzle/Sunrail waygate/Seed receiver pedestal  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Puzzle/Sunrail waygate/Ember rail lever  inside Isle_Court_M_B  (5/9 probe points)

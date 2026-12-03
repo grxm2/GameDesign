@@ -850,7 +850,9 @@ namespace SkyIsle.EditorTools
             BiomeKit.Decor(ctx, R + "Rock_Boulder_Warm", P(-8.4f, Up, sanctZ - 2.4f), 110f, 0.9f);
             BiomeKit.Decor(ctx, S + "TreasureChest", P(4.6f, Up, sanctZ + 3.6f), 190f, 0.9f);
             BiomeKit.Decor(ctx, R + "CounterweightLift_Frame", P(-6.6f, Up, sanctZ + 4.6f), 90f, 0.8f, N);
-            BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 6.0f), 90f, 0.8f, N);
+            // the cradle hangs centred under the gantry beam: its posts stand 1.85 m either side of the frame's centre,
+            // so any offset along the beam runs a post straight through the deck and the seed
+            BiomeKit.Decor(ctx, R + "CounterweightLift_Platform", P(-6.6f, Up, sanctZ + 4.6f), 90f, 0.8f, N);
             BuildSunrail(ctx, portal);
             BuildPassage(ctx, woodGrow);
             BuildRoleCues(ctx, sunstone, glass, portal);
@@ -872,6 +874,7 @@ namespace SkyIsle.EditorTools
                 gem.AddComponent<SpinAxis>().degreesPerSecond = 40f;
                 gem.AddComponent<FloatBob>();
             }
+            V2Dressing.Ruins(ctx);
 
             var hud = UIBuilder.BuildStageHud(lib, 2, GameFlow.StageTitles[1], "Balance each other up the ruins and reach the golden waygate together.", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;

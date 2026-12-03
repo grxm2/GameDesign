@@ -1,0 +1,20 @@
+Rock_Boulder_Warm pos=(-6.93, 0.00, -0.99) baseY=0.00
+   (-6.86, 0.08, -0.91) gap=-0.01  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@0.01 n1.00
+   (-6.84, 0.08, -0.49) gap=-0.01  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@0.01 n1.00
+   (-6.68, 0.05, -0.62) gap=-0.01  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@0.01 n1.00
+   (-6.46, 0.05, -0.86) gap=0.00  Isle_Court_M_A/Terrain@0.00 n1.00
+   (-6.65, 0.10, -1.42) gap=0.00  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@0.00 n1.00
+   (-6.83, 0.10, -1.54) gap=0.00  Isle_Court_M_A/Terrain@0.00 n1.00
+   (-7.12, 0.07, -1.27) gap=0.04  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@-0.04 n0.94
+   (-7.36, 0.05, -0.82) gap=0.02  Isle_Court_M_A/Terrain@-0.02 n0.94
+   (-7.30, 0.09, -0.66) gap=-0.03  Environment/Rock_Boulder_Warm@0.72 n1.00, Isle_Court_M_A/Terrain@0.03 n0.97
+Rock_Boulder_Warm pos=(21.45, 5.16, 31.49) baseY=5.16
+   (21.56, 5.24, 31.43) gap=-0.04  Isle_Court_M_B/Terrain@5.20 n1.00
+   (21.56, 5.22, 32.01) gap=-0.03  Isle_Court_M_B/Terrain@5.19 n1.00
+   (21.75, 5.26, 31.97) gap=-0.03  Isle_Court_M_B/Terrain@5.19 n1.00
+   (22.02, 5.25, 31.50) gap=-0.05  Isle_Court_M_B/Terrain@5.21 n1.00
+   (21.69, 5.22, 31.00) gap=-0.04  Isle_Court_M_B/Terrain@5.20 n1.00
+   (21.69, 5.22, 31.00) gap=-0.04  Isle_Court_M_B/Terrain@5.20 n1.00
+   (21.03, 5.27, 31.10) gap=-0.04  Isle_Court_M_B/Terrain@5.20 n1.00
+   (20.86, 5.27, 31.28) gap=-0.04  Isle_Court_M_B/Terrain@5.20 n1.00
+   (21.11, 5.24, 31.65) gap=-0.03  Isle_Court_M_B/Terrain@5.20 n1.00

@@ -576,6 +576,7 @@ namespace SkyIsle.EditorTools
             RoleCueKit.AtWaypoint(ctx, "WP_WheelIn", E, 0.7f).doneLink = eclipseDone;
             RoleCueKit.AtWaypoint(ctx, "WP_Pan", Td, 0.95f).doneLink = eclipseDone;
             PuzzleTidy.ClearPathsUnderPuzzle(ctx);
+            V2Dressing.Sanctuary(ctx);
 
             var hud = UIBuilder.BuildStageHud(lib, 3, GameFlow.StageTitles[2], "Still the gale, cross in a Giant's shadow, aim the moonlight, read the stars and make an eclipse together.", false);
             exitPortal.completePanel = hud.completePanel;

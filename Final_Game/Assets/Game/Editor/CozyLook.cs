@@ -215,7 +215,7 @@ namespace SkyIsle.EditorTools
             float ex = land.extents.x, ez = land.extents.z;
             float minX = c.x - ex - 30f, maxX = c.x + ex + 30f;
 
-            void Spawn(string name, Vector3 pos, float scale)
+            GameObject Spawn(string name, Vector3 pos, float scale)
             {
                 var go = new GameObject(name);
                 go.transform.SetParent(root, false);
@@ -230,6 +230,7 @@ namespace SkyIsle.EditorTools
                 r.lightProbeUsage = LightProbeUsage.Off;
                 r.reflectionProbeUsage = ReflectionProbeUsage.Off;
                 GameObjectUtility.SetStaticEditorFlags(go, 0);
+                return go;
             }
 
             // Everything solid in the level (islands, decor islets, bridges, props) as boxes.
@@ -283,6 +284,17 @@ namespace SkyIsle.EditorTools
             var islands = level ? level.transform.Find("Islands") : null;
             if (islands)
             {
+                // The puff mesh is about twice the radius tested above, and the cliffs carry hanging rocks and
+                // crystals with no colliders. Test each puff's real bounds against the real meshes, with a margin.
+                var temps = new List<MeshCollider>();
+                foreach (var mf in level.GetComponentsInChildren<MeshFilter>())
+                {
+                    if (!mf.sharedMesh || mf.GetComponent<Collider>() || !mf.GetComponent<MeshRenderer>()) continue;
+                    var mc = mf.gameObject.AddComponent<MeshCollider>();
+                    mc.sharedMesh = mf.sharedMesh;
+                    temps.Add(mc);
+                }
+                Physics.SyncTransforms();
                 foreach (var col in islands.GetComponentsInChildren<MeshCollider>(true))
                 {
                     var b = col.bounds;
@@ -305,10 +317,20 @@ namespace SkyIsle.EditorTools
                             if (grown.IntersectRay(behind, out float hit) && hit < 120f) { blocks = true; break; }
                         }
                         if (blocks) continue;
-                        Spawn("Island puff", p, sc);
+                        var puff = Spawn("Island puff", p, sc);
+                        var pb = puff.GetComponent<MeshRenderer>().bounds;
+                        // the CloudDrift bob adds +-0.1 m
+                        if (Physics.CheckBox(pb.center, pb.extents * 0.9f + new Vector3(0.6f, 0.7f, 0.6f), Quaternion.identity,
+                                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                        {
+                            Object.DestroyImmediate(puff);
+                            continue;
+                        }
                         got++;
                     }
                 }
+                foreach (var mc in temps) Object.DestroyImmediate(mc);
+                Physics.SyncTransforms();
             }
 
             // island puffs stay put and only bob gently

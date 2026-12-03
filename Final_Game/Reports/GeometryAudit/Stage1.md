@@ -1,0 +1,411 @@
+# Stage 1 geometry audit
+
+## Floating (lowest point above the ground under it)
+
+- Level/Bridges/RopeBridge/Knots  gap 0.52/0.53  misses 3/5  size 0.24
+- Level/Environment/Foliage/MeadowClover  gap 0.12/0.16  misses 0/5  size 0.12
+- Level/Environment/Foliage/Flowers  gap 0.06/0.13  misses 0/5  size 0.49
+- Level/Environment/Tree_Broadleaf/Canopy  gap 1.37/1.54  misses 1/5  size 2.09
+- Level/Environment/Tree_Pine/Canopy  gap 0.36/0.47  misses 1/5  size 3.82
+- Level/Environment/Tree_Round/Canopy  gap 1.44/1.51  misses 2/5  size 1.80
+- Level/Environment/Rock_Menhir/Direction_Inlay  gap 0.58/0.60  misses 0/5  size 0.37
+- Level/Environment/Tree_Broadleaf_Variation/Canopy  gap 1.09/1.27  misses 0/5  size 1.62
+- Level/Environment/Tree_Pine_Variation/Canopy  gap 0.50/0.59  misses 0/5  size 4.23
+- Level/Environment/CrystalCluster_Green  gap 0.11/0.18  misses 0/5  size 0.92
+- Level/Environment/Tree_Round/Canopy  gap 1.09/1.26  misses 1/5  size 1.60
+- Level/Environment/Tree_Broadleaf/Canopy  gap 1.05/1.18  misses 1/5  size 1.78
+- Level/Environment/Rock_Menhir/Direction_Inlay  gap 0.57/0.58  misses 0/5  size 0.35
+- Level/Environment/RuneCrystal_Gem  gap 0.41/0.41  misses 0/5  size 0.80
+- Level/Environment/Tree_Pine/Canopy  gap 0.36/0.44  misses 1/5  size 3.22
+- Level/Puzzle/Plate/Beacon/GlowRing  gap 0.07/0.12  misses 0/5  size 0.00
+- Level/Puzzle/Plate/Beacon/Ripple  gap 0.08/0.13  misses 0/5  size 0.00
+- Level/Puzzle/Plate/Beacon/WeightGems  gap 0.74/1.17  misses 0/5  size 0.49
+- Level/Puzzle/Switch_Wind/WindMarker  gap 2.05/2.14  misses 0/5  size 1.13
+- Level/Puzzle/UpdraftWake  gap 0.43/0.43  misses 4/5  size 2.32
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_1_ghost  gap 0.16/0.16  misses 0/5  size 5.20
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_2_ghost  gap 0.16/0.16  misses 0/5  size 5.20
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_3_ghost  gap 0.16/0.16  misses 0/5  size 5.20
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  gap 0.15/0.15  misses 0/5  size 0.22
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  gap 0.07/0.07  misses 0/5  size 0.32
+- Level/Puzzle/MushroomSeesaw/Post_L/Cap  gap 0.09/0.45  misses 0/5  size 0.17
+- Level/Puzzle/MushroomSeesaw/Post_L/Spots  gap 0.50/0.50  misses 0/5  size 0.15
+- Level/Puzzle/MushroomSeesaw/Post_R/Cap  gap 0.45/0.45  misses 0/5  size 0.17
+- Level/Puzzle/MushroomSeesaw/Post_R/Spots  gap 0.51/0.51  misses 0/5  size 0.11
+- Level/Puzzle/MushroomSeesaw/VinePost_Summit/Knot  gap 1.33/1.33  misses 0/5  size 0.09
+- Level/Puzzle/MushroomSeesaw/VinePost_Summit/Cap  gap 1.48/1.48  misses 0/5  size 0.39
+- Level/Puzzle/MushroomSeesaw/Mushroom_0/Cap  gap 1.91/1.91  misses 1/5  size 1.13
+- Level/Puzzle/MushroomSeesaw/Mushroom_0/Spots  gap 2.29/2.29  misses 0/5  size 0.71
+- Level/Puzzle/MushroomSeesaw/Mushroom_1/Cap  gap 1.38/1.38  misses 0/5  size 0.83
+- Level/Puzzle/MushroomSeesaw/Mushroom_1/Spots  gap 1.68/1.68  misses 0/5  size 0.47
+- Level/Puzzle/MushroomSeesaw/Mushroom_2/Cap  gap 0.97/1.00  misses 1/5  size 0.60
+- Level/Puzzle/MushroomSeesaw/Mushroom_2/Spots  gap 1.21/1.24  misses 0/5  size 0.33
+- Level/Puzzle/TeamArch/SealSpin  gap 3.13/3.14  misses 0/5  size 0.61
+
+## Overlaps between separate models (>25% of the smaller)
+
+- Level/Bridges/RopeBridge/Knots  x  Level/Bridges/RopeBridge/Posts  95 %
+- Level/Bridges/RopeBridge/Knots  x  Level/Bridges/RopeBridge/Sagging_Ropes  75 %
+- Level/Bridges/RopeBridge/Planks  x  Level/Bridges/RopeBridge/Posts  45 %
+- Level/Bridges/RopeBridge/Planks  x  Level/Bridges/RopeBridge/Sagging_Ropes  67 %
+- Level/Bridges/RopeBridge/Posts  x  Level/Bridges/RopeBridge/Sagging_Ropes  86 %
+- Level/Bridges/ExtendBridge/Deck_01  x  Level/Bridges/ExtendBridge/Frame  66 %
+- Level/Bridges/ExtendBridge/Deck_01  x  Level/Puzzle/TeamArch/TeamArch_Frame  57 %
+- Level/Bridges/ExtendBridge/Frame  x  Level/Puzzle/TeamArch/TeamArch_Frame  62 %
+- Level/Bridges/ExtendBridge/Frame  x  Level/Puzzle/Barrier  31 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Posts_ghost  95 %
+- Level/Bridges/VineBridge_Ghost/Knots_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  75 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Posts_ghost  45 %
+- Level/Bridges/VineBridge_Ghost/Planks_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  67 %
+- Level/Bridges/VineBridge_Ghost/Posts_ghost  x  Level/Bridges/VineBridge_Ghost/Sagging_Ropes_ghost  86 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/Fence  34 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  100 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  94 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/Foliage/Bush_A  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/Fence_Broken  100 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/VineBridgeLink  87 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Ground_Growth  86 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Moss_And_Foliage  27 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  59 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/Ruins/SummitStep_Rock  43 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  46 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  27 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  29 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Ground_Growth  86 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  58 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Puzzle/UpdraftWake  43 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  59 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  48 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  61 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Puzzle/UpdraftWake  100 %
+- Level/Environment/Foliage/Flowers  x  Level/Puzzle/MushroomSeesaw/Mushroom_2/Stem  26 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Ground_Growth  59 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Moss_And_Foliage  60 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Puzzle/MushroomSeesaw/Mushroom_0/Stem  55 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/Foliage/Bush_A  98 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  75 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  74 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  76 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Bush_A  84 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/Windmill_Tower  65 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Ground_Growth  43 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/Foliage/Bush_A  58 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Ground_Growth  96 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Moss_And_Foliage  49 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  96 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/Foliage/Woodland_Mushrooms  28 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/Windmill_Tower  96 %
+- Level/Environment/Foliage/MeadowFlowers  x  Level/Environment/Bush_A  72 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Woodland_Mushrooms  49 %
+- Level/Environment/Foliage/GrassTuft  x  Level/Environment/Tree_Broadleaf/Trunk_And_Branches  31 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Ground_Growth  51 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Moss_And_Foliage  66 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  42 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Woodland_Mushrooms  63 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  48 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  38 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  51 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Ground_Growth  100 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/Foliage/MeadowClover  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  83 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Ground_Growth  37 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Moss_And_Foliage  56 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  31 %
+- Level/Environment/Foliage/Flowers  x  Level/Environment/Foliage/Bush_A  69 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Ground_Growth  95 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Moss_And_Foliage  33 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  80 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Ground_Growth  62 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  30 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Puzzle/UpdraftWake  39 %
+- Level/Environment/Foliage/Bush_A  x  Level/Environment/EdgeCluster/Moss_And_Foliage  59 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Ground_Growth  95 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Moss_And_Foliage  95 %
+- Level/Environment/Foliage/Woodland_Mushrooms  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  95 %
+- Level/Environment/Ruins/Hedge  x  Level/Environment/Ruins/Hedge  51 %
+- Level/Environment/Ruins/Hedge  x  Level/Environment/Ruins/Hedge  51 %
+- Level/Environment/Ruins/Hedge  x  Level/Environment/Tree_Pine_Variation/Canopy  26 %
+- Level/Environment/Ruins/Hedge  x  Level/Environment/Bush_A  29 %
+- Level/Environment/Ruins/SummitStep_Rock  x  Level/Environment/Props/Path  54 %
+- Level/Environment/Ruins/SummitStep_Rock  x  Level/Environment/Props/Path  100 %
+- Level/Environment/Ruins/SummitStep_Rock  x  Level/Environment/Props/Path  100 %
+- Level/Environment/Ruins/SummitStep_Rock  x  Level/Environment/Props/Path  34 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  38 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  73 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  26 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  31 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  27 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  31 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  28 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  32 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  39 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  30 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  35 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  100 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  72 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  75 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  60 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  38 %
+- Level/Environment/Props/Path  x  Level/Puzzle/VineBridgeLink  40 %
+- Level/Environment/Props/Path  x  Level/Puzzle/VineBridgeLink  53 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  97 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  35 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  34 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  31 %
+- Level/Environment/Props/Path  x  Level/Puzzle/VineBridgeLink  62 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Puzzle/VineBridgeLink  61 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Puzzle/VineBridgeLink  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Puzzle/UpdraftWake  57 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  33 %
+- Level/Environment/Props/Path  x  Level/Puzzle/TeamArch/TeamArch_Frame  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  60 %
+- Level/Environment/Tree_Broadleaf/Canopy  x  Level/Environment/Tree_Broadleaf/Trunk_And_Branches  48 %
+- Level/Environment/Tree_Broadleaf/Canopy  x  Level/Environment/Tree_Pine/Canopy  27 %
+- Level/Environment/Tree_Broadleaf/Canopy  x  Level/Environment/Tree_Pine/Trunk_And_Branches  25 %
+- Level/Environment/Tree_Broadleaf/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf/Visible_Roots  100 %
+- Level/Environment/Tree_Pine/Canopy  x  Level/Environment/Tree_Pine/Trunk_And_Branches  85 %
+- Level/Environment/Tree_Pine/Trunk_And_Branches  x  Level/Environment/Tree_Pine/Visible_Roots  26 %
+- Level/Environment/Tree_Round/Canopy  x  Level/Environment/Tree_Round/Trunk_And_Branches  44 %
+- Level/Environment/Tree_Round/Trunk_And_Branches  x  Level/Environment/Tree_Round/Visible_Roots  100 %
+- Level/Environment/Rock_Menhir/Direction_Inlay  x  Level/Environment/Rock_Menhir/Waystone  100 %
+- Level/Environment/Rock_Menhir/Foot_Leaves  x  Level/Environment/Rock_Menhir/Waystone  70 %
+- Level/Environment/Tree_Broadleaf_Variation/Canopy  x  Level/Environment/Tree_Broadleaf_Variation/Trunk_And_Branches  52 %
+- Level/Environment/Tree_Broadleaf_Variation/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf_Variation/Visible_Roots  100 %
+- Level/Environment/Tree_Tall/Canopy  x  Level/Environment/Tree_Tall/Trunk_And_Branches  43 %
+- Level/Environment/Tree_Tall/Trunk_And_Branches  x  Level/Environment/Tree_Tall/Visible_Roots  54 %
+- Level/Environment/Tree_Pine_Variation/Canopy  x  Level/Environment/Tree_Pine_Variation/Trunk_And_Branches  86 %
+- Level/Environment/Tree_Round/Canopy  x  Level/Environment/Tree_Round/Trunk_And_Branches  44 %
+- Level/Environment/Tree_Round/Trunk_And_Branches  x  Level/Environment/Tree_Round/Visible_Roots  100 %
+- Level/Environment/Windmill_Tower  x  Level/Environment/Bush_A  96 %
+- Level/Environment/Tree_Broadleaf/Canopy  x  Level/Environment/Tree_Broadleaf/Trunk_And_Branches  48 %
+- Level/Environment/Tree_Broadleaf/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf/Visible_Roots  100 %
+- Level/Environment/Rock_Menhir/Direction_Inlay  x  Level/Environment/Rock_Menhir/Waystone  100 %
+- Level/Environment/Rock_Menhir/Foot_Leaves  x  Level/Environment/Rock_Menhir/Waystone  71 %
+- Level/Environment/Tree_Pine/Canopy  x  Level/Environment/Tree_Pine/Trunk_And_Branches  85 %
+- Level/Environment/Tree_Pine/Trunk_And_Branches  x  Level/Environment/Tree_Pine/Visible_Roots  26 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  80 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  79 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  97 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  81 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  74 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  90 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  81 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  74 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  98 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Puzzle/UpdraftWake  35 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  81 %
+- Level/Environment/EdgeCluster/Stone_And_Deadwood  x  Level/Puzzle/UpdraftWake  43 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  78 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  95 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  100 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  80 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  98 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  72 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  99 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  85 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Moss_And_Foliage  73 %
+- Level/Environment/EdgeCluster/Ground_Growth  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  98 %
+- Level/Environment/EdgeCluster/Moss_And_Foliage  x  Level/Environment/EdgeCluster/Stone_And_Deadwood  82 %
+- Level/Puzzle/Gate/Gate_Posts  x  Level/Puzzle/Gate/DoorLeaf_L (hinge)  100 %
+- Level/Puzzle/Gate/Gate_Posts  x  Level/Puzzle/Gate/DoorLeaf_R (hinge)  100 %
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_1_ghost  x  Level/Puzzle/Updraft_Ghost/Wind_Tube_2_ghost  94 %
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_1_ghost  x  Level/Puzzle/Updraft_Ghost/Wind_Tube_3_ghost  95 %
+- Level/Puzzle/Updraft_Ghost/Wind_Tube_2_ghost  x  Level/Puzzle/Updraft_Ghost/Wind_Tube_3_ghost  94 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Plank/Battens  71 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Plank/Arrow_Launch  40 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Plank/Arrow_Slam  40 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Axle  100 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Post_L/Stem  42 %
+- Level/Puzzle/MushroomSeesaw/Plank/Boards  x  Level/Puzzle/MushroomSeesaw/Post_R/Stem  42 %
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  x  Level/Puzzle/MushroomSeesaw/Plank/Arrow_Launch  100 %
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  x  Level/Puzzle/MushroomSeesaw/Plank/Arrow_Slam  100 %
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  x  Level/Puzzle/MushroomSeesaw/Axle  100 %
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  x  Level/Puzzle/MushroomSeesaw/Post_L/Stem  59 %
+- Level/Puzzle/MushroomSeesaw/Plank/Battens  x  Level/Puzzle/MushroomSeesaw/Post_R/Stem  59 %
+- Level/Puzzle/MushroomSeesaw/Post_L/Cap  x  Level/Puzzle/MushroomSeesaw/Post_L/Spots  81 %
+- Level/Puzzle/MushroomSeesaw/Post_R/Cap  x  Level/Puzzle/MushroomSeesaw/Post_R/Spots  100 %
+- Level/Puzzle/MushroomSeesaw/VinePost_Summit/Log  x  Level/Puzzle/MushroomSeesaw/VinePost_Summit/Knot  81 %
+- Level/Puzzle/MushroomSeesaw/VinePost_Summit/Cap  x  Level/Puzzle/MushroomSeesaw/Mushroom_1/Cap  30 %
+- Level/Puzzle/MushroomSeesaw/Mushroom_0/Cap  x  Level/Puzzle/MushroomSeesaw/Mushroom_0/Spots  100 %
+- Level/Puzzle/MushroomSeesaw/Mushroom_1/Cap  x  Level/Puzzle/MushroomSeesaw/Mushroom_1/Spots  100 %
+- Level/Puzzle/MushroomSeesaw/Mushroom_2/Cap  x  Level/Puzzle/MushroomSeesaw/Mushroom_2/Spots  100 %
+- Level/Puzzle/TeamArch/Seat_Ember  x  Level/Puzzle/TeamArch/TeamArch_Frame  62 %
+- Level/Puzzle/TeamArch/Seat_Tide  x  Level/Puzzle/TeamArch/TeamArch_Frame  62 %
+- Level/Puzzle/TeamArch/TeamArch_Frame  x  Level/Puzzle/TeamArch/SealSpin  100 %
+- Level/Puzzle/TeamArch/TeamArch_Frame  x  Level/Puzzle/Barrier  100 %
+- Level/DistantIslets/ForestIslet_01/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_01/Large_Roots_And_Moss  93 %
+- Level/DistantIslets/ForestIslet_01/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_01/Terrain  98 %
+- Level/DistantIslets/ForestIslet_01/Large_Roots_And_Moss  x  Level/DistantIslets/ForestIslet_01/Terrain  82 %
+- Level/DistantIslets/ForestIslet_02/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_02/Large_Roots_And_Moss  94 %
+- Level/DistantIslets/ForestIslet_02/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_02/Terrain  96 %
+- Level/DistantIslets/ForestIslet_02/Large_Roots_And_Moss  x  Level/DistantIslets/ForestIslet_02/Terrain  84 %
+- Level/DistantIslets/ForestIslet_03/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_03/Large_Roots_And_Moss  93 %
+- Level/DistantIslets/ForestIslet_03/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_03/Terrain  95 %
+- Level/DistantIslets/ForestIslet_03/Large_Roots_And_Moss  x  Level/DistantIslets/ForestIslet_03/Terrain  87 %
+- Level/DistantIslets/ForestIslet_04/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_04/Large_Roots_And_Moss  91 %
+- Level/DistantIslets/ForestIslet_04/Bedrock_Clusters  x  Level/DistantIslets/ForestIslet_04/Terrain  97 %
+- Level/DistantIslets/ForestIslet_04/Large_Roots_And_Moss  x  Level/DistantIslets/ForestIslet_04/Terrain  83 %
+
+## Clouds/props cutting into island rock
+
+- Level/Bridges/ExtendBridge/Deck_01  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Bridges/ExtendBridge/Frame  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Foliage/Flowers  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Hub_L  (3/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Terrace_S_A  (5/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Terrace_S_A  (2/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Terrace_S_A  (5/9 probe points)
+- Level/Environment/Foliage/MeadowFlowers  inside Isle_Terrace_S_A  (6/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Environment/Foliage/MeadowFlowers  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Foliage/MeadowClover  inside Isle_Court_M_B  (3/9 probe points)
+- Level/Environment/Foliage/MeadowFlowers  inside Isle_Court_M_B  (2/9 probe points)
+- Level/Environment/Foliage/GrassTuft  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Foliage/Flowers  inside Isle_Terrace_S_B  (2/9 probe points)
+- Level/Environment/Foliage/Woodland_Mushrooms  inside Isle_Court_M_A  (5/9 probe points)
+- Level/Environment/Foliage/Woodland_Mushrooms  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Foliage/Woodland_Mushrooms  inside Isle_Terrace_S_B  (3/9 probe points)
+- Level/Environment/Ruins/SummitStep_Rock  inside Isle_Terrace_S_A  (2/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Tree_Broadleaf/Visible_Roots  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Tree_Pine/Visible_Roots  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Tree_Broadleaf_Variation/Visible_Roots  inside Isle_Hub_L  (5/9 probe points)
+- Level/Environment/Tree_Round/Visible_Roots  inside Isle_Terrace_S_A  (9/9 probe points)
+- Level/Environment/Tree_Broadleaf/Visible_Roots  inside Isle_Court_M_B  (5/9 probe points)
+- Level/Environment/TreasureChest  inside Isle_Terrace_S_B  (2/9 probe points)
+- Level/Environment/Tree_Pine/Visible_Roots  inside Isle_Terrace_S_B  (3/9 probe points)
+- Level/Puzzle/Plate/Model  inside Isle_Court_M_A  (7/9 probe points)
+- Level/Puzzle/Gate/Gate bank footing  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Puzzle/Switch_VineBridge  inside Isle_Hub_L  (4/9 probe points)
+- Level/Puzzle/Switch_Wind/Model  inside Isle_Terrace_S_A  (6/9 probe points)
+- Level/Puzzle/Switch_Wind/WindRing  inside Isle_Terrace_S_A  (2/9 probe points)
+- Level/Puzzle/UpdraftWake  inside Isle_Terrace_S_A  (7/9 probe points)

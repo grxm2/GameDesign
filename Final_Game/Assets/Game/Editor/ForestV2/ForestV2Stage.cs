@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SkyIsle.EditorTools
@@ -29,6 +30,38 @@ namespace SkyIsle.EditorTools
         static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);
         static GameObject[] G(params GameObject[] g) => g;
         static Transform[] T(params Transform[] t) => t;
+
+        /// <summary>
+        /// Slides a spinning part (windmill sails) out along its axle until no point of its whole sweep passes through
+        /// the body behind it (the stone base is wider than the wooden tower, so the low blade grazed it every turn).
+        /// </summary>
+        internal static void ClearSweep(Transform spinner, Transform body)
+        {
+            if (!spinner || !body) return;
+            var sm = spinner.GetComponent<MeshFilter>(); var bm = body.GetComponent<MeshFilter>();
+            if (!sm || !bm || !sm.sharedMesh || !bm.sharedMesh) return;
+            var axis = Vector3.forward;   // SpinAxis axis, in the spinner's own space
+            var blade = sm.sharedMesh.vertices;
+            var toSpin = spinner.worldToLocalMatrix * body.localToWorldMatrix;
+            var hull = bm.sharedMesh.vertices.Select(v => toSpin.MultiplyPoint3x4(v)).ToList();
+            float Radial(Vector3 p) => new Vector2(p.x, p.y).magnitude;
+            const float hub = 0.45f;   // the hub itself is meant to sit against the tower
+            float reach = blade.Max(Radial);
+            var sweep = blade.Where(v => Radial(v) > hub).ToList();
+            if (sweep.Count == 0) return;
+            // which side of the sail disc the body is on
+            float side = Mathf.Sign(hull.Average(p => p.z));
+            float bladeBack = side < 0 ? sweep.Min(v => v.z) : sweep.Max(v => v.z);
+            var near = hull.Where(p => Radial(p) > hub && Radial(p) < reach + 0.08f).ToList();
+            if (near.Count == 0) return;
+            float bodyFront = side < 0 ? near.Max(p => p.z) : near.Min(p => p.z);
+            const float gap = 0.15f;   // a visible gap, not edges brushing past each other
+            float need = side < 0 ? bodyFront + gap - bladeBack : bladeBack - (bodyFront - gap);
+            BiomeKit.Log($"Forest V2: {spinner.name} sweep clearance to {body.name}: {gap - need:0.00} m");
+            if (need <= 0f) return;
+            spinner.localPosition += spinner.localRotation * (-side * need * Vector3.Scale(axis, spinner.localScale));
+            BiomeKit.Log($"Forest V2: {spinner.name} moved {need:0.00} m out along the axle to clear {body.name}");
+        }
 
         /// <summary>Level z of an island's rim along a line of constant x (sign +1 = far side, -1 = near side).</summary>
         internal static float RimZ(BiomeKit.IslandHandle h, float x, int sign)
@@ -228,7 +261,9 @@ namespace SkyIsle.EditorTools
             float gateZ = rimM_rope - 0.3f;
             var gate = BiomeKit.Gate(ctx, S + "Gate", P(ropeX, 0, gateZ), 0f);
             BiomeKit.Link(gate.root, new PuzzleSensor[] { tidePlate1 }, false, null, null, T(gate.door), Down);
-            BiomeKit.Bridge(ctx, S + "RopeBridge", P(ropeX, 0, ropeMid), 0f, 7.8f);
+            // the bridge's end posts would stand inside the closed door leaves (gate 0.3 m in from the rim, bridge 0.55 m
+            // onto the island): start it just past the doors instead; the leaves swing the other way (-z)
+            BiomeKit.Bridge(ctx, S + "RopeBridge", P(ropeX, 0, ropeMid + 0.35f), 0f, 7.8f);
 
             var vine = BiomeKit.Bridge(ctx, F + "VineBridge", P(vineX, 0, vineMid), 0f, 7.8f);
             vine.SetActive(false);
@@ -447,7 +482,12 @@ namespace SkyIsle.EditorTools
             var mill = BiomeKit.Model(ctx, F + "Windmill_Tower", ctx.environment, P(courtX - 6.6f, Up, RimZ(court, courtX - 6.6f, +1) - 2.6f), 135f, 1f, "Windmill_Tower");
             BiomeKit.Box(mill, new Vector3(0, 3.25f, 0), new Vector3(3f, 6.5f, 3f));
             var sails = BiomeKit.Part(mill, "Sails");
-            if (sails) { StageKit.ClearStatic(mill); var s2 = sails.gameObject.AddComponent<SpinAxis>(); s2.axis = Vector3.forward; s2.degreesPerSecond = 18f; }
+            if (sails)
+            {
+                StageKit.ClearStatic(mill);
+                var s2 = sails.gameObject.AddComponent<SpinAxis>(); s2.axis = Vector3.forward; s2.degreesPerSecond = 18f;
+                ClearSweep(sails, BiomeKit.Part(mill, "Tower"));
+            }
             var bell = BiomeKit.Decor(ctx, F + "Windwheel_Bluebell", P(courtX + 8.0f, Up, RimZ(court, courtX + 8.0f, +1) - 1.6f), 135f, 0.9f, Sm);
             var head2 = BiomeKit.Part(bell, "Head");
             if (head2) { StageKit.ClearStatic(bell); var s3 = head2.gameObject.AddComponent<SpinAxis>(); s3.axis = Vector3.up; s3.swingDegrees = 30f; s3.swingSpeed = 0.42f; }
@@ -473,6 +513,7 @@ namespace SkyIsle.EditorTools
             BiomeKit.Scatter(ctx, new[] { F + "Woodland_Mushrooms", F + "Bush_A" }, 4, 0.8f, 1.05f, 2f);
 
             BiomeKit.EdgeClusters(ctx, new[] { F + "Isle_EdgeCluster_A", F + "Isle_EdgeCluster_B", F + "Isle_EdgeCluster_C" });
+            V2Dressing.Forest(ctx);
 
             var hud = UIBuilder.BuildStageHud(lib, 1, GameFlow.StageTitles[0], "Help each other reach the waygate beyond the Team Arch. Both of you must step in!", false);
             portal.GetComponent<ExitPortal>().completePanel = hud.completePanel;

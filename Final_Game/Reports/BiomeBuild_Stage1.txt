@@ -13,5 +13,41 @@ Stage 1 Isle_Terrace_S_A: opening at (-3.3, 30.8) r1.7 removed 10 rail segments
 Stage 1 Isle_Terrace_S_A: opening at (-7.3, 30.9) r1.9 removed 12 rail segments
 Stage 1 Isle_Court_M_B: opening at (2.5, 59.4) r2.0 removed 8 rail segments
 Stage 1 Isle_Terrace_S_B: opening at (2.5, 64.5) r1.4 removed 9 rail segments
+Forest V2: Sails sweep clearance to Tower: 0.09 m
+Forest V2: Sails moved 0.06 m out along the axle to clear Tower
 Stage 1: placed 10 edge clusters
+PuzzleTidy: removed 19 trail stones under puzzle pieces
+Stage 1 settle: 6 set down, 6 moved in from the rim, 14 removed, 1 rim patches, 5 island root/rock clumps cut
+  settle: cut stake-like Bedrock_Clusters+Large_Roots_And_Moss clump at (8.6, -2.8, 2.1) off Isle_Court_M_A
+  settle: cut stake-like Bedrock_Clusters+Large_Roots_And_Moss clump at (15.4, -2.8, 5.9) off Isle_Hub_L
+  settle: cut stake-like Bedrock_Clusters clump at (15.9, -1.1, 6.6) off Isle_Hub_L
+  settle: cut stake-like Bedrock_Clusters+Large_Roots_And_Moss clump at (43.7, -0.4, 39.8) off Isle_Court_M_B
+  settle: cut stake-like Bedrock_Clusters clump at (43.2, 0.3, 40.9) off Isle_Court_M_B
+  settle: moved Tree_Round 0.8m in
+  settle: moved Crate_Decor 0.2m in
+  settle: moved Tree_Tall 0.6m in
+  settle: lowered CrystalCluster_Green 0.11m
+  settle: lowered Flowers 0.05m
+  settle: lowered Flowers 0.06m
+  settle: lowered MeadowClover 0.12m
+  settle: lowered Flowers 0.07m
+  settle: lowered Woodland_Mushrooms 0.05m
+  settle: rim patch under Puzzle/Gate (11 points over the void)
+  settle: removed MeadowClover (cuts into Ground_Growth)
+  settle: removed MeadowClover (cuts into Seed_10)
+  settle: removed MeadowFlowers (cuts into Ground_Growth)
+  settle: removed GrassTuft (cuts into Wisp_05)
+  settle: removed MeadowClover (cuts into Stone_And_Deadwood)
+  settle: removed MeadowFlowers (cuts into Moss_And_Foliage)
+  settle: removed GrassTuft (cuts into Stem)
+  settle: removed MeadowClover (cuts into Stone_And_Deadwood)
+  settle: removed MeadowFlowers (cuts into Stone_And_Deadwood)
+  settle: removed MeadowFlowers (cuts into Bush_A_Mesh)
+  settle: removed Flowers (cuts into Moss_And_Foliage)
+  settle: removed Flowers (cuts into Ground_Growth)
+  settle: removed Bush_A (cuts into Stone_And_Deadwood)
+  settle: removed Woodland_Mushrooms (cuts into Moss_And_Foliage)
+  settle: moved Fence 0.30m clear of Environment/EdgeCluster/Stone_And_Deadwood (was 0.12m inside)
+  settle: moved GrassTuft 0.15m clear of Environment/Fence_Broken/Posts (was 0.09m inside)
+  settle: moved MeadowClover 0.15m clear of Environment/Ruins/SummitStep_Rock/Ledge (built)/Boulder_Base (was 0.05m inside)
 Biomes models used so far: 57/228 — not in this stage: Forest/Arrow_Engraved, Forest/CoopPlate_Ember, Forest/FencePost, Forest/GroveHedge, Forest/Isle_EdgeCluster_A, Forest/Isle_Grove, Forest/Isle_Meadow, Forest/Isle_Summit, Forest/Latch_Lever, Forest/MeadowWall, Forest/Path_Corner, Forest/Path_End, Forest/Path_Landing, Forest/Path_Straight_2m, Forest/Path_T, Forest/RuneAxis_cm, Forest/RuneAxis_m, Forest/RuneAxis_mm, Forest/RuneBall, Forest/RuneSocket, Forest/SummitStep, Forest/Trail_Flagstones, Forest/UnitPedestal, Forest/Wall, Ruins/Barrier_Gold, Ruins/BrokenArch, Ruins/CounterweightLift, Ruins/CounterweightLift_Frame, Ruins/CounterweightLift_Platform, Ruins/CounterweightLift_Ropes, Ruins/Courtyard_Pavers, Ruins/CrystalCluster_Gold, Ruins/FallenColumn, Ruins/HoleFrame, Ruins/IronGrille_2m, Ruins/IronGrille_Crawl, Ruins/Isle_Court_M_A, Ruins/Isle_Court_M_B, Ruins/Isle_EdgeCluster_A, Ruins/Isle_EdgeCluster_B, Ruins/Isle_EdgeCluster_C, Ruins/Isle_Hub_L, Ruins/LensPedestal, Ruins/LightBeam, Ruins/Path_Step_A, Ruins/Path_Step_B, Ruins/Path_Step_C, Ruins/Pillar_Broken_Warm, Ruins/Pillar_Intact_Warm, Ruins/Portal_Gold, Ruins/Portal_Gold_Frame, Ruins/Portal_Gold_Surface, Ruins/PressurePlate, Ruins/Ramp_Stone, Ruins/Rock_Boulder_Warm, Ruins/Ruin_Grass_Patch, Ruins/Ruins_Entry, Ruins/Ruins_Sanctum, Ruins/Ruins_Terrace, Ruins/RuinsIslet_01, Ruins/RuinsIslet_02, Ruins/RuinsIslet_03, Ruins/RuinsIslet_04, Ruins/RuinsMosaic, Ruins/Sand_Buried_Tiles, Ruins/Sand_Drift, Ruins/SkyGlass, Ruins/SkyGlass_Tile, Ruins/StoneBridge, Ruins/StoneSteps, Ruins/Sunrail_Channel, Ruins/Sunrail_Seed, Ruins/Sunrail_Turntable, Ruins/SwitchButton, Ruins/Tree_Broadleaf_Olive, Ruins/Tree_Round_Autumn, Ruins/Tree_Round_Autumn_Variation, Ruins/VaultWall, Ruins/Wall, Ruins/WeightTablet, Sanctuary/AltarWall_East, Sanctuary/AltarWall_West, Sanctuary/Barrier_Gold, Sanctuary/BeamReceiver, Sanctuary/Crystal_Accent, Sanctuary/CrystalCluster_Blue, Sanctuary/CrystalCluster_Purple, Sanctuary/CrystalGrille_2m, Sanctuary/CrystalGrille_Crawl, Sanctuary/CrystalShards, Sanctuary/Fireflies, Sanctuary/FloatingRock, Sanctuary/GardenLedge, Sanctuary/GardenLedge_Rock, Sanctuary/GardenWall, Sanctuary/Gate, Sanctuary/Gate_Door, Sanctuary/Gate_Posts, Sanctuary/GiantBell, Sanctuary/GlowingMushrooms, Sanctuary/Glyph_Crescent, Sanctuary/Glyph_Star, Sanctuary/Glyph_Sun, Sanctuary/Glyph_Wave, Sanctuary/GlyphTile_Crescent, Sanctuary/GlyphTile_Star, Sanctuary/GlyphTile_Sun, Sanctuary/GlyphTile_Wave, Sanctuary/HoleFrame, Sanctuary/Isle_Court_M_A, Sanctuary/Isle_EdgeCluster_A, Sanctuary/Isle_EdgeCluster_B, Sanctuary/Isle_EdgeCluster_C, Sanctuary/Isle_Hub_L, Sanctuary/Isle_Terrace_S_A, Sanctuary/Isle_Terrace_S_B, Sanctuary/LightBridge, Sanctuary/Mirror_Crescent, Sanctuary/Mirror_Star, Sanctuary/Mirror_Sun, Sanctuary/MirrorBase_Giant, Sanctuary/MirrorBase_Heavy, Sanctuary/MirrorPerch_Feather, Sanctuary/MoonCrystal, Sanctuary/MoonLedge_Segment_A, Sanctuary/MoonLedge_Segment_B, Sanctuary/MoonLedge_Segment_C, Sanctuary/MoonPlate, Sanctuary/Path_Step_A, Sanctuary/Path_Step_B, Sanctuary/Path_Step_C, Sanctuary/Portal_Purple, Sanctuary/Portal_Purple_Frame, Sanctuary/Portal_Purple_Surface, Sanctuary/PressurePlate, Sanctuary/RopeBridge, Sanctuary/Rune_Paver, Sanctuary/RuneCrystal_Blue, Sanctuary/RuneCrystal_Purple, Sanctuary/RuneLantern, Sanctuary/RuneSeal, Sanctuary/Sanctuary_Altar, Sanctuary/Sanctuary_Hub, Sanctuary/Sanctuary_Start, Sanctuary/SanctuaryIslet_01, Sanctuary/SanctuaryIslet_02, Sanctuary/SanctuaryIslet_03, Sanctuary/SanctuaryIslet_04, Sanctuary/SanctumWall, Sanctuary/ShadeTile, Sanctuary/StarBeam, Sanctuary/StarChart, Sanctuary/StarlightEmitter, Sanctuary/StarWaygate, Sanctuary/SwitchButton, Sanctuary/Tree_Broadleaf_Teal, Sanctuary/Tree_Tall_Teal, Sanctuary/Tree_Twisted, Sanctuary/Tree_Twisted_Variation, Sanctuary/Tree_Violet_Fruit, Sanctuary/Updraft, Sanctuary/Wall, Sanctuary/WeightTablet, Sanctuary/WindCauseway, Sanctuary/WindHarp, Sanctuary/WindStream, Sanctuary/WindStream_Calm, Shared/Barrier_Pylon, Shared/Gate_Door, Shared/Gate_Posts, Shared/PressurePlate

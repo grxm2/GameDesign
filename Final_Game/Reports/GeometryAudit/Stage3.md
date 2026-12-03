@@ -1,0 +1,276 @@
+# Stage 3 geometry audit
+
+## Floating (lowest point above the ground under it)
+
+- Level/Environment/Foliage/Fireflies  gap 0.39/0.43  misses 0/5  size 0.49
+- Level/Environment/Foliage/Fireflies  gap 0.31/0.43  misses 0/5  size 0.57
+- Level/Environment/Foliage/Fireflies  gap 0.34/0.37  misses 0/5  size 0.50
+- Level/Environment/Foliage/Fireflies  gap 0.39/0.39  misses 0/5  size 0.51
+- Level/Environment/Foliage/Fireflies  gap 0.39/0.39  misses 0/5  size 0.50
+- Level/Environment/Foliage/Fireflies  gap 0.37/0.44  misses 0/5  size 0.51
+- Level/Environment/Foliage/Fireflies  gap 0.12/0.17  misses 0/5  size 0.48
+- Level/Environment/Foliage/Fireflies  gap 0.44/0.44  misses 0/5  size 0.57
+- Level/Environment/Foliage/Fireflies  gap 0.39/0.46  misses 0/5  size 0.48
+- Level/Environment/Foliage/Fireflies  gap 0.26/0.35  misses 0/5  size 0.47
+- Level/Environment/Foliage/Fireflies  gap 0.32/0.43  misses 0/5  size 0.59
+- Level/Environment/Foliage/Crystal_Accent  gap 0.05/0.07  misses 0/5  size 0.36
+- Level/Environment/ArrivalWaygate/StarLit_1  gap 0.39/3.58  misses 0/5  size 0.38
+- Level/Environment/ArrivalWaygate/StarLit_2  gap 4.14/4.16  misses 0/5  size 0.38
+- Level/Environment/ArrivalWaygate/StarLit_3  gap 4.27/4.28  misses 0/5  size 0.38
+- Level/Environment/ArrivalWaygate/StarLit_4  gap 0.39/3.73  misses 0/5  size 0.38
+- Level/Environment/ArrivalWaygate/Surface  gap 0.33/0.45  misses 0/5  size 3.85
+- Level/Environment/Tree_Twisted/Canopy  gap 1.32/1.50  misses 0/5  size 1.81
+- Level/Environment/Tree_Violet_Fruit/Canopy  gap 1.14/1.42  misses 1/5  size 1.84
+- Level/Environment/Tree_Violet_Fruit/Luminous_Fruit  gap 1.57/1.72  misses 0/5  size 0.99
+- Level/Environment/CrystalCluster_Blue  gap 0.08/0.14  misses 1/5  size 1.04
+- Level/Environment/Tree_Broadleaf_Teal/Canopy  gap 1.66/1.83  misses 0/5  size 1.63
+- Level/Environment/Tree_Twisted_Variation/Canopy  gap 1.47/1.53  misses 2/5  size 1.74
+- Level/Environment/Tree_Twisted/Canopy  gap 1.40/1.46  misses 0/5  size 1.71
+- Level/Puzzle/Mirrors/SunPerch/Perch  gap 2.96/3.06  misses 2/5  size 2.89
+- Level/Puzzle/StarChart/Top  gap 0.16/0.16  misses 0/5  size 0.14
+- Level/Puzzle/StarWaygate/Star_1  gap 3.62/3.62  misses 0/5  size 0.32
+- Level/Puzzle/StarWaygate/Star_2  gap 4.18/4.18  misses 0/5  size 0.32
+- Level/Puzzle/StarWaygate/Star_3  gap 4.18/4.18  misses 0/5  size 0.32
+- Level/Puzzle/StarWaygate/Star_4  gap 3.62/3.62  misses 0/5  size 0.32
+- Level/Puzzle/StarWaygate/StarLit_1  gap 3.59/3.59  misses 0/5  size 0.38
+- Level/Puzzle/StarWaygate/StarLit_2  gap 4.16/4.16  misses 0/5  size 0.38
+- Level/Puzzle/StarWaygate/StarLit_3  gap 4.16/4.16  misses 0/5  size 0.38
+- Level/Puzzle/StarWaygate/StarLit_4  gap 3.59/3.59  misses 0/5  size 0.38
+- Level/Puzzle/EclipseOrrery/Spire/Column  gap 0.50/0.50  misses 0/5  size 5.05
+- Level/Puzzle/EclipseOrrery/Spire/Cradle  gap 5.47/5.47  misses 0/5  size 0.47
+- Level/Puzzle/EclipseOrrery/Spire/Gear_1  gap 1.07/1.07  misses 0/5  size 0.16
+- Level/Puzzle/EclipseOrrery/Spire/Gear_2  gap 1.87/1.87  misses 0/5  size 0.16
+- Level/Puzzle/EclipseOrrery/Spire/Gear_3  gap 2.67/2.67  misses 0/5  size 0.16
+- Level/Puzzle/EclipseOrrery/Sun/SunCrystal  gap 5.78/5.78  misses 0/5  size 0.84
+- Level/Puzzle/EclipseOrrery/Sun/HaloTilt_2  gap 5.69/5.69  misses 0/5  size 1.03
+- Level/Puzzle/EclipseOrrery/TiltPivot  gap 4.35/4.35  misses 4/5  size 0.60
+- Level/Puzzle/EclipseOrrery/MoonWheel/Axle  gap 0.64/0.64  misses 0/5  size 0.12
+- Level/Puzzle/EclipseOrrery/BalanceArm  gap 0.23/0.23  misses 0/5  size 2.30
+- Level/Puzzle/SunDial/DialFrame  gap 5.10/5.10  misses 0/5  size 2.20
+- Level/Puzzle/SunDial/SunFace  gap 5.58/5.58  misses 0/5  size 1.24
+- Level/Puzzle/SunDial/ShadowDisc  gap 5.70/5.70  misses 0/5  size 1.00
+
+## Overlaps between separate models (>25% of the smaller)
+
+- Level/Environment/Foliage/Crystal_Accent  x  Level/Puzzle/StarChart/Frame  100 %
+- Level/Environment/Foliage/GlowingMushrooms  x  Level/Environment/EdgeCluster  91 %
+- Level/Environment/Foliage/GlowingMushrooms  x  Level/Environment/EdgeCluster  95 %
+- Level/Environment/Foliage/GlowingMushrooms  x  Level/Environment/EdgeCluster  36 %
+- Level/Environment/Foliage/GlowingMushrooms  x  Level/Environment/EdgeCluster  95 %
+- Level/Environment/Foliage/CrystalShards  x  Level/Environment/EdgeCluster  43 %
+- Level/Environment/Ruins  x  Level/Puzzle/ShadeBridge/Tile_2  59 %
+- Level/Environment/Ruins  x  Level/Puzzle/ShadeBridge/Tile_3  82 %
+- Level/Environment/Ruins  x  Level/Puzzle/ShadeBridge/Tile_4  54 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  38 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  39 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  38 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  41 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  44 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  35 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  53 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  36 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  27 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  43 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  46 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  38 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  40 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  47 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  42 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  51 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  45 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  54 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  32 %
+- Level/Environment/Props/Path  x  Level/Environment/Props/Path  37 %
+- Level/Environment/ArrivalWaygate/Frame  x  Level/Environment/ArrivalWaygate/StarLit_1  100 %
+- Level/Environment/ArrivalWaygate/Frame  x  Level/Environment/ArrivalWaygate/StarLit_2  100 %
+- Level/Environment/ArrivalWaygate/Frame  x  Level/Environment/ArrivalWaygate/StarLit_3  100 %
+- Level/Environment/ArrivalWaygate/Frame  x  Level/Environment/ArrivalWaygate/StarLit_4  100 %
+- Level/Environment/ArrivalWaygate/Frame  x  Level/Environment/ArrivalWaygate/Surface  100 %
+- Level/Environment/Tree_Twisted/Canopy  x  Level/Environment/Tree_Twisted/Trunk_And_Branches  42 %
+- Level/Environment/Tree_Twisted/Trunk_And_Branches  x  Level/Environment/Tree_Twisted/Visible_Roots  100 %
+- Level/Environment/Tree_Violet_Fruit/Canopy  x  Level/Environment/Tree_Violet_Fruit/Luminous_Fruit  100 %
+- Level/Environment/Tree_Violet_Fruit/Canopy  x  Level/Environment/Tree_Violet_Fruit/Trunk_And_Branches  47 %
+- Level/Environment/Tree_Violet_Fruit/Luminous_Fruit  x  Level/Environment/Tree_Violet_Fruit/Trunk_And_Branches  39 %
+- Level/Environment/Tree_Violet_Fruit/Trunk_And_Branches  x  Level/Environment/Tree_Violet_Fruit/Visible_Roots  88 %
+- Level/Environment/Tree_Broadleaf_Teal/Canopy  x  Level/Environment/Tree_Broadleaf_Teal/Trunk_And_Branches  34 %
+- Level/Environment/Tree_Broadleaf_Teal/Trunk_And_Branches  x  Level/Environment/Tree_Broadleaf_Teal/Visible_Roots  100 %
+- Level/Environment/Tree_Tall_Teal/Canopy  x  Level/Environment/Tree_Tall_Teal/Trunk_And_Branches  49 %
+- Level/Environment/Tree_Tall_Teal/Trunk_And_Branches  x  Level/Environment/Tree_Tall_Teal/Visible_Roots  70 %
+- Level/Environment/Tree_Twisted_Variation/Canopy  x  Level/Environment/Tree_Twisted_Variation/Trunk_And_Branches  42 %
+- Level/Environment/Tree_Twisted_Variation/Trunk_And_Branches  x  Level/Environment/Tree_Twisted_Variation/Visible_Roots  97 %
+- Level/Environment/Tree_Twisted/Canopy  x  Level/Environment/Tree_Twisted/Trunk_And_Branches  42 %
+- Level/Environment/Tree_Twisted/Trunk_And_Branches  x  Level/Environment/Tree_Twisted/Visible_Roots  98 %
+- Level/Puzzle/ShadeBridge/Tile_0  x  Level/Puzzle/ShadeBridge/Tile_1  43 %
+- Level/Puzzle/ShadeBridge/Tile_1  x  Level/Puzzle/ShadeBridge/Tile_2  43 %
+- Level/Puzzle/ShadeBridge/Tile_2  x  Level/Puzzle/ShadeBridge/Tile_3  43 %
+- Level/Puzzle/ShadeBridge/Tile_3  x  Level/Puzzle/ShadeBridge/Tile_4  43 %
+- Level/Puzzle/ShadeBridge/Tile_4  x  Level/Puzzle/ShadeBridge/Tile_5  43 %
+- Level/Puzzle/ShadeBridge/Tile_5  x  Level/Puzzle/ShadeBridge/Tile_6  43 %
+- Level/Puzzle/MoonCrystal/CrystalSpin  x  Level/Puzzle/MoonCrystal/HaloSpin  46 %
+- Level/Puzzle/Mirrors/SunPerch/Perch  x  Level/Puzzle/Mirrors/SunPerch/Top  100 %
+- Level/Puzzle/Mirrors/SunPerch/Perch  x  Level/Puzzle/Mirrors/SunPerch/Mirror_Sun  30 %
+- Level/Puzzle/Mirrors/SunPerch/Top  x  Level/Puzzle/Mirrors/SunPerch/Mirror_Sun  25 %
+- Level/Puzzle/StarChart/Frame  x  Level/Puzzle/StarChart/ReadPlate_Base  37 %
+- Level/Puzzle/StarChart/Frame  x  Level/Puzzle/StarChart/Top  43 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/Star_1  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/Star_2  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/Star_3  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/Star_4  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/StarLit_1  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/StarLit_2  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/StarLit_3  100 %
+- Level/Puzzle/StarWaygate/Frame  x  Level/Puzzle/StarWaygate/StarLit_4  100 %
+- Level/Puzzle/StarWaygate/Star_1  x  Level/Puzzle/StarWaygate/StarLit_1  100 %
+- Level/Puzzle/StarWaygate/Star_2  x  Level/Puzzle/StarWaygate/StarLit_2  100 %
+- Level/Puzzle/StarWaygate/Star_3  x  Level/Puzzle/StarWaygate/StarLit_3  100 %
+- Level/Puzzle/StarWaygate/Star_4  x  Level/Puzzle/StarWaygate/StarLit_4  100 %
+- Level/Puzzle/EclipseOrrery/Spire/Plinth  x  Level/Puzzle/EclipseOrrery/MoonWheel/Bracket  26 %
+- Level/Puzzle/EclipseOrrery/Spire/Column  x  Level/Puzzle/EclipseOrrery/Spire/Gear_1  56 %
+- Level/Puzzle/EclipseOrrery/Spire/Column  x  Level/Puzzle/EclipseOrrery/Spire/Gear_2  62 %
+- Level/Puzzle/EclipseOrrery/Spire/Column  x  Level/Puzzle/EclipseOrrery/Spire/Gear_3  70 %
+- Level/Puzzle/EclipseOrrery/Spire/Cradle  x  Level/Puzzle/EclipseOrrery/Sun/SunCrystal  33 %
+- Level/Puzzle/EclipseOrrery/Spire/Cradle  x  Level/Puzzle/EclipseOrrery/Sun/HaloTilt_2  55 %
+- Level/Puzzle/EclipseOrrery/Sun/SunCrystal  x  Level/Puzzle/EclipseOrrery/Sun/HaloTilt_1  75 %
+- Level/Puzzle/EclipseOrrery/Sun/SunCrystal  x  Level/Puzzle/EclipseOrrery/Sun/HaloTilt_2  100 %
+- Level/Puzzle/EclipseOrrery/Sun/SunCrystal  x  Level/Puzzle/EclipseOrrery/TiltPivot  71 %
+- Level/Puzzle/EclipseOrrery/Sun/HaloTilt_1  x  Level/Puzzle/EclipseOrrery/Sun/HaloTilt_2  94 %
+- Level/Puzzle/EclipseOrrery/Sun/HaloTilt_1  x  Level/Puzzle/EclipseOrrery/TiltPivot  96 %
+- Level/Puzzle/EclipseOrrery/Sun/HaloTilt_2  x  Level/Puzzle/EclipseOrrery/TiltPivot  58 %
+- Level/Puzzle/EclipseOrrery/MoonWheel/Bracket  x  Level/Puzzle/EclipseOrrery/MoonWheel/Axle  36 %
+- Level/Puzzle/EclipseOrrery/MoonWheel/Bracket  x  Level/Puzzle/EclipseOrrery/MoonWheel/WheelSpin  71 %
+- Level/Puzzle/SunDial/DialFrame  x  Level/Puzzle/SunDial/SunFace  100 %
+- Level/Puzzle/SunDial/DialFrame  x  Level/Puzzle/SunDial/ShadowDisc  100 %
+- Level/Puzzle/SunDial/SunFace  x  Level/Puzzle/SunDial/ShadowDisc  100 %
+- Level/DistantIslets/SanctuaryIslet_02/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_02/Terrain  93 %
+- Level/DistantIslets/SanctuaryIslet_02/Hanging_Crystals  x  Level/DistantIslets/SanctuaryIslet_02/Terrain  100 %
+- Level/DistantIslets/SanctuaryIslet_01/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_01/Terrain  97 %
+- Level/DistantIslets/SanctuaryIslet_01/Hanging_Crystals  x  Level/DistantIslets/SanctuaryIslet_01/Terrain  100 %
+- Level/DistantIslets/SanctuaryIslet_02/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_02/Terrain  90 %
+- Level/DistantIslets/SanctuaryIslet_02/Hanging_Crystals  x  Level/DistantIslets/SanctuaryIslet_02/Terrain  100 %
+- Level/DistantIslets/SanctuaryIslet_03/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_03/Hanging_Crystals  36 %
+- Level/DistantIslets/SanctuaryIslet_03/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_03/Terrain  97 %
+- Level/DistantIslets/SanctuaryIslet_03/Hanging_Crystals  x  Level/DistantIslets/SanctuaryIslet_03/Terrain  100 %
+- Level/DistantIslets/SanctuaryIslet_04/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_04/Hanging_Crystals  37 %
+- Level/DistantIslets/SanctuaryIslet_04/Bedrock_Clusters  x  Level/DistantIslets/SanctuaryIslet_04/Terrain  97 %
+- Level/DistantIslets/SanctuaryIslet_04/Hanging_Crystals  x  Level/DistantIslets/SanctuaryIslet_04/Terrain  100 %
+
+## Clouds/props cutting into island rock
+
+- Level/Environment/Foliage/CrystalShards  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/Foliage/CrystalShards  inside Isle_Terrace_S_B  (2/9 probe points)
+- Level/Environment/Foliage/CrystalShards  inside Isle_Court_M_A  (5/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Hub_L  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (7/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (8/9 probe points)
+- Level/Environment/Props/Path  inside Isle_Court_M_A  (4/9 probe points)
+- Level/Environment/Tree_Twisted/Visible_Roots  inside Isle_Terrace_S_A  (6/9 probe points)
+- Level/Environment/Tree_Violet_Fruit/Visible_Roots  inside Isle_Terrace_S_A  (8/9 probe points)
+- Level/Environment/Tree_Broadleaf_Teal/Visible_Roots  inside Isle_Hub_L  (2/9 probe points)
+- Level/Environment/CrystalShards  inside Isle_Terrace_S_B  (3/9 probe points)
+- Level/Environment/EdgeCluster  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Environment/EdgeCluster  inside Isle_Terrace_S_B  (2/9 probe points)
+- Level/Environment/EdgeCluster  inside Isle_Court_M_A  (3/9 probe points)
+- Level/Puzzle/ShadeBridge/Tile_6  inside Isle_Court_M_A  (2/9 probe points)
+- Level/Puzzle/Mirrors/CrescentPad  inside Isle_Court_M_A  (7/9 probe points)
+- Level/Puzzle/Mirrors/StarPad  inside Isle_Court_M_A  (6/9 probe points)
+- Level/Puzzle/GlyphTiles/Tile_Star  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Puzzle/GlyphTiles/Tile_Wave  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Puzzle/GlyphTiles/Tile_Crescent  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Puzzle/GlyphTiles/Tile_Sun  inside Isle_Terrace_S_B  (4/9 probe points)
+- Level/Puzzle/EclipseOrrery/BalancePan  inside Isle_Court_M_A  (5/9 probe points)

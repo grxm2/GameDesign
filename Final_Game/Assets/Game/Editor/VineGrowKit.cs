@@ -217,9 +217,21 @@ namespace SkyIsle.EditorTools
                 Vector3 lp = u * u * u * fromLevel + 3f * u * u * t * c1 + 3f * u * t * t * c2 + t * t * t * toLevel;
                 Vector3 w = ctx.W(lp);
                 float y = float.MinValue;
-                foreach (var h in Physics.RaycastAll(w + Vector3.up * 4f, Vector3.down, 8f, ~0, QueryTriggerInteraction.Ignore))
+                var hits = Physics.RaycastAll(w + Vector3.up * 4f, Vector3.down, 8f, ~0, QueryTriggerInteraction.Ignore);
+                foreach (var h in hits)
                     if (h.collider.transform.IsChildOf(ctx.islands) && h.point.y > y) y = h.point.y;
                 if (y == float.MinValue) y = w.y;
+                // rest on anything low lying on the ground there (a plate, a path stone) instead of sinking into it
+                float ground = y;
+                foreach (var h in hits)
+                    if (h.point.y > y && h.point.y < ground + 0.4f) y = h.point.y;
+                // plate tops and other low puzzle art often have no collider of their own: use their drawn top
+                foreach (var pr in ctx.puzzle.GetComponentsInChildren<MeshRenderer>())
+                {
+                    var pb = pr.bounds;
+                    if (pr.transform.IsChildOf(holder) || pb.max.y <= y || pb.max.y > ground + 0.4f || pb.size.y > 0.6f) continue;
+                    if (w.x > pb.min.x + 0.05f && w.x < pb.max.x - 0.05f && w.z > pb.min.z + 0.05f && w.z < pb.max.z - 0.05f) y = pb.max.y;
+                }
                 var go = new GameObject("Seed_" + i.ToString("00"));
                 go.transform.SetParent(holder, true);
                 go.transform.position = new Vector3(w.x, y + 0.1f, w.z);
