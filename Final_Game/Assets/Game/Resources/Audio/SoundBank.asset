@@ -815,3 +815,27 @@ MonoBehaviour:
     pitchJitter: 0.06
     cooldown: 0.6
     duckMusic: 0
+  - id: foot.sizzle
+    clips:
+    - {fileID: 8300000, guid: fdffc388f84d3e14ba83bbc99c56a73c, type: 3}
+    - {fileID: 8300000, guid: bf4cdab0607e3904cae47fd8bd349c21, type: 3}
+    - {fileID: 8300000, guid: 9a6f58e4970dd4f4d899e86a18199aef, type: 3}
+    bus: 3
+    volume: 0.19852737
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.1
+    cooldown: 0.12
+    duckMusic: 0
+  - id: foot.spark
+    clips:
+    - {fileID: 8300000, guid: d5893d2bdfc8e2c4c9172c10f6317ae7, type: 3}
+    - {fileID: 8300000, guid: a6d750f530660c8428e445b65b345f5e, type: 3}
+    - {fileID: 8300000, guid: 318e7ddbf06cdb944bcd0a73d5425975, type: 3}
+    bus: 3
+    volume: 0.29206982
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.08
+    cooldown: 0.2
+    duckMusic: 0

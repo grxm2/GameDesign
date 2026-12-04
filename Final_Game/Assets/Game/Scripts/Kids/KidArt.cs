@@ -29,7 +29,12 @@ namespace SkyIsle
         public int Level { get; private set; } = 1;
         MaterialPropertyBlock block;
 
-        void Awake() => SetLevel(Level, true);
+        void Awake()
+        {
+            SetLevel(Level, true);
+            // feet answer the lava-stone buttons; added here so kids built before FootGlow existed get it too
+            if (Application.isPlaying && footL && !GetComponent<FootGlow>()) gameObject.AddComponent<FootGlow>();
+        }
 
         /// <summary>Colours for level 0 / 1 / 2 (Tiny-Normal-Giant or Feather-Normal-Heavy).</summary>
         public void SetLevel(int level, bool force = false)

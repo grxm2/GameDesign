@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaNorn Logo Animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Mali:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one 16:9 night-room stage, centered, with a replay control underneath. */
+:root {
+  --bg: #F3F1FA;
+  --ink: #1E1B3A;
+  --muted: #5E5A7D;
+  --accent: #6C5CE7;
+  --line: #D9D5EE;
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Mali", "Tahoma", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0F24; --ink: #EDEBFF; --muted: #A9A5CC; --accent: #9C8FFF; --line: #2A2C58;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0F24; --ink: #EDEBFF; --muted: #A9A5CC; --accent: #9C8FFF; --line: #2A2C58;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+  gap: 18px;
+}
+header { width: min(100%, 960px); }
+h1 { font: 700 1.25rem/1.2 var(--font-display); margin: 0; letter-spacing: .01em; text-wrap: balance; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+
+.stage {
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #14173A;
+  container-type: inline-size;
+  box-shadow: 0 10px 40px rgba(20, 23, 58, .35);
+}
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Wordmark ---------- */
+.brand {
+  position: absolute; left: 0; right: 0; top: 5%;
+  text-align: center; pointer-events: none;
+}
+.mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13cqw;
+  line-height: 1;
+  color: #FFF1D6;
+  letter-spacing: .01em;
+  text-shadow: 0 .6cqw 0 rgba(30, 20, 80, .55), 0 0 5cqw rgba(160, 150, 255, .35);
+  display: inline-flex;
+}
+.mark span {
+  display: inline-block;
+  animation: drop .7s cubic-bezier(.3, 1.5, .5, 1) calc(6s + var(--i) * .09s) both;
+}
+.mark span.moon { color: #FFD76A; }
+.sub {
+  margin-top: 1.2cqw;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 2.6cqw;
+  color: #CBD0FF;
+  letter-spacing: .28em;
+  animation: fade .8s ease-out 7s both;
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-4cqw) scale(.8); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Hero: nested groups so each transform stays independent ---------- */
+.gx, .gy, .grot, .gsq, .gwalk, .gbreath, .bk-slide, .bk-breathe, .zz, .eyes-open, .eyes-closed, .yawn, .twinkle, .lamp-glow, .lamp-off, .dim, .shadow { }
+
+.gx    { animation: hx 9s both; }
+.gy    { animation: hy 9s both; }
+.grot  { animation: hrot 9s ease-in-out both; }
+.gsq   { animation: hsq 9s ease-in-out both; transform-origin: 0 38px; }
+.gwalk { animation: waddle .4s ease-in-out .8s 4 both; }
+.gbreath { animation: breathe 3s ease-in-out 5s infinite both; transform-origin: 0 38px; }
+.shadow { animation: hx 9s both, shadowfade .3s ease-out 3.1s both; }
+
+@keyframes hx {
+  0%, 8.9% { transform: translateX(-120px); animation-timing-function: ease-out; }
+  26.7%, 35.6% { transform: translateX(250px); }
+  43.3%, 100% { transform: translateX(400px); }
+}
+@keyframes hy {
+  0%, 35.6% { transform: translateY(340px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  39.4% { transform: translateY(180px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  43.3% { transform: translateY(266px); }
+  46% { transform: translateY(273px); }
+  50%, 100% { transform: translateY(268px); }
+}
+@keyframes hrot {
+  0%, 44.4% { transform: rotate(0deg); }
+  47% { transform: rotate(-100deg); }
+  50%, 100% { transform: rotate(-90deg); }
+}
+@keyframes hsq {
+  0%, 33.3% { transform: scale(1, 1); }
+  35.6% { transform: scale(1.15, .8); }
+  38.9%, 42.8% { transform: scale(.9, 1.15); }
+  43.3% { transform: scale(1.2, .78); }
+  44.4% { transform: scale(.95, 1.05); }
+  46.7%, 100% { transform: scale(1, 1); }
+}
+@keyframes waddle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-6deg) translateY(-4px); }
+  75% { transform: rotate(6deg) translateY(-4px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.035, 1.035); }
+}
+@keyframes shadowfade { from { opacity: .28; } to { opacity: 0; } }
+
+/* Face */
+.eyes-open { animation: squint .8s ease-in-out 2.5s both, eyes-off .15s ease-out 4.4s both; transform-box: fill-box; transform-origin: center; }
+.eyes-closed { animation: eyes-on .15s ease-out 4.4s both; }
+.yawn { animation: yawn .8s ease-in-out 2.5s both; transform-box: fill-box; transform-origin: center; }
+@keyframes squint { 0%, 100% { transform: scaleY(1); } 25%, 75% { transform: scaleY(.25); } }
+@keyframes eyes-off { to { opacity: 0; } }
+@keyframes eyes-on { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yawn {
+  0%, 100% { opacity: 0; transform: scale(.3); }
+  25%, 75% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Blanket */
+.bk-slide { animation: bk-in .9s ease-out 4.6s both; }
+.bk-breathe { animation: bk-breathe 3s ease-in-out 5.6s infinite both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bk-in {
+  0% { opacity: 0; transform: translate(280px, -30px); }
+  1% { opacity: 1; }
+  70% { transform: translate(-8px, 2px); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes bk-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+
+/* Z z z */
+.zz { animation: zfloat 2.6s ease-out infinite both; font-family: var(--font-display); font-weight: 700; fill: #C9CFFF; }
+.z1 { animation-delay: 5.2s; }
+.z2 { animation-delay: 5.9s; }
+.z3 { animation-delay: 6.6s; }
+@keyframes zfloat {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6) rotate(-8deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(40px, -42px) scale(1.2) rotate(10deg); }
+}
+
+/* Room */
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.lamp-glow { animation: lampoff .15s ease-out 4.7s both; }
+.lamp-off { opacity: 0; animation: lampon-shade .15s ease-out 4.7s both; }
+.dim { opacity: 0; animation: dim 1.2s ease-in-out 4.8s both; }
+@keyframes lampoff { to { opacity: 0; } }
+@keyframes lampon-shade { to { opacity: 1; } }
+@keyframes dim { to { opacity: .38; } }
+
+/* ---------- Controls ---------- */
+.controls { width: min(100%, 960px); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+button {
+  font: 700 1rem/1 var(--font-display);
+  color: #fff; background: var(--accent);
+  border: 0; border-radius: 999px;
+  padding: 12px 22px; cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.meta { color: var(--muted); font-size: .85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after {
+    animation-duration: .001s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>MaNorn Logo Animation</h1>
+  <p>ตัวน้อยง่วงนอนปีนขึ้นเตียง แล้วชื่อทีมก็ปรากฏ</p>
+</header>
+
+<div class="stage" id="stage">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A sleepy round character yawns, jumps onto a bed and falls asleep under a blanket">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1B1F52"/><stop offset="1" stop-color="#262B6A"/>
+      </linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0B0E33"/><stop offset="1" stop-color="#2C3380"/>
+      </linearGradient>
+      <radialGradient id="heroGrad" cx=".35" cy=".3" r=".85">
+        <stop offset="0" stop-color="#FFF6DE"/><stop offset="1" stop-color="#F8D7A2"/>
+      </radialGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFD76A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD76A" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="crescent">
+        <rect width="800" height="450" fill="#fff"/>
+        <circle cx="166" cy="116" r="26" fill="#000"/>
+      </mask>
+    </defs>
+
+    <!-- wall + floor -->
+    <rect width="800" height="450" fill="url(#wall)"/>
+    <rect y="380" width="800" height="70" fill="#12153A"/>
+    <rect y="380" width="800" height="3" fill="#3A3F8F" opacity=".6"/>
+    <g stroke="#1C2050" stroke-width="2">
+      <line x1="0" y1="408" x2="800" y2="408"/><line x1="0" y1="436" x2="800" y2="436"/>
+    </g>
+
+    <!-- window -->
+    <rect x="86" y="66" width="138" height="148" fill="url(#sky)"/>
+    <circle cx="150" cy="124" r="30" fill="#FFD76A" mask="url(#crescent)"/>
+    <g fill="#FFF6DE">
+      <circle class="twinkle" cx="108" cy="90" r="2"/>
+      <circle class="twinkle" style="animation-delay:.6s" cx="196" cy="84" r="1.6"/>
+      <circle class="twinkle" style="animation-delay:1.2s" cx="205" cy="170" r="2"/>
+      <circle class="twinkle" style="animation-delay:1.8s" cx="104" cy="186" r="1.6"/>
+      <circle class="twinkle" style="animation-delay:.3s" cx="186" cy="132" r="1.4"/>
+    </g>
+    <rect x="150" y="66" width="6" height="148" fill="#4A4590"/>
+    <rect x="86" y="136" width="138" height="6" fill="#4A4590"/>
+    <rect x="78" y="58" width="154" height="164" rx="6" fill="none" stroke="#4A4590" stroke-width="8"/>
+    <rect x="68" y="220" width="174" height="10" rx="3" fill="#5A54A8"/>
+    <polygon points="110,383 235,383 310,450 140,450" fill="#FFD76A" opacity=".06"/>
+
+    <!-- bedside table + lamp -->
+    <rect x="722" y="322" width="64" height="58" rx="4" fill="#8C5568"/>
+    <rect x="730" y="332" width="48" height="4" rx="2" fill="#6F4254"/>
+    <circle class="lamp-glow" cx="754" cy="290" r="130" fill="url(#glow)"/>
+    <rect x="752" y="296" width="4" height="26" fill="#6F4254"/>
+    <rect x="740" y="318" width="28" height="6" rx="3" fill="#6F4254"/>
+    <polygon points="738,262 770,262 780,298 728,298" fill="#FFD76A"/>
+    <polygon class="lamp-off" points="738,262 770,262 780,298 728,298" fill="#5B4C5E"/>
+
+    <!-- bed -->
+    <rect x="326" y="244" width="22" height="122" rx="8" fill="#A0645A"/>
+    <rect x="326" y="244" width="22" height="10" rx="5" fill="#B87A6E"/>
+    <rect x="334" y="352" width="12" height="28" fill="#7E4B44"/>
+    <rect x="686" y="352" width="12" height="28" fill="#7E4B44"/>
+    <rect x="326" y="318" width="380" height="36" rx="6" fill="#A0645A"/>
+    <rect x="690" y="286" width="16" height="80" rx="7" fill="#A0645A"/>
+    <rect x="340" y="294" width="354" height="30" rx="12" fill="#DCE0FF"/>
+    <ellipse cx="394" cy="288" rx="62" ry="20" fill="#FFF4E0"/>
+    <ellipse cx="394" cy="283" rx="48" ry="8" fill="#fff" opacity=".6"/>
+
+    <!-- shadow under hero (walks on floor, fades at jump) -->
+    <ellipse class="shadow" cx="0" cy="381" rx="34" ry="7" fill="#000" opacity=".28"/>
+
+    <!-- hero -->
+    <g class="gx"><g class="gy"><g class="grot"><g class="gsq"><g class="gwalk"><g class="gbreath">
+      <ellipse cx="-16" cy="37" rx="12" ry="7" fill="#EDBE86"/>
+      <ellipse cx="16" cy="37" rx="12" ry="7" fill="#EDBE86"/>
+      <ellipse cx="-38" cy="8" rx="8" ry="12" transform="rotate(20 -38 8)" fill="#F8D7A2"/>
+      <ellipse cx="38" cy="8" rx="8" ry="12" transform="rotate(-20 38 8)" fill="#F8D7A2"/>
+      <circle r="38" fill="url(#heroGrad)"/>
+      <ellipse cx="-24" cy="10" rx="7" ry="4.5" fill="#FF9BB0" opacity=".6"/>
+      <ellipse cx="24" cy="10" rx="7" ry="4.5" fill="#FF9BB0" opacity=".6"/>
+      <g class="eyes-open" fill="#2B2140">
+        <ellipse cx="-13" cy="-2" rx="4.5" ry="6"/><ellipse cx="13" cy="-2" rx="4.5" ry="6"/>
+        <circle cx="-14.6" cy="-4.6" r="1.7" fill="#fff"/><circle cx="11.4" cy="-4.6" r="1.7" fill="#fff"/>
+      </g>
+      <g class="eyes-closed" opacity="0" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round">
+        <path d="M-19 -2 Q-13 4 -7 -2"/><path d="M7 -2 Q13 4 19 -2"/>
+      </g>
+      <path d="M-6 11 Q0 17 6 11" fill="none" stroke="#2B2140" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse class="yawn" cx="0" cy="13" rx="6" ry="7" fill="#4A2B3C" opacity="0"/>
+      <!-- nightcap -->
+      <path d="M-37 -16 C-37 -50 -10 -64 14 -58 C32 -53 37 -34 37 -16 Q0 -28 -37 -16 Z" fill="#FF8A7A"/>
+      <path d="M-37 -16 Q0 -28 37 -16" fill="none" stroke="#FFF1D6" stroke-width="9" stroke-linecap="round"/>
+      <path d="M8 -60 Q-38 -74 -54 -36" fill="none" stroke="#FF8A7A" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="-54" cy="-32" r="8.5" fill="#FFF1D6"/>
+    </g></g></g></g></g></g>
+
+    <!-- blanket -->
+    <g class="bk-slide"><g class="bk-breathe">
+      <path d="M410 274 Q440 262 480 268 T560 266 T640 268 T694 274 L694 332 Q550 342 410 332 Z" fill="#7C6CF0"/>
+      <path d="M410 274 Q440 262 480 268 T560 266 T640 268 T694 274" fill="none" stroke="#A99CFF" stroke-width="10" stroke-linecap="round"/>
+      <g fill="#A99CFF" opacity=".7">
+        <circle cx="470" cy="304" r="4"/><circle cx="530" cy="296" r="3"/><circle cx="590" cy="308" r="4"/>
+        <circle cx="640" cy="298" r="3"/><circle cx="500" cy="322" r="3"/><circle cx="620" cy="324" r="3"/>
+      </g>
+    </g></g>
+
+    <!-- Z z z -->
+    <text class="zz z1" x="408" y="236" font-size="30">Z</text>
+    <text class="zz z2" x="408" y="236" font-size="22">z</text>
+    <text class="zz z3" x="408" y="236" font-size="16">z</text>
+
+    <!-- night dim after lamp off -->
+    <rect class="dim" width="800" height="450" fill="#0A0C26"/>
+  </svg>
+
+  <div class="brand">
+    <div class="mark" aria-label="MaNorn">
+      <span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">N</span><span class="moon" style="--i:3">o</span><span style="--i:4">r</span><span style="--i:5">n</span>
+    </div>
+    <div class="sub">มานอน &middot; GAME STUDIO</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="replay" type="button">เล่นอีกครั้ง</button>
+  <span class="meta">ความยาวประมาณ 9 วินาที</span>
+</div>
+
+<script>
+document.getElementById('replay').addEventListener('click', function () {
+  var stage = document.getElementById('stage');
+  stage.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); a.play(); });
+});
+</script>
+</body>
+</html>

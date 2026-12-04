@@ -79,5 +79,7 @@ Level = loudest 400 ms of the clip (dBFS, low end trimmed), averaged over variat
 | button.up.m | SFX | -20.0 | -28 | 0.40 | 0.40 | -28.0 |  |
 | button.up.l | SFX | -19.9 | -28 | 0.39 | 0.39 | -28.0 |  |
 | button.nudge | SFX | -26.2 | -30 | 0.64 | 0.64 | -30.0 |  |
+| foot.sizzle | SFX | -19.0 | -33 | 0.30 | 0.20 | -33.0 |  |
+| foot.spark | SFX | -19.3 | -30 | 0.40 | 0.29 | -30.0 |  |
 
-75 sounds, 0 volumes changed, 0 too quiet at full volume.
+77 sounds, 2 volumes changed, 0 too quiet at full volume.

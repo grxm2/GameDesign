@@ -214,6 +214,9 @@ namespace SkyIsle.EditorTools
             ("button.up.m",    "SFX_Button_Up_M",   AudioBus.SFX, 0.5f,  0.04f, 0.1f, 3, v => SfxSynth.StoneButton(1, false, v)),
             ("button.up.l",    "SFX_Button_Up_L",   AudioBus.SFX, 0.55f, 0.04f, 0.1f, 3, v => SfxSynth.StoneButton(2, false, v)),
             ("button.nudge",   "SFX_Button_Nudge",  AudioBus.SFX, 0.4f,  0.06f, 0.6f, 3, SfxSynth.StoneButtonNudge),
+            // a kid's feet on the hot stone (FootGlow): touch sizzle, ember crackle when the button seats
+            ("foot.sizzle",    "SFX_Foot_Sizzle",   AudioBus.SFX, 0.3f,  0.1f,  0.12f, 3, SfxSynth.FootSizzle),
+            ("foot.spark",     "SFX_Foot_Spark",    AudioBus.SFX, 0.4f,  0.08f, 0.2f,  3, SfxSynth.FootSpark),
             ("puzzle.solve",   "SFX_PuzzleSolve",  AudioBus.SFX, 0.7f, 0f,    0.5f,  1, _ => SfxSynth.PuzzleSolve()),
             ("ui.hover",       "SFX_UI_Hover",     AudioBus.UI,  0.35f, 0.05f, 0.05f, 1, _ => SfxSynth.Hover()),
             // every puzzle moment has its own sound (they used to share the first seven clips)

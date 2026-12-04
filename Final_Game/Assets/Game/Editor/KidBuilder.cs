@@ -146,6 +146,7 @@ namespace SkyIsle.EditorTools
             art.patchMaterials = patchMats;
             var anim = root.AddComponent<KidAnimator>();
             if (kid == "Sink") { anim.bobHeight = 0.07f; anim.legSwing = 34f; }
+            root.AddComponent<FootGlow>();   // feet glow on the lava-stone buttons
 
             var prefab = AssetIO.SavePrefab(root, $"{AssetIO.Root}/Prefabs/Kids/Kid_{kid}.prefab");
             return prefab;
