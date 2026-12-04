@@ -148,7 +148,7 @@ namespace SkyIsle.EditorTools
             BiomeKit.Box(lintel, new Vector3(0, (1.1f + BiomeKit.CapTop) * 0.5f, 0), new Vector3(1.1f, BiomeKit.CapTop - 1.1f, 0.9f));
             BiomeKit.Log($"Training Isle layout: gate x {gateX:0.0}, barrier x {barX:0.0}, wall rims {rimL:0.0}..{rimR:0.0}, pen x {pen.x:0.0} z {pen.z:0.0}, ledge x {terX + 1.8f:0.0}");
             StageKit.KeepClear(ctx, pen, 3.4f, 2.6f);
-            BiomeKit.Switch(ctx, C + "SwitchButton", pen, 0f, null, G(barrier.root), "Switch_Barrier");
+            BiomeKit.Switch(ctx, C + "SwitchButton", pen, 0f, null, G(barrier.root), "Switch_Barrier", ButtonFaceKit.Who.Soar);
 
             // ================================================================ 7-8. the Giant ledge, wind switch and Feather updraft
             const float ledgeX = terX + 1.8f, ventX = terX - 2.3f;
@@ -162,7 +162,7 @@ namespace SkyIsle.EditorTools
             var updraft = BiomeKit.Updraft(ctx, C + "Updraft", P(ventX, 0, ventZ), 7.0f);
             updraft.SetActive(false);
             var windAt = P(terX + 2.4f, Up, terZ + 0.2f);
-            var windSwitch = BiomeKit.Switch(ctx, C + "SwitchButton", windAt, 0f, G(updraft), null, "Switch_Wind");
+            var windSwitch = BiomeKit.Switch(ctx, C + "SwitchButton", windAt, 0f, G(updraft), null, "Switch_Wind", ButtonFaceKit.Who.Soar);
             WindWakeKit.Build(ctx, updraft, windSwitch, P(ventX, Up, RimZ(terrace, ventX, -1) + 0.3f));
 
             // ================================================================ 9. the waygate on the terrace

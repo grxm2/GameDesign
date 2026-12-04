@@ -485,6 +485,7 @@ namespace SkyIsle.EditorTools
                 go.AddComponent<TravelerMovement>();
                 go.AddComponent<PlayerCarry>();
                 TrailKeeperArt.Dress(go, lib.atlas);
+                KidBuilder.InstallInto(go);   // the Sink & Soar kids replace the traveler body
                 lib.prefabs["RuneBall"] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/Puzzle/RuneBall.prefab");
                 go.AddComponent<SkyIsle.TeleportGuard>();
                 Save(lib, go, "Puzzle");

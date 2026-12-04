@@ -290,7 +290,7 @@ namespace SkyIsle.EditorTools
             lintel.transform.localPosition = hollow + P(0, 0, -1.8f);
             BiomeKit.Box(lintel, new Vector3(0, (1.1f + BiomeKit.CapTop) * 0.5f, 0), new Vector3(1.1f, BiomeKit.CapTop - 1.1f, 0.8f));
             StageKit.KeepClear(ctx, hollow, 3.4f, 2.6f);
-            var vineSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", hollow, 0f, G(vine), null, "Switch_VineBridge");
+            var vineSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", hollow, 0f, G(vine), null, "Switch_VineBridge", ButtonFaceKit.Who.Soar);
 
             StageKit.Hint(ctx, hollow + P(0, 0, -3.2f), P(3, 2, 2.2f), "A tiny hollow in the hedge. Ember, shrink (Q) and crawl through!", 6f);
             StageKit.Hint(ctx, hollow, P(3, 2, 2.4f), "Step on the switch: the glowing seeds carry its magic to the vine bridge for Tide!", 5f);
@@ -305,7 +305,7 @@ namespace SkyIsle.EditorTools
             float ventZ = RimZ(summit, ventX, -1) - 1.25f;
             var updraft = BiomeKit.Updraft(ctx, F + "Updraft", P(ventX, 0, ventZ), 5.6f);
             updraft.SetActive(false);
-            var windSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", P(sumX + 2.6f, Up, summitZ + 0.6f), 0f, G(updraft), null, "Switch_Wind");
+            var windSwitch = BiomeKit.Switch(ctx, S + "SwitchButton", P(sumX + 2.6f, Up, summitZ + 0.6f), 0f, G(updraft), null, "Switch_Wind", ButtonFaceKit.Who.Soar);
             // the vent stays visible asleep, a marker floats over the switch, wisps run from it down to the vent
             WindWakeKit.Build(ctx, updraft, windSwitch, P(ventX, Up, RimZ(summit, ventX, -1) + 0.3f));
             StageKit.Hint(ctx, P(stepX, Up, RimZ(summit, stepX, -1) + 1.1f), P(3.2f, 2, 2f), "You made it up, Ember! Follow the wind marker and step on its switch to wake the vent for Tide.", 6f);

@@ -198,14 +198,46 @@ namespace SkyIsle.EditorTools
             return AssetIO.SaveMesh(mesh, $"{Dir}/Meshes/{name}.asset", false);
         }
 
+        /// <summary>Puts the already built kids back into the player prefab (no rebuild from the Blender data).</summary>
+        [MenuItem("Tools/Puzzle Game/Characters/Reinstall Sink and Soar kids in the player", priority = 31)]
+        public static void Reinstall()
+        {
+            var soar = AssetDatabase.LoadAssetAtPath<GameObject>($"{AssetIO.Root}/Prefabs/Kids/Kid_Soar.prefab");
+            var sink = AssetDatabase.LoadAssetAtPath<GameObject>($"{AssetIO.Root}/Prefabs/Kids/Kid_Sink.prefab");
+            if (!soar || !sink) { Debug.LogError("[Kids] Kid prefabs missing: run 'Build Sink and Soar kids' first."); return; }
+            Install(soar, sink);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Kids] Sink & Soar kids reinstalled in the player prefab.");
+        }
+
+        /// <summary>
+        /// LibraryBuilder regenerates the player with the old traveler body: swap the kids in before it is saved
+        /// (a stage rebuild used to drop the kids from Player.prefab).
+        /// </summary>
+        public static bool InstallInto(GameObject player)
+        {
+            var soar = AssetDatabase.LoadAssetAtPath<GameObject>($"{AssetIO.Root}/Prefabs/Kids/Kid_Soar.prefab");
+            var sink = AssetDatabase.LoadAssetAtPath<GameObject>($"{AssetIO.Root}/Prefabs/Kids/Kid_Sink.prefab");
+            if (!soar || !sink) { Debug.LogWarning("[Kids] Kid prefabs missing: the player keeps the traveler body."); return false; }
+            return Swap(player, soar, sink);
+        }
+
         /// <summary>Puts both kids under the player's art root and removes the old traveler body.</summary>
         static void Install(GameObject soarPrefab, GameObject sinkPrefab)
         {
             var root = PrefabUtility.LoadPrefabContents(PlayerPrefab);
             try
             {
+                if (Swap(root, soarPrefab, sinkPrefab)) PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefab);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        static bool Swap(GameObject root, GameObject soarPrefab, GameObject sinkPrefab)
+        {
+            {
                 var keeper = root.GetComponentInChildren<TrailKeeper>(true);
-                if (!keeper) { Debug.LogError("[Kids] Player prefab has no TrailKeeper."); return; }
+                if (!keeper) { Debug.LogError("[Kids] Player has no TrailKeeper."); return false; }
                 var skel = keeper.transform;
                 for (int i = skel.childCount - 1; i >= 0; i--)
                 {
@@ -226,9 +258,8 @@ namespace SkyIsle.EditorTools
                 keeper.leftArm = art.handL; keeper.rightArm = art.handR; keeper.leftLeg = art.footL; keeper.rightLeg = art.footR;
                 keeper.strideLength = 2.5f;
                 EditorUtility.SetDirty(keeper);
-                PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefab);
+                return true;
             }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
         }
     }
 }

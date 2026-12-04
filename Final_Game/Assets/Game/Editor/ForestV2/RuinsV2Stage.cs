@@ -210,7 +210,7 @@ namespace SkyIsle.EditorTools
             // a small lava-stone button (FloorButtonKit) under its own group, as before (RevealCueKit uses transform.parent)
             var group = Group(ctx, name, at);
             var wp = FloorButtonKit.Plate(ctx, group, "Button", Vector3.zero, FloorButtonKit.Size.Small, new Color(1f, 0.66f, 0.3f),
-                0.05f, false, hint, pips: 0, zoneSize: new Vector3(1.3f, 1.2f, 1.3f));
+                0.05f, false, hint, pips: 0, zoneSize: new Vector3(1.3f, 1.2f, 1.3f), face: ButtonFaceKit.Who.Both);   // whoever rode the lift up
             wp.transform.parent.GetComponent<StoneButton>().latch = true;     // the stair it builds stays built
             // keep the old shape: the plate's Zone directly under the named group
             wp.transform.SetParent(group, true);
@@ -691,7 +691,7 @@ namespace SkyIsle.EditorTools
             beam.SetActive(false);
             var glassGapT = new BiomeKit.Opening(P(glassX, Up, tFarG), 1.9f, true);
             var glassGapS = new BiomeKit.Opening(P(glassX, Up, sNearG), 1.9f, true);
-            var glassSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, null, null, "Switch_SkyGlass");
+            var glassSwitch = BiomeKit.Switch(ctx, R + "SwitchButton", vault + P(0.8f, 0, -0.2f), 0f, null, null, "Switch_SkyGlass", ButtonFaceKit.Who.Soar);
             var glassReveal = glass.AddComponent<SkyGlassReveal>();
             glassReveal.beam = beam;
             glassReveal.sparkMesh = AssetDatabase.LoadAssetAtPath<Mesh>(AssetIO.Root + "/Generated/VineBridge/TrailSeed.asset");

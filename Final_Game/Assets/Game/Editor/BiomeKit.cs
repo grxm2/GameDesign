@@ -364,9 +364,10 @@ namespace SkyIsle.EditorTools
         /// Floor switch driven by the course scripts: HitAndPlayAnimation presses the cap,
         /// HitAndShowHide reveals / hides targets for good (a small lava-stone FloorButtonKit button; rel is unused).
         /// </summary>
-        public static GameObject Switch(StageContext ctx, string rel, Vector3 center, float yaw, GameObject[] show, GameObject[] hide, string name = "Switch")
+        public static GameObject Switch(StageContext ctx, string rel, Vector3 center, float yaw, GameObject[] show, GameObject[] hide, string name = "Switch",
+            ButtonFaceKit.Who face = ButtonFaceKit.Who.None)
         {
-            var root = FloorButtonKit.Switch(ctx, ctx.puzzle, name, center, yaw, show, hide);
+            var root = FloorButtonKit.Switch(ctx, ctx.puzzle, name, center, yaw, show, hide, face);
             StageKit.KeepClear(ctx, center, 1.1f, 1.1f);
             Solid(center);
             return root;

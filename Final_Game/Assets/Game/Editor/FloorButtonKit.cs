@@ -49,10 +49,11 @@ namespace SkyIsle.EditorTools
         /// (it sits on a "Zone" child of the button root, like the old plates, so callers can use transform.parent).
         /// </summary>
         public static WeightPlate Plate(StageContext ctx, Transform parent, string name, Vector3 localPos, Size size, Color glow,
-            float required, bool giantOnly, string tooLightHint, int pips = -1, Vector3? zoneSize = null, Vector3? zoneCenter = null, float yaw = 0f)
+            float required, bool giantOnly, string tooLightHint, int pips = -1, Vector3? zoneSize = null, Vector3? zoneCenter = null, float yaw = 0f,
+            ButtonFaceKit.Who? face = null)
         {
             if (pips < 0) pips = giantOnly ? 0 : Mathf.Clamp(Mathf.RoundToInt(required), 0, 3);
-            var b = Button(ctx, parent, name, localPos, yaw, size, glow, pips, giantOnly, false);
+            var b = Button(ctx, parent, name, localPos, yaw, size, glow, pips, giantOnly, false, face ?? WhoFor(required, giantOnly));
             float zs = ZoneSize[(int)size];
             var zone = new GameObject("Zone");
             zone.transform.SetParent(b.root.transform, false);
@@ -81,9 +82,10 @@ namespace SkyIsle.EditorTools
         /// Course-script switch (instructor's HitAndPlayAnimation presses the cap, HitAndShowHide reveals / hides
         /// for good). It stays lit once used, because what it did stays done.
         /// </summary>
-        public static GameObject Switch(StageContext ctx, Transform parent, string name, Vector3 localPos, float yaw, GameObject[] show, GameObject[] hide)
+        public static GameObject Switch(StageContext ctx, Transform parent, string name, Vector3 localPos, float yaw, GameObject[] show, GameObject[] hide,
+            ButtonFaceKit.Who face = ButtonFaceKit.Who.None)
         {
-            var b = Button(ctx, parent, name, localPos, yaw, Size.Small, new Color(1f, 0.66f, 0.3f), 0, false, true);
+            var b = Button(ctx, parent, name, localPos, yaw, Size.Small, new Color(1f, 0.66f, 0.3f), 0, false, true, face);
             b.button.activeColor = ActiveGlow;
             var down = AssetIO.SaveLegacyMoveClip(Gen + "/StoneButton_Down.anim", 0.42f, Vector3.zero, new Vector3(0, -Travel, 0));
             var up = AssetIO.SaveLegacyMoveClip(Gen + "/StoneButton_Up.anim", 0.75f, new Vector3(0, -Travel, 0), Vector3.zero);
@@ -99,6 +101,13 @@ namespace SkyIsle.EditorTools
             b.button.latch = true;
             return b.root;
         }
+
+        /// <summary>
+        /// Whose face a weight plate wears: Giant-only = Soar (only Huge Soar counts), 2.5+ weight points = Sink
+        /// (only Heavy Sink weighs 3), 1.5-2.5 = both (Huge Soar or Heavy Sink), lighter plates: no face.
+        /// </summary>
+        public static ButtonFaceKit.Who WhoFor(float required, bool giantOnly) =>
+            giantOnly ? ButtonFaceKit.Who.Soar : required >= 2.5f ? ButtonFaceKit.Who.Sink : required >= 1.5f ? ButtonFaceKit.Who.Both : ButtonFaceKit.Who.None;
 
         /// <summary>Floating gems, one per weight point, that fill as weight arrives (PlateBeacon without its ring and ripple).</summary>
         public static PlateBeacon WeightGems(GameObject root, WeightPlate wp, Color color, int count, Vector3 anchor)
@@ -128,8 +137,9 @@ namespace SkyIsle.EditorTools
         // ================================================================== the button itself
 
         public static Built Button(StageContext ctx, Transform parent, string name, Vector3 localPos, float yaw, Size size, Color glow,
-            int pips, bool giantMark, bool isSwitch)
+            int pips, bool giantMark, bool isSwitch, ButtonFaceKit.Who face = ButtonFaceKit.Who.None)
         {
+            bool faced = face != ButtonFaceKit.Who.None;
             int si = (int)size;
             var root = new GameObject(name);
             root.transform.SetParent(parent, false);
@@ -147,16 +157,25 @@ namespace SkyIsle.EditorTools
             // cap: under a mover at the root origin, so a press is a plain local offset
             var mover = new GameObject(isSwitch ? "Mover" : "CapPivot").transform;
             mover.SetParent(root.transform, false);
-            string inlay = giantMark ? "Giant" : pips > 0 ? "Pips" + pips : "Dot";
-            var cap = Part(mover, "Cap", AssetIO.SaveMesh(CapMesh(si, pips, giantMark), $"{Gen}/Cap_{"SML"[si]}_{inlay}.asset", false), stone, glowMat);
+            string inlay = faced ? "Face" : giantMark ? "Giant" : pips > 0 ? "Pips" + pips : "Dot";
+            var cap = Part(mover, "Cap", AssetIO.SaveMesh(CapMesh(si, pips, giantMark, faced), $"{Gen}/Cap_{"SML"[si]}_{inlay}.asset", false), stone, glowMat);
+            MeshRenderer faceR = null;
+            if (faced)
+            {
+                // the kid who presses it, carved in the cap; turned so the face reads upright on screen
+                var mesh = AssetIO.SaveMesh(ButtonFaceKit.Build(face, CapR[si], CapTop), $"{Gen}/Face_{"SML"[si]}_{face}.asset", false);
+                faceR = Part(mover, "Face_" + face, mesh, stone, glowMat);
+                faceR.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                faceR.gameObject.AddComponent<CarvedFace>().AlignTo(Camera.main);
+            }
 
             var sb = root.AddComponent<StoneButton>();
             sb.cap = mover;
             sb.pressDepth = Travel;
             sb.size = si;
             sb.idleColor = glow;
-            sb.glowRenderers = new Renderer[] { socket, cap };
-            sb.glowSlots = new[] { 1, 1 };
+            sb.glowRenderers = faceR ? new Renderer[] { socket, cap, faceR } : new Renderer[] { socket, cap };
+            sb.glowSlots = faceR ? new[] { 1, 1, 1 } : new[] { 1, 1 };
             return new Built { root = root, cap = mover, button = sb, groundY = ground };
         }
 
@@ -260,7 +279,7 @@ namespace SkyIsle.EditorTools
         static Vector3 Ring(float a, float r, float y) => new Vector3(Mathf.Cos(a) * r, y, Mathf.Sin(a) * r);
 
         /// <summary>Thick, slightly irregular stone puck (odd side count, hand-cut look) with a glowing inlay.</summary>
-        static Mesh CapMesh(int si, int pips, bool giant)
+        static Mesh CapMesh(int si, int pips, bool giant, bool faced)
         {
             var rng = new System.Random(4100 + si);
             float R = CapR[si];
@@ -289,6 +308,12 @@ namespace SkyIsle.EditorTools
 
             // inlay: a ring, plus one pip per weight point (or a big star point for Giant, a dot for switches)
             float yTop = CapTop + 0.009f, yIn = CapTop - 0.006f;
+            if (faced)
+            {
+                // the carved face (its own mesh) fills the middle: the ring moves out to frame it
+                Annulus(mb, R * 0.82f, R * 0.87f, 24, yTop, yIn, 1);
+                return mb.ToMesh();
+            }
             Annulus(mb, R * 0.47f, R * 0.56f, 20, yTop, yIn, 1);
             if (giant) Diamond(mb, Vector3.zero, R * 0.2f, yTop, yIn, 1);
             else if (pips <= 0) Disc(mb, Vector3.zero, R * 0.13f, 8, yTop, yIn, 1);
