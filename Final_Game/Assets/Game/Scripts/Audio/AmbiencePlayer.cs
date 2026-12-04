@@ -104,6 +104,12 @@ namespace SkyIsle
 
         void Update()
         {
+            if (StoryIntroPlayer.HasSoundtrack)
+            {
+                current.volume = 0f;
+                previous.Stop();
+                return;
+            }
             float step = Time.unscaledDeltaTime / BedFade;
             var sound = string.IsNullOrEmpty(currentBed) ? null : GameAudio.Find(currentBed);
             float target = sound != null ? sound.volume * profile.bedLevel * GameAudio.DuckGain(AudioBus.Ambience) * GameAudio.PauseGain : 0f;

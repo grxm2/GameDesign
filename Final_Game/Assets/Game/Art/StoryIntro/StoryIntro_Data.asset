@@ -913,6 +913,7 @@ MonoBehaviour:
     inkWipe: 1
     motes: 1.4
     moteColor: {r: 1, g: 0.88, b: 0.6, a: 0.65}
+  soundtrack: {fileID: 8300000, guid: 8346930468ea44528f1adddf77ba6577, type: 3}
   dissolve: 1.3
   fadeInFromBlack: 1.6
   fadeInColor: {r: 0.04, g: 0.035, b: 0.05, a: 1}

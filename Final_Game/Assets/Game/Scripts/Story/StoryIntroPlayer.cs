@@ -137,6 +137,7 @@ namespace SkyIsle
         Camera prevCam;
         RenderTexture prevRT;
         AudioSource voice;
+        float soundtrackPanelStart;
         Font font, titleFont;
         Material wipeMat;
 
@@ -166,6 +167,7 @@ namespace SkyIsle
 
         public static bool Playing { get; private set; }
         static StoryIntroPlayer active;
+        public static bool HasSoundtrack => active && active.isActiveAndEnabled && active.data && active.data.soundtrack;
 
         /// <summary>Ends the story now (same as holding the skip key).</summary>
         public static void SkipAll()
@@ -228,7 +230,7 @@ namespace SkyIsle
             p.root.SetParent(transform, false);
             p.root.position = p.origin;
 
-            float voiceNeeds = def.voice ? def.voiceDelay + def.voice.length + 1.4f : 0f;
+            float voiceNeeds = !data.soundtrack && def.voice ? def.voiceDelay + def.voice.length + 1.4f : 0f;
             p.length = Mathf.Max(def.duration, voiceNeeds, 2f);
 
             // the camera may overshoot "to" a little while the panel dissolves out: cover that too
@@ -718,11 +720,22 @@ namespace SkyIsle
 
         IEnumerator Run()
         {
+            if (data.soundtrack)
+            {
+                voice.clip = data.soundtrack;
+                voice.Play();
+            }
             for (int i = 0; i < panels.Count && !skipping; i++)
             {
                 Enter(i);
                 if (i == 0) yield return Fade(1f, 0f, data.fadeInFromBlack);
                 while (!skipping && !advance && time < panels[i].length) yield return null;
+                soundtrackPanelStart += panels[i].length;
+                if (data.soundtrack && advance && !skipping && i + 1 < panels.Count)
+                {
+                    int sample = Mathf.RoundToInt(soundtrackPanelStart * data.soundtrack.frequency);
+                    if (sample < data.soundtrack.samples) voice.timeSamples = sample;
+                }
                 advance = false;
             }
             skipping = true;
@@ -755,6 +768,7 @@ namespace SkyIsle
             PrepareLines(p);
             PrepareCard(p.def.card);
 
+            if (data.soundtrack) return;
             voice.Stop();
             voice.volume = 1f;
             var clip = p.def.voice;
@@ -814,8 +828,9 @@ namespace SkyIsle
             lines = text.Split('|');
             for (int i = 0; i < lines.Length; i++) lines[i] = lines[i].Trim();
             lineStarts = new float[lines.Length + 1];
-            float start = p.def.voice ? p.def.voiceDelay : 0.6f;
-            float span = p.def.voice ? p.def.voice.length : Mathf.Max(1f, p.length - 1.6f);
+            bool hasPanelVoice = !data.soundtrack && p.def.voice;
+            float start = hasPanelVoice ? p.def.voiceDelay : 0.6f;
+            float span = hasPanelVoice ? p.def.voice.length : Mathf.Max(1f, p.length - 1.6f);
             float total = 0f;
             foreach (var l in lines) total += l.Length + 8f;
             float at = start;
@@ -824,7 +839,7 @@ namespace SkyIsle
                 lineStarts[i] = at;
                 at += span * (lines[i].Length + 8f) / Mathf.Max(1f, total);
             }
-            lineStarts[lines.Length] = p.def.voice ? at + 0.6f : p.length - 0.5f;
+            lineStarts[lines.Length] = hasPanelVoice ? at + 0.6f : p.length - 0.5f;
         }
 
         IEnumerator Fade(float from, float to, float seconds)
@@ -854,7 +869,10 @@ namespace SkyIsle
         {
             if (current < 0) return;
             float dt = Time.deltaTime;
-            time += dt;
+            if (data.soundtrack && voice.isPlaying && !skipping)
+                time = Mathf.Max(0f, voice.timeSamples / (float)data.soundtrack.frequency - soundtrackPanelStart);
+            else
+                time += dt;
             ReadInput(dt);
 
             // mouse parallax, smoothed
@@ -1058,7 +1076,7 @@ namespace SkyIsle
 
         void Fire(Panel p, Layer l, StoryAction a)
         {
-            if (!string.IsNullOrEmpty(a.sound)) GameAudio.Play(a.sound);
+            if (!data.soundtrack && !string.IsNullOrEmpty(a.sound)) GameAudio.Play(a.sound);
             if (a.shake > 0f) shake = Mathf.Max(shake, a.shake);
             if (a.screenFlash > 0f) flashLevel = Mathf.Max(flashLevel, a.screenFlash);
             if (a.burst == StoryBurst.None) return;
@@ -1171,7 +1189,7 @@ namespace SkyIsle
 
         void UpdateAudio()
         {
-            if (voice.isPlaying)
+            if (!data.soundtrack && voice.isPlaying)
             {
                 // narration first: music and ambience step back while someone speaks
                 GameAudio.Duck(AudioBus.Music, 0.45f, 0.3f);

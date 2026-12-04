@@ -165,6 +165,9 @@ namespace SkyIsle
     {
         public List<StoryPanel> panels = new List<StoryPanel>();
 
+        [Tooltip("Optional complete audio mix aligned to the authored panel durations, starting at the first frame.")]
+        public AudioClip soundtrack;
+
         [Tooltip("Cross-dissolve / ink wipe between panels, seconds.")]
         public float dissolve = 1.4f;
         public float fadeInFromBlack = 1.5f;

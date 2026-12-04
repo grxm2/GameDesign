@@ -128,6 +128,12 @@ namespace SkyIsle
 
         void Update()
         {
+            if (StoryIntroPlayer.HasSoundtrack)
+            {
+                current.volume = 0f;
+                previous.Stop();
+                return;
+            }
             float dt = Time.unscaledDeltaTime;
             if (previous.isPlaying)
             {
