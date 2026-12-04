@@ -34,6 +34,9 @@ namespace SkyIsle
 
         void Start()
         {
+            // title screen life (logo layers, shine, rays, motes) and, once per launch, the cinematic intro
+            if (!GetComponent<TitleScreenFX>()) gameObject.AddComponent<TitleScreenFX>();
+            if (!LaunchIntro.Played && !StoryIntroPlayer.Playing) gameObject.AddComponent<LaunchIntro>();
             DynamicGI.UpdateEnvironment();
             if (settingsPanel) settingsPanel.SetActive(false);
             GameSettings.Apply();
@@ -47,6 +50,7 @@ namespace SkyIsle
         void Update()
         {
             if (orbitPivot) orbitPivot.Rotate(0f, orbitSpeed * Time.deltaTime, 0f, Space.World);
+            if (LaunchIntro.Running) return;
             if (settingsPanel && settingsPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape)) CloseSettings();
             if (resetArmedUntil > 0f && Time.unscaledTime > resetArmedUntil) { resetArmedUntil = 0f; RefreshLabels(Screen.fullScreen); }
         }

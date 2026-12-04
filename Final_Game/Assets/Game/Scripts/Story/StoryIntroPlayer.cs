@@ -28,6 +28,7 @@ namespace SkyIsle
         public static bool EndingAvailable => PlayEndingAfterFinalStage && Application.CanStreamedLevelBeLoaded(EndingSceneName);
         const float PanelSpacing = 3000f;
         const float HoldToSkip = 1.0f, TapMax = 0.35f;
+        static readonly int[] TransitionOrder = { 0, 1, 7, 8, 6, 3, 5 };
         static readonly string[] ThaiFonts = { "Leelawadee UI", "Leelawadee", "Tahoma", "Thonburi", "Noto Sans Thai", "Segoe UI", "Arial" };
         static readonly Color Ink = new Color(0.04f, 0.035f, 0.05f);
 
@@ -145,6 +146,13 @@ namespace SkyIsle
         Image flash, cardAccent;
         Text subtitle, cardTitle, cardSub, chapterTitle, chapterSub;
         RectTransform holdBar, cardRoot, chapterRoot;
+        // console-style skip / next prompts (bottom right) and the name card's pieces
+        RectTransform skipRoot, cardChip, cardBadge;
+        Image skipRing, skipKey, cardDisc, cardChipBg;
+        Text skipLabel, nextLabel;
+        CanvasGroup promptGroup;
+        float skipPop;
+        static Sprite sCircle, sRing, sRound;
         float barHeight;
 
         int current = -1, previous = -1;
@@ -416,6 +424,7 @@ namespace SkyIsle
             flash.color = new Color(1f, 0.97f, 0.9f, 0f);
             flash.raycastTarget = false;
 
+            MakeSprites();
             BuildCard(root);
             BuildChapter(root);
 
@@ -455,32 +464,69 @@ namespace SkyIsle
             subtitleGroup = subGo.GetComponent<CanvasGroup>();
             subtitleGroup.alpha = 0f;
 
-            // "hold to skip" hint, top right inside the bar
-            var hintGo = new GameObject("Skip Hint", typeof(RectTransform), typeof(CanvasGroup));
-            var hintRt = (RectTransform)hintGo.transform;
-            hintRt.SetParent(root, false);
-            hintRt.anchorMin = hintRt.anchorMax = hintRt.pivot = new Vector2(1f, 1f);
-            hintRt.anchoredPosition = new Vector2(-48f, -Mathf.Max(10f, barHeight * 0.5f - 20f));
-            hintRt.sizeDelta = new Vector2(560f, 40f);
-            hintGroup = hintGo.GetComponent<CanvasGroup>();
-            hintGroup.alpha = 0f;
-            var hintText = new GameObject("Text", typeof(Text)).GetComponent<Text>();
-            var htRt = Stretch(hintText.gameObject, hintRt);
-            htRt.offsetMin = new Vector2(0f, 8f);
-            hintText.font = font;
-            hintText.fontSize = 24;
-            hintText.alignment = TextAnchor.MiddleRight;
-            hintText.color = new Color(1f, 0.95f, 0.85f, 0.75f);
-            hintText.text = "แตะ Space = หน้าถัดไป   ·   กดค้าง = ข้ามทั้งหมด";
-            hintText.raycastTarget = false;
-            var barBack = Stretch(new GameObject("Bar", typeof(Image)), hintRt);
-            barBack.anchorMin = new Vector2(0.45f, 0f); barBack.anchorMax = new Vector2(1f, 0f);
-            barBack.sizeDelta = new Vector2(0f, 4f); barBack.pivot = new Vector2(1f, 0f);
-            barBack.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.18f);
-            holdBar = Stretch(new GameObject("Fill", typeof(Image)), barBack);
-            holdBar.pivot = new Vector2(0f, 0.5f);
-            holdBar.GetComponent<Image>().color = new Color(0.91f, 0.74f, 0.41f); // the game's "playable" gold
-            holdBar.localScale = new Vector3(0f, 1f, 1f);
+            // console-style prompts, bottom-right in the bar:  [→] Next     (( SPACE )) Hold to skip
+            var promptGo = new GameObject("Prompts", typeof(RectTransform), typeof(CanvasGroup));
+            skipRoot = (RectTransform)promptGo.transform;
+            skipRoot.SetParent(root, false);
+            skipRoot.anchorMin = skipRoot.anchorMax = skipRoot.pivot = new Vector2(1f, 0f);
+            skipRoot.anchoredPosition = new Vector2(-56f, barHeight * 0.5f);
+            skipRoot.sizeDelta = new Vector2(0f, 0f);
+            promptGroup = promptGo.GetComponent<CanvasGroup>();
+            promptGroup.alpha = 0.55f;
+            hintGroup = promptGroup;
+
+            skipLabel = MakeText("Skip Label", skipRoot, font, 26, TextAnchor.MiddleRight);
+            skipLabel.rectTransform.anchorMin = skipLabel.rectTransform.anchorMax = new Vector2(1f, 0.5f);
+            skipLabel.rectTransform.pivot = new Vector2(1f, 0.5f);
+            skipLabel.rectTransform.anchoredPosition = Vector2.zero;
+            skipLabel.rectTransform.sizeDelta = new Vector2(220f, 40f);
+            skipLabel.text = "\u0E01\u0E14\u0E04\u0E49\u0E32\u0E07\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E02\u0E49\u0E32\u0E21";   // "hold to skip"
+            skipLabel.color = new Color(1f, 0.96f, 0.9f);
+            skipLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float skipW = skipLabel.preferredWidth;
+
+            // the round "button" with a gold ring that fills while held
+            var btn = new GameObject("Skip Button", typeof(RectTransform)).GetComponent<RectTransform>();
+            btn.SetParent(skipRoot, false);
+            btn.anchorMin = btn.anchorMax = new Vector2(1f, 0.5f);
+            btn.anchoredPosition = new Vector2(-skipW - 44f, 0f);
+            btn.sizeDelta = new Vector2(62f, 62f);
+            var ringBack = new GameObject("Ring Back", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            ringBack.rectTransform.SetParent(btn, false); Stretch(ringBack.gameObject, btn);
+            ringBack.sprite = sRing; ringBack.color = new Color(1f, 1f, 1f, 0.22f); ringBack.raycastTarget = false;
+            skipRing = new GameObject("Ring", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            Stretch(skipRing.gameObject, btn);
+            skipRing.sprite = sRing; skipRing.type = Image.Type.Filled; skipRing.fillMethod = Image.FillMethod.Radial360;
+            skipRing.fillOrigin = (int)Image.Origin360.Top; skipRing.fillClockwise = true; skipRing.fillAmount = 0f;
+            skipRing.color = new Color(0.95f, 0.8f, 0.42f); skipRing.raycastTarget = false;
+            skipKey = new GameObject("Key", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var keyRt = skipKey.rectTransform; keyRt.SetParent(btn, false);
+            keyRt.anchorMin = keyRt.anchorMax = new Vector2(0.5f, 0.5f); keyRt.sizeDelta = new Vector2(46f, 46f);
+            skipKey.sprite = sCircle; skipKey.color = new Color(0.95f, 0.93f, 0.97f); skipKey.raycastTarget = false;
+            var keyText = MakeText("Glyph", keyRt, font, 13, TextAnchor.MiddleCenter);
+            Stretch(keyText.gameObject, keyRt);
+            keyText.text = "SPACE"; keyText.fontStyle = FontStyle.Bold; keyText.color = new Color(0.2f, 0.15f, 0.26f);
+
+            // "next" prompt to the left
+            nextLabel = MakeText("Next Label", skipRoot, font, 26, TextAnchor.MiddleRight);
+            nextLabel.rectTransform.anchorMin = nextLabel.rectTransform.anchorMax = new Vector2(1f, 0.5f);
+            nextLabel.rectTransform.pivot = new Vector2(1f, 0.5f);
+            nextLabel.text = "\u0E16\u0E31\u0E14\u0E44\u0E1B";   // "next"
+            nextLabel.color = new Color(1f, 0.96f, 0.9f);
+            float nextX = -skipW - 44f - 62f - 46f;
+            nextLabel.rectTransform.anchoredPosition = new Vector2(nextX, 0f);
+            nextLabel.rectTransform.sizeDelta = new Vector2(120f, 40f);
+            var cap = new GameObject("Next Key", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var capRt = cap.rectTransform; capRt.SetParent(skipRoot, false);
+            capRt.anchorMin = capRt.anchorMax = new Vector2(1f, 0.5f); capRt.pivot = new Vector2(1f, 0.5f);
+            capRt.anchoredPosition = new Vector2(nextX - nextLabel.preferredWidth - 12f, 0f);
+            capRt.sizeDelta = new Vector2(44f, 40f);
+            cap.sprite = sRound; cap.type = Image.Type.Sliced; cap.pixelsPerUnitMultiplier = 3f;
+            cap.color = new Color(0.95f, 0.93f, 0.97f); cap.raycastTarget = false;
+            var capText = MakeText("Glyph", capRt, font, 24, TextAnchor.MiddleCenter);
+            Stretch(capText.gameObject, capRt);
+            capText.text = "\u2192"; capText.fontStyle = FontStyle.Bold; capText.color = new Color(0.2f, 0.15f, 0.26f);
+            holdBar = btn;
 
             var blackRt = Stretch(new GameObject("Fade", typeof(Image), typeof(CanvasGroup)), root);
             var fadeIn = data.fadeInColor; fadeIn.a = 1f;
@@ -490,64 +536,91 @@ namespace SkyIsle
             black.blocksRaycasts = false;
         }
 
+        /// <summary>
+        /// Character name card: a soft cream card with rounded corners and a gentle shadow, the portrait
+        /// sitting in a disc of the kid's colour (poking out above the card), the name in that colour and the
+        /// power written in a little tinted pill. Cute and minimal; slides in with a pop.
+        /// </summary>
         void BuildCard(Transform root)
         {
             var go = new GameObject("Name Card", typeof(RectTransform), typeof(CanvasGroup));
             cardRoot = (RectTransform)go.transform;
             cardRoot.SetParent(root, false);
-            cardRoot.sizeDelta = new Vector2(820f, 220f);
+            cardRoot.sizeDelta = new Vector2(640f, 156f);
             cardGroup = go.GetComponent<CanvasGroup>();
             cardGroup.alpha = 0f;
             cardGroup.blocksRaycasts = false;
 
-            var bg = Stretch(new GameObject("Back", typeof(RawImage)), cardRoot).GetComponent<RawImage>();
-            bg.texture = SideFade();
-            bg.color = new Color(0.06f, 0.05f, 0.08f, 0.82f);
-            bg.raycastTarget = false;
+            // soft shadow, then the card
+            var shadow = Stretch(new GameObject("Shadow", typeof(Image)), cardRoot).GetComponent<Image>();
+            shadow.rectTransform.offsetMin = new Vector2(4f, -10f); shadow.rectTransform.offsetMax = new Vector2(4f, -10f);
+            shadow.sprite = sRound; shadow.type = Image.Type.Sliced; shadow.pixelsPerUnitMultiplier = 0.9f;
+            shadow.color = new Color(0.24f, 0.16f, 0.32f, 0.22f); shadow.raycastTarget = false;
+            var bg = Stretch(new GameObject("Card", typeof(Image)), cardRoot).GetComponent<Image>();
+            bg.sprite = sRound; bg.type = Image.Type.Sliced; bg.pixelsPerUnitMultiplier = 0.9f;
+            bg.color = new Color(1f, 0.988f, 0.97f, 0.97f); bg.raycastTarget = false;
 
+            // a thin colour line along the bottom of the card (the kid's colour)
             var accent = new GameObject("Accent", typeof(Image));
             var art = (RectTransform)accent.transform;
             art.SetParent(cardRoot, false);
-            art.anchorMin = new Vector2(0f, 0f); art.anchorMax = new Vector2(0f, 1f);
-            art.pivot = new Vector2(0f, 0.5f);
-            art.sizeDelta = new Vector2(8f, -24f);
-            art.anchoredPosition = new Vector2(0f, 0f);
+            art.anchorMin = new Vector2(0f, 0f); art.anchorMax = new Vector2(1f, 0f);
+            art.pivot = new Vector2(0.5f, 0f);
+            art.offsetMin = new Vector2(200f, 14f); art.offsetMax = new Vector2(-40f, 18f);
             cardAccent = accent.GetComponent<Image>();
+            cardAccent.sprite = sRound; cardAccent.type = Image.Type.Sliced; cardAccent.pixelsPerUnitMultiplier = 12f;
             cardAccent.raycastTarget = false;
 
+            // portrait in a colour disc with a white rim, poking out of the card's top-left
+            cardBadge = new GameObject("Badge", typeof(RectTransform)).GetComponent<RectTransform>();
+            cardBadge.SetParent(cardRoot, false);
+            cardBadge.anchorMin = cardBadge.anchorMax = new Vector2(0f, 0f);
+            cardBadge.pivot = new Vector2(0.5f, 0.5f);
+            cardBadge.anchoredPosition = new Vector2(104f, 96f);
+            cardBadge.sizeDelta = new Vector2(176f, 176f);
+            var rim = Stretch(new GameObject("Rim", typeof(Image)), cardBadge).GetComponent<Image>();
+            rim.sprite = sCircle; rim.color = new Color(1f, 0.988f, 0.97f); rim.raycastTarget = false;
+            cardDisc = Stretch(new GameObject("Disc", typeof(Image)), cardBadge).GetComponent<Image>();
+            cardDisc.rectTransform.offsetMin = new Vector2(8f, 8f); cardDisc.rectTransform.offsetMax = new Vector2(-8f, -8f);
+            cardDisc.sprite = sCircle; cardDisc.raycastTarget = false;
             cardPortrait = new GameObject("Portrait", typeof(RawImage)).GetComponent<RawImage>();
             var prt = (RectTransform)cardPortrait.transform;
-            prt.SetParent(cardRoot, false);
-            prt.anchorMin = prt.anchorMax = new Vector2(0f, 0f);
-            prt.pivot = new Vector2(0f, 0f);
-            prt.anchoredPosition = new Vector2(22f, 0f);
-            prt.sizeDelta = new Vector2(250f, 270f); // pokes out above the card
+            prt.SetParent(cardBadge, false);
+            prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
+            prt.sizeDelta = new Vector2(150f, 150f);
+            prt.anchoredPosition = Vector2.zero;
             cardPortrait.raycastTarget = false;
 
-            cardTitle = MakeText("Title", cardRoot, titleFont, 92, TextAnchor.LowerLeft);
+            cardTitle = MakeText("Title", cardRoot, titleFont, 68, TextAnchor.LowerLeft);
             var trt = cardTitle.rectTransform;
             trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f);
             trt.pivot = new Vector2(0f, 1f);
-            trt.anchoredPosition = new Vector2(290f, -8f);
-            trt.sizeDelta = new Vector2(440f, 110f);
-            cardTitle.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.5f);
+            trt.anchoredPosition = new Vector2(212f, -6f);
+            trt.sizeDelta = new Vector2(360f, 80f);
 
+            // little sparkle by the name
             cardIcon = new GameObject("Icon", typeof(RawImage)).GetComponent<RawImage>();
             var irt = (RectTransform)cardIcon.transform;
             irt.SetParent(cardRoot, false);
             irt.anchorMin = irt.anchorMax = new Vector2(1f, 1f);
             irt.pivot = new Vector2(1f, 1f);
-            irt.anchoredPosition = new Vector2(-28f, -24f);
-            irt.sizeDelta = new Vector2(84f, 84f);
+            irt.anchoredPosition = new Vector2(-22f, -20f);
+            irt.sizeDelta = new Vector2(54f, 54f);
             cardIcon.raycastTarget = false;
 
-            cardSub = MakeText("Subtitle", cardRoot, font, 32, TextAnchor.UpperLeft);
-            var srt = cardSub.rectTransform;
-            srt.anchorMin = srt.anchorMax = new Vector2(0f, 0f);
-            srt.pivot = new Vector2(0f, 0f);
-            srt.anchoredPosition = new Vector2(294f, 18f);
-            srt.sizeDelta = new Vector2(500f, 90f);
-            cardSub.color = new Color(1f, 0.95f, 0.86f, 0.95f);
+            // the power, in a tinted pill
+            cardChip = new GameObject("Chip", typeof(RectTransform)).GetComponent<RectTransform>();
+            cardChip.SetParent(cardRoot, false);
+            cardChip.anchorMin = cardChip.anchorMax = new Vector2(0f, 0f);
+            cardChip.pivot = new Vector2(0f, 0f);
+            cardChip.anchoredPosition = new Vector2(214f, 32f);
+            cardChip.sizeDelta = new Vector2(300f, 44f);
+            cardChipBg = Stretch(new GameObject("Pill", typeof(Image)), cardChip).GetComponent<Image>();
+            cardChipBg.sprite = sRound; cardChipBg.type = Image.Type.Sliced; cardChipBg.pixelsPerUnitMultiplier = 1.2f;
+            cardChipBg.raycastTarget = false;
+            cardSub = MakeText("Subtitle", cardChip, font, 25, TextAnchor.MiddleCenter);
+            Stretch(cardSub.gameObject, cardChip);
+            cardSub.fontStyle = FontStyle.Bold;
         }
 
         void BuildChapter(Transform root)
@@ -594,6 +667,38 @@ namespace SkyIsle
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = rt.offsetMax = Vector2.zero;
             return rt;
+        }
+
+        static void MakeSprites()
+        {
+            if (sCircle) return;
+            sCircle = Disc(128, 0f);
+            sRing = Disc(128, 0.18f);
+            const int R = 64, rad = 26;
+            var t = new Texture2D(R, R, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < R; y++) for (int x = 0; x < R; x++)
+            {
+                float dx = Mathf.Max(0f, Mathf.Max(rad - x - 0.5f, x + 0.5f - (R - rad))), dy = Mathf.Max(0f, Mathf.Max(rad - y - 0.5f, y + 0.5f - (R - rad)));
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(rad - d + 0.5f)));
+            }
+            t.Apply();
+            sRound = Sprite.Create(t, new Rect(0, 0, R, R), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(rad, rad, rad, rad));
+        }
+
+        static Sprite Disc(int n, float hole)
+        {
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            float c = (n - 1) * 0.5f, ro = n * 0.5f - 1f, ri = ro * (1f - hole);
+            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++)
+            {
+                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
+                float a = Mathf.Clamp01(ro - d + 0.5f);
+                if (hole > 0f) a *= Mathf.Clamp01(d - ri + 0.5f);
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+            }
+            t.Apply();
+            return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
         }
 
         /// <summary>Horizontal fade: solid on the left, clear on the right (card backing).</summary>
@@ -667,9 +772,13 @@ namespace SkyIsle
                 return;
             }
             cardTitle.text = c.title;
-            cardTitle.color = c.accent;
+            cardTitle.color = Color.Lerp(c.accent, new Color(0.24f, 0.16f, 0.29f), 0.12f);
             cardSub.text = c.subtitle;
-            cardAccent.color = c.accent;
+            cardSub.color = Color.Lerp(c.accent, new Color(0.24f, 0.16f, 0.29f), 0.45f);
+            cardChipBg.color = new Color(c.accent.r, c.accent.g, c.accent.b, 0.16f);
+            cardChip.sizeDelta = new Vector2(cardSub.preferredWidth + 46f, 44f);
+            cardDisc.color = Color.Lerp(c.accent, Color.white, 0.35f);
+            cardAccent.color = new Color(c.accent.r, c.accent.g, c.accent.b, 0.55f);
             cardPortrait.texture = c.portrait;
             cardPortrait.enabled = c.portrait;
             cardIcon.texture = c.icon;
@@ -678,11 +787,25 @@ namespace SkyIsle
             bool right = c.rightSide;
             cardRoot.anchorMin = cardRoot.anchorMax = new Vector2(right ? 1f : 0f, 0f);
             cardRoot.pivot = new Vector2(right ? 1f : 0f, 0f);
-            cardRoot.localScale = new Vector3(right ? -1f : 1f, 1f, 1f); // mirror the layout…
-            foreach (var g in new Graphic[] { cardTitle, cardSub, cardPortrait, cardIcon })
-                g.rectTransform.localScale = new Vector3(right ? -1f : 1f, 1f, 1f); // …but not the contents
+            // lay the card out for its side (no mirroring tricks: mirrored rects slid off the screen edge)
+            cardRoot.localScale = Vector3.one;
+            const float W = 640f;
+            float Side(float fromLeft, float width) => right ? W - fromLeft - width : fromLeft;
+            cardBadge.anchoredPosition = new Vector2(right ? W - 104f : 104f, 96f);
+            var trt = cardTitle.rectTransform;
+            trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f); trt.pivot = new Vector2(0f, 1f);
+            trt.anchoredPosition = new Vector2(Side(212f, 360f), -6f);
             cardTitle.alignment = right ? TextAnchor.LowerRight : TextAnchor.LowerLeft;
-            cardSub.alignment = right ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
+            cardChip.anchorMin = cardChip.anchorMax = new Vector2(0f, 0f); cardChip.pivot = new Vector2(0f, 0f);
+            cardChip.anchoredPosition = new Vector2(Side(214f, cardChip.sizeDelta.x), 32f);
+            cardSub.alignment = TextAnchor.MiddleCenter;
+            var irt = cardIcon.rectTransform;
+            irt.anchorMin = irt.anchorMax = new Vector2(right ? 0f : 1f, 1f);
+            irt.pivot = new Vector2(right ? 0f : 1f, 1f);
+            irt.anchoredPosition = new Vector2(right ? 22f : -22f, -20f);
+            var art = cardAccent.rectTransform;
+            art.offsetMin = new Vector2(right ? 40f : 200f, 14f); art.offsetMax = new Vector2(right ? -200f : -40f, 18f);
+            foreach (var g in new Graphic[] { cardTitle, cardSub, cardPortrait, cardIcon }) g.rectTransform.localScale = Vector3.one;
         }
 
         void PrepareLines(Panel p)
@@ -767,8 +890,11 @@ namespace SkyIsle
                     prevImage.texture = prevRT;
                     prevImage.enabled = true;
                     float k = 1f - Mathf.Clamp01(dissolveLeft / Mathf.Max(0.01f, data.dissolve));
-                    if (wipeMat && panels[current].def.inkWipe)
+                    if (wipeMat)
                     {
+                        // every page turn gets a different transition (burn, iris, doors, star, swirl, puff, diamonds)
+                        int mode = panels[current].def.inkWipe ? TransitionOrder[(current + TransitionOrder.Length - 1) % TransitionOrder.Length] : 3;
+                        wipeMat.SetFloat("_Mode", mode);
                         prevImage.material = wipeMat;
                         prevImage.color = Color.white;
                         wipeMat.SetFloat("_Progress", Mathf.SmoothStep(0f, 1f, k));
@@ -786,8 +912,7 @@ namespace SkyIsle
             UpdateSubtitle();
             UpdateAudio();
 
-            hintGroup.alpha = Mathf.MoveTowards(hintGroup.alpha, Time.unscaledTime < hintUntil || hold > 0f ? 1f : 0f, Time.unscaledDeltaTime * 3f);
-            holdBar.localScale = new Vector3(Mathf.Clamp01(hold / HoldToSkip), 1f, 1f);
+            UpdatePrompts();
         }
 
         void EnsurePrevRT()
@@ -1000,7 +1125,11 @@ namespace SkyIsle
             bool right = c.rightSide;
             float slide = on ? EaseOutBack(since / 0.55f, 1.4f) : Mathf.Clamp01(cardGroup.alpha);
             float x = Mathf.Lerp(-260f, 70f, slide) * (right ? -1f : 1f);
-            cardRoot.anchoredPosition = new Vector2(x, barHeight + 70f);
+            cardRoot.anchoredPosition = new Vector2(x, barHeight + 64f + 4f * Mathf.Sin(Time.time * 1.6f) * cardGroup.alpha);
+            // the portrait badge pops in a moment after the card, then breathes
+            float pop = on ? EaseOutBack(Mathf.Clamp01((since - 0.12f) / 0.45f), 2.2f) : 1f;
+            float s2 = pop * (1f + 0.02f * Mathf.Sin(Time.time * 2.2f));
+            cardBadge.localScale = new Vector3(s2, s2, 1f);
         }
 
         void UpdateSubtitle()
@@ -1024,6 +1153,20 @@ namespace SkyIsle
             {
                 subtitleGroup.alpha = Mathf.MoveTowards(subtitleGroup.alpha, 1f, Time.unscaledDeltaTime * 3f);
             }
+        }
+
+        void UpdatePrompts()
+        {
+            float dt = Time.unscaledDeltaTime;
+            bool loud = Time.unscaledTime < hintUntil || hold > 0f;
+            promptGroup.alpha = Mathf.MoveTowards(promptGroup.alpha, skipping ? 0f : loud ? 1f : 0.5f, dt * 3f);
+            float k = Mathf.Clamp01(hold / HoldToSkip);
+            skipRing.fillAmount = skipping ? 1f : k;
+            if (skipping) skipPop = Mathf.MoveTowards(skipPop, 1f, dt * 4f);
+            float press = hold > 0f ? 0.9f : 1f;
+            skipKey.rectTransform.localScale = Vector3.one * (press + 0.25f * Mathf.Sin(skipPop * Mathf.PI));
+            skipKey.color = Color.Lerp(new Color(0.95f, 0.93f, 0.97f), new Color(0.98f, 0.85f, 0.5f), k);
+            skipLabel.color = Color.Lerp(new Color(1f, 0.96f, 0.9f), new Color(0.98f, 0.85f, 0.5f), k);
         }
 
         void UpdateAudio()

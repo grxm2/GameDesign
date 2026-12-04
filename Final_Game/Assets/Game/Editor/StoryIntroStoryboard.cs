@@ -319,8 +319,8 @@ namespace SkyIsle.EditorTools
                 {
                     var title = new StoryLayer
                     {
-                        name = "Title", image = logo, depth = Mathf.Max(2f, s.focus * 0.45f), size = 0.32f, offset = new Vector2(0f, 0.27f),
-                        hasPivot = true, pivot = new Vector2(0f, 0.27f),
+                        name = "Title", image = logo, depth = Mathf.Max(2f, s.focus * 0.45f), size = 0.32f, offset = new Vector2(0f, 0.02f),   // centred on screen
+                        hasPivot = true, pivot = new Vector2(0f, 0.02f),
                     };
                     title.actions.Add(Act(StoryActionType.Pop, 0.58f, 0.9f, 1f, sound: "music.final_clear", burst: StoryBurst.Sparkle));
                     p.layers.Add(title);
