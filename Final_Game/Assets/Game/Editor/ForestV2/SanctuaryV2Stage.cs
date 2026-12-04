@@ -61,25 +61,12 @@ namespace SkyIsle.EditorTools
             StageKit.KeepClear(ctx, at, 2.2f, 1.6f);
         }
 
-        /// <summary>A pad that counts weight (or a Giant): model sunk so its top sits just above the ground, trigger zone, glow.</summary>
+        /// <summary>A pad that counts weight (or a Giant): a large lava-stone floor button (FloorButtonKit; rel is unused).</summary>
         static WeightPlate Pad(StageContext ctx, string rel, Transform parent, string name, Vector3 localPos, float required, bool giantOnly,
-                               Vector3 zoneCenter, Vector3 zoneSize, Color color, string tooLight, float sink = 0.26f)
+                               Vector3 zoneCenter, Vector3 zoneSize, Color color, string tooLight)
         {
-            var root = Empty(parent, name, localPos);
-            var model = BiomeKit.Model(ctx, rel, root.transform, new Vector3(0, -sink, 0), 0f, 1f, "Model", false);
-            var zone = Empty(root.transform, "Zone", Vector3.zero);
-            BiomeKit.Box(zone, zoneCenter, zoneSize, true);
-            zone.AddComponent<WeightZone>();
-            var wp = zone.AddComponent<WeightPlate>();
-            wp.requiredWeight = required;
-            wp.giantOnly = giantOnly;
-            wp.plateAnimation = null;
-            wp.pressTop = BiomeKit.Part(model, "Top");
-            wp.pressDepth = 0.08f;
-            wp.idleColor = color;
-            wp.glow = BiomeKit.Glow(root, new Vector3(0, 0.7f, 0), color, 3.4f, 1.5f);
-            wp.tooLightHint = tooLight;
-            return wp;
+            return FloorButtonKit.Plate(ctx, parent, name, localPos, FloorButtonKit.Size.Large, color, required, giantOnly, tooLight,
+                zoneSize: zoneSize, zoneCenter: zoneCenter);
         }
 
         /// <summary>One of the modeler's mirrors (Stand + Mirror). The Mirror part is wrapped in a pivot at its centre that MirrorTurner turns.</summary>

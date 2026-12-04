@@ -476,25 +476,88 @@ namespace SkyIsle.EditorTools
 
         // ================================================================== plates, solve, UI
 
-        /// <summary>Pressure plate: the slab grinds down and seats with a stone thud and a latch (or springs back up).</summary>
-        public static float[] Plate(bool down)
+        /// <summary>Pressure plates without their own size (seats, perches) use the medium stone button.</summary>
+        public static float[] Plate(bool down) => StoneButton(1, down, 0);
+
+        static readonly float[] StoneFormants = { 140f, 410f, 980f };
+
+        /// <summary>A thick, slow bubble in molten stone: a low tone that rises as it pops, with a soft wet click.</summary>
+        static void Bubble(float[] s, float t0, float f0, float dur, float amp, System.Random rng)
         {
-            var r = new System.Random(down ? 901 : 902);
-            var s = Buffer(0.65f);
+            int start = Mathf.Max(0, (int)(t0 * Rate));
+            int n = Mathf.Min(s.Length - start, (int)(dur * Rate));
+            float phase = 0f;
+            var lp = new LowPass(900f);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate, k = t / dur;
+                phase += 2f * Mathf.PI * f0 * (1f + 1.4f * k * k) / Rate;
+                float env = Mathf.Sin(Mathf.PI * Mathf.Min(1f, k * 1.15f)) * (1f - 0.5f * k);
+                float pop = k > 0.86f ? lp.Run(Noise(rng)) * (1f - k) * 18f : 0f;
+                s[start + i] += (Mathf.Sin(phase) * env + pop) * amp;
+            }
+        }
+
+        /// <summary>
+        /// Lava-stone floor button. Size 0 small switch, 1 plate, 2 heavy plate: bigger stones sound lower and
+        /// slower. Down: the thick cap squeezes into its socket (a slow stone groan over a gritty scrape), seats
+        /// with a dull slab thud, and the molten seam under it burps a couple of slow bubbles and sizzles.
+        /// Up: the stone drags itself back out and knocks against the rim.
+        /// </summary>
+        public static float[] StoneButton(int size, bool down, int variant)
+        {
+            size = Mathf.Clamp(size, 0, 2);
+            var r = new System.Random((down ? 1201 : 1251) + size * 17 + variant * 101);
+            float fs = new[] { 1.45f, 1f, 0.74f }[size];          // pitch: small stones ring higher
+            float slow = new[] { 0.75f, 1f, 1.25f }[size];        // big stones take longer
+            float[] grit = new float[StoneGrit.Length];
+            for (int k = 0; k < grit.Length; k++) grit[k] = StoneGrit[k] * fs * Range(r, 0.94f, 1.06f);
+            float[] form = new float[StoneFormants.Length];
+            for (int k = 0; k < form.Length; k++) form[k] = StoneFormants[k] * fs * Range(r, 0.95f, 1.05f);
+
             if (down)
             {
-                Grind(s, 0f, 0.2f, StoneGrit, 0.5f, r, 40f, 90f, 0.03f, 0.05f);
-                Impact(s, 0.17f, Slab, 92f, 0.9f, r, 0.8f, 0.7f, 1800f);
-                Thump(s, 0.17f, 80f, 45f, 14f, 0.5f, r, 0.8f);
-                Impact(s, 0.21f, Iron, 2300f, 0.12f, r, 0.08f, 0.7f, 9000f);
-                Grains(s, 0.18f, 0.3f, 300f, 800f, 3000f, 0.08f, r, 0.01f, 0.25f, 0.004f);
+                float squeeze = 0.34f * slow;
+                var s = Buffer(squeeze + 1.0f);
+                // the viscous drag: slow stick-slip groan that drags on as the cap sinks
+                Creak(s, 0f, squeeze, 46f * fs, 17f * fs, form, 0.55f, r, 0.05f, 0.08f);
+                Grind(s, 0.02f, squeeze * 0.9f, grit, 0.32f, r, 22f, 60f, 0.06f, 0.08f, 0.03f);
+                Rumble(s, 0f, squeeze + 0.1f, 160f * fs, 0.25f, r, 0.08f, 0.12f);
+                // seat: dull, heavy, slightly damped by the molten bed
+                Impact(s, squeeze, Slab, 82f * fs, 0.85f, r, 0.55f, 0.45f, 1300f);
+                Thump(s, squeeze, 74f * fs, 40f * fs, 12f, 0.6f, r, 0.7f);
+                // the molten seam answers: two or three slow bubbles and a soft sizzle
+                int bubbles = 2 + r.Next(2);
+                for (int b = 0; b < bubbles; b++)
+                    Bubble(s, squeeze + 0.06f + b * Range(r, 0.09f, 0.16f) * slow, Range(r, 130f, 230f) * fs, Range(r, 0.07f, 0.12f) * slow, 0.16f - b * 0.03f, r);
+                Hiss(s, squeeze + 0.03f, 0.55f * slow, 1800f, 6500f, 0.05f, r, 0.03f, 0.4f);
+                Grains(s, squeeze, 0.3f, 220f, 700f, 2600f, 0.05f, r, 0.01f, 0.22f, 0.004f);
+                return Finish(s, 0.8f, 1.4f);
             }
             else
             {
-                Grind(s, 0f, 0.22f, StoneGrit, 0.35f, r, 60f, 130f, 0.04f, 0.06f);
-                Impact(s, 0.2f, Stone, 210f, 0.55f, r, 1f, 0.6f, 4000f);
+                float drag = 0.42f * slow;
+                var s = Buffer(drag + 0.5f);
+                // the cap pulls itself back out of the sticky bed: a suck, then a rising groan
+                Bubble(s, 0f, 110f * fs, 0.1f * slow, 0.12f, r);
+                Creak(s, 0.04f, drag, 15f * fs, 38f * fs, form, 0.42f, r, 0.1f, 0.1f);
+                Grind(s, 0.06f, drag * 0.85f, grit, 0.22f, r, 28f, 75f, 0.1f, 0.1f, 0.025f);
+                Impact(s, drag + 0.02f, Stone, 190f * fs, 0.4f, r, 0.9f, 0.5f, 3200f);
+                return Finish(s, 0.62f, 1.5f);
             }
-            return Finish(s, down ? 0.75f : 0.7f, down ? 1f : 1.5f);
+        }
+
+        /// <summary>Someone too light stands on a heavy button: the stone shifts a hair in its bed and gives up.</summary>
+        public static float[] StoneButtonNudge(int variant)
+        {
+            var r = new System.Random(1301 + variant * 31);
+            var s = Buffer(0.45f);
+            float[] form = { 150f * Range(r, 0.95f, 1.05f), 430f, 1000f };
+            Creak(s, 0f, 0.16f, 34f, 20f, form, 0.4f, r, 0.03f, 0.06f);
+            Grind(s, 0f, 0.14f, StoneGrit, 0.16f, r, 25f, 60f, 0.03f, 0.05f);
+            Impact(s, 0.15f, Stone, 150f, 0.25f, r, 0.8f, 0.4f, 2200f);
+            Bubble(s, 0.2f, Range(r, 150f, 200f), 0.08f, 0.08f, r);
+            return Finish(s, 0.5f, 1.3f);
         }
 
         /// <summary>Puzzle solved: a mechanism clunks home and tuned stones ring out a rising chord.</summary>

@@ -207,18 +207,13 @@ namespace SkyIsle.EditorTools
         /// <summary>Floor switch as a weight sensor (anyone counts), so it can drive a PuzzleLink. The cap sinks.</summary>
         static WeightPlate SwitchSensor(StageContext ctx, Vector3 at, string name, string hint)
         {
-            var root = Group(ctx, name, at);
-            var model = BiomeKit.Model(ctx, R + "SwitchButton", root, new Vector3(0, -0.14f, 0), 0f, 1f, "Model", false);
-            var zone = new GameObject("Zone");
-            zone.transform.SetParent(root, false);
-            BiomeKit.Box(zone, new Vector3(0, 0.6f, 0), new Vector3(1.3f, 1.2f, 1.3f), true);
-            zone.AddComponent<WeightZone>();
-            var wp = zone.AddComponent<WeightPlate>();
-            wp.requiredWeight = 0.05f;
-            wp.pressTop = BiomeKit.Part(model, "Cap");
-            wp.pressDepth = 0.09f;
-            wp.glow = BiomeKit.Glow(root.gameObject, new Vector3(0, 0.5f, 0), new Color(1f, 0.8f, 0.45f), 2.6f, 1.1f);
-            wp.tooLightHint = hint;
+            // a small lava-stone button (FloorButtonKit) under its own group, as before (RevealCueKit uses transform.parent)
+            var group = Group(ctx, name, at);
+            var wp = FloorButtonKit.Plate(ctx, group, "Button", Vector3.zero, FloorButtonKit.Size.Small, new Color(1f, 0.66f, 0.3f),
+                0.05f, false, hint, pips: 0, zoneSize: new Vector3(1.3f, 1.2f, 1.3f));
+            wp.transform.parent.GetComponent<StoneButton>().latch = true;     // the stair it builds stays built
+            // keep the old shape: the plate's Zone directly under the named group
+            wp.transform.SetParent(group, true);
             StageKit.KeepClear(ctx, at, 1.1f, 1.1f);
             return wp;
         }

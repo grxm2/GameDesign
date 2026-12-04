@@ -4,7 +4,7 @@ Level = loudest 400 ms of the clip (dBFS, low end trimmed), averaged over variat
 
 | sound | bus | clip level | target | volume before | volume after | result | note |
 |---|---|---|---|---|---|---|---|
-| ui.click | UI | -19.7 | -26 | 1.00 | 0.48 | -26.0 |  |
+| ui.click | UI | -19.7 | -26 | 0.48 | 0.48 | -26.0 |  |
 | stage.clear | SFX | -15.3 | -19 | 0.65 | 0.65 | -19.0 |  |
 | pickup | SFX | -19.8 | -23 | 0.69 | 0.69 | -23.0 |  |
 | door.unlock | SFX | -19.1 | -23 | 0.64 | 0.64 | -23.0 |  |
@@ -23,9 +23,9 @@ Level = loudest 400 ms of the clip (dBFS, low end trimmed), averaged over variat
 | ability.heavy | SFX | -20.8 | -24 | 0.69 | 0.69 | -24.0 |  |
 | ability.light | SFX | -17.3 | -24 | 0.46 | 0.46 | -24.0 |  |
 | ability.normal | SFX | -23.4 | -24 | 0.93 | 0.93 | -24.0 |  |
-| ability.blocked | SFX | -19.3 | -24 | 1.00 | 0.58 | -24.0 |  |
-| plate.down | SFX | -24.1 | -26 | 0.80 | 0.80 | -26.0 |  |
-| plate.up | SFX | -20.3 | -26 | 1.00 | 0.52 | -26.0 |  |
+| ability.blocked | SFX | -19.3 | -24 | 0.58 | 0.58 | -24.0 |  |
+| plate.down | SFX | -20.0 | -26 | 0.50 | 0.50 | -26.0 |  |
+| plate.up | SFX | -20.0 | -26 | 0.50 | 0.50 | -26.0 |  |
 | puzzle.solve | SFX | -15.3 | -19 | 0.65 | 0.65 | -19.0 |  |
 | ui.hover | UI | -23.4 | -26 | 0.74 | 0.74 | -26.0 |  |
 | amb.bird | Ambience | -16.5 | -32 | 0.17 | 0.17 | -32.0 |  |
@@ -48,29 +48,36 @@ Level = loudest 400 ms of the clip (dBFS, low end trimmed), averaged over variat
 | music.stage3 | Music | -12.0 | -22 | 0.31 | 0.31 | -22.0 |  |
 | music.stage_clear | Music | -13.0 | -16 | 0.71 | 0.71 | -16.0 |  |
 | music.final_clear | Music | -12.0 | -16 | 0.63 | 0.63 | -16.0 |  |
-| vine.launch | SFX | -18.5 | -24 | 1.00 | 0.53 | -24.0 |  |
+| vine.launch | SFX | -18.5 | -24 | 0.53 | 0.53 | -24.0 |  |
 | vine.pop | SFX | -26.9 | -30 | 0.70 | 0.70 | -30.0 |  |
 | wake.launch | SFX | -20.9 | -22 | 0.88 | 0.88 | -22.0 |  |
 | wake.rumble | SFX | -18.6 | -22 | 0.67 | 0.67 | -22.0 |  |
 | wake.whoosh | SFX | -18.0 | -22 | 0.63 | 0.63 | -22.0 |  |
-| glyph.reader | SFX | -19.3 | -26 | 1.00 | 0.46 | -26.0 |  |
+| glyph.reader | SFX | -19.3 | -26 | 0.46 | 0.46 | -26.0 |  |
 | glyph.right | SFX | -19.6 | -23 | 0.67 | 0.67 | -23.0 |  |
-| glyph.wrong | SFX | -19.6 | -26 | 1.00 | 0.48 | -26.0 |  |
+| glyph.wrong | SFX | -19.6 | -26 | 0.48 | 0.48 | -26.0 |  |
 | mirror.turn | SFX | -24.0 | -25 | 0.89 | 0.89 | -25.0 |  |
 | mushroom.slam | SFX | -19.8 | -22 | 0.78 | 0.78 | -22.0 |  |
 | sand.pump | SFX | -18.8 | -22 | 0.69 | 0.69 | -22.0 |  |
-| glass.shatter | SFX | -16.3 | -21 | 1.00 | 0.58 | -21.0 |  |
+| glass.shatter | SFX | -16.3 | -21 | 0.58 | 0.58 | -21.0 |  |
 | glass.assemble | SFX | -17.8 | -23 | 0.55 | 0.55 | -23.0 |  |
 | glass.ready | SFX | -20.5 | -23 | 0.75 | 0.75 | -23.0 |  |
 | bridge.harden | SFX | -28.3 | -33 | 0.58 | 0.58 | -33.0 |  |
 | segment.form | SFX | -22.7 | -28 | 0.55 | 0.55 | -28.0 |  |
 | stone.roll | SFX | -19.3 | -24 | 0.58 | 0.58 | -24.0 |  |
-| sunseal.winch | SFX | -15.7 | -22 | 1.00 | 0.48 | -22.0 |  |
-| sunseal.knock | SFX | -20.1 | -25 | 1.00 | 0.57 | -25.0 |  |
+| sunseal.winch | SFX | -15.7 | -22 | 0.48 | 0.48 | -22.0 |  |
+| sunseal.knock | SFX | -20.1 | -25 | 0.57 | 0.57 | -25.0 |  |
 | sunseal.ignite | SFX | -18.9 | -22 | 0.70 | 0.70 | -22.0 |  |
-| sunseal.turn | SFX | -16.9 | -22 | 1.00 | 0.56 | -22.0 |  |
+| sunseal.turn | SFX | -16.9 | -22 | 0.56 | 0.56 | -22.0 |  |
 | stair.beacon | SFX | -16.0 | -23 | 0.45 | 0.45 | -23.0 |  |
 | stair.assemble | SFX | -19.1 | -23 | 0.64 | 0.64 | -23.0 |  |
 | stair.settle | SFX | -27.9 | -30 | 0.79 | 0.79 | -30.0 |  |
+| button.down.s | SFX | -18.2 | -25 | 0.46 | 0.46 | -25.0 |  |
+| button.down.m | SFX | -19.8 | -25 | 0.55 | 0.55 | -25.0 |  |
+| button.down.l | SFX | -20.2 | -25 | 0.58 | 0.58 | -25.0 |  |
+| button.up.s | SFX | -20.8 | -28 | 0.44 | 0.44 | -28.0 |  |
+| button.up.m | SFX | -20.0 | -28 | 0.40 | 0.40 | -28.0 |  |
+| button.up.l | SFX | -19.9 | -28 | 0.39 | 0.39 | -28.0 |  |
+| button.nudge | SFX | -26.2 | -30 | 0.64 | 0.64 | -30.0 |  |
 
-68 sounds, 10 volumes changed, 0 too quiet at full volume.
+75 sounds, 0 volumes changed, 0 too quiet at full volume.
