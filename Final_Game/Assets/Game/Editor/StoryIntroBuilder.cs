@@ -43,7 +43,7 @@ namespace SkyIsle.EditorTools
             string task = File.ReadAllText(TaskFile).Trim();
             File.Delete(TaskFile);
             Debug.Log("[StoryIntro] Requested task: " + task);
-            if (task.Contains("scout")) { StoryCapture.Run(true); return; }
+            if (task.Contains("scout")) { StoryCapture.Run(true, task.Contains("end") ? "end_" : ""); return; }
             if (task.Contains("capture"))
             {
                 // capture → paint → rebuild the story, then (optionally) play it through
@@ -53,7 +53,9 @@ namespace SkyIsle.EditorTools
             }
             if (task.Contains("reset")) Build(true);
             else if (task.Contains("build")) Build(false);
-            if (task.Contains("flow")) RunFlowTest();
+            if (task.Contains("endflow")) RunEndFlowTest();
+            else if (task.Contains("flow")) RunFlowTest();
+            else if (task.Contains("endtest")) RunTest(true);
             else if (task.Contains("test")) RunTest();
         }
 
@@ -110,9 +112,37 @@ namespace SkyIsle.EditorTools
             }
 
             ApplyLooks(data);
-            BuildScene(data);
-            AddToBuildSettings();
+            BuildScene(data, ScenePath, "Story Intro");
+            AddToBuildSettings(ScenePath);
             Debug.Log("[StoryIntro] Built: " + ScenePath + " · data " + DataPath);
+            BuildEnding(reset);
+        }
+
+        const string EndingDataPath = Dir + "/StoryEnding_Data.asset";
+        static string EndingScenePath => PuzzleGameMenu.ScenePath(StoryIntroPlayer.EndingSceneName);
+
+        /// <summary>The ending story (after the last stage), from the captured end_* shots. Skipped until they exist.</summary>
+        static void BuildEnding(bool reset)
+        {
+            var captured = StoryCapture.Load();
+            var data = AssetDatabase.LoadAssetAtPath<StoryIntroData>(EndingDataPath);
+            if (!data && !HasEndingShots(captured)) { Debug.Log("[StoryIntro] No end_* shots captured yet — ending not built."); return; }
+            if (!data || reset)
+            {
+                if (!data)
+                {
+                    data = ScriptableObject.CreateInstance<StoryIntroData>();
+                    AssetDatabase.CreateAsset(data, EndingDataPath);
+                }
+                ApplyLooks(data);
+                if (HasEndingShots(captured)) FillEndingStory(data, captured);
+                EditorUtility.SetDirty(data);
+                AssetDatabase.SaveAssets();
+            }
+            ApplyLooks(data);
+            BuildScene(data, EndingScenePath, "Story Ending");
+            AddToBuildSettings(EndingScenePath);
+            Debug.Log("[StoryIntro] Built ending: " + EndingScenePath + " · data " + EndingDataPath);
         }
 
         static Texture2D Tex(string path) => AssetDatabase.LoadAssetAtPath<Texture2D>(path);
@@ -137,11 +167,11 @@ namespace SkyIsle.EditorTools
             }
         }
 
-        static void BuildScene(StoryIntroData data)
+        static void BuildScene(StoryIntroData data, string scenePath, string playerName)
         {
             // Built in an additive scene, so whatever the user has open stays open and untouched.
-            // If the intro scene itself is open, it is rebuilt in place.
-            var scene = SceneManager.GetSceneByPath(ScenePath);
+            // If the story scene itself is open, it is rebuilt in place.
+            var scene = SceneManager.GetSceneByPath(scenePath);
             bool inPlace = scene.IsValid() && scene.isLoaded;
             if (inPlace)
                 foreach (var root in scene.GetRootGameObjects()) UnityEngine.Object.DestroyImmediate(root);
@@ -164,22 +194,22 @@ namespace SkyIsle.EditorTools
             grade.grain = 0.035f;
             grade.bloomIntensity = 0.45f;
 
-            var playerGo = new GameObject("Story Intro");
+            var playerGo = new GameObject(playerName);
             var player = playerGo.AddComponent<StoryIntroPlayer>();
             player.data = data;
             player.cam = cam;
 
             SceneManager.MoveGameObjectToScene(camGo, scene);
             SceneManager.MoveGameObjectToScene(playerGo, scene);
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorSceneManager.SaveScene(scene, scenePath);
             if (!inPlace) EditorSceneManager.CloseScene(scene, true);
         }
 
-        static void AddToBuildSettings()
+        static void AddToBuildSettings(string scenePath)
         {
             var list = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-            if (list.Exists(s => s.path == ScenePath)) return;
-            list.Add(new EditorBuildSettingsScene(ScenePath, true));
+            if (list.Exists(s => s.path == scenePath)) return;
+            list.Add(new EditorBuildSettingsScene(scenePath, true));
             EditorBuildSettings.scenes = list.ToArray();
         }
 
@@ -640,19 +670,31 @@ namespace SkyIsle.EditorTools
         static int testFrame;
         static float testStart;
         static int shotIndex;
-        static readonly float[] ShotTimes = { 4.5f, 9.3f, 13.9f, 22f, 29.6f, 38.3f, 47.4f, 52f };
+        static readonly float[] IntroShotTimes = { 4.5f, 9.3f, 13.9f, 22f, 29.6f, 38.3f, 47.4f, 52f };
+        static readonly float[] EndingShotTimes = { 1.2f, 5.5f, 13f, 16.5f, 23.5f, 30f, 37f, 44f, 50.5f, 55f };
+        static bool TestingEnding => SessionState.GetBool(TestKey + ".Ending", false);
+        static float[] ShotTimes => TestingEnding ? EndingShotTimes : IntroShotTimes;
+        static string ShotPrefix => TestingEnding ? "end_shot_" : "shot_";
         static readonly List<string> testErrors = new List<string>();
 
-        public static void RunTest()
+        [MenuItem("Tools/Puzzle Game/Story Intro/Run story ending test (screenshots)", priority = 85)]
+        public static void RunEndingTest() => RunTest(true);
+
+        public static void RunTest() => RunTest(false);
+
+        public static void RunTest(bool ending)
         {
             if (EditorApplication.isPlaying) { Debug.LogWarning("[StoryIntro] Stop Play mode first."); return; }
             if (!File.Exists(ScenePath)) Build(false);
+            string path = ending ? EndingScenePath : ScenePath;
+            if (!File.Exists(path)) { Debug.LogWarning("[StoryIntro] No scene at " + path); return; }
             var active = EditorSceneManager.GetActiveScene();
             if (active.isDirty && !Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             SessionState.SetString(TestKey + ".Return", active.path);
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            SessionState.SetBool(TestKey + ".Ending", ending);
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             Directory.CreateDirectory(ReportDir);
-            foreach (var f in Directory.GetFiles(ReportDir, "shot_*.png")) File.Delete(f);
+            foreach (var f in Directory.GetFiles(ReportDir, ShotPrefix + "*.png")) File.Delete(f);
             SessionState.SetBool(TestKey, true);
             testFrame = 0;
             shotIndex = 0;
@@ -683,24 +725,29 @@ namespace SkyIsle.EditorTools
                 if (FlowTick(t)) FinishFlow(t);
                 return;
             }
+            if (SessionState.GetBool(EndFlowKey, false))
+            {
+                if (EndFlowTick(t)) FinishEndFlow(t);
+                return;
+            }
             if (shotIndex < ShotTimes.Length && t >= ShotTimes[shotIndex])
             {
-                ScreenCapture.CaptureScreenshot($"{ReportDir}/shot_{shotIndex + 1}_{ShotTimes[shotIndex]:0.#}s.png");
+                ScreenCapture.CaptureScreenshot($"{ReportDir}/{ShotPrefix}{shotIndex + 1}_{ShotTimes[shotIndex]:0.#}s.png");
                 shotIndex++;
             }
             bool done = shotIndex >= ShotTimes.Length && t > ShotTimes[ShotTimes.Length - 1] + 1f;
-            if (!done && t < 60f) return;
+            if (!done && t < 66f) return;
 
             Application.logMessageReceived -= OnLog;
             var sb = new StringBuilder();
-            sb.AppendLine("# Story intro test");
+            sb.AppendLine(TestingEnding ? "# Story ending test" : "# Story intro test");
             sb.AppendLine();
             sb.AppendLine($"- Ran {t:0.0} s, {shotIndex} screenshots in {ReportDir}");
             sb.AppendLine($"- Scene at the end: {SceneManager.GetActiveScene().name} (should be {GameFlow.MainMenuScene} once the story is over)");
             sb.AppendLine($"- Errors: {testErrors.Count}");
             foreach (var e in testErrors) sb.AppendLine("  - " + e.Replace("\n", " "));
-            File.WriteAllText($"{ReportDir}/Test.md", sb.ToString());
-            Debug.Log("[StoryIntro] Test finished: " + testErrors.Count + " errors. " + ReportDir + "/Test.md");
+            File.WriteAllText($"{ReportDir}/{(TestingEnding ? "EndingTest" : "Test")}.md", sb.ToString());
+            Debug.Log("[StoryIntro] Test finished: " + testErrors.Count + " errors. " + ReportDir + (TestingEnding ? "/EndingTest.md" : "/Test.md"));
             SessionState.SetBool(TestKey, false);
             EditorApplication.update -= TestTick;
             EditorApplication.ExitPlaymode();
@@ -805,6 +852,118 @@ namespace SkyIsle.EditorTools
             File.WriteAllText($"{ReportDir}/FlowTest.md", sb.ToString());
             Debug.Log("[StoryIntro] Flow test finished. " + ReportDir + "/FlowTest.md");
             SessionState.SetBool(FlowKey, false);
+            SessionState.SetBool(TestKey, false);
+            EditorApplication.update -= TestTick;
+            EditorApplication.ExitPlaymode();
+        }
+
+        // ------------------------------------------------------------------ end flow test: Stage 3 portal → tunnel → ending story
+
+        const string EndFlowKey = "SkyIsle.StoryEndingFlowTest";
+        static float endTeleportAt = -1f, endLoadedAt = -1f;
+        static int endShot;
+        static bool endSawPortal, endSawTunnel;
+
+        [MenuItem("Tools/Puzzle Game/Story Intro/Run Stage 3 → ending flow test", priority = 86)]
+        public static void RunEndFlowTest()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogWarning("[StoryIntro] Stop Play mode first."); return; }
+            var active = EditorSceneManager.GetActiveScene();
+            if (active.isDirty && !Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            SessionState.SetString(TestKey + ".Return", active.path);
+            EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[GameFlow.StageScenes.Length - 1]), OpenSceneMode.Single);
+            Directory.CreateDirectory(ReportDir);
+            foreach (var f in Directory.GetFiles(ReportDir, "endflow_*.png")) File.Delete(f);
+            flowLog.Clear();
+            testErrors.Clear();
+            testFrame = 0;
+            endTeleportAt = endLoadedAt = -1f;
+            endShot = 0;
+            endSawPortal = endSawTunnel = false;
+            SessionState.SetInt(EndFlowKey + ".Progress", GameFlow.HighestUnlocked); // put back afterwards
+            SessionState.SetBool(EndFlowKey, true);
+            SessionState.SetBool(TestKey, true);
+            EditorApplication.update -= TestTick;
+            EditorApplication.update += TestTick;
+            EditorApplication.EnterPlaymode();
+        }
+
+        static void EndShot(string name) => ScreenCapture.CaptureScreenshot($"{ReportDir}/endflow_{++endShot}_{name}.png");
+
+        static bool EndFlowTick(float t)
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            if (endTeleportAt < 0f)
+            {
+                if (t < 5f) return false;
+                // the exit gate only appears once the stage is solved: show it (its Start registers the exit)
+                var portalObj = UnityEngine.Object.FindAnyObjectByType<ExitPortal>(FindObjectsInactive.Include);
+                if (portalObj && !portalObj.gameObject.activeInHierarchy)
+                {
+                    for (var p = portalObj.transform; p; p = p.parent) if (!p.gameObject.activeSelf) p.gameObject.SetActive(true);
+                    flowLog.Add("- Exit gate was hidden (stage unsolved) — shown for the test");
+                    return false; // let its Start run
+                }
+                // walk both kids into the exit arch
+                var coop = UnityEngine.Object.FindAnyObjectByType<LocalCoopSession>();
+                var exit = coop ? typeof(LocalCoopSession).GetField("exit", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(coop) as Collider : null;
+                if (!coop || !exit) { flowLog.Add("- [ ] Stage 3 has a co-op session and an exit (none found)"); return true; }
+                // the exit only opens once the stage is solved: open it for the test
+                if (!exit.enabled || !exit.gameObject.activeInHierarchy)
+                {
+                    exit.enabled = true;
+                    for (var p = exit.transform; p; p = p.parent) if (!p.gameObject.activeSelf) p.gameObject.SetActive(true);
+                    flowLog.Add("- Exit was still closed (stage unsolved) — opened it for the test");
+                }
+                foreach (var kid in new[] { coop.First, coop.Second })
+                {
+                    if (!kid) continue;
+                    var body = kid.GetComponent<Rigidbody>();
+                    kid.transform.position = exit.bounds.center;
+                    if (body) { body.position = exit.bounds.center; body.linearVelocity = Vector3.zero; }
+                }
+                endTeleportAt = t;
+                flowLog.Add($"- Kids placed in the exit arch at {t:0.0} s");
+                return false;
+            }
+            float since = t - endTeleportAt;
+            endSawPortal |= PortalEntry.Running;
+            endSawTunnel |= PortalTunnel.Active != null;
+            if (endShot == 0 && since > 1.2f) EndShot("pull");
+            if (endShot == 1 && since > 3.6f) EndShot("tunnel");
+            if (endShot == 2 && since > 5.6f) EndShot("rush");
+            if (scene == StoryIntroPlayer.EndingSceneName && endLoadedAt < 0f)
+            {
+                endLoadedAt = t;
+                flowLog.Add($"- Ending scene loaded {since:0.0} s after entering the arch");
+            }
+            if (endLoadedAt >= 0f)
+            {
+                if (endShot <= 3 && t - endLoadedAt > 0.4f) { while (endShot < 3) endShot++; EndShot("ending_in"); }
+                if (endShot == 4 && t - endLoadedAt > 3.5f) EndShot("ending_open");
+                return endShot >= 5 && t - endLoadedAt > 4f;
+            }
+            return since > 25f; // never got there
+        }
+
+        static void FinishEndFlow(float t)
+        {
+            Application.logMessageReceived -= OnLog;
+            var sb = new StringBuilder("# Stage 3 portal → ending flow test\n\n");
+            foreach (var l in flowLog) sb.AppendLine(l);
+            void Check(bool ok, string what) => sb.AppendLine($"- [{(ok ? "x" : " ")}] {what}");
+            Check(endSawPortal, "The portal pulled the kids in (PortalEntry ran)");
+            Check(endSawTunnel, "The portal tunnel opened");
+            Check(endLoadedAt >= 0f, "The ending story scene loaded");
+            Check(Time.timeScale == 1f, $"Time runs in the ending (timeScale {Time.timeScale})");
+            Check(GameFlow.HighestUnlocked >= GameFlow.StageScenes.Length, $"Progress saved (highest stage {GameFlow.HighestUnlocked})");
+            sb.AppendLine($"\nRan {t:0.0} s. Errors: {testErrors.Count}");
+            foreach (var e in testErrors) sb.AppendLine("  - " + e.Replace("\n", " "));
+            File.WriteAllText($"{ReportDir}/EndFlowTest.md", sb.ToString());
+            Debug.Log("[StoryIntro] End flow test finished. " + ReportDir + "/EndFlowTest.md");
+            PlayerPrefs.SetInt("SkyIsle.HighestStage", SessionState.GetInt(EndFlowKey + ".Progress", 1)); // the tester's own progress
+            PlayerPrefs.Save();
+            SessionState.SetBool(EndFlowKey, false);
             SessionState.SetBool(TestKey, false);
             EditorApplication.update -= TestTick;
             EditorApplication.ExitPlaymode();

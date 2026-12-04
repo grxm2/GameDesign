@@ -18,6 +18,14 @@ namespace SkyIsle
     public class StoryIntroPlayer : MonoBehaviour
     {
         public const string SceneName = "StoryIntro";
+        /// <summary>The ending story, played after the last stage's waygate (<see cref="PlayEndingAfterFinalStage"/>).</summary>
+        public const string EndingSceneName = "StoryEnding";
+
+        /// <summary>Set false to keep the old final-clear card instead of the ending story.</summary>
+        public static bool PlayEndingAfterFinalStage = true;
+
+        /// <summary>True when the last stage's portal should lead into the ending story.</summary>
+        public static bool EndingAvailable => PlayEndingAfterFinalStage && Application.CanStreamedLevelBeLoaded(EndingSceneName);
         const float PanelSpacing = 3000f;
         const float HoldToSkip = 1.0f, TapMax = 0.35f;
         static readonly string[] ThaiFonts = { "Leelawadee UI", "Leelawadee", "Tahoma", "Thonburi", "Noto Sans Thai", "Segoe UI", "Arial" };
@@ -475,7 +483,8 @@ namespace SkyIsle
             holdBar.localScale = new Vector3(0f, 1f, 1f);
 
             var blackRt = Stretch(new GameObject("Fade", typeof(Image), typeof(CanvasGroup)), root);
-            blackRt.GetComponent<Image>().color = Ink;
+            var fadeIn = data.fadeInColor; fadeIn.a = 1f;
+            blackRt.GetComponent<Image>().color = fadeIn;
             black = blackRt.GetComponent<CanvasGroup>();
             black.alpha = 1f;
             black.blocksRaycasts = false;
@@ -612,6 +621,13 @@ namespace SkyIsle
                 advance = false;
             }
             skipping = true;
+            var fadeImage = black.GetComponent<Image>();
+            if (fadeImage.color != Ink)
+            {
+                // skipped while still coming out of a coloured fade-in: go on from that colour
+                if (black.alpha > 0.02f) yield return Fade(black.alpha, 0f, 0.25f);
+                fadeImage.color = Ink;
+            }
             yield return Fade(black.alpha, 1f, data.fadeOutToBlack);
             Finish();
         }

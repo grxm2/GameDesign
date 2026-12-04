@@ -168,6 +168,8 @@ namespace SkyIsle
         [Tooltip("Cross-dissolve / ink wipe between panels, seconds.")]
         public float dissolve = 1.4f;
         public float fadeInFromBlack = 1.5f;
+        [Tooltip("Colour the story fades in from (the ending comes out of the portal's white flash). It always fades out to black.")]
+        public Color fadeInColor = new Color(0.04f, 0.035f, 0.05f, 1f);
         public float fadeOutToBlack = 1.6f;
         [Tooltip("Cinematic black bars, as a fraction of the screen height each.")]
         [Range(0f, 0.2f)] public float letterbox = 0.1f;

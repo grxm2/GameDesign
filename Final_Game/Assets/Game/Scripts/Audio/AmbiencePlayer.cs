@@ -30,6 +30,7 @@ namespace SkyIsle
                 case GameFlow.MainMenuScene:
                     return new Profile { bed = "amb.bed.sky", bedLevel = 0.8f, spots = new[] { new Spot("amb.bird", 1f) }, gap = new Vector2(6f, 14f) };
                 case StoryIntroPlayer.SceneName:
+                case StoryIntroPlayer.EndingSceneName:
                     return new Profile { bed = "amb.bed.sky", bedLevel = 0.5f };
                 case GameFlow.TutorialScene:
                     return new Profile { bed = "amb.bed.sky", spots = new[] { new Spot("amb.bird", 2f), new Spot("amb.leaves", 1f) }, gap = new Vector2(4f, 10f) };

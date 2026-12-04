@@ -170,6 +170,44 @@ namespace SkyIsle
             Destroy(gameObject);
         }
 
+        /// <summary>
+        /// Into a story scene (the ending): the tunnel rushes faster and faster into a white flash, the scene
+        /// loads under the white, and the story fades in from that same white (its data's fadeInColor).
+        /// </summary>
+        public void FlashTo(string scene)
+        {
+            if (warping) return;
+            warping = true;
+            DontDestroyOnLoad(gameObject);
+            StartCoroutine(FlashRoutine(scene));
+        }
+
+        IEnumerator FlashRoutine(string scene)
+        {
+            canvas.sortingOrder = 960;
+            var load = SceneManager.LoadSceneAsync(scene);
+            if (load != null) load.allowSceneActivation = false;
+            GameAudio.Play("wake.launch");
+            yield return Animate(2.2f, t =>
+            {
+                speed = Mathf.Lerp(0.9f, 12f, EaseIn(t));
+                Warp = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f, 0.7f, t));
+                Flash = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.6f, 1f, t));
+            });
+            Flash = 1f;
+            Time.timeScale = 1f;
+            if (load != null)
+            {
+                load.allowSceneActivation = true;
+                while (!load.isDone) yield return null;
+            }
+            else SceneManager.LoadScene(scene);
+            // the story starts under a white cover of its own; hold one frame so nothing pops, then leave
+            yield return null;
+            yield return null;
+            Destroy(gameObject);
+        }
+
         static IEnumerator Animate(float duration, System.Action<float> step)
         {
             float t = 0f;

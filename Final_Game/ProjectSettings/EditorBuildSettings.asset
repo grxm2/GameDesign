@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/StoryIntro.unity
     guid: 76425f6d2ae6c6b44a87b852ec1a69da
+  - enabled: 1
+    path: Assets/Game/Scenes/StoryEnding.unity
+    guid: 87659562c6bc0d04cb42d560c2ad0cbc
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

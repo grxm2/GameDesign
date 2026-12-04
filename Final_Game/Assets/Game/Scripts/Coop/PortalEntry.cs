@@ -177,6 +177,18 @@ namespace SkyIsle
             Vector2 from = vp.z > 0f ? new Vector2(Mathf.Clamp01(vp.x), Mathf.Clamp01(vp.y)) : new Vector2(0.5f, 0.5f);
             yield return tunnel.OpenFrom(from, 1.0f);
 
+            // The last stage: no card — the tunnel rushes on into the ending story.
+            var finalCard = panel ? panel.GetComponent<StageCompletePanel>() : null;
+            bool lastStage = (finalCard && finalCard.isFinal) || GameFlow.CurrentStage == GameFlow.StageScenes.Length;
+            if (lastStage && StoryIntroPlayer.EndingAvailable)
+            {
+                GameFlow.CinematicPlaying = false;
+                if (GameHUD.Instance) GameHUD.Instance.OnStageComplete(finalCard); // progress + final-clear stinger
+                yield return Wait(1.1f);
+                tunnel.FlashTo(StoryIntroPlayer.EndingSceneName);
+                yield break;
+            }
+
             // The stage-clear card appears inside the tunnel.
             GameFlow.CinematicPlaying = false;
             if (panel)

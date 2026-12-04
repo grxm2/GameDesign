@@ -220,7 +220,104 @@ namespace SkyIsle.EditorTools
                 c.points["gate"] = g;
                 return true;
             }},
+
+            // ---------------------------------------------------------------- the ending
+            new ShotDef { id = "end_seal", scene = "Stage3_CrystalSanctuary", fov = 36f, setup = c =>
+            {
+                c.Hide(c.soar); c.Hide(c.sink);
+                var orrery = UnityEngine.Object.FindAnyObjectByType<EclipseOrrery>();
+                var portal = UnityEngine.Object.FindAnyObjectByType<ExitPortal>();
+                if (!orrery) return false;
+                Vector3 sun = orrery.sun ? orrery.sun.position : BoundsOf(orrery.transform).max;
+                Vector3 gate = portal ? BoundsOf(GateRoot(portal.transform)).center : sun + Vector3.right * 4f;
+                Vector3 mid = (sun + gate) * 0.5f;
+                float span = Vector3.Distance(sun, gate);
+                c.Frame(mid - Vector3.up * 0.6f, c.baseYaw - 35f, 7f, span * 1.5f + 6f, 36f);
+                c.points["sun"] = sun;
+                c.points["gate"] = gate;
+                return true;
+            }},
+            new ShotDef { id = "end_web", scene = "Stage1_FloatingForest", fov = 40f, setup = c =>
+            {
+                c.Hide(c.soar); c.Hide(c.sink);
+                var b = LevelBounds();
+                float r = Mathf.Max(b.extents.x, b.extents.z);
+                c.Frame(b.center, c.baseYaw + 25f, 32f, r * 2.3f, 40f);
+                var arrival = GameObject.Find("ArrivalWaygate");
+                if (arrival) c.points["arrival"] = BoundsOf(arrival.transform).center;
+                var portal = UnityEngine.Object.FindAnyObjectByType<ExitPortal>();
+                if (portal) c.points["gate"] = BoundsOf(GateRoot(portal.transform)).center;
+                return true;
+            }},
+            new ShotDef { id = "end_bridge", scene = "Stage1_FloatingForest", fov = 36f, setup = c =>
+            {
+                c.Hide(c.soar); c.Hide(c.sink);
+                var vine = UnityEngine.Object.FindAnyObjectByType<VineBridgeGrow>();
+                if (!vine || !vine.bridge) return false;
+                ForceGrown(vine);
+                if (vine.ghost) c.Hide(vine.ghost.transform);
+                var bb = BoundsOf(vine.bridge.transform);
+                // look across the span, from the side nearer the usual game camera
+                Vector3 along = bb.size.x > bb.size.z ? Vector3.right : Vector3.forward;
+                float yaw = Vector3.SignedAngle(Vector3.forward, Vector3.Cross(Vector3.up, along), Vector3.up);
+                if (Mathf.Abs(Mathf.DeltaAngle(yaw, c.baseYaw)) > 90f) yaw += 180f;
+                float len = Mathf.Max(bb.size.x, bb.size.z);
+                c.Frame(bb.center + Vector3.up * 0.3f, yaw + 12f, 13f, len * 1.25f + 5f, 36f);
+                c.Element("bridge", vine.bridge.transform, bb.center);
+                c.ClearForeground((len * 1.25f + 5f) * 0.7f);
+                return true;
+            }},
+            new ShotDef { id = "end_sunset", scene = "Stage1_FloatingForest", fov = 40f, setup = c =>
+            {
+                var b = LevelBounds();
+                // the last island: walk on past the exit gate, away from the rest of the level, to open sky
+                var portal = UnityEngine.Object.FindAnyObjectByType<ExitPortal>();
+                if (!portal) return false;
+                Vector3 start = portal.transform.position;
+                var fwd = Flat(start - b.center);
+                float yaw = Vector3.SignedAngle(Vector3.forward, fwd, Vector3.up) + 12f;
+                fwd = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+                var right = Quaternion.Euler(0f, yaw, 0f) * Vector3.right;
+                Vector3 edge = start; bool found = false;
+                for (float s = 1.5f; s < 40f; s += 0.4f)
+                {
+                    var p = new Vector3(start.x, b.max.y + 8f, start.z) + fwd * s;
+                    if (GroundBelow(p, out var hit)) { edge = hit; found = true; }
+                    else if (found && s > 4f) break;
+                }
+                if (!found) return false;
+                Vector3 stand = edge - fwd * 1.1f;
+                Place(c.soar, stand - right * 0.55f + Vector3.up * 0.5f, yaw - 6f);
+                Place(c.sink, stand + right * 0.55f + Vector3.up * 0.5f, yaw + 6f);
+                Vector3 feet = Ground(stand + Vector3.up * 0.5f);
+                c.Frame(feet + Vector3.up * 1.5f + fwd * 3f, yaw, 3f, 8.5f, 40f);
+                c.Element("soar", c.soar, Ground(stand - right * 0.55f + Vector3.up * 0.5f));
+                c.Element("sink", c.sink, Ground(stand + right * 0.55f + Vector3.up * 0.5f));
+                c.points["horizon"] = feet + fwd * 60f + Vector3.up * 4f;
+                return true;
+            }},
         };
+
+        static bool GroundBelow(Vector3 from, out Vector3 point)
+        {
+            var hits = Physics.RaycastAll(from, Vector3.down, 60f, ~0, QueryTriggerInteraction.Ignore)
+                .Where(h => !IsPlayerCollider(h.collider)).OrderBy(h => h.distance).ToArray();
+            point = hits.Length > 0 ? hits[0].point : from;
+            return hits.Length > 0;
+        }
+
+        /// <summary>Shows the vine bridge fully grown (it normally grows when its switch is hit).</summary>
+        static void ForceGrown(VineBridgeGrow vine)
+        {
+            vine.enabled = false;
+            vine.bridge.SetActive(true);
+            if (vine.planks != null)
+                for (int i = 0; i < vine.planks.Length; i++)
+                    if (vine.planks[i]) vine.planks[i].localScale = vine.plankScale != null && i < vine.plankScale.Length ? vine.plankScale[i] : Vector3.one;
+            if (vine.posts) vine.posts.localScale = Vector3.one;
+            if (vine.unroll) vine.unroll.localScale = Vector3.one;
+            if (vine.gapBlockers != null) foreach (var g in vine.gapBlockers) if (g) g.SetActive(false);
+        }
 
         // ------------------------------------------------------------------ scene helpers
 
@@ -340,8 +437,9 @@ namespace SkyIsle.EditorTools
         [MenuItem("Tools/Puzzle Game/Story Intro/Capture story layers from the stages", priority = 91)]
         public static void CaptureMenu() => Run(false);
 
-        public static void Run(bool scoutOnly)
+        public static void Run(bool scoutOnly, string only = "")
         {
+            SessionState.SetString(Key + ".Only", only ?? "");
             if (EditorApplication.isPlaying) { Debug.LogWarning("[StoryCapture] Stop Play mode first."); return; }
             var active = EditorSceneManager.GetActiveScene();
             if (active.isDirty && !Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -373,6 +471,10 @@ namespace SkyIsle.EditorTools
             }
             if (EditorApplication.timeSinceStartup < waitUntil) return;
 
+            // a scout pass can be limited to shots whose id starts with a prefix (a full capture always takes all,
+            // because it rewrites the manifest)
+            string only = scout ? SessionState.GetString(Key + ".Only", "") : "";
+            while (only.Length > 0 && shotIndex < Shots.Length && !Shots[shotIndex].id.StartsWith(only)) shotIndex++;
             if (shotIndex >= Shots.Length) { Done(); return; }
             var def = Shots[shotIndex];
             if (SceneManager.GetActiveScene().name != def.scene)
@@ -766,6 +868,10 @@ namespace SkyIsle.EditorTools
         }
     }
 }
+
+
+
+
 
 
 
