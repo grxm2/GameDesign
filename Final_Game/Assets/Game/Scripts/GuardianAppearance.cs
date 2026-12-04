@@ -22,15 +22,11 @@ namespace SkyIsle
             tide = water;
         }
 
+        /// <summary>First player = Soar (height), second = Sink (weight).</summary>
         internal void Dress(bool second)
         {
-            var costume = second ? tide : ember;
             var rig = GetComponentInChildren<TrailKeeper>();
-            rig.transform.Find("Traveler_Coat_Head").GetComponent<MeshFilter>().sharedMesh = costume.body;
-            rig.leftArm.GetComponent<MeshFilter>().sharedMesh = costume.sleeve;
-            rig.rightArm.GetComponent<MeshFilter>().sharedMesh = costume.sleeve;
-            rig.leftLeg.GetComponent<MeshFilter>().sharedMesh = costume.boot;
-            rig.rightLeg.GetComponent<MeshFilter>().sharedMesh = costume.boot;
+            if (rig) rig.Show(second ? AbilityKind.Weight : AbilityKind.Height);
         }
     }
 }

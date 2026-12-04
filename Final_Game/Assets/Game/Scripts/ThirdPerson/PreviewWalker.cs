@@ -24,8 +24,12 @@ namespace SkyIsle
         Vector3 artRest, bodyRest = Vector3.one;
         readonly RaycastHit[] hits = new RaycastHit[8];
 
+        KidAnimator kid;
+        float lastHop;
+
         void Awake()
         {
+            kid = art ? art.GetComponentInChildren<KidAnimator>(true) : null;
             lengths = new float[path.Length];
             for (int i = 1; i < path.Length; i++)
             {
@@ -78,6 +82,16 @@ namespace SkyIsle
             {
                 hop = Mathf.Max(0f, hop - dt * 2.2f);
                 hopHeight = Mathf.Sin((1f - hop) * Mathf.PI) * 0.45f;
+            }
+            if (kid)
+            {
+                // the Sink & Soar rig animates itself; we only move the whole kid for the hop
+                if (art) art.localPosition = artRest + Vector3.up * hopHeight;
+                float vy = (hopHeight - lastHop) / Mathf.Max(dt, 0.0001f);
+                lastHop = hopHeight;
+                var m = new KidMotion { speed = walking ? speed : 0f, travel = walking ? speed * dt : 0f, stride = stride * 1.9f, grounded = hopHeight <= 0.001f, verticalSpeed = vy };
+                kid.Drive(m, dt);
+                return;
             }
             Pose(walking ? 1f : 0f, hopHeight);
         }

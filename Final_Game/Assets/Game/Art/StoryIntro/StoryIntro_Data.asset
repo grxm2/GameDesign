@@ -19,7 +19,7 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 0fd729d19a3b9b142b120de2a9254a81, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 137.24184
+      depth: 140.3255
       fillFrame: 0
       spanWidth: 0
       size: 1.2930381
@@ -37,11 +37,11 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 9e8a10e1b653b514f93198dae66829e9, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 49.20188
+      depth: 50.54134
       fillFrame: 0
       spanWidth: 0
-      size: 1.0977197
-      offset: {x: -0.018169153, y: -0.0976592}
+      size: 1.0931774
+      offset: {x: 0, y: -0.09993035}
       pivot: {x: 0, y: 0}
       hasPivot: 0
       drift: {x: 0, y: 0}
@@ -55,12 +55,12 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: b4c56b5308baaa1469efaf62929790ef, type: 3}
       tint: {r: 1, g: 0.85, b: 0.55, a: 0.7}
       additive: 1
-      depth: 79.11004
+      depth: 80.78693
       fillFrame: 0
       spanWidth: 0
       size: 0.35
-      offset: {x: 0.28173628, y: 0.3024265}
-      pivot: {x: 0.28173628, y: 0.3024265}
+      offset: {x: 0.28997827, y: 0.30251205}
+      pivot: {x: 0.28997827, y: 0.30251205}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -82,11 +82,11 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 07674b11b3360c94d93790ced55054c0, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 21.46903
+      depth: 22.953709
       fillFrame: 0
       spanWidth: 0
-      size: 0.25285405
-      offset: {x: -0.59049755, y: -0.52009207}
+      size: 0.22862852
+      offset: {x: -0.5481028, y: -0.5322048}
       pivot: {x: 0, y: 0}
       hasPivot: 0
       drift: {x: 0, y: 0}
@@ -112,12 +112,12 @@ MonoBehaviour:
     voiceDelay: 0.6
     duration: 8.5
     cameraFrom: {x: 0, y: 0, z: 0}
-    cameraTo: {x: 2.8592048, y: 0.7148012, z: 5.7184095}
+    cameraTo: {x: 2.9234476, y: 0.7308619, z: 5.846895}
     fovFrom: 38
     fovTo: 35
     rollFrom: -0.6
     rollTo: 0.6
-    background: {r: 0.89440835, g: 0.84510916, b: 0.8465123, a: 1}
+    background: {r: 0.90638864, g: 0.85403645, b: 0.8470431, a: 1}
     inkWipe: 0
     motes: 0.8
     moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
@@ -163,11 +163,11 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 25c5755ffb028ae4f94f62161d744014, type: 3}
       tint: {r: 0.82, g: 0.84, b: 0.96, a: 1}
       additive: 0
-      depth: 11.913157
+      depth: 11.805626
       fillFrame: 0
       spanWidth: 0
-      size: 1.0795506
-      offset: {x: -0.16427943, y: -0.10674378}
+      size: 0.9811343
+      offset: {x: -0.16503648, y: -0.1559519}
       pivot: {x: 0, y: 0}
       hasPivot: 0
       drift: {x: 0, y: 0}
@@ -216,7 +216,7 @@ MonoBehaviour:
     fovTo: 34
     rollFrom: 1
     rollTo: -1
-    background: {r: 0.80894953, g: 0.76425207, b: 0.8985275, a: 1}
+    background: {r: 0.81099033, g: 0.7662362, b: 0.8990709, a: 1}
     inkWipe: 1
     motes: 0.4
     moteColor: {r: 0.75, g: 0.8, b: 1, a: 0.45}
@@ -265,9 +265,9 @@ MonoBehaviour:
       depth: 5.5767326
       fillFrame: 0
       spanWidth: 0
-      size: 0.6700398
-      offset: {x: 0, y: -0.16944423}
-      pivot: {x: 0.00071534916, y: -0.32198384}
+      size: 0.6127846
+      offset: {x: 0.00077371794, y: -0.21354616}
+      pivot: {x: 0, y: -0.32179895}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -298,7 +298,7 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 41a35e899e77c134f9efac75ad1aa3a8, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 1.3834852
+      depth: 1.3839004
       fillFrame: 0
       spanWidth: 0
       size: 0.13462692
@@ -333,7 +333,7 @@ MonoBehaviour:
     fovTo: 32
     rollFrom: -0
     rollTo: 0
-    background: {r: 0.89435434, g: 0.845077, b: 0.84650815, a: 1}
+    background: {r: 0.9064139, g: 0.8540667, b: 0.84704924, a: 1}
     inkWipe: 1
     motes: 1.1
     moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
@@ -384,7 +384,7 @@ MonoBehaviour:
       spanWidth: 0
       size: 0.26770642
       offset: {x: 0.00077371794, y: -0.28240708}
-      pivot: {x: 0.00071534916, y: -0.28022018}
+      pivot: {x: 0, y: -0.28001243}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -409,9 +409,9 @@ MonoBehaviour:
       depth: 5.9218693
       fillFrame: 0
       spanWidth: 0
-      size: 0.628259
-      offset: {x: -0.010832051, y: -0.13153206}
-      pivot: {x: 0.00071534916, y: -0.2743195}
+      size: 0.5508872
+      offset: {x: 0.0069634616, y: -0.17795514}
+      pivot: {x: 0, y: -0.27410856}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -459,7 +459,7 @@ MonoBehaviour:
     fovTo: 32
     rollFrom: -0
     rollTo: 0
-    background: {r: 0.9111979, g: 0.8598269, b: 0.8511734, a: 1}
+    background: {r: 0.9062634, g: 0.85628253, b: 0.8507701, a: 1}
     inkWipe: 1
     motes: 0.9
     moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
@@ -487,11 +487,11 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 1adc3749e682b6a4fa764a09c296222a, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 8.59951
+      depth: 8.654691
       fillFrame: 0
       spanWidth: 0
-      size: 1.2712151
-      offset: {x: 0, y: -0.017592026}
+      size: 1.3063991
+      offset: {x: 0, y: 0}
       pivot: {x: 0, y: 0}
       hasPivot: 0
       drift: {x: 0, y: 0}
@@ -510,7 +510,7 @@ MonoBehaviour:
       spanWidth: 0
       size: 0.23252068
       offset: {x: -0.0015297413, y: -0.24628836}
-      pivot: {x: 0.0007079162, y: -0.23651038}
+      pivot: {x: 0, y: -0.23628305}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -535,9 +535,9 @@ MonoBehaviour:
       depth: 8.987442
       fillFrame: 0
       spanWidth: 0
-      size: 0.396203
-      offset: {x: -0.21492866, y: -0.09560883}
-      pivot: {x: -0.21317287, y: -0.18693432}
+      size: 0.3518405
+      offset: {x: -0.21492866, y: -0.12696853}
+      pivot: {x: -0.2137835, y: -0.18667951}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -559,7 +559,7 @@ MonoBehaviour:
         at: 0.34
         seconds: 0.25
         amount: 1
-        vector: {x: 0, y: -0.048037387}
+        vector: {x: 0, y: -0.048015546}
         sound: 
         shake: 0
         burst: 0
@@ -571,9 +571,9 @@ MonoBehaviour:
       depth: 9.042486
       fillFrame: 0
       spanWidth: 0
-      size: 0.39314353
-      offset: {x: 0.21492866, y: -0.16291745}
-      pivot: {x: 0.21328668, y: -0.25241503}
+      size: 0.36101896
+      offset: {x: 0.21569353, y: -0.18815818}
+      pivot: {x: 0.21248278, y: -0.252196}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -586,7 +586,7 @@ MonoBehaviour:
         at: 0.36
         seconds: 1.5
         amount: 1
-        vector: {x: 0.6867133, y: 0.0024150312}
+        vector: {x: 0.68751717, y: 0.002196014}
         sound: wake.whoosh
         shake: 0
         burst: 1
@@ -595,7 +595,7 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: ede2ad10e90ec734ba2994bca651927d, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 1.8782147
+      depth: 1.8782133
       fillFrame: 0
       spanWidth: 0
       size: 0.24628836
@@ -613,12 +613,12 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: b4c56b5308baaa1469efaf62929790ef, type: 3}
       tint: {r: 1, g: 0.85, b: 0.5, a: 0.8}
       additive: 1
-      depth: 8.665238
+      depth: 8.665239
       fillFrame: 0
       spanWidth: 0
       size: 0.25
-      offset: {x: 1.9452443, y: -0.2792501}
-      pivot: {x: 1.9452443, y: -0.2792501}
+      offset: {x: 1.9436607, y: -0.279046}
+      pivot: {x: 1.9436607, y: -0.279046}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -666,7 +666,7 @@ MonoBehaviour:
     fovTo: 34
     rollFrom: -0
     rollTo: 0
-    background: {r: 0.8943547, g: 0.8450735, b: 0.8465077, a: 1}
+    background: {r: 0.90641546, g: 0.8540675, b: 0.84704965, a: 1}
     inkWipe: 1
     motes: 1
     moteColor: {r: 1, g: 0.92, b: 0.75, a: 0.6}
@@ -694,11 +694,11 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: a8fda1164b7cc334c81227152c2a9455, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 8.636592
+      depth: 8.636145
       fillFrame: 0
       spanWidth: 0
-      size: 0.92359865
-      offset: {x: -0.36262605, y: -0.18471974}
+      size: 0.96902156
+      offset: {x: -0.35429853, y: -0.16200829}
       pivot: {x: 0, y: 0}
       hasPivot: 0
       drift: {x: 0, y: 0}
@@ -712,12 +712,12 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 0f66c3c9c1be97e448c7165e9701fe31, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 11.528114
+      depth: 11.528118
       fillFrame: 0
       spanWidth: 0
-      size: 0.77067494
-      offset: {x: -0.013626865, y: 0.021954395}
-      pivot: {x: 0.0006999368, y: -0.017535755}
+      size: 0.76764673
+      offset: {x: -0.0030281923, y: 0.02346849}
+      pivot: {x: 0, y: -0.0171923}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -752,8 +752,8 @@ MonoBehaviour:
       fillFrame: 0
       spanWidth: 0
       size: 0.75
-      offset: {x: 0.0006999368, y: -0.017535755}
-      pivot: {x: 0.0006999368, y: -0.017535755}
+      offset: {x: 0, y: -0.0171923}
+      pivot: {x: 0, y: -0.0171923}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -788,8 +788,8 @@ MonoBehaviour:
       fillFrame: 0
       spanWidth: 0
       size: 0.38
-      offset: {x: 0.0006999368, y: -0.017535755}
-      pivot: {x: 0.0006999368, y: -0.017535755}
+      offset: {x: 0, y: -0.0171923}
+      pivot: {x: 0, y: -0.0171923}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -829,12 +829,12 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: 3048d8def73132a4cb7bc148c9cc9ab7, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 8.507595
+      depth: 8.507599
       fillFrame: 0
       spanWidth: 0
-      size: 0.3906368
-      offset: {x: -0.15443781, y: -0.25285405}
-      pivot: {x: -0.15298451, y: -0.3435604}
+      size: 0.3588408
+      offset: {x: -0.15443781, y: -0.27632254}
+      pivot: {x: -0.15361589, y: -0.3433942}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -847,12 +847,12 @@ MonoBehaviour:
       image: {fileID: 2800000, guid: aed3550b59c56b545ae3b280a261f17e, type: 3}
       tint: {r: 1, g: 1, b: 1, a: 1}
       additive: 0
-      depth: 8.503713
+      depth: 8.504149
       fillFrame: 0
       spanWidth: 0
-      size: 0.3906368
-      offset: {x: 0.15519486, y: -0.24528359}
-      pivot: {x: 0.15445518, y: -0.3374064}
+      size: 0.34672803
+      offset: {x: 0.15443781, y: -0.27935076}
+      pivot: {x: 0.15367816, y: -0.3379298}
       hasPivot: 1
       drift: {x: 0, y: 0}
       bob: 0
@@ -909,7 +909,7 @@ MonoBehaviour:
     fovTo: 34
     rollFrom: -0
     rollTo: 0
-    background: {r: 0.89430606, g: 0.8450287, b: 0.84650314, a: 1}
+    background: {r: 0.90639246, g: 0.85406214, b: 0.84705156, a: 1}
     inkWipe: 1
     motes: 1.4
     moteColor: {r: 1, g: 0.88, b: 0.6, a: 0.65}
