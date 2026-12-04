@@ -260,11 +260,18 @@ namespace SkyIsle.EditorTools
             art.name = "Art";
             art.transform.localPosition = new Vector3(0f, keeper.transform.localPosition.y + 0.5f, 0f);
             art.transform.localRotation = Quaternion.identity;
-            // Visual copy only: strip the walk rig, grass trail and anything else scripted.
+            // Visual copy only: keep just this puppet's kid (Soar or Sink) with its rig and animator.
+            var wanted = costume == "tide" ? AbilityKind.Weight : AbilityKind.Height;
+            foreach (var k in art.GetComponentsInChildren<KidArt>(true))
+            {
+                if (k.kind == wanted) k.gameObject.SetActive(true);
+                else Object.DestroyImmediate(k.gameObject);
+            }
             for (int pass = 0; pass < 3; pass++)
                 foreach (var mb in art.GetComponentsInChildren<MonoBehaviour>(true))
-                    if (mb) Object.DestroyImmediate(mb);
+                    if (mb && !(mb is KidArt) && !(mb is KidAnimator)) Object.DestroyImmediate(mb);
             foreach (var c in art.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+            var kidArt = art.GetComponentInChildren<KidArt>(true);
 
             Transform Find(string n)
             {
@@ -284,6 +291,7 @@ namespace SkyIsle.EditorTools
             walker.startBackwards = backwards;
             walker.speed = backwards ? 1.6f : 1.75f;
 
+            if (kidArt) { walker.stride = 1.3f; return walker; }
             if (look)
             {
                 var so = new SerializedObject(look);

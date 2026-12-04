@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &100477587
+--- !u!1 &561077991
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,10 +127,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100477591}
-  - component: {fileID: 100477588}
-  - component: {fileID: 100477590}
-  - component: {fileID: 100477589}
+  - component: {fileID: 561077995}
+  - component: {fileID: 561077992}
+  - component: {fileID: 561077994}
+  - component: {fileID: 561077993}
   m_Layer: 0
   m_Name: Story Camera
   m_TagString: MainCamera
@@ -138,13 +138,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!20 &100477588
+--- !u!20 &561077992
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100477587}
+  m_GameObject: {fileID: 561077991}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -189,13 +189,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!114 &100477589
+--- !u!114 &561077993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100477587}
+  m_GameObject: {fileID: 561077991}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22868b677d07346d28384427ca2fb7e5, type: 3}
@@ -217,21 +217,21 @@ MonoBehaviour:
   vignetteColor: {r: 0.62, g: 0.5, b: 0.48, a: 1}
   vignette: 0.55
   grain: 0.035
---- !u!81 &100477590
+--- !u!81 &561077994
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100477587}
+  m_GameObject: {fileID: 561077991}
   m_Enabled: 1
---- !u!4 &100477591
+--- !u!4 &561077995
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100477587}
+  m_GameObject: {fileID: 561077991}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -240,7 +240,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1518001929
+--- !u!1 &1788675797
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -248,8 +248,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1518001931}
-  - component: {fileID: 1518001930}
+  - component: {fileID: 1788675799}
+  - component: {fileID: 1788675798}
   m_Layer: 0
   m_Name: Story Intro
   m_TagString: Untagged
@@ -257,27 +257,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1518001930
+--- !u!114 &1788675798
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1518001929}
+  m_GameObject: {fileID: 1788675797}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f20b7529af5ea3b4fb46cd068b1f8ded, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkyIsle.StoryIntroPlayer
   data: {fileID: 11400000, guid: d6b77c47bdb0882428843b81656963c4, type: 2}
-  cam: {fileID: 100477588}
---- !u!4 &1518001931
+  cam: {fileID: 561077992}
+--- !u!4 &1788675799
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1518001929}
+  m_GameObject: {fileID: 1788675797}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -290,5 +290,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 100477591}
-  - {fileID: 1518001931}
+  - {fileID: 561077995}
+  - {fileID: 1788675799}

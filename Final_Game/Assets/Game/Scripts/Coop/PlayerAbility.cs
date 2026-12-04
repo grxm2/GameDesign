@@ -108,6 +108,8 @@ namespace SkyIsle
             Apply(false);
             PlayChangeSound(previous, next);
             Poof();
+            if (rig && rig.Animator)
+                rig.Animator.React(next == 1 ? 4 : kind == AbilityKind.Height ? (next > previous ? 0 : 1) : (next > previous ? 2 : 3));
             Changed?.Invoke(this);
             return true;
         }
@@ -204,7 +206,7 @@ namespace SkyIsle
             if (!rig) return;
             squash = Mathf.MoveTowards(squash, 0f, Time.deltaTime * 1.2f);
             float wob = squash * Mathf.Cos(squash * 40f);
-            float heavyBulk = IsHeavy ? 0.1f : 0f;
+            float heavyBulk = IsHeavy ? 0.08f : 0f;
             var t = rig.transform.parent == transform ? rig.transform : null;
             if (t)
             {
@@ -215,17 +217,8 @@ namespace SkyIsle
 
         void Tint()
         {
-            if (renderers == null) renderers = GetComponentsInChildren<Renderer>(true);
-            Color c = Color.white;
-            if (IsHeavy) c = new Color(0.72f, 0.74f, 0.84f);       // iron-grey, dense
-            else if (IsFeather) c = new Color(1.12f, 1.12f, 1.18f); // pale and airy
-            foreach (var r in renderers)
-            {
-                if (!r || r is ParticleSystemRenderer || r.GetComponent<TextMesh>()) continue;
-                r.GetPropertyBlock(block);
-                block.SetColor("_Color", c);
-                r.SetPropertyBlock(block);
-            }
+            // the kids show their level with outline colours (and Sink's chest patch), set by KidArt
+            if (rig && rig.Kid) rig.Kid.SetLevel(level);
         }
 
         void Poof()
