@@ -24,7 +24,7 @@ namespace SkyIsle.EditorTools
         const float Bury = 0.25f, Gap = 0.055f;
         const string Gen = AssetIO.Root + "/Generated/FloorButton";
 
-        static readonly float[] CapR = { 0.42f, 0.70f, 0.88f };
+        static readonly float[] CapR = StoneButton.CapRadius;   // shared with the feet test at runtime
         static readonly float[] RimW = { 0.17f, 0.22f, 0.26f };
         static readonly int[] Sides = { 9, 11, 13 };
         public static readonly float[] ZoneSize = { 1.3f, 1.9f, 2.3f };

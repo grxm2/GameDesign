@@ -26,6 +26,8 @@ namespace SkyIsle.EditorTools
             ("ability.",          -24f),
             ("plate.",            -26f),
             ("button.nudge",      -30f),
+            ("foot.sizzle",       -33f),
+            ("foot.spark",        -30f),
             ("button.up.",        -28f),
             ("button.",           -25f),
             ("puzzle.solve",      -19f),

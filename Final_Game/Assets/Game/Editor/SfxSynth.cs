@@ -560,6 +560,28 @@ namespace SkyIsle.EditorTools
             return Finish(s, 0.5f, 1.3f);
         }
 
+        /// <summary>A kid's foot touches the hot lava-stone: a short soft sizzle with a tiny wet pop under it.</summary>
+        public static float[] FootSizzle(int variant)
+        {
+            var r = new System.Random(1351 + variant * 37);
+            var s = Buffer(0.5f);
+            Hiss(s, 0f, Range(r, 0.3f, 0.4f), 2400f, 7500f, 0.32f, r, 0.008f, 0.3f);
+            Grains(s, 0.01f, 0.28f, 90f, 2500f, 6000f, 0.12f, r, 0.005f, 0.2f, 0.002f);
+            Bubble(s, Range(r, 0.02f, 0.07f), Range(r, 220f, 320f), 0.06f, 0.1f, r);
+            return Finish(s, 0.6f, 1.2f);
+        }
+
+        /// <summary>The button seats under a kid's feet: embers crackle out of the seam (small bright ticks and a hiss).</summary>
+        public static float[] FootSpark(int variant)
+        {
+            var r = new System.Random(1371 + variant * 41);
+            var s = Buffer(0.8f);
+            Scatter(s, 0f, 0.45f, 9 + r.Next(4), Glass, 2600f, 6200f, 0.16f, r, 0.35f);
+            Grains(s, 0f, 0.5f, 160f, 3000f, 8000f, 0.1f, r, 0.003f, 0.35f, 0.0015f);
+            Hiss(s, 0.02f, 0.5f, 3000f, 9000f, 0.12f, r, 0.01f, 0.4f);
+            return Finish(s, 0.6f, 1.4f);
+        }
+
         /// <summary>Puzzle solved: a mechanism clunks home and tuned stones ring out a rising chord.</summary>
         public static float[] PuzzleSolve()
         {

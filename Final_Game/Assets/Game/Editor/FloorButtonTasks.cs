@@ -21,7 +21,12 @@ namespace SkyIsle.EditorTools
         static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Reports", "FloorButtons"));
         static IEnumerable<string> Scenes => new[] { GameFlow.TutorialScene }.Concat(GameFlow.StageScenes);
 
-        static FloorButtonTasks() { EditorApplication.delayCall += RunRequestedTask; }
+        static FloorButtonTasks()
+        {
+            EditorApplication.delayCall += RunRequestedTask;
+            // also when the editor gets focus, so a task runs without needing a script reload
+            EditorApplication.focusChanged += focused => { if (focused) EditorApplication.delayCall += RunRequestedTask; };
+        }
 
         static void RunRequestedTask()
         {
@@ -33,6 +38,7 @@ namespace SkyIsle.EditorTools
             if (task.Contains("stages") && !RebuildStages()) return;
             if (task.Contains("audit")) Audit();
             if (task.Contains("shots")) Shots();
+            if (task.Contains("footglow")) FootGlowShots();
         }
 
         [MenuItem("Tools/Puzzle Game/Floor Buttons/Rebuild all stages", priority = 100)]
@@ -200,6 +206,143 @@ namespace SkyIsle.EditorTools
             }
             if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back);
             Debug.Log("[FloorButtons] close-ups in " + Dir);
+        }
+
+        // ================================================================== kids' feet on the buttons
+
+        /// <summary>
+        /// One small, one medium and one large button, a kid standing on each, in five moments: touching, too light,
+        /// pressed, the press burst, and just after stepping off. Writes FootGlow/*.png and one contact sheet.
+        /// </summary>
+        [MenuItem("Tools/Puzzle Game/Floor Buttons/Capture kids' feet on buttons", priority = 103)]
+        public static void FootGlowShots()
+        {
+            string dir = Path.Combine(Dir, "FootGlow");
+            Directory.CreateDirectory(dir);
+            foreach (var old in Directory.GetFiles(dir, "*.png")) File.Delete(old);
+            string back = EditorSceneManager.GetActiveScene().path;
+            var sink = AssetDatabase.LoadAssetAtPath<GameObject>(AssetIO.Root + "/Prefabs/Kids/Kid_Sink.prefab");
+            var soar = AssetDatabase.LoadAssetAtPath<GameObject>(AssetIO.Root + "/Prefabs/Kids/Kid_Soar.prefab");
+            if (!sink || !soar) { Debug.LogError("[FloorButtons] Kid prefabs missing."); return; }
+
+            // (size, kid, tier, label): Soar tiny on a switch, Sink on a plate, Heavy Sink on a heavy plate
+            var cases = new (int size, GameObject kid, int tier, string label)[] { (0, soar, 0, "S_TinySoar"), (1, sink, 1, "M_Sink"), (2, sink, 2, "L_HeavySink") };
+            string[] moments = { "1_touch", "2_too_light", "3_pressed", "4_press_burst", "5_stepped_off" };
+            const int w = 520, h = 420;
+            // opening a scene unloads unused assets: keep the sheet alive across the scene loads
+            var sheet = new Texture2D(w * moments.Length, h * cases.Length, TextureFormat.RGB24, false) { hideFlags = HideFlags.HideAndDontSave };
+            int done = 0;
+            foreach (var c in cases)
+            {
+                // first scene that has a button of this size
+                StoneButton b = null;
+                foreach (var scene in Scenes)
+                {
+                    EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(scene), OpenSceneMode.Single);
+                    Physics.SyncTransforms();
+                    var main0 = Camera.main;
+                    var look = (main0 ? Quaternion.Euler(0f, main0.transform.eulerAngles.y, 0f) : Quaternion.identity) * Quaternion.Euler(34f, 0f, 0f);
+                    // the first one of this size the shot camera can actually see (some switches sit under ledges)
+                    b = Object.FindObjectsByType<StoneButton>().FirstOrDefault(x => x.size == c.size && x.cap && x.gameObject.activeInHierarchy
+                        && Clear(x.transform.position + Vector3.up * 0.5f - look * Vector3.forward * 7f, x.transform.position + Vector3.up * 0.5f, x.transform));
+                    if (b) break;
+                }
+                if (!b)
+                    foreach (var scene in Scenes)
+                    {
+                        EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(scene), OpenSceneMode.Single);
+                        b = Object.FindObjectsByType<StoneButton>().FirstOrDefault(x => x.size == c.size && x.cap);
+                        if (b) { Debug.LogWarning("[FloorButtons] no clear view of a size " + c.size + " button, using " + b.name); break; }
+                    }
+                if (!b) { Debug.LogWarning("[FloorButtons] no button of size " + c.size); continue; }
+                DynamicGI.UpdateEnvironment();
+                StoneButton.All.Clear();
+                StoneButton.All.AddRange(Object.FindObjectsByType<StoneButton>());
+
+                var main = Camera.main;
+                var camGo = new GameObject("ShotCam");
+                var cam = camGo.AddComponent<Camera>();
+                cam.CopyFrom(main); cam.nearClipPlane = 0.1f; cam.farClipPlane = 300f; cam.orthographic = true;
+                var yaw = Quaternion.Euler(0f, main.transform.eulerAngles.y, 0f);
+                camGo.transform.rotation = yaw * Quaternion.Euler(34f, 0f, 0f);
+                float r = FloorButtonKit.OuterRadius((FloorButtonKit.Size)c.size);
+                camGo.transform.position = b.transform.position + Vector3.up * 0.45f - camGo.transform.forward * 7f;   // close: walls further back cannot block it
+                cam.orthographicSize = Mathf.Max(0.75f, r * 1.15f);
+
+                var kid = (GameObject)Object.Instantiate(c.kid);
+                kid.name = "ShotKid";
+                var art = kid.GetComponent<KidArt>();
+                art.SetLevel(c.tier, true);
+                float scale = c.kid == soar ? new[] { 0.5f, 1f, 1.75f }[c.tier] : 1f;
+                kid.transform.localScale = Vector3.one * scale;
+                // stand a little off centre, three-quarter view, soles on the ground under the cap (the caps have no collider)
+                Vector3 spot = b.transform.position + yaw * new Vector3(0.08f, 0f, -0.05f);
+                kid.transform.SetPositionAndRotation(spot, yaw * Quaternion.Euler(0f, 205f, 0f));
+                var glow = kid.GetComponent<FootGlow>() ? kid.GetComponent<FootGlow>() : kid.AddComponent<FootGlow>();
+                glow.PreviewTier(c.tier);
+                var capRest = b.cap.localPosition;
+
+                for (int m = 0; m < moments.Length; m++)
+                {
+                    LavaSparks.Clear();
+                    b.cap.localPosition = capRest;
+                    switch (m)
+                    {
+                        case 0: b.PreviewState(false); glow.Simulate(0.5f); break;
+                        case 1: b.PreviewState(false, true); glow.Simulate(0.9f); break;
+                        case 2: b.cap.localPosition = capRest + Vector3.down * FloorButtonKit.Travel; b.PreviewState(true); glow.Simulate(1f); break;
+                        case 3: b.cap.localPosition = capRest + Vector3.down * FloorButtonKit.Travel; b.PreviewState(true); glow.Simulate(0.2f); glow.PreviewPress(b, 0.14f); break;
+                        case 4:
+                            b.cap.localPosition = capRest + Vector3.down * FloorButtonKit.Travel; b.PreviewState(true); glow.Simulate(0.6f);
+                            kid.transform.position = spot + yaw * new Vector3(r + 0.5f, 0f, r * 0.6f);   // stepped off to the side and back, clear of the prints
+                            b.cap.localPosition = capRest; b.PreviewState(false); glow.Simulate(0.5f);
+                            break;
+                    }
+                    var tex = RenderTex(cam, w, h);
+                    File.WriteAllBytes(Path.Combine(dir, $"{c.label}_{moments[m]}.png"), tex.EncodeToPNG());
+                    sheet.SetPixels(m * w, (cases.Length - 1 - done) * h, w, h, tex.GetPixels());
+                    Object.DestroyImmediate(tex);
+                    if (m == 4) kid.transform.position = spot;
+                    glow.Simulate(2.5f);   // let everything cool before the next moment
+                }
+                b.cap.localPosition = capRest;
+                b.PreviewState(false);
+                Object.DestroyImmediate(kid);
+                Object.DestroyImmediate(camGo);
+                LavaSparks.Clear();
+                done++;
+            }
+            sheet.Apply();
+            File.WriteAllBytes(Path.Combine(dir, "_Sheet.png"), sheet.EncodeToPNG());
+            Object.DestroyImmediate(sheet);
+            StoneButton.All.Clear();
+            if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back);
+            Debug.Log("[FloorButtons] kids' feet shots in " + dir);
+        }
+
+        /// <summary>Nothing solid or drawn between the camera and the button (its own parts don't count).</summary>
+        static bool Clear(Vector3 from, Vector3 to, Transform button)
+        {
+            foreach (var h in Physics.RaycastAll(from, (to - from).normalized, (to - from).magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                if (!h.transform.IsChildOf(button)) return false;
+            var ray = new Ray(from, (to - from).normalized);
+            float dist = (to - from).magnitude;
+            foreach (var mr in Object.FindObjectsByType<MeshRenderer>())
+                if (mr.enabled && !mr.transform.IsChildOf(button) && mr.bounds.IntersectRay(ray, out float d) && d < dist - 0.3f
+                    && !mr.bounds.Contains(to)) return false;
+            return true;
+        }
+
+        static Texture2D RenderTex(Camera cam, int w, int h)
+        {
+            var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            cam.targetTexture = rt; cam.aspect = (float)w / h; cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
+            cam.targetTexture = null; RenderTexture.active = null;
+            rt.Release(); Object.DestroyImmediate(rt);
+            return tex;
         }
 
         static string Path2(string scene, StoneButton b, int i)
