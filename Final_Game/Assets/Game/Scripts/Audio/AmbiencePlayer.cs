@@ -76,7 +76,7 @@ namespace SkyIsle
             return s;
         }
 
-        public void EnterScene(Scene scene, bool splitScreen)
+        public void EnterScene(Scene scene)
         {
             profile = For(scene.name);
             nextSpot = Time.time + Random.Range(1.5f, 4f);

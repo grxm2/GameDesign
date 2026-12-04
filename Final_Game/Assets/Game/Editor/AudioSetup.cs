@@ -250,7 +250,9 @@ namespace SkyIsle.EditorTools
             ("stair.beacon",   "SFX_Stair_Beacon",    AudioBus.SFX, 0.6f, 0f,    0.3f,  1, _ => SfxSynth.StairBeacon()),
             ("stair.assemble", "SFX_Stair_Assemble",  AudioBus.SFX, 0.8f, 0f,    0.5f,  1, _ => SfxSynth.StairAssemble()),
             ("stair.settle",   "SFX_Stair_Settle",    AudioBus.SFX, 0.5f, 0.08f, 0.05f, 1, _ => SfxSynth.StairSettle()),
-        };
+            // MaNorn studio card (LaunchIntro): brush strokes painting the logo, and the stamp
+            ("brush.stroke",   "SFX_Brush_Stroke",    AudioBus.SFX, 0.7f, 0.05f, 0.05f, 3, SfxSynth.BrushStroke),
+            ("brush.splat",    "SFX_Brush_Splat",     AudioBus.SFX, 0.8f, 0.03f, 0.3f,  1, SfxSynth.BrushSplat),        };
 
         /// <summary>Phase 3 ambience spots (mono one-shots the AmbiencePlayer scatters around).</summary>
         static readonly (string id, string file, float vol, float pitchJitter, int variants, Func<int, float[]> make)[] AmbienceSpots =

@@ -42,6 +42,7 @@ namespace SkyIsle
 
         float hintTimer;
         bool completed;
+        AbilityHUD abilityHud;
 
         public bool IsPaused => pausePanel != null && pausePanel.activeSelf;
 
@@ -61,8 +62,9 @@ namespace SkyIsle
                 // Both characters are always in a stage and share one keyboard.
                 Coop = gameObject.AddComponent<LocalCoopSession>();
                 Coop.StartSession();
-                var controls = transform.Find("ControlsHint").GetComponent<Text>();
-                controls.text = IsoControlsText;
+                abilityHud = GetComponentInChildren<AbilityHUD>(true);
+                if (transform.Find("PauseButton") is RectTransform pause)
+                    ViewSwitchButton.Attach(this, pause, abilityHud && abilityHud.emberRing ? abilityHud.emberRing.sprite : null);
             }
         }
 
@@ -75,6 +77,12 @@ namespace SkyIsle
             if (controls && controls.TryGetComponent<Text>(out var text)) text.text = value;
         }
 
+        internal void RefreshViewLayout()
+        {
+            SetControlsText(Coop.IsoActive ? IsoControlsText : SplitScreenRig.ControlsText);
+            if (abilityHud) abilityHud.SetSplitLayout(!Coop.IsoActive);
+        }
+
         void OnDestroy()
         {
             if (Instance == this) Instance = null;
@@ -85,6 +93,7 @@ namespace SkyIsle
             DynamicGI.UpdateEnvironment();
             if (stageLabel) stageLabel.text = $"STAGE {stageNumber}  ·  {stageTitle.ToUpperInvariant()}";
             SetObjective(objective);
+            if (Coop) RefreshViewLayout();
         }
 
         void Update()
@@ -129,7 +138,7 @@ namespace SkyIsle
 
         public void Pause()
         {
-            if (completed || pausePanel == null) return;
+            if (completed || pausePanel == null || GameFlow.CinematicPlaying) return;
             PlayClick();
             pausePanel.SetActive(true);
             Time.timeScale = 0f;

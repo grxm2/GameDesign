@@ -14,7 +14,7 @@ namespace SkyIsle
     ///  - Split screen: the two halves close into one picture for the shot and split again afterwards.
     /// Space / Enter speeds it up. Requests made while another cinematic plays wait for it.
     /// </summary>
-    [DefaultExecutionOrder(310)] // after the session, the third-person cameras and EclipseIsoView
+    [DefaultExecutionOrder(310)] // after the session, the third-person cameras and view changes
     public sealed class RevealShot : MonoBehaviour
     {
         struct Request

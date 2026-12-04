@@ -412,7 +412,8 @@ namespace SkyIsle.EditorTools
             StageKit.Island(ctx, "Menu_Isle_Small", P(0, -0.6f, 11f), 3f, 2.8f, 1002, 2.7f, new[] { V(0, 8.2f) });
             StageKit.RopeBridge(ctx, "RopeBridge", P(0, 0, 4.6f), 0f, 4.0f);
             StageKit.Path(ctx, P(0, 0, -3f), P(0, 0, 4.4f));
-            StageKit.Place(ctx, "Portal_Green", ctx.puzzle, P(0, 0, -3.3f), 180f);
+            BiomeKit.Reset();
+            BiomeKit.Portal(ctx, "Forest/Portal_Green", P(0, 0, -3.3f), 180f, null); // same waygate (frame + PortalVortex) as the stages
             StageKit.Place(ctx, "OrbShrine", ctx.ruins, P(2.8f, 0, 1.2f), 0f, 0.6f, null, false);
             StageKit.Place(ctx, "Tree_Broadleaf", ctx.environment, P(-3.6f, 0, -2.2f), 20f);
             StageKit.Place(ctx, "Tree_Tall", ctx.environment, P(-3.4f, 0, 2.9f), 100f, 0.9f);

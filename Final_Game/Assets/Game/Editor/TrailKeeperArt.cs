@@ -78,6 +78,7 @@ namespace SkyIsle.EditorTools
                 var old=root.transform.Find("The Trail Keeper");
                 if(old) Object.DestroyImmediate(old.gameObject);
                 Dress(root, root.GetComponent<MeshRenderer>().sharedMaterial);
+                KidBuilder.InstallInto(root);   // keep the Sink & Soar kids (the traveler body is only a fallback)
                 PrefabUtility.SaveAsPrefabAsset(root,path);
                 AssetDatabase.SaveAssets();
             }

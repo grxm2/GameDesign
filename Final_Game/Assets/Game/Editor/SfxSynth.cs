@@ -993,5 +993,50 @@ namespace SkyIsle.EditorTools
             Grains(s, 0.01f, 0.25f, 500f, 700f, 3500f, 0.1f, r, 0.01f, 0.2f, 0.004f);
             return Finish(s, 0.6f);
         }
+
+        // ================================================================== studio card (MaNorn logo)
+
+        /// <summary>
+        /// A loaded brush dragged across paper: a soft wet press, bristles hissing over the paper's tooth
+        /// (swept band of noise with a little arm wobble), fine scratch grains, and a quick flick as it lifts.
+        /// </summary>
+        public static float[] BrushStroke(int variant)
+        {
+            var r = new System.Random(2101 + variant * 53);
+            float dur = Range(r, 0.36f, 0.46f);
+            var s = Buffer(dur + 0.2f);
+            // press: the loaded bristles meet the paper
+            Thump(s, 0f, 180f, 90f, 40f, 0.18f, r, 1.4f);
+            Hiss(s, 0f, 0.09f, 250f, 1100f, 0.35f, r, 0.004f, 0.07f);
+            // the drag: a wide band of hiss, brightening as the brush speeds up and dries out
+            int start = 0, n = Mathf.Min(s.Length, (int)(dur * Rate));
+            var svf = new Svf(); var svf2 = new Svf();
+            float f0 = Range(r, 900f, 1200f), f1 = Range(r, 2400f, 3200f), wob = Range(r, 7f, 11f), ph = Range(r, 0f, 6f);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate, k = t / dur;
+                float f = f0 * Mathf.Pow(f1 / f0, k);
+                float env = Window(t, dur, 0.035f, 0.13f) * (0.85f + 0.15f * Mathf.Sin(t * wob * 6.283f + ph));
+                float x = Noise(r);
+                s[start + i] += (svf.Band(x, f, 1.5f) + 0.45f * svf2.Band(x, f * 2.3f, 1.2f)) * env * 0.55f;
+            }
+            Grains(s, 0.02f, dur, 1600f, 2500f, 9000f, 0.14f, r, 0.04f, 0.12f, 0.0015f);
+            // lift-off flick
+            Whoosh(s, dur - 0.06f, 0.11f, 2600f, 6000f, 0.25f, r, 0.3f, 1.3f);
+            return Finish(s, 0.7f, 1.2f);
+        }
+
+        /// <summary>The logo stamps down: a wet slap of paint, a soft body thump and a few droplets landing.</summary>
+        public static float[] BrushSplat(int variant)
+        {
+            var r = new System.Random(2201 + variant * 61);
+            var s = Buffer(0.75f);
+            Whoosh(s, 0f, 0.07f, 1500f, 500f, 0.35f, r, 0.7f, 1.3f);
+            Thump(s, 0.05f, 150f, 55f, 22f, 0.8f, r, 1.2f);
+            Hiss(s, 0.05f, 0.16f, 350f, 2600f, 0.6f, r, 0.002f, 0.13f);
+            Bubble(s, 0.06f, Range(r, 260f, 340f), 0.08f, 0.15f, r);
+            Grains(s, 0.12f, 0.45f, 70f, 700f, 2600f, 0.35f, r, 0.01f, 0.3f, 0.012f);
+            return Finish(s, 0.75f, 1.4f);
+        }
     }
 }

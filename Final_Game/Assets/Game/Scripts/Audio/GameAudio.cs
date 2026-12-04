@@ -36,7 +36,7 @@ namespace SkyIsle
         readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
         readonly List<Transform> players = new List<Transform>();
         float playersFoundAt = -10f;
-        bool splitScreen, playScene;
+        bool playScene;
         AmbiencePlayer ambience;
         MusicPlayer music;
         Scene handledScene;
@@ -142,14 +142,13 @@ namespace SkyIsle
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (mode == LoadSceneMode.Single) handledScene = scene;
-            splitScreen = GameFlow.Mode == ViewMode.SplitThirdPerson && GameFlow.CurrentStage != 0;
             playersFoundAt = -10f;
             playScene = GameFlow.IsPlayScene(scene.name);
             if (playScene) CharacterAudio.AttachToPlayers();
             if (mode == LoadSceneMode.Single)
             {
                 if (!ambience) ambience = gameObject.AddComponent<AmbiencePlayer>();
-                ambience.EnterScene(scene, splitScreen);
+                ambience.EnterScene(scene);
                 if (!music) music = gameObject.AddComponent<MusicPlayer>();
                 music.EnterScene(scene);
             }
@@ -309,7 +308,7 @@ namespace SkyIsle
             v.panStereo = 0f;
             v.loop = false;
             v.outputAudioMixerGroup = Group(bus);
-            if (position.HasValue && !splitScreen)
+            if (position.HasValue && !SplitScreen)
             {
                 v.transform.position = position.Value;
                 v.spatialBlend = 0.35f; // gentle pan only; loudness was handled by distance to players
@@ -384,7 +383,7 @@ namespace SkyIsle
         }
 
         /// <summary>True in the split-screen view (positional sound is then not panned).</summary>
-        public static bool SplitScreen => Instance && Instance.splitScreen;
+        public static bool SplitScreen => GameHUD.Instance && GameHUD.Instance.Coop && !GameHUD.Instance.Coop.IsoActive;
 
         /// <summary>
         /// Distance from the nearest player to a point, or to the closest point of an area (long winds,

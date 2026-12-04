@@ -32,23 +32,18 @@ namespace SkyIsle
             var tideGo = Instantiate(main.gameObject, main.transform.position, main.transform.rotation);
             tideGo.name = "Tide Camera";
             tideGo.tag = "Untagged";
-            foreach (var c in tideGo.GetComponentsInChildren<AudioListener>(true)) Destroy(c);
+            foreach (var c in tideGo.GetComponentsInChildren<AudioListener>(true))
+            {
+                c.enabled = false;
+                Destroy(c);
+            }
             foreach (var c in tideGo.GetComponentsInChildren<CameraFollow>(true)) Destroy(c);
             foreach (var c in tideGo.GetComponentsInChildren<LightningStorm>(true)) Destroy(c);
 
             EmberCamera = main;
             TideCamera = tideGo.GetComponent<Camera>();
-            Prepare(EmberCamera);
             Prepare(TideCamera);
 
-            // No gamepad to aim a camera with: each camera is locked behind its character, and
-            // left / right turn the character instead (classic third-person keyboard controls).
-            foreach (var p in new[] { coop.First, coop.Second })
-            {
-                p.Movement.TankControls = true;
-                p.Movement.Facing = startYaw;
-                p.Movement.ViewYaw = startYaw;
-            }
             var bodies = new[] { coop.First.GetComponent<Rigidbody>(), coop.Second.GetComponent<Rigidbody>() };
             EmberView = main.gameObject.AddComponent<ThirdPersonCamera>();
             EmberView.fieldOfView = FieldOfView;
@@ -58,6 +53,17 @@ namespace SkyIsle
             TideView.Init(coop.Second.transform, startYaw, KeyCode.None, KeyCode.None, bodies);
 
             BuildDivider();
+            SetSplit(0f);
+        }
+
+        internal void StartSplit(LocalCoopSession coop)
+        {
+            Prepare(EmberCamera);
+            foreach (var p in new[] { coop.First, coop.Second })
+            {
+                p.Movement.TankControls = true;
+                p.Movement.ViewYaw = p.Movement.Facing;
+            }
             SetSplit(1f);
         }
 
@@ -79,23 +85,6 @@ namespace SkyIsle
             if (divider) divider.alpha = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 1f, t));
         }
 
-        void Start()
-        {
-            // HUD: one ability card in each half, and the camera keys in the controls strip.
-            var hud = FindAnyObjectByType<AbilityHUD>();
-            if (hud && hud.tideCard && hud.emberCard)
-            {
-                var canvas = hud.GetComponentInParent<Canvas>().transform;
-                var tide = (RectTransform)hud.tideCard.transform;
-                tide.SetParent(canvas, false);
-                tide.anchorMin = tide.anchorMax = new Vector2(1f, 0f);
-                tide.pivot = new Vector2(1f, 0f);
-                tide.anchoredPosition = new Vector2(-30f, 80f);
-                ((RectTransform)hud.emberCard.transform).anchoredPosition = Vector2.zero;
-            }
-            if (GameHUD.Instance) GameHUD.Instance.SetControlsText(ControlsText);
-        }
-
         public const string ControlsText = "<color=#D9663A>Soar</color>  W/S walk · A/D turn · Space · Q/E height      <color=#2F8C9C>Sink</color>  Up/Down walk · Left/Right turn · Right Ctrl · , / . weight      R restart · Esc pause";
 
         // Each half shows the partner's name tag but not your own (it would sit right in your face).
@@ -112,6 +101,7 @@ namespace SkyIsle
         {
             Camera.onPreCull -= HideOwnLabel;
             if (dividerRoot) Destroy(dividerRoot);
+            if (TideCamera) Destroy(TideCamera.gameObject);
         }
 
         void BuildDivider()

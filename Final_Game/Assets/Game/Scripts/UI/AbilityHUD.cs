@@ -26,6 +26,45 @@ namespace SkyIsle
 
         int lastEmber = -1, lastTide = -1;
         float emberBump, tideBump;
+        Transform tideHome;
+        int tideSibling;
+        Vector2 tideAnchorMin, tideAnchorMax, tidePivot, tidePosition, tideSize, emberPosition;
+
+        internal void SetSplitLayout(bool split)
+        {
+            if (!emberCard || !tideCard || split == (tideHome != null)) return;
+            var ember = (RectTransform)emberCard.transform;
+            var tide = (RectTransform)tideCard.transform;
+            if (split)
+            {
+                tideHome = tide.parent;
+                tideSibling = tide.GetSiblingIndex();
+                tideAnchorMin = tide.anchorMin;
+                tideAnchorMax = tide.anchorMax;
+                tidePivot = tide.pivot;
+                tidePosition = tide.anchoredPosition;
+                tideSize = tide.sizeDelta;
+                emberPosition = ember.anchoredPosition;
+                Vector2 size = tide.rect.size;
+                tide.SetParent(GetComponentInParent<Canvas>().transform, false);
+                tide.anchorMin = tide.anchorMax = tide.pivot = Vector2.right;
+                tide.sizeDelta = size;
+                tide.anchoredPosition = new Vector2(-30f, 80f);
+                ember.anchoredPosition = Vector2.zero;
+            }
+            else
+            {
+                tide.SetParent(tideHome, false);
+                tide.SetSiblingIndex(tideSibling);
+                tide.anchorMin = tideAnchorMin;
+                tide.anchorMax = tideAnchorMax;
+                tide.pivot = tidePivot;
+                tide.sizeDelta = tideSize;
+                tide.anchoredPosition = tidePosition;
+                ember.anchoredPosition = emberPosition;
+                tideHome = null;
+            }
+        }
 
         void Update()
         {

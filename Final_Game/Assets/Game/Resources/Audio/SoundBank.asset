@@ -839,3 +839,25 @@ MonoBehaviour:
     pitchJitter: 0.08
     cooldown: 0.2
     duckMusic: 0
+  - id: brush.stroke
+    clips:
+    - {fileID: 8300000, guid: 15225934c85bc5544b1a1b39bcba8ef5, type: 3}
+    - {fileID: 8300000, guid: fcdcc5abefc016348836639f79957752, type: 3}
+    - {fileID: 8300000, guid: 4c5b1d61adb927a41977c96aaf143a52, type: 3}
+    bus: 3
+    volume: 0.7
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+    cooldown: 0.05
+    duckMusic: 0
+  - id: brush.splat
+    clips:
+    - {fileID: 8300000, guid: e97cf4e73ccee8143886406a60c44ad3, type: 3}
+    bus: 3
+    volume: 0.8
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.03
+    cooldown: 0.3
+    duckMusic: 0

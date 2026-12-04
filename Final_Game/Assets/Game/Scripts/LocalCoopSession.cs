@@ -22,17 +22,13 @@ namespace SkyIsle
         GameObject completePanel;
         bool waitingAtExit;
 
-        /// <summary>Split-screen third-person rig, or null in the isometric view.</summary>
+        /// <summary>The shoulder cameras are created the first time split screen is used.</summary>
         public SplitScreenRig Split { get; private set; }
+        internal GameplayViewSwitch ViewSwitch { get; private set; }
         /// <summary>While true the isometric camera is posed by a cinematic, not by the session.</summary>
         internal bool CameraHeld { get; set; }
-        /// <summary>
-        /// Split screen is temporarily replaced by the shared isometric camera (Stage 3's Eclipse Isle).
-        /// The session then drives <see cref="View"/> (Ember's camera) exactly as in the isometric mode.
-        /// </summary>
-        internal bool IsoOverride { get; set; }
-        /// <summary>The isometric camera is in charge: the isometric mode, or split screen overridden.</summary>
-        public bool IsoActive => !Split || IsoOverride;
+        /// <summary>True while the session is framing both players for the shared view.</summary>
+        public bool IsoActive { get; internal set; }
         public Camera View => view;
         public TextMesh FirstLabel => firstLabel;
         public TextMesh SecondLabel => secondLabel;
@@ -87,18 +83,25 @@ namespace SkyIsle
             var arrival = GameObject.Find("ArrivalWaygate");
             if (arrival) PortalVortex.Attach(arrival);
 
-            isoSize = restingSize;
-            if (GameFlow.Mode == ViewMode.SplitThirdPerson)
-            {
-                Split = gameObject.AddComponent<SplitScreenRig>();
-                Split.Begin(this, view, viewRotation.eulerAngles.y);
-                EclipseIsoView.TryAttach(this);
-            }
+            SnapIso();
+            IsoActive = GameFlow.Mode == ViewMode.Isometric;
+            First.Movement.Facing = Second.Movement.Facing = viewRotation.eulerAngles.y;
+            if (!IsoActive) EnsureSplitRig().StartSplit(this);
+            ViewSwitch = gameObject.AddComponent<GameplayViewSwitch>();
+            ViewSwitch.Init(this);
             if (GameFlow.IntroPending)
             {
                 GameFlow.IntroPending = false;
                 gameObject.AddComponent<StageIntroShot>();
             }
+        }
+
+        internal SplitScreenRig EnsureSplitRig()
+        {
+            if (Split) return Split;
+            Split = gameObject.AddComponent<SplitScreenRig>();
+            Split.Begin(this, view, viewRotation.eulerAngles.y);
+            return Split;
         }
 
         static PlayerAbility Ability(GameObject go)
@@ -155,7 +158,8 @@ namespace SkyIsle
 
         void Update()
         {
-            if (!exit || !exit.enabled || !exit.gameObject.activeInHierarchy || Time.timeScale == 0f || PortalEntry.Running) return;
+            if (!exit || !exit.enabled || !exit.gameObject.activeInHierarchy || Time.timeScale == 0f ||
+                PortalEntry.Running || GameFlow.CinematicPlaying) return;
             bool firstIn = AtExit(First.transform.position);
             bool secondIn = AtExit(Second.transform.position);
             // Both in: the portal pulls them through, then shows the stage-clear card.

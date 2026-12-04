@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +6,9 @@ namespace SkyIsle
 {
     /// <summary>
     /// The cinematic that plays once when the game launches, over the main menu:
-    ///  1. a studio card ("TEAM SINK &amp; SOAR presents") on black,
+    ///  1. the MaNorn studio card on black: a charcoal smear swipes across, the logo is painted in with
+    ///     four zig-zag brush strokes (brush sounds, paint flecks), stamps down, "presents" fades in, and a
+    ///     black brush stroke wipes it all away,
     ///  2. the logo builds itself in letterbox: SINK slams down (shake + dust), SOAR rockets up (speed streaks),
     ///     the "&amp;" spins in (sparkles), a flash and a shine, and the tagline types in,
     ///  3. the camera glides down from the sky onto the island while the dusk backdrop clears,
@@ -18,12 +20,17 @@ namespace SkyIsle
         /// <summary>Plays once per launch (not when coming back to the menu).</summary>
         public static bool Played;
         public static bool Running { get; private set; }
-        public const string Presenter = "TEAM  SINK  &  SOAR";
+        public const string Presenter = "MaNorn";
         public const string Tagline = "a size & weight co-op puzzle adventure";
+        const string StudioLogo = "MaNorn/MaNorn_Logo";
 
-        // timeline (seconds)
-        const float tStudioIn = 0.5f, tStudioOut = 2.6f, tSink = 3.3f, tSoar = 3.9f, tAmp = 4.12f, tFlash = 4.6f,
-                    tTag = 5.1f, tReveal = 6.4f, tCamEnd = 9.6f, tFly = 9.0f, tFlyEnd = 10.2f, tMenu = 9.8f, tEnd = 11.2f;
+        // studio card timeline (seconds): smear, 4 logo strokes, stamp, "presents", black wipe out
+        const float tSmear = 0.35f, dSmear = 0.5f, tPaint = 0.95f, dStroke = 0.34f, tStamp = 2.38f,
+                    tPresents = 2.6f, tWipe = 3.75f, dWipe = 0.5f;
+        const int Strokes = 4;
+        // the rest (seconds)
+        const float tStudioOut = 4.3f, tSink = 5.0f, tSoar = 5.6f, tAmp = 5.82f, tFlash = 6.3f,
+                    tTag = 6.8f, tReveal = 8.1f, tCamEnd = 11.3f, tFly = 10.7f, tFlyEnd = 11.9f, tMenu = 11.5f, tEnd = 12.9f;
 
         static LaunchIntro active;
         TitleScreenFX title;
@@ -33,7 +40,15 @@ namespace SkyIsle
         RawImage[] pieces;
         CanvasGroup black, backdrop, studioGroup, logoGroup, skipGroup, menuGroup, kidsGroup;
         Image flash;
-        Text studioText, studioSub, tagText;
+        Text studioSub, tagText;
+        // studio card: charcoal smear behind, the painted logo, the brush head glow, the black wipe on top
+        RectTransform mark;
+        RawImage smear, markImg, head, wipe;
+        Material smearMat, markMat, wipeMat;
+        readonly List<Object> owned = new List<Object>();
+        int strokesSounded;
+        bool smearSounded, stampHit, wipeSounded;
+        Vector2 studioShake;
         readonly List<(RectTransform rt, Vector2 vel, float life, float max, RawImage img)> bits = new List<(RectTransform, Vector2, float, float, RawImage)>();
         float time;
         bool sinkHit, soarHit, ampHit, flashHit, finishing;
@@ -62,7 +77,6 @@ namespace SkyIsle
             }
             Build();
             HideMenu();
-            GameAudio.Play("amb.chime", 0.6f);
         }
 
         void HideMenu()
@@ -147,23 +161,9 @@ namespace SkyIsle
 
             // studio card on black
             var bl = TitleArt.Fill(TitleArt.Rect("Black", root));
-            bl.gameObject.AddComponent<Image>().color = new Color(0.04f, 0.03f, 0.06f);
+            bl.gameObject.AddComponent<Image>().color = new Color(0.012f, 0.012f, 0.016f);
             black = bl.gameObject.AddComponent<CanvasGroup>();
-            studio = TitleArt.Rect("Studio", root);
-            studio.anchorMin = studio.anchorMax = new Vector2(0.5f, 0.5f);
-            studio.sizeDelta = new Vector2(1400f, 300f);
-            studioGroup = studio.gameObject.AddComponent<CanvasGroup>();
-            studioGroup.alpha = 0f;
-            var star = TitleArt.Raw("Star", studio, TitleArt.Soft, new Color(1f, 0.86f, 0.55f, 0.9f));
-            star.rectTransform.anchoredPosition = new Vector2(0f, 70f); star.rectTransform.sizeDelta = new Vector2(46f, 46f);
-            star.gameObject.AddComponent<UIOrnament>().spinSpeed = 40f;
-            studioText = MakeText("Name", studio, font, 46, new Color(1f, 0.96f, 0.9f));
-            studioText.rectTransform.sizeDelta = new Vector2(1400f, 70f);
-            studioText.text = Presenter;
-            studioSub = MakeText("Presents", studio, font, 24, new Color(0.85f, 0.78f, 0.95f));
-            studioSub.rectTransform.anchoredPosition = new Vector2(0f, -56f);
-            studioSub.rectTransform.sizeDelta = new Vector2(600f, 40f);
-            studioSub.text = "p r e s e n t s";
+            BuildStudio(font);
 
             // skip hint, bottom right
             skipRt = TitleArt.Rect("Skip", root);
@@ -175,6 +175,57 @@ namespace SkyIsle
             TitleArt.Fill(sk.rectTransform);
             sk.alignment = TextAnchor.MiddleRight;
             sk.text = "Press any key to skip";
+        }
+
+        /// <summary>The MaNorn card: smear, painted logo, brush head, "presents" and the black wipe.</summary>
+        void BuildStudio(Font font)
+        {
+            studio = TitleArt.Rect("Studio", root);
+            studio.anchorMin = studio.anchorMax = new Vector2(0.5f, 0.5f);
+            studio.sizeDelta = new Vector2(1920f, 1080f);
+            studioGroup = studio.gameObject.AddComponent<CanvasGroup>();
+            studioGroup.alpha = 1f;
+
+            T Own<T>(T o) where T : Object { if (o) owned.Add(o); return o; }
+            var logoTex = Resources.Load<Texture2D>(StudioLogo);
+
+            // a wide charcoal smear behind the logo, painted first
+            var smearTex = Own(BrushPaint.Smear(1024, 256, 7, true));
+            smearMat = Own(BrushPaint.Material(Own(BrushPaint.SweepMask(512, 128, 3))));
+            smear = TitleArt.Raw("Smear", studio, smearTex, new Color(0.15f, 0.15f, 0.17f, 1f));
+            smear.rectTransform.anchoredPosition = new Vector2(-20f, 10f);
+            smear.rectTransform.sizeDelta = new Vector2(1650f, 600f);
+            smear.rectTransform.localEulerAngles = new Vector3(0f, 0f, 3f);
+            smear.material = smearMat;
+
+            // the logo, painted in by zig-zag strokes
+            mark = TitleArt.Rect("MaNorn", studio);
+            mark.anchorMin = mark.anchorMax = new Vector2(0.5f, 0.5f);
+            mark.anchoredPosition = new Vector2(0f, 20f);
+            mark.sizeDelta = new Vector2(1100f, 550f);
+            markMat = Own(BrushPaint.Material(Own(BrushPaint.StrokeMask(1024, 512, Strokes, 21))));
+            markImg = TitleArt.Raw("Logo", mark, logoTex, new Color(0.97f, 0.95f, 0.9f, 1f));
+            TitleArt.Fill(markImg.rectTransform);
+            markImg.material = markMat;
+            if (!logoTex) Debug.LogWarning("[LaunchIntro] Resources/" + StudioLogo + " is missing.");
+
+            // soft glow riding the brush front
+            head = TitleArt.Raw("BrushHead", mark, TitleArt.Soft, new Color(1f, 0.97f, 0.9f, 0f));
+            head.rectTransform.anchorMin = head.rectTransform.anchorMax = Vector2.zero;
+            head.rectTransform.sizeDelta = new Vector2(190f, 190f);
+
+            studioSub = MakeText("Presents", studio, font, 26, new Color(0.78f, 0.77f, 0.75f, 0f));
+            studioSub.rectTransform.anchoredPosition = new Vector2(0f, -305f);
+            studioSub.rectTransform.sizeDelta = new Vector2(600f, 40f);
+            studioSub.text = "p r e s e n t s";
+
+            // the black stroke that wipes the card away
+            wipeMat = Own(BrushPaint.Material(Own(BrushPaint.SweepMask(512, 128, 9))));
+            wipe = TitleArt.Raw("Wipe", studio, Own(BrushPaint.Smear(1024, 256, 4, false)), new Color(0.012f, 0.012f, 0.016f, 1f));
+            wipe.rectTransform.sizeDelta = new Vector2(2900f, 1700f);
+            wipe.rectTransform.localEulerAngles = new Vector3(0f, 0f, -7f);
+            wipe.material = wipeMat;
+            wipe.enabled = false;
         }
 
         RectTransform Bar(string name, bool top)
@@ -280,10 +331,7 @@ namespace SkyIsle
             }
 
             // 1. studio card
-            float sIn = Mathf.InverseLerp(tStudioIn, tStudioIn + 0.7f, time), sOut = Mathf.InverseLerp(tStudioOut - 0.5f, tStudioOut, time);
-            studioGroup.alpha = sIn * (1f - sOut);
-            studio.localScale = Vector3.one * (0.94f + 0.06f * TitleArt.EaseOutCubic(Mathf.InverseLerp(tStudioIn, tStudioOut, time)));
-            studioText.text = Spaced(Presenter, Mathf.Lerp(3f, 1f, TitleArt.EaseOutCubic(sIn)));
+            UpdateStudio(dt);
             black.alpha = 1f - Mathf.InverseLerp(tStudioOut, tStudioOut + 0.6f, time);
 
             // 2. logo build
@@ -386,6 +434,71 @@ namespace SkyIsle
             if (time >= tEnd) End();
         }
 
+        /// <summary>The MaNorn card: smear → four logo strokes → stamp → "presents" → black wipe.</summary>
+        void UpdateStudio(float dt)
+        {
+            if (!studioGroup.gameObject.activeSelf) return;
+
+            // a. charcoal smear swipes across
+            float sm = Mathf.InverseLerp(tSmear, tSmear + dSmear, time);
+            smearMat?.SetFloat("_Progress", Mathf.Lerp(-0.05f, 1.05f, TitleArt.EaseOutCubic(sm)));
+            if (!smearSounded && time >= tSmear) { smearSounded = true; GameAudio.Play("brush.stroke", 0.8f, 0.78f); }
+
+            // b. the logo, stroke by stroke (each stroke eases in and out like a real arm movement)
+            float paint = (time - tPaint) / dStroke;                       // strokes done, fractional
+            int k = Mathf.Clamp(Mathf.FloorToInt(paint), 0, Strokes);
+            float within = paint >= Strokes ? 1f : Mathf.Clamp01(paint - k);
+            float p = paint <= 0f ? 0f : paint >= Strokes ? 1f : (k + TitleArt.EaseInOut(within)) / Strokes;
+            markMat?.SetFloat("_Progress", paint >= Strokes ? 1.1f : Mathf.Lerp(-0.02f, 1f, p));
+            while (strokesSounded < Strokes && time >= tPaint + strokesSounded * dStroke)
+            {
+                GameAudio.Play("brush.stroke", 0.9f, Random.Range(0.94f, 1.1f));
+                // a flick of paint where the previous stroke lifted off
+                if (strokesSounded > 0) Flecks(HeadPos((float)strokesSounded / Strokes - 0.001f), 7, 380f);
+                strokesSounded++;
+            }
+            bool painting = paint > 0f && paint < Strokes;
+            Vector2 headUv = BrushPaint.StrokeHead(Strokes, p);
+            head.rectTransform.anchoredPosition = Vector2.Scale(headUv, mark.sizeDelta);
+            head.color = new Color(1f, 0.97f, 0.9f, Mathf.MoveTowards(head.color.a, painting ? 0.3f : 0f, dt * 3f));
+
+            // c. stamp: punch, flecks of ink, a little shake
+            if (!stampHit && time >= tStamp)
+            {
+                stampHit = true;
+                GameAudio.Play("brush.splat", 1f);
+                GameAudio.Play("amb.chime", 0.45f);
+                Flecks(new Vector2(-380f, 20f), 16, 760f);
+                Flecks(new Vector2(380f, 20f), 16, 760f);
+                Burst(new Vector2(0f, 20f), 10, new Color(1f, 0.97f, 0.9f, 0.5f), 1100f, 10f, 500f, 0f, 0.5f);
+            }
+            float st = time - tStamp;
+            float punch = st > 0f ? 0.07f * Mathf.Exp(-st * 9f) * Mathf.Cos(st * 26f) : 0f;
+            float drift = 0.035f * TitleArt.EaseOutCubic(Mathf.InverseLerp(tStamp, tWipe + dWipe, time));
+            mark.localScale = Vector3.one * (1f + punch + drift);
+            studioShake = st > 0f && st < 0.35f ? Random.insideUnitCircle * 10f * (1f - st / 0.35f) : Vector2.zero;
+            studio.anchoredPosition = studioShake;
+
+            // d. "presents"
+            float pr = TitleArt.EaseOutCubic(Mathf.InverseLerp(tPresents, tPresents + 0.6f, time));
+            studioSub.color = new Color(0.78f, 0.77f, 0.75f, pr);
+            studioSub.rectTransform.anchoredPosition = new Vector2(0f, -305f - 14f * (1f - pr));
+
+            // e. a black stroke wipes the card away
+            if (time >= tWipe)
+            {
+                if (!wipeSounded) { wipeSounded = true; wipe.enabled = true; GameAudio.Play("brush.stroke", 1f, 0.72f); }
+                wipeMat?.SetFloat("_Progress", Mathf.Lerp(-0.05f, 1.08f, TitleArt.EaseInOut(Mathf.InverseLerp(tWipe, tWipe + dWipe, time))));
+            }
+            if (time >= tStudioOut) studioGroup.gameObject.SetActive(false);
+        }
+
+        /// <summary>Brush head position on the root canvas (studio space, centred).</summary>
+        Vector2 HeadPos(float p) => Vector2.Scale(BrushPaint.StrokeHead(Strokes, p) - new Vector2(0.5f, 0.5f), mark.sizeDelta) + mark.anchoredPosition;
+
+        void Flecks(Vector2 at, int count, float speed) =>
+            Burst(at, count, new Color(0.97f, 0.95f, 0.9f, 0.95f), speed, 13f, 30f, 0f, 0.7f);
+
         void Bars(float k)
         {
             barTop.sizeDelta = new Vector2(0f, 130f * k);
@@ -446,6 +559,8 @@ namespace SkyIsle
         void OnDestroy()
         {
             if (active == this) active = null;
+            foreach (var o in owned) if (o) Destroy(o);
+            owned.Clear();
             if (!done) { Running = false; if (menuGroup) { menuGroup.alpha = 1f; menuGroup.interactable = true; } }
         }
     }

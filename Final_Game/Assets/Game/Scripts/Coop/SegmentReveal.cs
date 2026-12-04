@@ -39,6 +39,7 @@ namespace SkyIsle
         bool prepared;
 
         public bool Built => built >= 1f;
+        internal float DeckHalfLength => halfLength;
 
         void Prepare()
         {

@@ -22,7 +22,7 @@ namespace SkyIsle
         const string ModeKey = "SkyIsle.ViewMode";
         const string IntroOnPlayKey = "SkyIsle.IntroOnPlay";
 
-        /// <summary>The view chosen on the mode select screen (saved between sessions).</summary>
+        /// <summary>The player's preferred view, saved between sessions.</summary>
         public static ViewMode Mode
         {
             get => (ViewMode)Mathf.Clamp(PlayerPrefs.GetInt(ModeKey, 0), 0, 1);

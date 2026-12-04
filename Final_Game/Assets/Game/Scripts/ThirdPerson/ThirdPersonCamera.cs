@@ -31,6 +31,7 @@ namespace SkyIsle
         /// <summary>When false the camera only tracks (pose is still evaluated for cinematics).</summary>
         public bool Driving { get; set; } = true;
         public float Yaw => yaw;
+        internal Vector3 FocusPoint => pivot;
 
         TravelerMovement mover;
         Rigidbody body;
