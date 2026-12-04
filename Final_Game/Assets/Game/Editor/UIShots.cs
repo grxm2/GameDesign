@@ -155,6 +155,7 @@ namespace SkyIsle.EditorTools
         {
             int step = SessionState.GetInt(Key, 0);
             if (step == 0 || !EditorApplication.isPlaying) return;
+            if (step == 1) LaunchIntro.FinishNow();   // menu shots skip the launch cinematic
             if (step > 0) File.WriteAllText(Path.Combine(Dir, "progress.txt"), "step " + step + " t " + EditorApplication.timeSinceStartup);
             float now = (float)EditorApplication.timeSinceStartup;
             float at = SessionState.GetFloat(TimeKey, -1f);
