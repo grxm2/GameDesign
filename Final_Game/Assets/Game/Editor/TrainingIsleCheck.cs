@@ -104,7 +104,7 @@ namespace SkyIsle.EditorTools
                 case 6: soar.SetLevel(1); sink.SetLevel(1); Put(sink, Mark("Mark_Barrier")); next = 2.6f; break;
                 case 7: soar.SetLevel(2); Put(soar, Mark("Mark_WindSwitch")); next = 2.6f; break;
                 case 8: soar.SetLevel(1); sink.SetLevel(0); Put(sink, Mark("Mark_Portal", new Vector3(1.5f, 0, -1f))); next = 2.6f; break;
-                case 9: sink.SetLevel(1); Put(soar, GameObject.Find("ExitPortal").transform.position); Put(sink, GameObject.Find("ExitPortal").transform.position); next = 3f; break;
+                case 9: sink.SetLevel(1); Put(soar, GameObject.Find("ExitPortal").transform.position); Put(sink, GameObject.Find("ExitPortal").transform.position); next = 4.5f; break; // the portal pulls them through first
                 default: Finish(); return;
             }
             SessionState.SetInt(Key, step + 1);

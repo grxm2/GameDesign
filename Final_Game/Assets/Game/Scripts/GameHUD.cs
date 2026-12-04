@@ -62,8 +62,17 @@ namespace SkyIsle
                 Coop = gameObject.AddComponent<LocalCoopSession>();
                 Coop.StartSession();
                 var controls = transform.Find("ControlsHint").GetComponent<Text>();
-                controls.text = "<color=#D9663A>Soar</color>  WASD · Space jump · Q/E height      <color=#2F8C9C>Sink</color>  Arrows · Right Ctrl/Option jump · , / . weight      R restart · Esc pause";
+                controls.text = IsoControlsText;
             }
+        }
+
+        public const string IsoControlsText = "<color=#D9663A>Soar</color>  WASD · Space jump · Q/E height      <color=#2F8C9C>Sink</color>  Arrows · Right Ctrl/Option jump · , / . weight      R restart · Esc pause";
+
+        /// <summary>The controls strip along the bottom of the HUD (changes with the view).</summary>
+        public void SetControlsText(string value)
+        {
+            var controls = transform.Find("ControlsHint");
+            if (controls && controls.TryGetComponent<Text>(out var text)) text.text = value;
         }
 
         void OnDestroy()
@@ -147,16 +156,25 @@ namespace SkyIsle
 
         public void LoadNextStage()
         {
+            if (PortalTunnel.Warping) return;
             PlayClick();
             if (stageNumber >= GameFlow.StageScenes.Length) GameFlow.LoadMainMenu();
+            else if (PortalTunnel.Active) PortalTunnel.Active.WarpTo(GameFlow.StageScenes[stageNumber]);
             else GameFlow.LoadStage(stageNumber + 1);
         }
 
         public void PlayFromFirstStage()
         {
+            if (PortalTunnel.Warping) return;
             PlayClick();
-            GameFlow.LoadStage(1);
+            if (PortalTunnel.Active) PortalTunnel.Active.WarpTo(GameFlow.StageScenes[0]);
+            else GameFlow.LoadStage(1);
         }
+
+        /// <summary>The stage-clear (or final) card currently showing, if any.</summary>
+        public GameObject ActiveCompletePanel =>
+            stageCompletePanel && stageCompletePanel.activeSelf ? stageCompletePanel :
+            finalCompletePanel && finalCompletePanel.activeSelf ? finalCompletePanel : null;
 
         /// <summary>Called by <see cref="StageCompletePanel"/> when the portal reveals it.</summary>
         public void OnStageComplete(StageCompletePanel panel)

@@ -93,10 +93,10 @@ namespace SkyIsle
                 tide.anchoredPosition = new Vector2(-30f, 80f);
                 ((RectTransform)hud.emberCard.transform).anchoredPosition = Vector2.zero;
             }
-            var controls = GameHUD.Instance ? GameHUD.Instance.transform.Find("ControlsHint") : null;
-            if (controls && controls.TryGetComponent<Text>(out var text))
-                text.text = "<color=#D9663A>Soar</color>  W/S walk · A/D turn · Space · Q/E height      <color=#2F8C9C>Sink</color>  Up/Down walk · Left/Right turn · Right Ctrl · , / . weight      R restart · Esc pause";
+            if (GameHUD.Instance) GameHUD.Instance.SetControlsText(ControlsText);
         }
+
+        public const string ControlsText = "<color=#D9663A>Soar</color>  W/S walk · A/D turn · Space · Q/E height      <color=#2F8C9C>Sink</color>  Up/Down walk · Left/Right turn · Right Ctrl · , / . weight      R restart · Esc pause";
 
         // Each half shows the partner's name tag but not your own (it would sit right in your face).
         void HideOwnLabel(Camera cam)

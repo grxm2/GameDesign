@@ -26,6 +26,13 @@ namespace SkyIsle
         public SplitScreenRig Split { get; private set; }
         /// <summary>While true the isometric camera is posed by a cinematic, not by the session.</summary>
         internal bool CameraHeld { get; set; }
+        /// <summary>
+        /// Split screen is temporarily replaced by the shared isometric camera (Stage 3's Eclipse Isle).
+        /// The session then drives <see cref="View"/> (Ember's camera) exactly as in the isometric mode.
+        /// </summary>
+        internal bool IsoOverride { get; set; }
+        /// <summary>The isometric camera is in charge: the isometric mode, or split screen overridden.</summary>
+        public bool IsoActive => !Split || IsoOverride;
         public Camera View => view;
         public TextMesh FirstLabel => firstLabel;
         public TextMesh SecondLabel => secondLabel;
@@ -81,6 +88,7 @@ namespace SkyIsle
             {
                 Split = gameObject.AddComponent<SplitScreenRig>();
                 Split.Begin(this, view, viewRotation.eulerAngles.y);
+                EclipseIsoView.TryAttach(this);
             }
             if (GameFlow.IntroPending)
             {
@@ -143,10 +151,11 @@ namespace SkyIsle
 
         void Update()
         {
-            if (!exit || !exit.enabled || !exit.gameObject.activeInHierarchy || Time.timeScale == 0f) return;
+            if (!exit || !exit.enabled || !exit.gameObject.activeInHierarchy || Time.timeScale == 0f || PortalEntry.Running) return;
             bool firstIn = AtExit(First.transform.position);
             bool secondIn = AtExit(Second.transform.position);
-            if (firstIn && secondIn) completePanel.SetActive(true);
+            // Both in: the portal pulls them through, then shows the stage-clear card.
+            if (firstIn && secondIn) PortalEntry.Begin(this, exit, completePanel);
             else if (firstIn != secondIn)
             {
                 if (!waitingAtExit) GameHUD.Instance.ShowHint("Both players must enter the arch.", 4f);
@@ -169,9 +178,27 @@ namespace SkyIsle
             size = isoSize;
         }
 
+        /// <summary>Jump the isometric framing straight onto the two players (before taking over the view).</summary>
+        internal void SnapIso()
+        {
+            center = (First.transform.position + Second.transform.position) * 0.5f;
+            centerVelocity = Vector3.zero;
+            zoomVelocity = 0f;
+            isoSize = restingSize;
+            Frame(0f);
+        }
+
         void LateUpdate()
         {
-            if (Time.timeScale == 0f || Split) return;
+            if (Time.timeScale == 0f || !IsoActive) return;
+            Frame(Time.deltaTime);
+            if (CameraHeld) return;
+            view.transform.SetPositionAndRotation(center + viewOffset, viewRotation);
+            view.orthographicSize = isoSize;
+        }
+
+        void Frame(float dt)
+        {
             Vector3 a = First.transform.position;
             Vector3 b = Second.transform.position;
             Vector3 wanted = (a + b) * 0.5f;
@@ -180,15 +207,13 @@ namespace SkyIsle
                 center = wanted;
                 centerVelocity = Vector3.zero;
             }
-            center = Vector3.SmoothDamp(center, wanted, ref centerVelocity, 0.14f);
+            if (dt > 0f) center = Vector3.SmoothDamp(center, wanted, ref centerVelocity, 0.14f, Mathf.Infinity, dt);
             Vector3 projected = Quaternion.Inverse(viewRotation) * (a - b) * 0.5f;
-            float aspect = view.rect.width > 0f ? view.aspect : 16f / 9f;
+            // Framed for the whole screen even while a split half is still closing.
+            float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 16f / 9f;
             float framing = Mathf.Max(Mathf.Abs(projected.y) + 3.2f, (Mathf.Abs(projected.x) + 3.2f) / aspect);
             float size = Mathf.Max(restingSize, framing);
-            isoSize = Mathf.Max(size, Mathf.SmoothDamp(isoSize, size, ref zoomVelocity, 0.2f));
-            if (CameraHeld) return;
-            view.transform.SetPositionAndRotation(center + viewOffset, viewRotation);
-            view.orthographicSize = isoSize;
+            isoSize = dt > 0f ? Mathf.Max(size, Mathf.SmoothDamp(isoSize, size, ref zoomVelocity, 0.2f, Mathf.Infinity, dt)) : size;
         }
     }
 }

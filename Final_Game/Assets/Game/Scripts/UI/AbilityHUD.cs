@@ -30,7 +30,8 @@ namespace SkyIsle
         void Update()
         {
             var coop = GameHUD.Instance ? GameHUD.Instance.Coop : null;
-            bool show = coop && coop.Height && coop.Weight;
+            // Hidden while the portal carries the kids away and on the stage-clear card.
+            bool show = coop && coop.Height && coop.Weight && !PortalEntry.Running && !GameHUD.Instance.IsCompleted;
             if (emberCard) emberCard.alpha = show ? 1f : 0f;
             if (tideCard) tideCard.alpha = show ? 1f : 0f;
             if (!show) return;
