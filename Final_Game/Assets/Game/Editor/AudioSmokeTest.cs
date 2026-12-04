@@ -25,6 +25,7 @@ namespace SkyIsle.EditorTools
             "step.grass", "step.stone", "step.wood", "step.sand", "step.crystal", "jump", "land",
             "ability.grow", "ability.shrink", "ability.heavy", "ability.light", "ability.normal", "ability.blocked",
             "plate.down", "plate.up", "puzzle.solve", "ui.hover",
+            "button.down.s", "button.down.m", "button.down.l", "button.up.s", "button.up.m", "button.up.l", "button.nudge",
             // phase 3 ambience
             "amb.bird", "amb.leaves", "amb.knock", "amb.whistle", "amb.trickle", "amb.chime", "amb.thunder",
             "amb.bed.forest", "amb.bed.ruins", "amb.bed.sanctuary", "amb.bed.sky", "amb.loop.wind", "amb.loop.sandstorm",

@@ -236,7 +236,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 2bbb3eddbb055614ab04cd979d1169ea, type: 3}
     bus: 3
-    volume: 0.80406183
+    volume: 0.5024769
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.05
@@ -246,7 +246,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: c9b553930926f70409d5752b7dbaee73, type: 3}
     bus: 3
-    volume: 0.5206239
+    volume: 0.50289226
     volumeJitter: 0.08
     pitch: 1
     pitchJitter: 0.05
@@ -730,4 +730,88 @@ MonoBehaviour:
     pitch: 1
     pitchJitter: 0.08
     cooldown: 0.05
+    duckMusic: 0
+  - id: button.down.s
+    clips:
+    - {fileID: 8300000, guid: b55d8f816ee0e03449d65e6b823e2f36, type: 3}
+    - {fileID: 8300000, guid: 78d034e465514964aa5c3aa5afcb3340, type: 3}
+    - {fileID: 8300000, guid: 7616352f859bb9048a8009ced010138d, type: 3}
+    bus: 3
+    volume: 0.45685673
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.down.m
+    clips:
+    - {fileID: 8300000, guid: f51d092585f112c4489beb764d015a37, type: 3}
+    - {fileID: 8300000, guid: 182ad61194e16414ca539f8a98fb0f41, type: 3}
+    - {fileID: 8300000, guid: 6ac3a41695f8e6249b00a0dbf991ce0e, type: 3}
+    bus: 3
+    volume: 0.546975
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.down.l
+    clips:
+    - {fileID: 8300000, guid: a2a8728795de6644a9b6c18f69c93e76, type: 3}
+    - {fileID: 8300000, guid: 62d99bb45e545734886e72cf31114af5, type: 3}
+    - {fileID: 8300000, guid: e012019d10619f5489c2c5fec8d3af80, type: 3}
+    bus: 3
+    volume: 0.57607317
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.up.s
+    clips:
+    - {fileID: 8300000, guid: 52c853ae061d0b948b5577c20fba2f9f, type: 3}
+    - {fileID: 8300000, guid: c50fee364760bd845a519a14217db652, type: 3}
+    - {fileID: 8300000, guid: 0e06c465807699c42b8aa4e79dcff201, type: 3}
+    bus: 3
+    volume: 0.43560362
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.up.m
+    clips:
+    - {fileID: 8300000, guid: 8f28a49014c345142bf35c6cd5c84cd4, type: 3}
+    - {fileID: 8300000, guid: 318992deb4c32384793320403558dd49, type: 3}
+    - {fileID: 8300000, guid: ad139347319e0ec47bb66983785f48aa, type: 3}
+    bus: 3
+    volume: 0.39823833
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.up.l
+    clips:
+    - {fileID: 8300000, guid: 037d455abddecfc4398f6523a1545f34, type: 3}
+    - {fileID: 8300000, guid: 602a4e1e78053fb4388c7a693be1b207, type: 3}
+    - {fileID: 8300000, guid: f47b67e643ed3504e95785e08d6a8723, type: 3}
+    bus: 3
+    volume: 0.39224392
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.04
+    cooldown: 0.1
+    duckMusic: 0
+  - id: button.nudge
+    clips:
+    - {fileID: 8300000, guid: 99bb35e8515ac9e44854723fef77dc71, type: 3}
+    - {fileID: 8300000, guid: 2821995178bedef4a84316e0e201babb, type: 3}
+    - {fileID: 8300000, guid: c32176fd8fdcd2f4fa88bca7dda65a16, type: 3}
+    bus: 3
+    volume: 0.6444734
+    volumeJitter: 0.08
+    pitch: 1
+    pitchJitter: 0.06
+    cooldown: 0.6
     duckMusic: 0

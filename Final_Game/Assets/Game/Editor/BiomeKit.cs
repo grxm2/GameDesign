@@ -328,42 +328,33 @@ namespace SkyIsle.EditorTools
 
         // ================================================================== puzzle pieces
         /// <summary>
-        /// Pressure plate that counts weight points. The top springs down while pressed (and stays
-        /// visible); a glowing ring, ripple and floating weight gems make it stand out.
+        /// Pressure plate that counts weight points: a lava-stone floor button (FloorButtonKit; plateRel only
+        /// picks the colour when no role colour is given). Weight gems float over the tablet.
         /// </summary>
         public static WeightPlate Plate(StageContext ctx, string plateRel, string tabletRel, Vector3 center, float yaw, float requiredWeight, string tooLightHint,
             Color? roleColor = null, bool showWeightGems = true)
         {
-            var root = Obj(ctx.puzzle, "Plate", center, yaw);
-            var model = Model(ctx, plateRel, root.transform, new Vector3(0, -0.19f, 0), 0f, 1.12f, "Model", false);
-            var top = Part(model, "Top");
-
-            var zone = Obj(root.transform, "Zone", Vector3.zero);
-            Box(zone, new Vector3(0, 0.7f, 0), new Vector3(2.3f, 1.4f, 2.3f), true);
-            zone.AddComponent<WeightZone>();
-            var wp = zone.AddComponent<WeightPlate>();
-            wp.requiredWeight = requiredWeight;
-            wp.plateAnimation = null;              // the old clip set an absolute height and sank the top out of sight
-            wp.pressTop = top;
-            wp.pressDepth = 0.09f;
             Color c = plateRel.Contains("Tide") ? new Color(0.44f, 0.85f, 0.94f)
                     : plateRel.Contains("Ember") ? new Color(1f, 0.6f, 0.32f)
                     : new Color(1f, 0.78f, 0.4f);
             if (roleColor.HasValue) c = roleColor.Value;     // who stands here: Ember amber / Tide blue (see RoleCue)
-            wp.idleColor = c;
-            wp.glow = Glow(root, new Vector3(0, 0.6f, 0), c, 3.6f, 1.6f);
-            wp.tooLightHint = tooLightHint;
+            var size = requiredWeight >= 2.5f ? FloorButtonKit.Size.Large : FloorButtonKit.Size.Medium;
+            var wp = FloorButtonKit.Plate(ctx, ctx.puzzle, "Plate", center, size, c, requiredWeight, false, tooLightHint, yaw: yaw);
+            var root = wp.transform.parent.gameObject;
+            // the tablet (with its iron weights in front) stands clear of the socket
+            float tabZ = -(FloorButtonKit.OuterRadius(size) + 0.75f);
             if (tabletRel != null)
             {
-                var tab = Model(ctx, tabletRel, root.transform, new Vector3(0, 0, -1.75f), 0f, 1f, "WeightTablet");
+                var tab = Model(ctx, tabletRel, root.transform, new Vector3(0, 0, tabZ), 0f, 1f, "WeightTablet");
                 BoxFromBounds(tab);
             }
-            var mb = LocalBounds(model, root.transform);
-            float topY = mb.max.y;
-            float plateR = Mathf.Max(mb.extents.x, mb.extents.z);
-            Vector3 gems = tabletRel != null ? new Vector3(0, topY + 1.35f, -1.75f) : new Vector3(0, topY + 1.25f, -1.55f);
             int gemCount = showWeightGems ? Mathf.Max(1, Mathf.RoundToInt(requiredWeight)) : 0;
-            DoorPlateKit.Beacon(ctx, root, wp, c, gemCount, gems, plateR + 0.06f, Mathf.Max(0.12f, topY - 0.04f));
+            if (gemCount > 0)
+            {
+                float topY = FloorButtonKit.CapTop;
+                Vector3 gems = tabletRel != null ? new Vector3(0, topY + 1.35f, tabZ) : new Vector3(0, topY + 1.25f, tabZ + 0.2f);
+                FloorButtonKit.WeightGems(root, wp, c, gemCount, gems);
+            }
             StageKit.KeepClear(ctx, center, 1.8f, 2.1f);
             Solid(center);
             return wp;
@@ -371,20 +362,11 @@ namespace SkyIsle.EditorTools
 
         /// <summary>
         /// Floor switch driven by the course scripts: HitAndPlayAnimation presses the cap,
-        /// HitAndShowHide reveals / hides targets for good.
+        /// HitAndShowHide reveals / hides targets for good (a small lava-stone FloorButtonKit button; rel is unused).
         /// </summary>
         public static GameObject Switch(StageContext ctx, string rel, Vector3 center, float yaw, GameObject[] show, GameObject[] hide, string name = "Switch")
         {
-            var root = Obj(ctx.puzzle, name, center, yaw);
-            var model = Model(ctx, rel, root.transform, new Vector3(0, -0.14f, 0), 0f, 1f, "Model", false);
-            var cap = Part(model, "Cap");
-            var mover = Wrap(cap, "Mover");
-            var anim = LegacyAnimation(mover.gameObject, ctx.lib.buttonDown, ctx.lib.buttonUp);
-            Box(root, new Vector3(0, 0.5f, 0), new Vector3(1.3f, 1f, 1.3f), true);
-            Wire.PlayAnimation(root, "Player", anim, ctx.lib.buttonDown.name, ctx.lib.buttonUp.name);
-            if (show != null) foreach (var s in show) if (s) Wire.ShowHide(root, "Player", s, true, false);
-            if (hide != null) foreach (var s in hide) if (s) Wire.ShowHide(root, "Player", s, false, false);
-            Glow(root, new Vector3(0, 0.5f, 0), new Color(1f, 0.8f, 0.45f), 2.6f, 1.1f);
+            var root = FloorButtonKit.Switch(ctx, ctx.puzzle, name, center, yaw, show, hide);
             StageKit.KeepClear(ctx, center, 1.1f, 1.1f);
             Solid(center);
             return root;

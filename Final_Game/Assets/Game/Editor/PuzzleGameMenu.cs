@@ -117,6 +117,11 @@ namespace SkyIsle.EditorTools
             foreach (var s in GameFlow.StageScenes) scenes.Add(new EditorBuildSettingsScene(ScenePath(s), true));
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath(GameFlow.TutorialScene)) != null || System.IO.File.Exists(ScenePath(GameFlow.TutorialScene)))
                 scenes.Add(new EditorBuildSettingsScene(ScenePath(GameFlow.TutorialScene), true));
+            // the story scenes are not generated here, but the game needs them in the build: keep them when they exist
+            // (without StoryIntro in the list, CanStreamedLevelBeLoaded is false and Start Game skips the story)
+            foreach (var story in new[] { StoryIntroPlayer.SceneName, StoryIntroPlayer.EndingSceneName })
+                if (System.IO.File.Exists(ScenePath(story)))
+                    scenes.Add(new EditorBuildSettingsScene(ScenePath(story), true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 
