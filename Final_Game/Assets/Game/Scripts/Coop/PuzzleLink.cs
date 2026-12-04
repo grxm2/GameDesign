@@ -25,7 +25,8 @@ namespace SkyIsle
         Vector3[] moverBase;
         public bool IsOn => on;
 
-        bool on, latched, started;
+        bool on, latched, started, revealing;
+        float revealAsked;
 
         void Start()
         {
@@ -54,10 +55,44 @@ namespace SkyIsle
         void Update()
         {
             Slide();
+            if (revealing)
+            {
+                // the reveal shot opens it when the camera arrives; never stay shut if that goes wrong
+                if (Time.time - revealAsked > 14f) Open();
+                return;
+            }
             if (latched) return;
             bool now = Evaluate();
             if (now == on) return;
-            Apply(now, false);
+            if (now) Solve();
+            else Apply(false, false);
+        }
+
+        /// <summary>
+        /// The sensors are satisfied. Something opening for good is shown off first: the camera flies to it
+        /// and it opens as the camera arrives (the hint becomes the shot's caption).
+        /// </summary>
+        public void Solve()
+        {
+            if (latch && started && GameHUD.Instance)
+            {
+                string caption = !string.IsNullOrEmpty(onHint) ? onHint : onObjective;
+                if (RevealShot.Show(RevealTargets(), GetComponent<SunstoneStair>() ? 4.6f : 3.0f, caption, Open))
+                {
+                    revealing = true;
+                    revealAsked = Time.time;
+                    GameAudio.Play("puzzle.solve"); // the solve is heard at once
+                    return;
+                }
+            }
+            Apply(true, false);
+        }
+
+        void Open()
+        {
+            if (!revealing) return;
+            revealing = false;
+            Apply(true, false, true);
         }
 
         void Slide()
@@ -71,7 +106,22 @@ namespace SkyIsle
             }
         }
 
-        void Apply(bool value, bool silent)
+        /// <summary>What this link opens: the shown objects, the sliding parts, or the host (doors, stairs).</summary>
+        System.Collections.Generic.List<GameObject> RevealTargets()
+        {
+            var list = new System.Collections.Generic.List<GameObject>();
+            foreach (var g in showWhenOn)
+            {
+                if (!g) continue;
+                list.Add(g);
+                if (g.GetComponent<ExitPortal>()) list.Add(PortalVortex.GateRoot(g.transform).gameObject); // the whole waygate
+            }
+            if (movers != null) foreach (var m in movers) if (m) list.Add(m.gameObject);
+            if (list.Count == 0 || GetComponent<GateDoor>() || GetComponent<SunstoneStair>()) list.Add(gameObject);
+            return list;
+        }
+
+        void Apply(bool value, bool silent, bool revealed = false)
         {
             on = value;
             if (on && latch) latched = true;
@@ -84,8 +134,11 @@ namespace SkyIsle
             }
             if (!silent && on && started && GameHUD.Instance)
             {
-                GameAudio.Play("puzzle.solve"); // non-positional: both players should hear progress
-                if (!string.IsNullOrEmpty(onHint)) GameHUD.Instance.ShowHint(onHint, 4f);
+                if (!revealed)
+                {
+                    GameAudio.Play("puzzle.solve"); // non-positional: both players should hear progress
+                    if (!string.IsNullOrEmpty(onHint)) GameHUD.Instance.ShowHint(onHint, 4f);
+                }
                 if (!string.IsNullOrEmpty(onObjective)) GameHUD.Instance.SetObjective(onObjective);
             }
         }

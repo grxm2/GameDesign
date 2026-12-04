@@ -87,6 +87,7 @@ namespace SkyIsle
         {
             // keep everything shrunk for the first frame the bridge is active
             ShrinkAll();
+            RevealShot.Show(new[] { bridge }, leapTime + trailTime + growTime - 1.2f);
             Sfx("vine.launch", 1f, switchPoint ? switchPoint.position : transform.position);
 
             // 1. seed of light leaps out of the hollow and over the hedge

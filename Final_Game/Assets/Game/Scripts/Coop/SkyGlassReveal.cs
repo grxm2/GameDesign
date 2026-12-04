@@ -263,6 +263,10 @@ namespace SkyIsle
 
         IEnumerator Assemble()
         {
+            // the camera flies to the gap first; the glass assembles as it arrives
+            bool arrived = false;
+            if (RevealShot.Show(new[] { gameObject }, 3.2f, null, () => arrived = true))
+                for (float w = 0f; !arrived && w < 12f; w += Time.deltaTime) yield return null;
             Vector3 lens = beam.transform.position;
             Vector3 mouth = tiles[0].rules.transform.position + Vector3.up * 0.23f;
             beam.transform.localScale = new Vector3(beamScale.x, beamScale.y, beamScale.z * 0.02f);

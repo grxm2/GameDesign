@@ -184,7 +184,7 @@ namespace SkyIsle.EditorTools
             StageKit.SpawnPlayer(ctx, spawn);
             StageKit.CreateCamera(ctx);
             StageKit.CreateKillZone(ctx);
-            ArrivalGate(ctx, P(-3.6f, 0, -2.6f), -20f);
+            ArrivalGate(ctx, P(-2.35f, 0, -0.6f), -20f); // fully on the start island (was half over the edge)
 
             // ================================================================ 1. wind causeway + wind harp
             var causeway = BiomeKit.Model(ctx, C + "WindCauseway", ctx.bridges, P(causeX, -0.6f, causeMid), 0f, 1f, "WindCauseway");

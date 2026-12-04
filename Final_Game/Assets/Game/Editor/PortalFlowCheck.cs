@@ -41,12 +41,12 @@ namespace SkyIsle.EditorTools
             Directory.CreateDirectory(OutDir);
             SessionState.SetString(BackKey, active.path);
             SessionState.SetInt(OldModeKey, (int)GameFlow.Mode);
-            GameFlow.Mode = mode == "split" || mode == "eclipse" ? ViewMode.SplitThirdPerson : ViewMode.Isometric;
+            GameFlow.Mode = mode == "split" || mode == "eclipse" || mode == "revealsplit" || mode == "arrivalshotsplit" ? ViewMode.SplitThirdPerson : ViewMode.Isometric;
             SessionState.SetString(ModeKey, mode);
             SessionState.SetInt(StepKey, 1);
             SessionState.SetFloat(TimeKey, -1f);
             SessionState.SetInt(ShotKey, 0);
-            int stage = mode == "s3" || mode == "eclipse" ? 2 : mode == "s2" ? 1 : 0;
+            int stage = mode == "reveal2" || mode == "s2" ? 1 : mode == "s3" || mode == "eclipse" || mode.StartsWith("reveal") || mode.StartsWith("arrivalshot") ? 2 : 0;
             EditorSceneManager.OpenScene(PuzzleGameMenu.ScenePath(GameFlow.StageScenes[stage]), OpenSceneMode.Single);
             EditorApplication.isPlaying = true;
         }
@@ -63,7 +63,8 @@ namespace SkyIsle.EditorTools
                 string what = File.ReadAllText(Trigger).Trim();
                 File.Delete(Trigger);
                 if (what == "shots") PortalShots.Run();
-                else Begin(what == "split" || what == "s3" || what == "s2" || what == "eclipse" ? what : "iso");
+                else if (what == "arrival" || what == "arrival-apply") ArrivalGateTool.Run(what == "arrival-apply");
+                else Begin(what == "split" || what == "s3" || what == "s2" || what == "eclipse" || what == "reveal" || what == "revealsplit" || what == "reveal2" || what == "arrivalshot" || what == "arrivalshotsplit" ? what : "iso");
                 return;
             }
             if (step == 99)
@@ -92,6 +93,17 @@ namespace SkyIsle.EditorTools
                 case 1: // wait for the stage (and any opening shot) to settle
                     if (!GameHUD.Instance || GameHUD.Instance.Coop == null || GameFlow.CinematicPlaying || Time.timeSinceLevelLoad < 2.5f) return;
                     if (mode == "eclipse") { EclipseStep(0, 0f, t); return; }
+                    if (mode.StartsWith("reveal")) { RevealStep(0, 0f, t, mode); return; }
+                    if (mode.StartsWith("arrivalshot"))
+                    {
+                        if (Time.timeSinceLevelLoad < 5f) return;
+                        var arrival = GameObject.Find("ArrivalWaygate");
+                        var av = arrival ? arrival.GetComponentInChildren<PortalVortex>() : null;
+                        Debug.Log($"[PortalFlowCheck] arrival: gate={(bool)arrival} vortex={(av ? "open=" + av.IsOpen : "MISSING")}");
+                        RenderShot($"{OutDir}/{mode}.png");
+                        Stop();
+                        return;
+                    }
                     var exit = Object.FindAnyObjectByType<ExitPortal>(FindObjectsInactive.Include);
                     var coop = GameHUD.Instance.Coop;
                     if (exit && !exit.gameObject.activeInHierarchy)
@@ -154,6 +166,9 @@ namespace SkyIsle.EditorTools
                     SessionState.SetFloat(TimeKey, t);
                     SessionState.SetInt(ShotKey, 0);
                     SessionState.SetInt(StepKey, 3);
+                    return;
+                case 30: case 31: case 32:
+                    RevealStep(step - 29, t - at, t, mode);
                     return;
                 case 20: case 21: case 22: case 23:
                     EclipseStep(step - 19, t - at, t);
@@ -233,6 +248,79 @@ namespace SkyIsle.EditorTools
                     Stop();
                     return;
             }
+        }
+
+        static readonly float[] RevealShots = { 0.3f, 0.8f, 1.4f, 2.0f, 2.8f, 3.6f, 4.4f, 5.2f, 5.9f, 6.6f };
+
+        /// <summary>Stage 3: both kids on the islet, the glyph link fires for real, the camera shows the star bridge forming.</summary>
+        static void RevealStep(int phase, float elapsed, float now, string mode)
+        {
+            var coop = GameHUD.Instance.Coop;
+            PuzzleLink link = null;
+            foreach (var l in Object.FindObjectsByType<PuzzleLink>())
+                foreach (var g in l.showWhenOn) if (g && g.name == "StarBridge") link = l;
+            if (mode == "reveal2")
+            {
+                // Stage 2: the sunwood stair's switch, players left where they stand
+                var stair = Object.FindAnyObjectByType<SunstoneStair>();
+                if (phase == 0) { Next(30, now); return; }
+                if (phase == 1) { if (elapsed < 1.5f) return; RenderShot($"{OutDir}/reveal_{mode}_00.png"); stair.GetComponent<PuzzleLink>().Solve(); Next(31, now); return; }
+                link = null;
+            }
+            else if (!link) { Debug.LogError("[PortalFlowCheck] reveal: no star bridge link"); Stop(); return; }
+            if (!link) { RevealShots2(elapsed, mode, coop); return; }
+            Transform bridge = System.Array.Find(link.showWhenOn, g => g && g.name == "StarBridge").transform;
+            var orrery = Object.FindAnyObjectByType<EclipseOrrery>().transform.position;
+            Vector3 axis = orrery - bridge.position; axis.y = 0f; axis.Normalize();
+            var side = Vector3.Cross(Vector3.up, axis) * 0.6f;
+            int shot = SessionState.GetInt(ShotKey, 0);
+            switch (phase)
+            {
+                case 0:
+                    Put(coop.First, Ground(bridge.position - axis * 7.5f - side));
+                    Put(coop.Second, Ground(bridge.position - axis * 7.5f + side));
+                    Next(30, now);
+                    return;
+                case 1:
+                    if (elapsed < 2.5f) return;
+                    RenderShot($"{OutDir}/reveal_{mode}_00.png");
+                    link.Solve();
+                    Debug.Log($"[PortalFlowCheck] reveal: link fired, queued shot");
+                    Next(31, now);
+                    return;
+                case 2:
+                    if (shot < RevealShots.Length)
+                    {
+                        if (elapsed < RevealShots[shot]) return;
+                        RenderShot($"{OutDir}/reveal_{mode}_A{shot:00}.png");
+                        if (shot == 4) ScreenCapture.CaptureScreenshot($"{OutDir}/reveal_{mode}_screen.png");
+                        Debug.Log($"[PortalFlowCheck] reveal t={elapsed:0.0}: playing={RevealShot.Playing} cinematic={GameFlow.CinematicPlaying} ortho={coop.View.orthographic}");
+                        SessionState.SetInt(ShotKey, shot + 1);
+                        return;
+                    }
+                    if (elapsed < 8f) return;
+                    Debug.Log($"[PortalFlowCheck] reveal done: playing={RevealShot.Playing} cinematic={GameFlow.CinematicPlaying} ortho={coop.View.orthographic} hudAlpha={coop.GetComponent<CanvasGroup>().alpha}");
+                    Stop();
+                    return;
+            }
+        }
+
+        static readonly float[] StairShots = { 0.5f, 1.2f, 2.0f, 2.8f, 3.6f, 4.4f, 5.2f, 6.0f, 6.8f, 7.6f };
+
+        static void RevealShots2(float elapsed, string mode, LocalCoopSession coop)
+        {
+            int shot = SessionState.GetInt(ShotKey, 0);
+            if (shot < StairShots.Length)
+            {
+                if (elapsed < StairShots[shot]) return;
+                RenderShot($"{OutDir}/reveal_{mode}_A{shot:00}.png");
+                if (shot == 5) ScreenCapture.CaptureScreenshot($"{OutDir}/reveal_{mode}_screen.png");
+                SessionState.SetInt(ShotKey, shot + 1);
+                return;
+            }
+            if (elapsed < 9.5f) return;
+            Debug.Log($"[PortalFlowCheck] reveal2 done: playing={RevealShot.Playing} cinematic={GameFlow.CinematicPlaying} stairOn={Object.FindAnyObjectByType<SunstoneStair>().GetComponent<PuzzleLink>().IsOn}");
+            Stop();
         }
 
         static void Next(int step, float now)

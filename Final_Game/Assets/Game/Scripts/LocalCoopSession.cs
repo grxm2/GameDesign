@@ -83,6 +83,10 @@ namespace SkyIsle
             if (!original.GetComponent<PlayerRespawn>()) original.gameObject.AddComponent<PlayerRespawn>();
             if (!clone.GetComponent<PlayerRespawn>()) clone.AddComponent<PlayerRespawn>();
 
+            // The waygate the kids arrive through gets the same dimensional surface as the exits.
+            var arrival = GameObject.Find("ArrivalWaygate");
+            if (arrival) PortalVortex.Attach(arrival);
+
             isoSize = restingSize;
             if (GameFlow.Mode == ViewMode.SplitThirdPerson)
             {

@@ -613,6 +613,10 @@ namespace SkyIsle
         IEnumerator Reveal()
         {
             IsRevealing = true;
+            // the camera flies to the waygate first; it lights up as the camera arrives
+            bool arrived = false;
+            if (RevealShot.Show(new[] { PortalVortex.GateRoot(exitTrigger.transform).gameObject }, 2.6f, null, () => arrived = true))
+                for (float w = 0f; !arrived && w < 12f; w += Time.deltaTime) yield return null;
             var hud = GameHUD.Instance;
             if (hud) hud.ShowHint("The sun seed lights the waygate!", 3f);
             Vector3 atGate = portalSurface.position;
